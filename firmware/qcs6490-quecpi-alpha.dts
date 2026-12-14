@@ -15,7 +15,13 @@
 
 / {
 	model = "Quectel Technologies, Inc. QuecPi Alpha";
-	compatible = "qcom,qcs6490-idp", "qcom,qcs6490";
+	/*
+	 * 末项 "qcom,qcm6490" 不可省：7.2 的 qcom_ubwc_config_get_data() 用根节点
+	 * compatible 查表，表里只有 qcm6490（无 qcs6490），匹配不到就返回 -EINVAL，
+	 * 导致 msm-mdss probe 直接失败、/dev/dri 根本不出（实测踩过）。
+	 */
+	compatible = "quectel,quecpi-alpha", "qcom,qcs6490-idp",
+		     "qcom,qcm6490", "qcom,qcs6490";
 };
 
 /*

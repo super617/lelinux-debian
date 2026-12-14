@@ -26,6 +26,9 @@ DSRC="$KSRC/arch/arm64/boot/dts/qcom/$DTB_ARG.dts"
 case "$DTB_ARG" in
   /*) DTB="$DTB_ARG" ;;                                   # 绝对路径
   */*) DTB="$ROOTFS/usr/lib/linux-image-$kver/$DTB_ARG" ;;  # 内核自带的相对路径
+  *.dtb) DTB="$HERE/../../firmware/$DTB_ARG"              # 已编好的板级 DTB
+      [ -f "$DTB" ] || DTB="$KSRC/arch/arm64/boot/dts/qcom/$DTB_ARG"
+      [ -f "$DTB" ] || { echo "缺 $DTB_ARG（firmware/ 与内核树都没有）"; exit 1; } ;;
   *)  DTB="$KSRC/arch/arm64/boot/dts/qcom/$DTB_ARG.dtb"   # 板级 DTS，按需编译
       if [ ! -f "$DTB" ]; then
         [ -f "$DSRC" ] || { echo "缺板级 DTS: $DSRC"; exit 1; }
