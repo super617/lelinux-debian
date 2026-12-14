@@ -1,15 +1,18 @@
 #!/bin/bash
-# 编译 out-of-tree 第三方内核驱动 -> out/kmod/<drv>/<drv>.ko
+# Build out-of-tree third-party kernel drivers -> out/kmod/<drv>/<drv>.ko
 #
-# 关键点（踩过的坑，详见 skills/kmod-integrate-SKILL.md）：
-#  1. 编译器必须 gcc 14.2（内核就是它编的），Ubuntu 自带 gcc 11 会因
-#     -fmin-function-alignment=8 直接失败。用 tools/Dockerfile.kmod。
-#  2. 必须用完整内核源码树，不能用 linux-headers 包 —— 包里 scripts/basic/fixdep
-#     是 aarch64 二进制，会被 qemu 拉起且找不到 libc。
-#  3. 必须显式传 LOCALVERSION=-qcom-next-20260826，否则 vermagic 是裸 7.2.0，
-#     板上内核（7.2.0-qcom-next-20260826）拒绝加载。
+# Pitfalls this script exists to avoid (see skills/kmod-integrate-SKILL.md):
+#  1. The toolchain must be gcc 14.2 because that is what built the kernel.
+#     Ubuntu's aarch64-linux-gnu-gcc 11 fails on -fmin-function-alignment=8.
+#     Handled by the qcs6490-kmod container (tools/Dockerfile.kmod).
+#  2. Build against the full kernel source tree, NOT the linux-headers package —
+#     the headers package ships scripts/basic/fixdep as an aarch64 binary, which
+#     gets picked up by qemu binfmt and then fails to find libc.
+#  3. LOCALVERSION must be passed explicitly, otherwise vermagic is plain
+#     "7.2.0" and the board's kernel ("7.2.0-qcom-next-20260826") refuses it.
 #
-# 用法: ./tools/build-kmods.sh [驱动名...]   默认 yt6801
+# Usage: ./tools/build-kmods.sh [driver...]        default: yt6801
+# Env:   OUT=<build output dir>  (default: out)
 set -e
 TOOLS="$(cd "$(dirname "$0")" && pwd)"
 SDK="$(cd "$TOOLS/.." && pwd)"
@@ -19,16 +22,40 @@ KMOD_IMAGE="${KMOD_IMAGE:-qcs6490-kmod:1}"
 LV="${LOCALVERSION:--qcom-next-20260826}"
 KV="7.2.0$LV"
 DRIVERS="${*:-yt6801}"
+OUT="${OUT:-out}"
 
 say() { printf '\033[1;32m[+]\033[0m %s\n' "$*"; }
 die() { printf '\033[1;31m[x]\033[0m %s\n' "$*" >&2; exit 1; }
 
-[ -d le2.1/kernel ] || die "缺 le2.1/kernel 内核源码树"
+[ -d le2.1/kernel ] || die "缺 le2.1/kernel —— 先跑 ./fetch-upstream.sh"
 
-if [ ! -f le2.1/kernel/.config ]; then
-  say "初始化内核 .config（用 Debian 内核包的配置，保证 ABI 一致）"
-  cp "out/flash/rootfs/boot/config-$KV" le2.1/kernel/.config
-  cp "out/flash/rootfs/usr/src/linux-headers-$KV/Module.symvers" le2.1/kernel/
+# ---------------------------------------------------------------------------
+# Kernel .config and Module.symvers must come from the exact Debian kernel
+# package that will run on the board, otherwise vermagic/ABI mismatch.
+# Both live inside the rootfs, so a rootfs build must have happened first.
+# ---------------------------------------------------------------------------
+if [ ! -s le2.1/kernel/.config ]; then
+  CFG="$OUT/flash/rootfs/boot/config-$KV"
+  SYMV="$OUT/flash/rootfs/usr/src/linux-headers-$KV/Module.symvers"
+
+  if [ -f "$CFG" ]; then
+    say "初始化内核 .config（来自已解包的 rootfs）"
+    cp "$CFG" le2.1/kernel/.config
+    [ -f "$SYMV" ] && cp "$SYMV" le2.1/kernel/
+  elif [ -f "$OUT/rootfs.tar" ]; then
+    say "从 $OUT/rootfs.tar 提取内核 config 与 Module.symvers"
+    tar -xOf "$OUT/rootfs.tar" "./boot/config-$KV" > le2.1/kernel/.config 2>/dev/null || true
+    tar -xOf "$OUT/rootfs.tar" "./usr/src/linux-headers-$KV/Module.symvers" \
+        > le2.1/kernel/Module.symvers 2>/dev/null || true
+  fi
+
+  if [ ! -s le2.1/kernel/.config ]; then
+    die "找不到内核 config（$KV）
+    config 与 Module.symvers 来自 Debian 内核包（在 rootfs 内）。请先跑一次：
+        ./build-firmware.sh
+    若输出不在默认 out/，请传 OUT=<你的输出目录>。
+    不要用 defconfig 代替 —— vermagic 会不匹配，模块加载不上。"
+  fi
   ( cd le2.1/kernel && make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig >/dev/null )
 fi
 
@@ -37,13 +64,20 @@ if ! docker image inspect "$KMOD_IMAGE" >/dev/null 2>&1; then
   docker build -q -f tools/Dockerfile.kmod -t "$KMOD_IMAGE" . >/dev/null
 fi
 
+# OUT 可能是相对的（out）也可能是绝对的（/tmp/x），挂载路径要分别处理
+case "$OUT" in
+  /*) KMOD_OUT="$OUT/kmod" ;;
+  *)  KMOD_OUT="$SDK/$OUT/kmod" ;;
+esac
+mkdir -p "$KMOD_OUT"
+
 say "编译驱动: $DRIVERS  (LOCALVERSION=$LV)"
 docker run --rm \
   -e LV="$LV" \
   -e DRV="$DRIVERS" \
   -v "$SDK/le2.1/kernel:/k:ro" \
   -v "$SDK/le2.1/sources/quectel-src/ethernet-drivers:/src:ro" \
-  -v "$SDK/out/kmod:/out" \
+  -v "$KMOD_OUT:/out" \
   "$KMOD_IMAGE" bash -c '
 set -e
 mkdir -p /kbuild && cp -a /k/. /kbuild/ && cd /kbuild
@@ -63,6 +97,6 @@ done
 '
 
 say "产物"
-ls -lh out/kmod/*/*.ko 2>/dev/null || die "没有产出 .ko"
+ls -lh "$OUT"/kmod/*/*.ko 2>/dev/null || die "没有产出 .ko"
 echo
 echo "下一步: ./tools/make-flash-image.sh   （会把 .ko 固化进 rootfs）"

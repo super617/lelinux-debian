@@ -13,20 +13,37 @@ set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOTFS="${1:?用法: make-uki.sh <rootfs目录> <输出目录> [dtb路径]}"
 OUT="${2:?缺输出目录}"
-DTB_ARG="${3:-$HERE/../../firmware/qcs6490-quecpi-base.dtb}"
+DTB_ARG="${3:-qcs6490-quecpi-alpha}"
 PIDNAME=quecpi-alpha
 
 kver=$(ls "$ROOTFS"/boot/vmlinuz-* | sed 's|.*vmlinuz-||' | sort -V | tail -1)
 vmlinuz="$ROOTFS/boot/vmlinuz-$kver"
 initrd="$ROOTFS/boot/initrd.img-$kver"
-# DTB_ARG 可以是内核树里的相对路径（qcom/xxx.dtb），也可以是绝对路径
+# 这个 SDK 不提交 .dtb 等二进制产物，所以板级 DTB 在这里按需从内核源码编出。
+# 编 dtb 只需要 host 的 dtc（内核自带），不需要交叉编译器，因此宿主机 gcc 版本不敏感。
+KSRC="$HERE/../../le2.1/kernel"
+DSRC="$KSRC/arch/arm64/boot/dts/qcom/$DTB_ARG.dts"
 case "$DTB_ARG" in
-  /*) DTB="$DTB_ARG" ;;
-  *)  DTB="$ROOTFS/usr/lib/linux-image-$kver/$DTB_ARG" ;;
+  /*) DTB="$DTB_ARG" ;;                                   # 绝对路径
+  */*) DTB="$ROOTFS/usr/lib/linux-image-$kver/$DTB_ARG" ;;  # 内核自带的相对路径
+  *)  DTB="$KSRC/arch/arm64/boot/dts/qcom/$DTB_ARG.dtb"   # 板级 DTS，按需编译
+      if [ ! -f "$DTB" ]; then
+        [ -f "$DSRC" ] || { echo "缺板级 DTS: $DSRC"; exit 1; }
+        echo "[*] 编译板级 DTB: $DTB_ARG"
+        if [ ! -f "$KSRC/.config" ]; then
+          CFG="$ROOTFS/boot/config-$kver"
+          [ -f "$CFG" ] || { echo "缺 $CFG，无法初始化内核"; exit 1; }
+          cp "$CFG" "$KSRC/.config"
+          make -C "$KSRC" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig >/dev/null
+        fi
+        make -C "$KSRC" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
+             "qcom/$DTB_ARG.dtb" >/dev/null 2>&1 \
+          || { echo "编译 $DTB_ARG.dtb 失败，手工排查: make -C $KSRC ARCH=arm64 qcom/$DTB_ARG.dtb"; exit 1; }
+      fi ;;
 esac
 [ -f "$vmlinuz" ] || { echo "缺 $vmlinuz"; exit 1; }
 [ -f "$initrd" ]  || { echo "缺 $initrd"; exit 1; }
-[ -f "$DTB" ]     || { echo "缺 DTB: $DTB"; echo "可用的内核自带 DTB:"; ls "$ROOTFS/usr/lib/linux-image-$kver/qcom/" | grep -E "6490" ; exit 1; }
+[ -f "$DTB" ]     || { echo "缺 DTB: $DTB"; exit 1; }
 echo "[*] kernel = $kver"
 echo "[*] dtb    = $DTB ($(du -h "$DTB"|cut -f1))"
 

@@ -82,7 +82,8 @@ chown root:shadow "$R/etc/shadow"; chmod 640 "$R/etc/shadow"
 
 echo "[*] 固化第三方内核模块（out-of-tree，见 skills/kmod-integrate-SKILL.md）"
 KV=$(ls "$R/lib/modules/" | head -1)
-KMOD_SRC="${KMOD_SRC:-$SDK/out/kmod}"
+# 跟 WORK 走：WORK 默认 <out>/flash，所以 kmod 在 <out>/kmod（build-kmods.sh 的产物）
+KMOD_SRC="${KMOD_SRC:-$(cd "$WORK/.." && pwd)/kmod}"
 if [ -d "$KMOD_SRC" ]; then
   for d in "$KMOD_SRC"/*/; do
     [ -d "$d" ] || continue
