@@ -18,3 +18,10 @@ KERNEL_MODULE_AUTOLOAD += "r8168"
 
 COMPATIBLE_MACHINE = "^$"
 COMPATIBLE_MACHINE:aarch64 = "(.*)"
+
+# NOT ADAPTED to this kernel yet. r8168 still uses the pre-7.x ethtool and timer
+# APIs (struct ethtool_eee, del_timer_sync, from_timer) and will not compile
+# against 7.2. It is kept because other carriers of this SoC may populate an
+# RTL8168; the reference board does not (the schematic mentions no Realtek part).
+# When enabling it, adapt the sources in place as done for yt6801 - see
+# files/ADAPTATIONS.md.

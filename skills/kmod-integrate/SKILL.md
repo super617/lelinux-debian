@@ -252,11 +252,15 @@ static int drv_set_rxfh(struct net_device *netdev, struct ethtool_rxfh_param *rx
 - Edit with the `edit` tool, one hunk at a time. **Never** script-based bulk
   replacement — it silently deletes or skips neighbouring statements.
 - Keep each explanatory comment to at most two lines.
-- After editing, capture a patch and keep the vendor tree pristine and the change
-  auditable:
+- Because the source is vendored into this repo, edit it in place: no patch
+  files, `SRC_URI` references only the tree. Record each change in
+  `files/ADAPTATIONS.md` (what, why, the error it fixes) — source comments are
+  limited to two lines, so the rationale cannot live there.
+- To make a future kernel bump easy, note the pristine vendor version in that
+  file so the diff can be re-derived:
 
 ```bash
-diff -u <upstream-orig> <modified> > patches/0001-<topic>.patch
+diff -Nru <pristine-vendor-drop>/yt6801 files/yt6801
 ```
 
 ---
@@ -383,11 +387,7 @@ LIC_FILES_CHKSUM = "file://Notice.txt;md5=..."
 # Sources live INSIDE the layer. Do not use ${WORKSPACE}: that is a Quectel-SDK
 # variable, undefined in a plain OE/LE2.1 environment.
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
-SRC_URI = " \
-    file://yt6801 \
-    file://0001-yt6801-7.2-hex-h.patch \
-    file://0002-yt6801-7.2-ethtool-rxfh.patch \
-"
+SRC_URI = "file://yt6801"          # already kernel-adapted, no patches
 S = "${UNPACKDIR}/yt6801"                      # wrynose: UNPACKDIR, not WORKDIR
 
 inherit module
@@ -412,15 +412,40 @@ Things that are wrong in the vendor drop and must be corrected:
 | no `COMPATIBLE_MACHINE` | a kernel module is aarch64-only here | `COMPATIBLE_MACHINE:aarch64 = "(.*)"` |
 | `SUMMARY` | the layer it sits next to uses `DESCRIPTION` | `DESCRIPTION` |
 
-Patches must apply with `-p1` **from `S`**. Since `S = ${UNPACKDIR}/<dir>`, the
-patch header must be `a/<file>` -> `b/<file>`, not `a/<dir>/<file>`. Generate it
-that way and verify before committing:
+### Adapt the sources in place, do not carry patches
+
+When the driver source is **vendored into this repo** (it is, under
+`recipes-quectel/eth-pcie-drv/files/`), edit the sources directly and let
+`SRC_URI` reference only the tree:
+
+```bitbake
+SRC_URI = "file://yt6801"
+```
+
+Do not also ship `SRC_URI` patches generated against a pristine copy. The tree
+in `files/` is *already* the adapted one, so `do_patch` reports
+
+```
+Reversed (or previously applied) patch detected!  Assume -R? [n]
+```
+
+and the build fails. This is the exact mistake made while assembling this repo.
+
+Patches only make sense when the recipe fetches pristine sources that you cannot
+modify in-tree, for example `SRC_URI = "git://vendor/driver.git;tag=v1.0.27"`.
+If you later switch to that model, generate patches so they apply with `-p1`
+**from `S`** — header `a/<file>` rather than `a/<dir>/<file>`, because
+`S = ${UNPACKDIR}/<dir>` already contains the directory level:
 
 ```bash
 mkdir -p a b && cp <orig>/x.c a/ && cp <new>/x.c b/
 diff -Nru a/x.c b/x.c > 0001-fix.patch
 cd <copy-of-orig-source> && patch -p1 --dry-run -i 0001-fix.patch   # must pass
 ```
+
+Record what was changed in `files/ADAPTATIONS.md` next to the sources: source
+comments are limited to two lines, and the diff against a fresh vendor drop is
+what a future kernel bump needs to re-check.
 
 Layout:
 
@@ -434,7 +459,7 @@ le2.1/meta-quectel/
     files/
       yt6801/                 <- sources
       r8168/
-      0001-yt6801-*.patch     <- our kernel-API adaptations
+      ADAPTATIONS.md          <- what was changed and why (no patch files)
 ```
 
 Verify the layer is actually visible (this is the only proof that matters).
