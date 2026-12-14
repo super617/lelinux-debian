@@ -23,6 +23,8 @@ LV="${LOCALVERSION:--qcom-next-20260826}"
 KV="7.2.0$LV"
 DRIVERS="${*:-yt6801}"
 OUT="${OUT:-out}"
+# Sources live inside the layer (LE/QLI convention), see yt6801_1.0.bb
+SRC_ROOT="le2.1/meta-quectel/recipes-quectel/eth-pcie-drv/files"
 
 say() { printf '\033[1;32m[+]\033[0m %s\n' "$*"; }
 die() { printf '\033[1;31m[x]\033[0m %s\n' "$*" >&2; exit 1; }
@@ -66,9 +68,9 @@ if [ "${USE_NATIVE:-0}" = "1" ]; then
   say "native 编译驱动: $DRIVERS  ($(${CC}gcc -dumpversion 2>/dev/null) / LOCALVERSION=$LV)"
   mkdir -p "$KMOD_OUT"
   for d in $DRIVERS; do
-    [ -d "le2.1/sources/quectel-src/ethernet-drivers/$d" ] || { echo "    [!] 没有源码 $d"; continue; }
+    [ -d "$SRC_ROOT/$d" ] || { echo "    [!] 没有源码 $SRC_ROOT/$d"; continue; }
     rm -rf "$OUT/build-$d"; mkdir -p "$OUT"
-    cp -r "le2.1/sources/quectel-src/ethernet-drivers/$d" "$OUT/build-$d"
+    cp -r "$SRC_ROOT/$d" "$OUT/build-$d"
     if [ "$d" = r8168 ]; then
       make -C "$OUT/build-$d" ARCH=arm64 CROSS_COMPILE="$CC" LOCALVERSION="$LV" \
            KERNELDIR="$PWD/le2.1/kernel" modules >/dev/null 2>&1 \
@@ -103,7 +105,7 @@ docker run --rm \
   -e LV="$LV" \
   -e DRV="$DRIVERS" \
   -v "$SDK/le2.1/kernel:/k:ro" \
-  -v "$SDK/le2.1/sources/quectel-src/ethernet-drivers:/src:ro" \
+  -v "$SDK/$SRC_ROOT:/src:ro" \
   -v "$KMOD_OUT:/out" \
   "$KMOD_IMAGE" bash -c '
 set -e

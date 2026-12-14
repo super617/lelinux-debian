@@ -14,7 +14,7 @@ description: >-
 # kmod-integrate: Integrating third-party kernel drivers into a QCS6490 Debian image
 
 For agents taking over this SDK. Use when a vendor ships an out-of-tree driver
-tree (e.g. `sources/quectel-src/ethernet-drivers/yt6801/`) that must run on
+tree (e.g. the `yt6801` sources under `le2.1/meta-quectel/recipes-quectel/eth-pcie-drv/files/`) that must run on
 **LE/QLI 2.1 kernel (7.2 qcom-next) + Debian 13 rootfs**, and must be baked into
 the shipping image.
 
@@ -169,7 +169,7 @@ make ... LOCALVERSION=-qcom-next-20260826 KDIR=/kbuild # vermagic = 7.2.0-qcom-n
 docker run --rm \
   -e LV="-qcom-next-20260826" \
   -v "$PWD/le2.1/kernel:/k:ro" \
-  -v "$PWD/le2.1/sources/quectel-src/ethernet-drivers:/src:ro" \
+  -v "$PWD/le2.1/meta-quectel/recipes-quectel/eth-pcie-drv/files:/src:ro" \
   -v "$PWD/out/kmod:/out" \
   qcs6490-kmod:1 bash -c '
     mkdir -p /kbuild && cp -a /k/. /kbuild/ && cd /kbuild
@@ -355,38 +355,117 @@ Even though the deliverable here is a Debian image, the LE2.1 recipes belong in
 the SDK for future QLI images. Canonical form (from
 `meta-quectel/recipes-quectel/eth-pcie-drv/`):
 
+A layer is only usable if bitbake can discover it. Before the recipes matter,
+the layer needs `conf/layer.conf`:
+
+```bitbake
+# le2.1/meta-quectel/conf/layer.conf
+BBPATH .= ":${LAYERDIR}"
+BBFILES += "${LAYERDIR}/recipes-*/*/*.bb ${LAYERDIR}/recipes-*/*/*.bbappend"
+BBFILE_COLLECTIONS += "quectel"
+BBFILE_PATTERN_quectel = "^${LAYERDIR}/"
+BBFILE_PRIORITY_quectel = "6"
+LAYERSERIES_COMPAT_quectel = "wrynose"      # same series as meta-qcom (LE/QLI)
+LAYERDEPENDS_quectel = "core qcom"
+```
+
+Without it the recipes are dead files: `bitbake` reports `Nothing PROVIDES` even
+after adding the directory to `bblayers.conf`.
+
+Recipe shape, following `meta-qcom`'s own dlkm recipes:
+
 ```bitbake
 # yt6801_1.0.bb
-SUMMARY = "yt6801 driver"
-LICENSE = "CLOSED"
-inherit module
+DESCRIPTION = "Motorcomm YT6801 PCIe gigabit Ethernet driver"
+LICENSE = "GPL-2.0-only"                       # read the SPDX header, never CLOSED
+LIC_FILES_CHKSUM = "file://Notice.txt;md5=..."
 
-FILESPATH:prepend = "${WORKSPACE}/sources/quectel-src:"
-SRC_URI = "file://ethernet-drivers/yt6801"
-S = "${WORKDIR}/ethernet-drivers/yt6801"
+# Sources live INSIDE the layer. Do not use ${WORKSPACE}: that is a Quectel-SDK
+# variable, undefined in a plain OE/LE2.1 environment.
+FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
+SRC_URI = " \
+    file://yt6801 \
+    file://0001-yt6801-7.2-hex-h.patch \
+    file://0002-yt6801-7.2-ethtool-rxfh.patch \
+"
+S = "${UNPACKDIR}/yt6801"                      # wrynose: UNPACKDIR, not WORKDIR
+
+inherit module
 
 EXTRA_OEMAKE += "KDIR=${STAGING_KERNEL_DIR}"
 
-RPROVIDES_${PN} += "kernel-module-yt6801"
 KERNEL_MODULE_AUTOLOAD += "yt6801"
-RM_WORK_EXCLUDE += "${PN}"
+COMPATIBLE_MACHINE = "^$"
+COMPATIBLE_MACHINE:aarch64 = "(.*)"
 ```
 
-```bitbake
-# r8168_1.0.bb — note the different variable and MAKE_TARGETS
-MAKE_TARGETS = "modules"
-EXTRA_OEMAKE += "KERNELDIR=${STAGING_KERNEL_DIR}"
+Things that are wrong in the vendor drop and must be corrected:
+
+| Vendor drop | Why it is wrong | Correct form |
+|---|---|---|
+| no `conf/layer.conf` | layer is invisible to bitbake | add it (above) |
+| `FILESPATH:prepend = "${WORKSPACE}/..."` | `WORKSPACE` is not an OE variable | `FILESEXTRAPATHS:prepend := "${THISDIR}/files:"` |
+| `LICENSE = "CLOSED"` | source SPDX is `GPL-2.0-only`; CLOSED skips licence auditing | `GPL-2.0-only` + `LIC_FILES_CHKSUM` |
+| `S = "${WORKDIR}/..."` | wrynose unpacks into `UNPACKDIR` | `S = "${UNPACKDIR}/<dir>"` |
+| `RPROVIDES_${PN} += "kernel-module-x"` | `inherit module` already splits that package | delete |
+| `RM_WORK_EXCLUDE` | debug-only, keeps the workdir | delete from a product recipe |
+| no `COMPATIBLE_MACHINE` | a kernel module is aarch64-only here | `COMPATIBLE_MACHINE:aarch64 = "(.*)"` |
+| `SUMMARY` | the layer it sits next to uses `DESCRIPTION` | `DESCRIPTION` |
+
+Patches must apply with `-p1` **from `S`**. Since `S = ${UNPACKDIR}/<dir>`, the
+patch header must be `a/<file>` -> `b/<file>`, not `a/<dir>/<file>`. Generate it
+that way and verify before committing:
+
+```bash
+mkdir -p a b && cp <orig>/x.c a/ && cp <new>/x.c b/
+diff -Nru a/x.c b/x.c > 0001-fix.patch
+cd <copy-of-orig-source> && patch -p1 --dry-run -i 0001-fix.patch   # must pass
 ```
 
-Do not mix up the two:
+Layout:
+
+```
+le2.1/meta-quectel/
+  conf/layer.conf
+  COPYING.MIT
+  recipes-quectel/eth-pcie-drv/
+    yt6801_1.0.bb
+    r8168_1.0.bb
+    files/
+      yt6801/                 <- sources
+      r8168/
+      0001-yt6801-*.patch     <- our kernel-API adaptations
+```
+
+Verify the layer is actually visible (this is the only proof that matters).
+**kas rewrites `build/conf/bblayers.conf` on every invocation**, so adding the
+layer in one run and building in the next loses it — the layer must be added and
+the target built inside *one* kas shell session:
+
+```bash
+cd le2.1/ws
+kas shell meta-qcom/ci/qcs6490-rb3gen2-core-kit.yml -c '
+    bitbake-layers add-layer $PWD/../meta-quectel
+    bitbake-layers show-recipes yt6801
+    bitbake yt6801
+'
+# expect: "yt6801:  meta-quectel  1.0" and 0 parse errors
+```
+
+`tools/yocto-build-driver.sh` wraps exactly this (it also guards for a missing
+`conf/layer.conf`, the most common cause of `Nothing PROVIDES`).
+
+Do not try to declare the layer in your own kas YAML: meta-qcom's `ci/*.yml`
+use repo-relative `includes:`, which only resolve when kas is pointed at the
+meta-qcom repository itself, so an outer config fails with
+`Configuration file not found: .../ci/base.yml`.
+
+Keep the two drivers' kernel-dir variable straight:
 
 | | yt6801 | r8168 |
 |---|---|---|
 | kernel-dir variable | `KDIR` | `KERNELDIR` |
 | extra | — | `MAKE_TARGETS = "modules"` |
-
-Layout: recipes in `le2.1/meta-quectel/recipes-quectel/eth-pcie-drv/`, sources in
-`le2.1/sources/quectel-src/ethernet-drivers/<drv>/`.
 
 ---
 

@@ -171,9 +171,10 @@ fetch-upstream.sh            fetch pinned upstream trees + docker images
 skills/                      build / flash / driver-integration guides
 debian/quecpi/               our debos recipe, UKI builder, arm64 PE stub hook
 le2.1/meta-quectel/          vendor driver recipes (for the Yocto/QLI side)
-le2.1/sources/quectel-src/   vendor driver sources + our kernel-adaptation patches
+le2.1/meta-quectel/          layer with vendor driver recipes + sources (files/)
 firmware/                    board DTS sources
 tools/                       image assembly, driver build, dockerfiles
+  yocto-build-driver.sh        build the vendor driver recipes in kas
 ```
 
 Fetched at setup time (not tracked — hundreds of MB to several GB):

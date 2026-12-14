@@ -66,13 +66,13 @@ debian/
       overlays/                   dtb-loader etc. (REQUIRED, see pitfall 1)
   quecpi/
     make-uki.sh                   builds arm64 UKI with embedded DTB
-    hw/linuxaa64.efi.stub         arm64 PE stub (see pitfall 2)
+    hw/linuxaa64.efi.stub         arm64 PE stub, auto-downloaded (pitfall 2)
 le2.1/
   meta-qcom/                    qli-2.1.1
   kernel/                       qcom-next-7.2-20260826
   ws/                           full kas layer stack, pinned to base.lock.yml
-  sources/quectel-src/          vendor drivers (yt6801, r8168)
-  meta-quectel/                 vendor recipes (eth-pcie-drv)
+  meta-quectel/                 vendor layer: conf/layer.conf + eth-pcie-drv
+                                recipes and their sources under files/
 firmware/                       board DTB baseline used inside the UKI
 tools/
   run-debos.sh                  debos container entry

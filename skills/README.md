@@ -21,6 +21,7 @@ Tools these skills refer to:
 ./build-firmware.sh USE_NATIVE=1 native host build    (build/SKILL.md §3)
 ./tools/build-kmods.sh           driver build         (kmod-integrate/SKILL.md)
 ./tools/make-flash-image.sh      image assembly       (build + flash)
+./tools/yocto-build-driver.sh    Yocto/QLI driver build (kmod-integrate)
 qdl -s ufs -i . ...              flashing             (flash/SKILL.md)
 ```
 
