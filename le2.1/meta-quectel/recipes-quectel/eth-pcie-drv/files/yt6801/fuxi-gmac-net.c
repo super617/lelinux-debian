@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /* Copyright (c) 2021 Motorcomm Corporation. */
 
+#include <linux/timer.h>
 #include <linux/netdevice.h>
 #include <linux/tcp.h>
 #include <linux/interrupt.h>
@@ -594,8 +595,9 @@ static void fxgmac_tx_hang_timer_handler(unsigned long data)
 #endif
 {
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 14, 0))
+	/* 7.2 删除了 from_timer，改名为 timer_container_of */
 	struct fxgmac_channel *channel =
-		from_timer(channel, t, expansion.tx_hang_timer);
+		timer_container_of(channel, t, expansion.tx_hang_timer);
 #else
 	struct fxgmac_channel *channel = (struct fxgmac_channel *)data;
 #endif

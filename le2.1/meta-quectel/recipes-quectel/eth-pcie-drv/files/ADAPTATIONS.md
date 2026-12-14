@@ -66,6 +66,41 @@ yt6801 0000:01:00.0: disabling already-disabled device
 
 The manual call was removed; devres performs the single disable.
 
+## 4. `fuxi-os.h` + `fuxi-gmac-net.c` — TX ring 256 -> 1024, TX hang detection on
+
+`FXGMAC_TX_HANG_TIMER_EN` was `0`, which selects a 256-descriptor TX ring. Under
+a gigabit load that ring ran dry constantly:
+
+```
+tx_buffer_unavailable: 88623
+```
+
+Enabling the hang timer selects the 1024-descriptor ring (see the `#if` in
+`fuxi-gmac.h`) and turns on TX stall recovery.
+
+It is not a free switch: with the timer enabled, `fuxi-gmac-net.c` compiles in a
+path that used `from_timer()`, which 7.2 removed in favour of
+`timer_container_of()`. That call site is updated and `linux/timer.h` is now
+included.
+
+Measured on the reference board (QCS6490, gigabit, iperf3, 10 s unless noted):
+
+|                   | TX ring 256 | TX ring 1024 |
+|-------------------|-------------|--------------|
+| TCP 1 stream      | 778 Mbit/s  | 765 Mbit/s   |
+| TCP 4 streams     | 691 Mbit/s  | **788 Mbit/s** (30 s run: 791) |
+| TCP 8 streams     | —           | 720 Mbit/s   |
+| UDP 900M offered  | 850 Mbit/s  | 851 Mbit/s   |
+| host -> board TCP | 930 Mbit/s  | 930 Mbit/s   |
+| tx_buffer_unavailable | 88623   | **3001**     |
+
+So the larger ring mostly buys multi-stream throughput (+14%) and removes
+96.6% of the TX buffer starvation; single-stream is unchanged and receive was
+already at 99% of line rate (4 RX queues vs 1 TX queue, which is a hardware
+property reported by `MAC_HWF2R_TXQCNT`, not a driver choice).
+
+No TX hang or reset was logged during a 30 s four-stream run at ~790 Mbit/s.
+
 ---
 
 ## Not changed (deliberate)

@@ -54,7 +54,7 @@ struct fxgmac_pdata;
 
 #define RSS_Q_COUNT                         4
 
-#define FXGMAC_TX_HANG_TIMER_EN             0
+#define FXGMAC_TX_HANG_TIMER_EN             1
 /* only for debug. for normal run, pls keep them both 0
  * 0: use default tx q; other: specify txq-1: 1 txq;
  */

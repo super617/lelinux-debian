@@ -329,6 +329,14 @@ Signs that you are measuring the path rather than the port:
 - both directions are symmetric to within a few percent
 - adding streams (`-P 4`) does not raise the aggregate
 
+Conversely, a **send-only** shortfall (receive at ~line rate, transmit ~80%) with
+`tx_buffer_unavailable` climbing is a driver ring-size problem, not a link
+problem. On the reference board the vendor shipped `FXGMAC_TX_HANG_TIMER_EN 0`,
+which selects a 256-descriptor TX ring; enabling it selects 1024 and cut
+`tx_buffer_unavailable` from 88623 to 3001 with multi-stream throughput going
+691 -> 788 Mbit/s. Check `ethtool -S <if>` for `tx_buffer_unavailable` before
+suspecting the path.
+
 Confirm the two ends independently before blaming the driver:
 
 ```bash
