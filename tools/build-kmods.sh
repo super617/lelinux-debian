@@ -59,6 +59,33 @@ if [ ! -s le2.1/kernel/.config ]; then
   ( cd le2.1/kernel && make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig >/dev/null )
 fi
 
+# USE_NATIVE=1: 宿主机已有 aarch64 gcc 14 时直接编，不用容器
+if [ "${USE_NATIVE:-0}" = "1" ]; then
+  CC="${CROSS_COMPILE:-aarch64-linux-gnu-}"
+  command -v "${CC}gcc" >/dev/null || { echo "USE_NATIVE=1 但缺 ${CC}gcc"; exit 1; }
+  say "native 编译驱动: $DRIVERS  ($(${CC}gcc -dumpversion 2>/dev/null) / LOCALVERSION=$LV)"
+  mkdir -p "$KMOD_OUT"
+  for d in $DRIVERS; do
+    [ -d "le2.1/sources/quectel-src/ethernet-drivers/$d" ] || { echo "    [!] 没有源码 $d"; continue; }
+    rm -rf "$OUT/build-$d"; mkdir -p "$OUT"
+    cp -r "le2.1/sources/quectel-src/ethernet-drivers/$d" "$OUT/build-$d"
+    if [ "$d" = r8168 ]; then
+      make -C "$OUT/build-$d" ARCH=arm64 CROSS_COMPILE="$CC" LOCALVERSION="$LV" \
+           KERNELDIR="$PWD/le2.1/kernel" modules >/dev/null 2>&1 \
+        || { echo "    [x] $d 编译失败"; continue; }
+    else
+      make -C "$OUT/build-$d" ARCH=arm64 CROSS_COMPILE="$CC" LOCALVERSION="$LV" \
+           KDIR="$PWD/le2.1/kernel" >/dev/null 2>&1 \
+        || { echo "    [x] $d 编译失败"; continue; }
+    fi
+    mkdir -p "$KMOD_OUT/$d" && cp "$OUT/build-$d"/*.ko "$KMOD_OUT/$d"/
+    echo "    [ok] $d: $(modinfo -F vermagic "$KMOD_OUT/$d/$d.ko") ver=$(modinfo -F version "$KMOD_OUT/$d/$d.ko" 2>/dev/null)"
+  done
+  say "产物"
+  ls -lh "$KMOD_OUT"/*/*.ko 2>/dev/null || die "没有产出 .ko"
+  exit 0
+fi
+
 if ! docker image inspect "$KMOD_IMAGE" >/dev/null 2>&1; then
   say "构建编译镜像 $KMOD_IMAGE"
   docker build -q -f tools/Dockerfile.kmod -t "$KMOD_IMAGE" . >/dev/null

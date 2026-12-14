@@ -23,6 +23,9 @@ KVER_PKG="${KVER_PKG:-linux-image-7.2.0-qcom-next-20260826,linux-headers-7.2.0-q
 VARIANT="${VARIANT:-gnome}"
 OUT="${OUT:-$HERE/out}"
 export IMAGE="${IMAGE:-debos-trixie:3}"
+# USE_NATIVE=1 时全程用宿主机工具（debos/ukify/交叉软链），不启容器。
+# 需要 Debian 13 这类版本齐全的宿主，详见 README "Docker or native?"。
+export USE_NATIVE="${USE_NATIVE:-0}"
 
 say() { printf '\033[1;32m[+]\033[0m %s\n' "$*"; }
 die() { printf '\033[1;31m[x]\033[0m %s\n' "$*" >&2; exit 1; }
@@ -33,7 +36,7 @@ say "LE/QLI 2.1 对齐参数"
 echo "    snapshot = $SNAP"
 echo "    kernel   = $KVER_PKG"
 echo "    variant  = $VARIANT"
-echo "    image    = $IMAGE"
+echo "    image    = $IMAGE$([ "$USE_NATIVE" = "1" ] && echo '  (native, no container)')"
 echo "    out      = $OUT"
 
 # ---- 1/3 rootfs ----
@@ -58,7 +61,7 @@ say "3/4 打包 UKI（arm64 stub + 内嵌 DTB）"
 # ---- 4/4 打包成 qdl 可烧的固件 ----
 say "4/4 打包刷机固件（efi.img + system.img + rawprogram0.xml）"
 ROOTFS_TAR="$OUT/rootfs.tar" UKI="$OUT/linux-quecpi-alpha.efi" WORK="$OUT/flash" \
-  ./tools/make-flash-image.sh
+  USE_NATIVE="$USE_NATIVE" ./tools/make-flash-image.sh
 
 say "全部完成"
 ls -lh "$OUT/rootfs.tar" "$OUT/linux-quecpi-alpha.efi" "$OUT/flash/efi.img" "$OUT/flash/system-small.img"

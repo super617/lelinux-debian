@@ -1,3 +1,15 @@
+---
+name: flash
+description: >-
+  Flash built firmware onto a Qualcomm QCS/QRB board with qdl over EDL, verify it
+  booted, and roll back. Covers entering EDL (adb reboot, or the USB_BOOT button
+  when the system cannot boot), what is and is not written (only efi/system; never
+  GPT or the signed boot chain), serial bring-up, iteration cost, factory
+  recovery, and a symptom-to-cause table. Use when asked to "flash the board",
+  "put the image on the board", "the board does not boot", "recover the board",
+  or "how do I get into EDL".
+---
+
 # flash: flashing a Qualcomm board from a Linux host
 
 How to get the Debian firmware onto a Qualcomm QCS/QRB board over EDL/Firehose

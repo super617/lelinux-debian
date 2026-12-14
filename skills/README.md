@@ -1,19 +1,37 @@
 # SDK skills
 
-Operational guides for this SDK. All three are written from measured results on
-Quectel QuecPi Alpha (QCS6490), 2026-12-14 - not from documentation alone.
+Operational guides for this SDK, written from measured results on real hardware
+(Quectel QuecPi Alpha, QCS6490, 2026-12-14) rather than documentation alone.
+
+They follow the Agent Skills layout, so an agent that discovers
+`.agents/skills/` picks them up automatically (that path is a symlink to this
+`skills/` directory).
 
 | Skill | Use it when |
 |---|---|
-| [build-SKILL.md](build-SKILL.md) | You need to (re)build the firmware: rootfs, UKI, flash assets. Covers LE/QLI 2.1 version pinning and the build pitfalls (arm64 UKI stub, fakeroot ownership, DT base, console order). |
-| [flash-SKILL.md](flash-SKILL.md) | You need to put the image on the board: entering EDL, `qdl`, verification, iteration cost, and full rollback. Includes a symptom-to-cause table. |
-| [kmod-integrate-SKILL.md](kmod-integrate-SKILL.md) | You need to add or port a third-party kernel driver (e.g. a vendor NIC driver) to the 7.2 kernel and bake it into the image. Covers vermagic matching, cross-toolchain setup, 7.x API adaptation, autoload and PCIe enablement. |
+| [build/SKILL.md](build/SKILL.md) | You need to (re)build the firmware: rootfs, UKI, flash assets. LE/QLI version pinning, container vs native hosts, and the build pitfalls. |
+| [flash/SKILL.md](flash/SKILL.md) | You need to put the image on a board: entering EDL, `qdl`, verification, iteration cost, rollback, and a symptom-to-cause table. |
+| [kmod-integrate/SKILL.md](kmod-integrate/SKILL.md) | You need to add or port a third-party kernel driver: vermagic matching, cross-toolchain, API adaptation, autoload, PCIe enablement. |
 
-Tooling these skills refer to:
+Tools these skills refer to:
 
 ```
-./build-firmware.sh              full build         (build-SKILL)
-./tools/build-kmods.sh           driver build       (kmod-integrate-SKILL)
-./tools/make-flash-image.sh      image assembly     (build/flash-SKILL)
-qdl -s ufs -i . ...              flashing           (flash-SKILL)
+./build-firmware.sh              full build           (build/SKILL.md)
+./build-firmware.sh USE_NATIVE=1 native host build    (build/SKILL.md §3)
+./tools/build-kmods.sh           driver build         (kmod-integrate/SKILL.md)
+./tools/make-flash-image.sh      image assembly       (build + flash)
+qdl -s ufs -i . ...              flashing             (flash/SKILL.md)
+```
+
+## Library use
+
+With `~/.agents/skills/` or a project-level `<repo>/.agents/skills/`, an agent
+loads `name` + `description` at startup and only reads the full `SKILL.md` when a
+task matches. Force one with `/skill:build`, `/skill:flash`, or
+`/skill:kmod-integrate`.
+
+To make these available in every project instead of this checkout only:
+
+```bash
+ln -s "$PWD/skills" ~/.agents/skills/lelinux-debian
 ```

@@ -78,6 +78,19 @@ if [ ! -s "$STUB" ]; then
 fi
 [ -s "$STUB" ] || { echo "缺 arm64 stub: $STUB"; exit 1; }
 
+# USE_NATIVE=1: 直接用宿主机的 ukify（Debian 13 / systemd>=252）
+if [ "${USE_NATIVE:-0}" = "1" ]; then
+  command -v ukify >/dev/null || { echo "USE_NATIVE=1 但宿主机没有 ukify（装 systemd-ukify）"; exit 1; }
+  echo "[*] native ukify $(ukify --version 2>/dev/null || echo '(version unknown)')"
+  ukify build \
+    --stub="$STUB" \
+    --linux="$vmlinuz" \
+    --initrd="$initrd" \
+    --devicetree="$DTB" \
+    --cmdline="$CMDLINE" \
+    --os-release="@$ROOTFS/usr/lib/os-release" \
+    --output="$OUT/linux-$PIDNAME.efi"
+else
 docker run --rm \
   -v "$(cd "$ROOTFS" && pwd):/rootfs:ro" \
   -v "$(cd "$OUT" && pwd):/out" \
@@ -94,6 +107,7 @@ docker run --rm \
       --os-release='@/rootfs/usr/lib/os-release' \
       --output=/out/linux-$PIDNAME.efi
   "
+fi
 
 machine=$(python3 -c "
 import struct

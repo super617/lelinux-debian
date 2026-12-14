@@ -1,3 +1,16 @@
+---
+name: kmod-integrate
+description: >-
+  Integrate a third-party out-of-tree kernel driver into a Debian image running a
+  Qualcomm Linux (LE/QLI) kernel. Covers deciding whether mainline already has the
+  driver, proving the board really has that chip, matching vermagic (Yocto and
+  Debian kernels differ, so their modules are not interchangeable), setting up the
+  exact-version cross toolchain, adapting driver code to newer ethtool/timer APIs,
+  baking modules into the image with depmod and modules-load, and enabling the
+  PCIe port. Use when asked to "add a vendor driver", "make this NIC work", "port
+  the driver to this kernel", or "why is my module not loading".
+---
+
 # kmod-integrate: Integrating third-party kernel drivers into a QCS6490 Debian image
 
 For agents taking over this SDK. Use when a vendor ships an out-of-tree driver

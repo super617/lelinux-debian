@@ -1,3 +1,15 @@
+---
+name: build
+description: >-
+  Build Debian firmware whose kernel comes from a pinned Qualcomm Linux (LE/QLI)
+  release: rootfs, arm64 UKI with an embedded board DTB, and the flash assets.
+  Covers LE/QLI version pinning (read LINUX_VERSION/SRCREV from meta-qcom, then
+  pin concrete Debian packages instead of the rolling metapackage) and the
+  measured pitfalls: x86 UKI stub, fakeroot ownership, vendor DTB vs kernel
+  version, console= ordering. Use when asked to "build the Debian image",
+  "build the firmware", "rebuild rootfs/UKI", or "which kernel does LE 2.1 use".
+---
+
 # build: building Debian firmware with a Qualcomm Linux (LE/QLI) kernel
 
 How to produce a flashable Debian image whose kernel comes from a pinned
@@ -73,7 +85,48 @@ skills/                         these documents
 
 ---
 
-## 3. Host requirements
+## 3. Host requirements — container or native
+
+The pipeline can run either way. `USE_NATIVE=1` selects native; default is
+containers.
+
+| Step | Needs | Container image |
+|---|---|---|
+| rootfs (debos) | debos ≥ 1.1.5, mmdebstrap ≥ 1.5.7, qemu-user-static | `debos-trixie:3` |
+| UKI (ukify) | `systemd-ukify` (systemd ≥ 252) | `debos-trixie:3` |
+| out-of-tree driver | aarch64 gcc **14.x** (kernel was built with 14.2) | `qcs6490-kmod:1` |
+| image assembly | `fakeroot`, `mke2fs`, `mtools` | host (no container) |
+| building a board DTB | host `dtc` only | host (no container) |
+
+**Container mode** works on any host. `fetch-upstream.sh` builds both images once.
+
+**Native mode** needs a host that already satisfies every version above — in
+practice **Debian 13** (debos 1.1.5, systemd 257, gcc 14). Ubuntu 22.04 does not:
+debos is 1.0.0, systemd 249 has no `ukify`, cross gcc is 11.
+
+```bash
+# Debian 13 host
+sudo apt install debos mmdebstrap systemd-ukify gcc-aarch64-linux-gnu \
+     binutils-aarch64-linux-gnu qemu-user-static binfmt-support \
+     fakeroot mke2fs-tools mtools dosfstools e2fsprogs xmlstarlet \
+     python3-defusedxml python3-jsonschema python3-pexpect \
+     ca-certificates curl git make bc flex bison libelf-dev libssl-dev
+
+USE_NATIVE=1 ./build-firmware.sh
+USE_NATIVE=1 ./tools/build-kmods.sh yt6801
+```
+
+Native-mode gotchas:
+
+- On an **ARM64 host** set `CROSS_COMPILE=` — builds are then fully native and
+  substantially faster; no cross packages needed.
+- mmdebstrap still wants root; run the rootfs stage with `sudo`, but keep the
+  image-assembly stage on `fakeroot` only (it must not run as real root).
+- `run-debos.sh` validates the `debos` binary's ELF magic, because a `.deb`
+  archive accidentally installed as `debos` produces the confusing error
+  `syntax error near unexpected token 'newline'`.
+
+## 4. Host packages (both modes)
 
 ```bash
 sudo apt install -y docker.io qdl adb fakeroot \
@@ -86,7 +139,7 @@ sudo apt install -y docker.io qdl adb fakeroot \
 
 ---
 
-## 4. One-shot build
+## 5. One-shot build
 
 ```bash
 cd QCS6490-LE2.1-Debian-SDK
@@ -117,7 +170,7 @@ SYSTEM_GIB=10               # system.img size (rootfs + headroom)
 
 ---
 
-## 5. PITFALLS
+## 6. PITFALLS
 
 ### Pitfall 1 — debos overlay paths resolve relative to the recipe
 
@@ -198,7 +251,7 @@ Cannot open access to console, the root account is locked.
 
 ---
 
-## 6. Rebuilding a single stage
+## 7. Rebuilding a single stage
 
 | Change | Rebuild | Time |
 |---|---|---|
@@ -212,7 +265,7 @@ require rebuilding `system.img`.
 
 ---
 
-## 7. Build verification
+## 8. Build verification
 
 ```bash
 # kernel inside rootfs is the QLI 2.1 one
@@ -232,7 +285,7 @@ debugfs -R "stat /usr/bin/sudo" out/flash/system-small.img | grep -E "User:|Mode
 
 ---
 
-## 8. Yocto (QLI image) side — optional
+## 9. Yocto (QLI image) side — optional
 
 The full LE 2.1 layer stack is checked out and pinned to `ci/base.lock.yml`:
 

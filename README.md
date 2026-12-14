@@ -87,11 +87,64 @@ qdl -s ufs -i . prog_firehose_<soc>_ddr.elf rawprogram0.xml
 `VARIANT=console ./build-firmware.sh` is much smaller and roughly twice as fast —
 use it while iterating.
 
-Requirements: `docker`, `qdl >= 2.1`, `adb`, `fakeroot`, `mke2fs`, `mtools`,
-`curl`, `dpkg-deb`. About 15 GB free disk per build.
+Requirements: `qdl >= 2.1`, `adb`, `fakeroot`, `mke2fs`, `mtools`, `curl`,
+`dpkg-deb`, plus either Docker or the native packages below. About 15 GB free
+disk per build.
 
 No binary artifacts are committed: the arm64 PE stub is downloaded on first use,
 and the vendor-signed ESP loader is extracted locally by `tools/get-bootaa64.sh`.
+
+---
+
+## Docker or native? (both are supported)
+
+Two things in the pipeline want versions newer than older distros ship:
+
+| Step | Needs | Why |
+|---|---|---|
+| rootfs (debos) | debos ≥ 1.1.5, mmdebstrap ≥ 1.5.7, qemu-user-static | `sectorsize` support; mmdebstrap needs real uid/gid mapping |
+| UKI (ukify) | `systemd-ukify` (systemd ≥ 252) | `ukify` does not exist in older systemd |
+| out-of-tree drivers | aarch64 **gcc 14.x** | the kernel was built with gcc 14.2; gcc 11 rejects `-fmin-function-alignment=8` |
+| image assembly | `fakeroot`, `mke2fs`, `mtools` | needs fake root ownership |
+| building a DTB | host `dtc` only | no cross compiler required |
+
+**Container mode (default).** Everything above runs inside two images
+(`debos-trixie:3`, `qcs6490-kmod:1`) that `fetch-upstream.sh` builds once. This is
+the path that works on any host, including Ubuntu 22.04 whose native debos is
+1.0.0, systemd 249 has no `ukify`, and cross gcc is 11.
+
+```bash
+./fetch-upstream.sh     # builds the container images
+./build-firmware.sh
+```
+
+**Native mode.** On a **Debian 13** host every version requirement is already
+met, so Docker can be skipped entirely:
+
+```bash
+sudo apt install debos mmdebstrap systemd-ukify \
+     gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu \
+     qemu-user-static binfmt-support \
+     fakeroot mke2fs-tools mtools dosfstools e2fsprogs \
+     xmlstarlet python3-defusedxml python3-jsonschema python3-pexpect \
+     ca-certificates curl git make bc flex bison libelf-dev libssl-dev
+
+# build without containers
+USE_NATIVE=1 ./build-firmware.sh
+USE_NATIVE=1 ./tools/build-kmods.sh yt6801
+```
+
+`USE_NATIVE=1` skips the `docker run` wrappers and calls `debos`, `ukify` and the
+cross toolchain directly. Notes for native mode:
+
+- `debos` must be ≥ 1.1.5 — check with `debos --version`. If the distro's
+  package is older, either use container mode or install debos from source.
+- mmdebstrap still needs to run as root (or with `unshare -r`); running
+  `build-firmware.sh` under `sudo` is the simplest option, but keep `fakeroot`
+  *outside* sudo for the image assembly step (`make-flash-image.sh` handles this).
+- `ukify` must be present as `ukify` (Debian ships it in `systemd-ukify`).
+- On an ARM64 host, drop `gcc-aarch64-linux-gnu` and set
+  `CROSS_COMPILE=` — everything builds natively and much faster.
 
 ---
 
@@ -99,9 +152,9 @@ and the vendor-signed ESP loader is extracted locally by `tools/get-bootaa64.sh`
 
 | Skill | Contents |
 |---|---|
-| [skills/build-SKILL.md](skills/build-SKILL.md) | Build pipeline, LE/QLI pinning, and the measured pitfalls (arm64 UKI stub, `fakeroot` ownership, DTB base, `console=` order, …) |
-| [skills/flash-SKILL.md](skills/flash-SKILL.md) | EDL entry, `qdl`, what is and is not written, verification, iteration cost, rollback, symptom→cause table |
-| [skills/kmod-integrate-SKILL.md](skills/kmod-integrate-SKILL.md) | Adding a third-party driver to the LE/QLI kernel: vermagic matching, cross-toolchain, API adaptation, autoload, PCIe enablement |
+| [skills/build/SKILL.md](skills/build/SKILL.md) | Build pipeline, LE/QLI pinning, and the measured pitfalls (arm64 UKI stub, `fakeroot` ownership, DTB base, `console=` order, …) |
+| [skills/flash/SKILL.md](skills/flash/SKILL.md) | EDL entry, `qdl`, what is and is not written, verification, iteration cost, rollback, symptom→cause table |
+| [skills/kmod-integrate/SKILL.md](skills/kmod-integrate/SKILL.md) | Adding a third-party driver to the LE/QLI kernel: vermagic matching, cross-toolchain, API adaptation, autoload, PCIe enablement |
 
 ---
 
