@@ -1,0 +1,87 @@
+# QuecPi Alpha (QCS6490) Debian 13 + QLI 7.3 部署集 — 固化清单
+# 生成时间: 2026-12-11
+# 本目录为自包含：以下所有文件均已落盘，不依赖 /tmp 或临时容器
+
+## 硬件基线（2026-12-11 实测）
+Model            : Quectel Technologies, Inc. QuecPi Alpha
+compatible       : qcom,qcs6490-idp qcom,qcs6490
+SoC              : QCS6490 / Snapdragon / soc_id 498 / rev 1.0
+存储             : UFS 116G — efi 512M(sda1) / persist 30M(sda2) / system 115.5G(sda3)
+原厂固件         : 1.7-ver.1.1, kernel 6.6.116-qli-1.7-ver.1.1
+原厂 boot 固件   : BOOT.MXF.1.0.c1-00475-KODIAKLA-1
+原厂 DTB         : qcs6490-idp-pi.dtb (在 dtb_a 分区, 由 UEFI 加载)
+ESP 里的 UKI     : EFI/Linux/linux-qcm6490-idp.efi (51,659,264 B, 无 .dtb 段)
+
+## 构建产物 (out/)
+rootfs.tar                  4.8G  Debian GNU/Linux 13.7 (trixie) + GNOME, 1227 包
+linux-quecpi-alpha.efi       61M  UKI: .linux 45M + .initrd 16M
+dtbs.tar.gz                  11M  465 个 DTB (备用, 本板走 dtb_a)
+  UKI 内容:
+    .osrel   PRETTY_NAME="Debian GNU/Linux 13 (trixie)"  VERSION_ID="13"
+    .uname   7.3.0-rc2+qcom-next-20260930-g6b4daa845239
+    .cmdline root=/dev/disk/by-partlabel/system rw rootwait
+             console=ttyMSM0,115200n8 console=tty0 earlycon
+             qcom_geni_serial.con_enabled=1 pcie_pme=nomsi
+             rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off
+             kasan=off kasan.stacktrace=off no-steal-acc nokaslr
+             swiotlb=128 mitigations=auto net.ifnames=0
+
+内核包: linux-image-qcom-next = 7.3.0~rc2+git20260930~g6b4daa845239-0qli1~bpo13+1
+QLI 快照: 20261001T000000Z (= meta-qcom tag qli-2.1 / qli-2.1.1, 2026-10-01)
+
+## 板端备份 (backup/) — md5 已逐字节校验通过
+xbl_a.img          3.6M  17cd170930a11c163919a3b7a0e8d569
+xbl_config_a.img   512K  bee9fe53695c48a71742563efc398298
+uefi_a.img         5.0M  ef1a8c0d060881c7d3b9a1a66aecb554
+tz_a.img           4.0M  1fa77c80858bae18597eda8cc994f1c4
+devcfg_a.img       128K  6578d8cd30b3e850f55fb7ddf6ac3d1b
+aop_a.img          512K  5e330f50768e609082322ef41090dfca
+hyp_a.img          8.0M  4d1e4ae9e078b78c7c8265d310f5262a
+dtb_a.img           64M  d91fe34e84dce2717efb06ddbecca7ec   <-- 移远 DTB, 最危险
+cdt.img            128K  0dfbe8aa4c20b52e1b8bf3cb6cbdf193   <-- CDT
+persist.img         30M  2fff56dba56bbea3e4a3710fae12bd1e
+esp-backup.tgz      23M  ESP 整目录 tar (含原厂 UKI + bootaa64.efi)
+
+## 固化在本地的东西
+tools/trixie-tools/     mmdebstrap 1.5.7 + arch-test 0.22 (jammy 自带 0.8.4 太旧)
+tools/debos-bin         debos 1.1.8 本机编译版 (需 LD_LIBRARY_PATH 指向 ostree, 见下)
+vendor/qcom-deb-images/ 上游 recipe 快照 + COMMIT.txt (只读参考, 不含 .git)
+vendor/qcom-linux-skills/ Qualcomm 官方 Agent Skills 全量 (15 个)
+
+## 构建环境
+Docker 镜像 debos-trixie:3  (1.36G, 见 Dockerfile.debos)
+  - debian:trixie-slim + debos 1.1.5 + qemu-system-arm + mmdebstrap 1.5.7
+  - + arch-test + binfmt-support + qemu-user-static + systemd-ukify
+  - 必须 --privileged (mmdebstrap 要真实 uid/gid 映射, userns 单映射不够)
+  重建: docker build -f Dockerfile.debos -t debos-trixie:3 .
+
+## 串口现状（2026-12-14 更正：下面早先的结论是错的）
+/dev/ttyUSB0 FT232 @115200
+  主机->板子  : 通
+  板子->主机  : **通**（实测一次拓到 15KB 完整 PBL/SBL/UEFI 日志）
+
+早先说"板子->主机不通、GPIO_22/23 pinmux 没切到 qup05"**收回**：
+  - 不通的真因只是 host 端没设波特率（默认 9600 拓到乱码）。
+    必须先 `stty -F /dev/ttyUSB0 115200 raw -echo` 再读。
+  - dtb_a 解出来的 DTS 里 `qup-uart5-tx/rx-state` 就是
+    `function = "qup05"`（tx=gpio22 / rx=gpio23），pinmux 本来就是对的。
+  - 原厂 cmdline 用 console=ttynull 只是 PERFORMANCE_BUILD=1 把
+    SERIAL_CONSOLES 置空（meta-qcom-distro/.../qcom-base.inc:59），不是硬件不通。
+
+## 2026-12-14 事故：推上去的 UKI 是 x86-64
+out/linux-quecpi-alpha.efi 的 PE machine = 0x8664（x86-64），
+板子 UEFI 加载后无法执行，表现为无限重启 / 卡在 UEFI End 后不动，
+串口一行内核日志都没有。根因：构建容器 debos-trixie 是 amd64，
+ukify 默认用 linuxx64.efi.stub 当 PE 骨架。
+已修：make-uki.sh 显式 --stub linuxaa64.efi.stub + 产物 PE 架构校验。
+
+## 救砖路径
+0. 当前板子进不了系统、adb 连不上，只能硬件进 EDL：
+   断电 -> 按住 USB_BOOT(FORCE_USB_BOOT, 原理图 R0224) -> 上电/插 USB-C
+   确认: lsusb | grep 05c6:9008
+1. adb 能连时: ./rollback-boot.sh  (刷回 backup/ 的分区)
+2. 兜底: EDL + qdl, 原厂恢复包
+   /home/igni/Downloads/debian/jenkins-fw/
+   SG565DWFPARD2A01_BD01BP01K0M01V01_QDP_LP6.6.052.01.001V02.zip (3.4G)
+   含 partition_ufs/ + efuse xbl/uefi/tz/devcfg (9 个 boot 组件)
+3. qdl 版本: v2.7-44-ga00d81b (要求 >= 2.1, 满足)

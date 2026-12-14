@@ -1,0 +1,115 @@
+
+=== SECTION: MODEL ===
+Quectel Technologies, Inc. QuecPi Alpha
+
+=== SECTION: COMPATIBLE ===
+qcom,qcs6490-idp qcom,qcs6490 
+
+=== SECTION: SOC0 ===
+family = Snapdragon
+machine = QCS6490
+revision = 1.0
+serial_number = 1152360751
+soc_id = 498
+
+=== SECTION: OS_RELEASE ===
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+
+=== SECTION: BUILDINFO ===
+-----------------------
+Build Configuration:  |
+-----------------------
+DISTRO = qcom-wayland
+DISTRO_VERSION = 1.7-ver.1.1
+-----------------------
+Layer Revisions:      |
+-----------------------
+meta-qcom-distro  = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-qcom-qim-product-sdk = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-filesystems  = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-gnome        = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-multimedia   = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-networking   = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-oe           = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-perl         = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-python       = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-updater      = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta              = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-poky         = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-security     = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-tpm          = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-selinux      = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-virtualization = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-tensorflow   = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-quectel      = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-qcom-hwe     = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+meta-qcom         = master_r02:be90100374b9bf5faefb0f5e5dc797567febb5ec -- modified
+
+=== SECTION: SOCINFO_NAMES ===
+adsp = ADSP.HT.5.5.c8-00246-KODIAK-1
+adsp.index = 12
+adsp.oem = arthuryao-MS-7D76
+adsp.variant = kodiak.adsp.prodQ
+boot = BOOT.MXF.1.0.c1-00475-KODIAKLA-1
+boot.index = 00
+boot.oem = hf-d-l-001857b
+boot.variant = SocKodiakLAA
+cdsp = CDSP.HT.2.5.c3-00133-KODIAK-4
+cdsp.index = 16
+cdsp.oem = arthuryao-MS-7D76
+cdsp.variant = kodiak.cdsp.prodQ
+tz = TZ.XF.5.29.1-00146-KODIAKAAAAANAAZT-1
+tz.index = 01
+tz.oem = ip-10-195-204-145
+tz.variant = EACAANAAA
+
+=== SECTION: SOCINFO_SCALARS ===
+accessory_chip = 0
+chip_family = 0x00000076
+chip_id = QCS6490
+feature_code = 0
+foundry_id = 1
+hardware_platform = 34
+hardware_platform_subtype = 0
+info_fmt = 0x00000012
+ncluster_array_offset = 220
+nmodem_supported = 0
+nproduct_id = 1071
+nsubset_parts_array_offset = 224
+num_clusters = 1
+num_subset_parts = 20
+oem_variant = 0
+pcode = 0
+platform_version = 65536
+pmic_die_rev = 2.0
+pmic_model = PMK8350
+pmic_model_array = PMK8350 2.0
+raw_device_family = 0x00000006
+raw_device_number = 0x00000018
+raw_version = 0
+
+=== SECTION: EFI_LOADER ===
+<unavailable: no readable systemd-boot loader variables>
+
+=== SECTION: KERNEL ===
+Linux quectelpi 6.6.116-qli-1.7-ver.1.1 #1 SMP PREEMPT Fri Dec 11 01:54:44 UTC 2026 aarch64 GNU/Linux
+
+=== SECTION: UPTIME ===
+up 44 minutes
+
+=== SECTION: SYSTEMD ===
+degraded
+
+=== SECTION: COLLECTOR ===
+collector_version = 0.2
+ran_as_root = yes
+debugfs = mounted
