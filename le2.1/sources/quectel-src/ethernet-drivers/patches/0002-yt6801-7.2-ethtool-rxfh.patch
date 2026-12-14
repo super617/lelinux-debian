@@ -1,0 +1,56 @@
+--- /tmp/yt6801-orig/fuxi-gmac-ethtool.c	2026-12-14 17:22:41.807431516 +0800
++++ yt6801/fuxi-gmac-ethtool.c	2026-12-14 17:20:31.516478267 +0800
+@@ -262,6 +262,28 @@
+ 		indir[i] = pdata->rss_table[i] & rss_m;
+ }
+ 
++/* 7.2 起 ethtool get/set_rxfh 改用 struct ethtool_rxfh_param，不再用散参。
++ * 旧签名在 7.x 直接编译失败，这里按新结构适配；6.x 分支保留原实现。 */
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 0, 0)
++static int fxgmac_get_rxfh(struct net_device *netdev, struct ethtool_rxfh_param *rxfh)
++{
++	struct fxgmac_pdata *pdata = netdev_priv(netdev);
++
++	/* ETH_RSS_HASH_TOP        __ETH_RSS_HASH(TOP)
++	 * ETH_RSS_HASH_XOR        __ETH_RSS_HASH(XOR)
++	 * ETH_RSS_HASH_CRC32      __ETH_RSS_HASH(CRC32)
++	 */
++	rxfh->hfunc = ETH_RSS_HASH_TOP;
++
++	if (rxfh->indir)
++		fxgmac_get_reta(pdata, rxfh->indir);
++
++	if (rxfh->key)
++		memcpy(rxfh->key, pdata->rss_key, fxgmac_get_rxfh_key_size(netdev));
++
++	return 0;
++}
++#else
+ static int fxgmac_get_rxfh(struct net_device *netdev, u32 *indir, u8 *key,
+ 			   u8 *hfunc)
+ {
+@@ -288,12 +310,24 @@
+ 
+ 	return 0;
+ }
++#endif /* LINUX_VERSION_CODE >= 7.0.0 */
+ 
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 0, 0)
++static int fxgmac_set_rxfh(struct net_device *netdev, struct ethtool_rxfh_param *rxfh,
++			   struct netlink_ext_ack *extack)
++{
++	struct fxgmac_pdata *pdata = netdev_priv(netdev);
++	struct fxgmac_hw_ops *hw_ops = &pdata->hw_ops;
++	const u32 *indir = rxfh->indir;
++	const u8 *key = rxfh->key;
++	u8 hfunc = rxfh->hfunc;
++#else
+ static int fxgmac_set_rxfh(struct net_device *netdev, const u32 *indir,
+ 			   const u8 *key, const u8 hfunc)
+ {
+ 	struct fxgmac_pdata *pdata = netdev_priv(netdev);
+ 	struct fxgmac_hw_ops *hw_ops = &pdata->hw_ops;
++#endif
+ 	int i;
+ 	u32 reta_entries = fxgmac_rss_indir_size(netdev);
+ 	int max_queues = FXGMAC_MAX_DMA_CHANNELS;

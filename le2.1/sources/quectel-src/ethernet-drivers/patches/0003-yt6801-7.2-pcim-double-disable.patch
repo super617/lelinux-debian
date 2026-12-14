@@ -1,0 +1,12 @@
+--- /tmp/yt6801-orig/fuxi-gmac-pci.c	2026-12-14 17:22:41.807431516 +0800
++++ yt6801/fuxi-gmac-pci.c	2026-12-14 17:34:31.516636657 +0800
+@@ -50,7 +50,8 @@
+ 	return ret;
+ 
+ err_disable_device:
+-	pci_disable_device(pcidev);
++	/* pcim_enable_device 已把 disable 注册进 devres，这里再手动 disable 会
++	 * 触发 "disabling already-disabled device" WARNING，交给 devres 收尾即可。 */
+ 	return ret;
+ }
+ 

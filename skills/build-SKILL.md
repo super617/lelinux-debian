@@ -1,0 +1,247 @@
+# build: building Debian firmware with a Qualcomm Linux (LE/QLI) kernel
+
+How to produce a flashable Debian image whose kernel comes from a pinned
+Qualcomm Linux (LE/QLI) release, for a Qualcomm QCS/QRB board.
+
+The pipeline is board-agnostic; everything board-specific is a device-tree file
+plus a few build variables. Values marked **validated** below were measured on
+Quectel QuecPi Alpha (QCS6490) on 2026-12-14 — use them as the worked example for
+pinning a different LE/QLI release, and see the top-level README for the
+board-addition checklist.
+
+Every pitfall listed here was hit on real hardware, not theorised.
+
+---
+
+## 1. What "LE/QLI 2.1" pins
+
+| Item | Value | Where it comes from |
+|---|---|---|
+| `meta-qcom` tag | `qli-2.1.1` = `b094cfc` (2026-10-01) | `le2.1/meta-qcom` |
+| Kernel version | **7.2** | `recipes-kernel/linux/linux-qcom-next_git.bb:13` `LINUX_VERSION ?= "7.2"` |
+| Kernel SRCREV | `d49c3386...` = tag `qcom-next-7.2-20260826` | same file `:22` |
+| QLI apt snapshot | `20261001T000000Z` | `deb.debusine.qualcomm.com` |
+| Debian package | `linux-image-7.2.0-qcom-next-20260826` | snapshot `Packages` |
+
+**The critical trap**: `linux-image-qcom-next` is a **rolling metapackage**.
+What it resolves to changes over time even inside one snapshot. On 2026-12-11 it
+resolved to `7.3.0-rc2+...20260930`, which is *not* the 2.1 kernel. You must pin
+the real package names:
+
+```bash
+KVER_PKG=linux-image-7.2.0-qcom-next-20260826,linux-headers-7.2.0-qcom-next-20260826
+```
+
+Resolved metapackage per snapshot (measured):
+
+| Snapshot | `linux-image-qcom-next` resolves to | Is it 2.1? |
+|---|---|---|
+| `20261001T000000Z` | `7.2.0+20260826` | **yes** |
+| `20261101T000000Z` | `7.3.0+git20261030` | no |
+| `20261201T000000Z` | `7.4.0~rc3+git20261124` | no |
+
+---
+
+## 2. Layout
+
+```
+build-firmware.sh               one-shot: rootfs -> UKI -> flash assets
+debian/
+  qcom-deb-images/              upstream debos recipes (full clone required)
+    debos-recipes/
+      rootfs-quecpi.yaml          our recipe (snapshot + 7.2 kernel pinned)
+      qualcomm-linux-debian-rootfs-variant.yaml   desktop package lists
+      overlays/                   dtb-loader etc. (REQUIRED, see pitfall 1)
+  quecpi/
+    make-uki.sh                   builds arm64 UKI with embedded DTB
+    hw/linuxaa64.efi.stub         arm64 PE stub (see pitfall 2)
+le2.1/
+  meta-qcom/                    qli-2.1.1
+  kernel/                       qcom-next-7.2-20260826
+  ws/                           full kas layer stack, pinned to base.lock.yml
+  sources/quectel-src/          vendor drivers (yt6801, r8168)
+  meta-quectel/                 vendor recipes (eth-pcie-drv)
+firmware/                       board DTB baseline used inside the UKI
+tools/
+  run-debos.sh                  debos container entry
+  make-flash-image.sh           rootfs.tar -> efi.img + system.img + rawprogram
+  build-kmods.sh                out-of-tree driver build
+  Dockerfile.debos              debos build container
+  Dockerfile.kmod               cross-toolchain container (gcc 14.2)
+skills/                         these documents
+```
+
+---
+
+## 3. Host requirements
+
+```bash
+sudo apt install -y docker.io qdl adb fakeroot \
+  mke2fs-tools mtools fdtput dtc
+```
+
+- `qdl` >= 2.1 (verified with `v2.7-44-ga00d81b`)
+- No root needed for image assembly (**but `fakeroot` is mandatory** — pitfall 3)
+- Disk: ~15 GB free per build (rootfs.tar ~5 GB + system.img)
+
+---
+
+## 4. One-shot build
+
+```bash
+cd QCS6490-LE2.1-Debian-SDK
+./build-firmware.sh                 # defaults: gnome desktop
+VARIANT=console ./build-firmware.sh # smaller, use this to iterate fast
+```
+
+Four stages:
+
+| Stage | Action | Output |
+|---|---|---|
+| 1/4 | debos builds rootfs (Debian 13 + QLI packages) | `out/rootfs.tar` |
+| 2/4 | extract `./boot` and `os-release` | `out/rootfs-x/` |
+| 3/4 | `ukify` wraps kernel+initrd+DTB into a UKI | `out/linux-quecpi-alpha.efi` |
+| 4/4 | assemble FAT + ext4 images and rawprogram XML | `out/flash/*` |
+
+Available knobs:
+
+```bash
+SNAPSHOT=20261001T000000Z   # QLI apt snapshot
+KVER_PKG=linux-image-...    # kernel packages to pin
+VARIANT=gnome|console|minimal|xfce|weston|weston-multimedia
+OUT=out                     # artifact dir
+SYSTEM_GIB=10               # system.img size (rootfs + headroom)
+```
+
+`VARIANT=gnome` adds ~1.8 GB and roughly doubles build time versus `console`.
+
+---
+
+## 5. PITFALLS
+
+### Pitfall 1 — debos overlay paths resolve relative to the recipe
+
+`overlays/dtb-loader` lives in the upstream repo. If your recipe sits anywhere
+else, debos fails at run stage (a `--dry-run` will *not* catch this):
+
+```
+Overlaying /recipes/overlays/dtb-loader on ...
+Action failed: lstat /recipes/overlays/dtb-loader: no such file or directory
+```
+
+⇒ Keep `rootfs-quecpi.yaml` inside `debian/qcom-deb-images/debos-recipes/`.
+Also: the vendor snapshot in `deploy/vendor/` was **incomplete** (missing
+`overlays/` and `local-debs/`) — always vendor the full clone.
+
+### Pitfall 2 — UKI must be built with the arm64 PE stub
+
+The build container is amd64, so `ukify` defaults to `linuxx64.efi.stub` and
+produces a UKI with PE machine `0x8664`. An AArch64 UEFI cannot execute it: the
+board **reset-loops with zero kernel log** (serial shows only PBL/UEFI).
+
+```
+$ python3 -c "import struct;d=open('out/linux-quecpi-alpha.efi','rb').read();
+  pe=struct.unpack('<I',d[0x3c:0x40])[0];print(hex(struct.unpack('<H',d[pe+4:pe+6])[0]))"
+0x8664     # wrong - board will not boot
+0xaa64     # correct
+```
+
+⇒ `make-uki.sh` passes `--stub .../linuxaa64.efi.stub` explicitly and **exits
+non-zero if the resulting PE machine is not `aa64`**.
+
+### Pitfall 3 — image assembly must run inside `fakeroot`
+
+`rootfs.tar` contains `root:root` ownership and setuid bits (`/usr/bin/sudo` is
+4755). Extracting with `tar --numeric-owner` as a normal user silently fails to
+chown, so every file becomes uid 1000. The resulting image boots into
+**emergency mode** with a wall of mount failures
+(`dev-hugepages`, `dev-mqueue`, `run-lock`, `sys-kernel-debug`, `tmp.mount`) plus
+`systemd-remount-fs.service failed`.
+
+⇒ extract, edit, `depmod` and `mke2fs -d` must all happen in **one** `fakeroot`
+session (fake ownership state is per-process-tree). `tools/make-flash-image.sh`
+does exactly this and prints a verification line:
+
+```
+User:     0   Group:     0   Mode:  04755     # /usr/bin/sudo, must look like this
+```
+
+If you see `User: 1000`, the image is wrong — do not flash it.
+
+### Pitfall 4 — kernel DTB vs board DTB
+
+The board's `dtb_a` partition holds the *vendor 6.6* device tree. Feeding it to
+the 7.2 kernel crashes at 7.9 s writing audio clock registers
+(`lpass_audio_cc_sc7280_probe` → synchronous external abort → SError panic).
+
+⇒ Embed a 7.2-compatible DTB **inside the UKI** (`.dtb` section,
+`ukify --devicetree`). The kernel prefers it over `dtb_a`. Current baseline:
+`firmware/qcs6490-quecpi-base.dtb`, built from
+`le2.1/kernel/arch/arm64/boot/dts/qcom/qcs6490-quecpi-alpha.dts`.
+
+### Pitfall 5 — `console=` ordering decides where the login prompt lives
+
+Linux takes the **last** `console=` as `/dev/console`. With
+`console=ttyMSM0 console=tty0` systemd puts its console on HDMI, so the serial
+port shows kernel logs only and typing does nothing. The error message misleads:
+
+```
+Cannot open access to console, the root account is locked.
+```
+
+⇒ Use `console=tty0 console=ttyMSM0,115200n8` (serial last = primary).
+
+### Pitfall 6 — debos container tag
+
+`debos-trixie:2` and `:3` have identical `debos`/`mmdebstrap` (1.1.5 / 1.5.7) but
+**`:2` lacks `systemd-ukify`**. Use `:3`.
+
+---
+
+## 6. Rebuilding a single stage
+
+| Change | Rebuild | Time |
+|---|---|---|
+| DTB only | `make-uki.sh` + `make-flash-image.sh`, reflash **efi only** | ~1 min |
+| Kernel modules | `build-kmods.sh` + `make-flash-image.sh`, reflash **system** | ~3 min |
+| Desktop packages | full `build-firmware.sh` | 40-60 min |
+| Kernel version pin | full `build-firmware.sh` | 40-60 min |
+
+Because the DTB is inside the UKI (512 MiB FAT), DTB iteration does **not**
+require rebuilding `system.img`.
+
+---
+
+## 7. Build verification
+
+```bash
+# kernel inside rootfs is the QLI 2.1 one
+tar -tf out/rootfs.tar | grep vmlinuz
+# expect: ./boot/vmlinuz-7.2.0-qcom-next-20260826
+
+# UKI architecture
+python3 -c "import struct;d=open('out/linux-quecpi-alpha.efi','rb').read();\
+pe=struct.unpack('<I',d[0x3c:0x40])[0];print('PE=0x%04x'%struct.unpack('<H',d[pe+4:pe+6])[0])"
+# expect: PE=0xaa64
+
+# UKI sections must include .dtb
+# image ownership must be root
+debugfs -R "stat /usr/bin/sudo" out/flash/system-small.img | grep -E "User:|Mode:"
+# expect: User: 0 ... Mode: 04755
+```
+
+---
+
+## 8. Yocto (QLI image) side — optional
+
+The full LE 2.1 layer stack is checked out and pinned to `ci/base.lock.yml`:
+
+```bash
+cd le2.1/ws
+export PATH="$HOME/.local/bin:$PATH"
+kas build meta-qcom/ci/qcs6490-rb3gen2-core-kit.yml
+```
+
+Dry-run validated: 6307 tasks resolve. Note this produces a **QLI/Yocto** image,
+not Debian, and its kernel `uname -r` is plain `7.2.0` — modules from it will not
+load on the Debian kernel (see `skills/kmod-integrate-SKILL.md` §0).

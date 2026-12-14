@@ -1,0 +1,229 @@
+# lelinux-debian
+
+Build **Debian** firmware for Qualcomm boards using the **Qualcomm Linux
+(LE/QLI) kernel**, without touching the vendor boot chain.
+
+The SDK is deliberately board-agnostic: board specifics live in one device-tree
+source plus a couple of build variables, so additional SoCs/boards (e.g. other
+QCS/QRB parts and the IQ-series EVKs) can be supported by adding a board, not by
+forking the pipeline.
+
+Current status: the pipeline is **validated end-to-end on Quectel QuecPi Alpha
+(QCS6490)**. Other boards are supported by the same machinery but have not been
+verified here — see [Adding a board](#adding-a-board).
+
+---
+
+## How it works
+
+The upstream `qcom-deb-images` project already knows how to build Debian rootfs
+images with a Qualcomm kernel, and knows the Qualcomm board list. This repo adds
+what it does not cover:
+
+1. **Version pinning** — bind the Debian rootfs to a specific LE/QLI release
+   instead of whatever the rolling metapackages resolve to today.
+2. **Board bring-up** — a board DTS that matches the LE/QLI kernel, embedded in
+   the UKI so the vendor `dtb_a` partition does not have to be trusted.
+3. **Vendor drivers** — a repeatable way to build and bake in out-of-tree
+   drivers that are not in mainline.
+4. **A safe flash path** — replace only `efi` and `system`; never rewrite GPT or
+   the signed boot chain.
+
+```
+  LE/QLI release tag ──┐
+                       ├──► pinned kernel + apt snapshot ──► Debian rootfs
+  Debian trixie ───────┘                                          │
+                                                                  v
+  board DTS ──► arm64 UKI (kernel + initrd + .dtb) ──► efi.img ──► qdl ──► board
+                                          rootfs ──► system.img ─┘
+```
+
+---
+
+## LE/QLI version pinning (the core of "which kernel do I get")
+
+A LE/QLI release is defined by a `meta-qcom` git tag. From that tag you read the
+kernel version and revision, then pin the matching Debian packages.
+
+How it was resolved for QLI 2.1 — use this as the recipe for any other release:
+
+| Step | Where | Value for QLI 2.1 |
+|---|---|---|
+| Release tag | `meta-qcom` tags | `qli-2.1.1` (2026-10-01) |
+| Kernel version | `recipes-kernel/linux/linux-qcom-next_git.bb` `LINUX_VERSION` | **7.2** |
+| Kernel revision | same file `SRCREV` | `d49c3386` = tag `qcom-next-7.2-20260826` |
+| apt snapshot | `deb.debusine.qualcomm.com` dated archive | `20261001T000000Z` |
+| Debian packages | that snapshot's `Packages` index | `linux-image-7.2.0-qcom-next-20260826` |
+
+**The trap this avoids**: `linux-image-qcom-next` is a *rolling metapackage*.
+What it resolves to drifts even inside one snapshot — on 2026-12-11 it pointed at
+`7.3.0-rc2`, which is not the 2.1 kernel. Always pin the concrete package names
+(`KVER_PKG` in `build-firmware.sh`).
+
+Resolved metapackage per snapshot (measured):
+
+| Snapshot | resolves to | matches QLI 2.1? |
+|---|---|---|
+| `20261001T000000Z` | `7.2.0+20260826` | yes |
+| `20261101T000000Z` | `7.3.0+git20261030` | no |
+| `20261201T000000Z` | `7.4.0~rc3+git20261124` | no |
+
+---
+
+## Quick start
+
+```bash
+git clone https://github.com/super617/lelinux-debian.git
+cd lelinux-debian
+
+./fetch-upstream.sh          # fetch pinned upstream trees + build containers (once)
+./build-firmware.sh          # build everything (gnome desktop by default)
+
+# flash (hold the board's USB_BOOT button while powering on for EDL)
+cd out/flash
+qdl -s ufs -i . prog_firehose_<soc>_ddr.elf rawprogram0.xml
+```
+
+`VARIANT=console ./build-firmware.sh` is much smaller and roughly twice as fast —
+use it while iterating.
+
+Requirements: `docker`, `qdl >= 2.1`, `adb`, `fakeroot`, `mke2fs`, `mtools`,
+`curl`, `dpkg-deb`. About 15 GB free disk per build.
+
+No binary artifacts are committed: the arm64 PE stub is downloaded on first use,
+and the vendor-signed ESP loader is extracted locally by `tools/get-bootaa64.sh`.
+
+---
+
+## Documentation — read these, they carry the hard-won details
+
+| Skill | Contents |
+|---|---|
+| [skills/build-SKILL.md](skills/build-SKILL.md) | Build pipeline, LE/QLI pinning, and the measured pitfalls (arm64 UKI stub, `fakeroot` ownership, DTB base, `console=` order, …) |
+| [skills/flash-SKILL.md](skills/flash-SKILL.md) | EDL entry, `qdl`, what is and is not written, verification, iteration cost, rollback, symptom→cause table |
+| [skills/kmod-integrate-SKILL.md](skills/kmod-integrate-SKILL.md) | Adding a third-party driver to the LE/QLI kernel: vermagic matching, cross-toolchain, API adaptation, autoload, PCIe enablement |
+
+---
+
+## Layout
+
+```
+build-firmware.sh            one-shot build: rootfs -> UKI -> flash assets
+fetch-upstream.sh            fetch pinned upstream trees + docker images
+skills/                      build / flash / driver-integration guides
+debian/quecpi/               our debos recipe, UKI builder, arm64 PE stub hook
+le2.1/meta-quectel/          vendor driver recipes (for the Yocto/QLI side)
+le2.1/sources/quectel-src/   vendor driver sources + our kernel-adaptation patches
+firmware/                    board DTS sources
+tools/                       image assembly, driver build, dockerfiles
+```
+
+Fetched at setup time (not tracked — hundreds of MB to several GB):
+
+```
+debian/qcom-deb-images/      upstream debos recipes (overlays/ is required)
+le2.1/meta-qcom/             LE/QLI release tag
+le2.1/kernel/                pinned qcom-next kernel (DTB sources + module build)
+```
+
+---
+
+## Supported boards
+
+| Board | SoC | Status |
+|---|---|---|
+| Quectel QuecPi Alpha | QCS6490 | **validated** (see below) |
+| other QCS/QRB and IQ-series EVKs | — | supported by the pipeline; not yet verified here |
+
+### Validated result — QuecPi Alpha (QCS6490)
+
+```
+Linux version 7.2.0-qcom-next-20260826 ...              <- QLI 2.1 kernel
+Machine model: Quectel Technologies, Inc. QuecPi Alpha   <- board DTB matched
+EXT4-fs (sda3): mounted filesystem ... r/w
+[  OK  ] Reached target graphical.target
+Debian GNU/Linux 13 debian ttyMSM0
+debian login:
+
+$ uname -r            -> 7.2.0-qcom-next-20260826
+$ df -h /             -> 114G  3.0G  106G   3%      (auto-grown)
+$ lspci -nn           -> 01:00.0 Ethernet [0200]: YT6801 [1f0a:6801]
+$ ethtool eth0        -> Speed: 1000Mb/s  Duplex: Full  Link detected: yes
+$ ping -c3 <gateway>  -> 3/3, 0% loss, 0.589 ms
+$ wget http://<host>/ -> download OK (server log: 200)
+```
+
+Board specifics for this one board (verified against its schematic):
+
+| Item | Value |
+|---|---|
+| On-board NIC | YT6801SH on **PCIe0** (PCIe1 is an unpopulated M.2 FPC) |
+| PCIe0 supply / PERST# | `rtl8111h_3v3_vreg` (`tlmm 116`) / `tlmm 87` |
+| R8168 | not present on this board — recipe kept for other carriers |
+| Factory data | `persist` partition holds `mac_addr`; the driver returns `-EPROBE_DEFER` until `/var/persist` exists |
+
+The image mounts `persist` and installs `quecpi-restore-mac.service` so `eth0`
+carries the factory MAC rather than a random one.
+
+---
+
+## Adding a board
+
+The pipeline takes board specifics from a small, fixed set of places:
+
+1. **Board DTS** — `firmware/<board>.dts`, based on the LE/QLI kernel's closest
+   existing board DTS. Register it in the kernel's `arch/arm64/boot/dts/qcom/Makefile`
+   (both are done by `fetch-upstream.sh` for the current board).
+2. **Build variables** — `SNAPSHOT`, `KVER_PKG`, `VARIANT`, `SYSTEM_GIB` in
+   `build-firmware.sh`; the DTS is selected by the third argument to
+   `debian/quecpi/make-uki.sh`.
+3. **Partition layout** — `out/flash/rawprogram0.xml` carries the `efi`/`system`
+   start sectors. These must match the board's GPT; read them from a running
+   board (`lsblk`, `blockdev`) or the vendor partition XML.
+4. **Flash programmer** — use the vendor `prog_firehose_<soc>_ddr.elf`.
+
+The upstream project's own `skills/qcom-deb-add-board` guide applies to the
+`qcom-deb-images` board list if you also want `make flash` to emit a full
+vendor-style flash bundle. This repo instead only replaces `efi` and `system`,
+which is safer and board-independent.
+
+---
+
+## Limitations (current board)
+
+| Item | Status |
+|---|---|
+| Kernel / userspace / boot / adb / serial | working |
+| Auto-grow rootfs to full partition | working |
+| On-board gigabit Ethernet (PCIe0) | working, incl. factory MAC and TCP data path |
+| GNOME desktop + `gnome-initial-setup` | installed, `gdm` active |
+| **Display output** | **not working.** `/sys/class/drm` has no `card0`; the LT9611 HDMI bridge does not answer on I²C `0x2b` (`failed to read revision: -6`, `i2cdetect` finds neither `0x2b` nor `0x41`). Board-level power/reset sequencing still needs work |
+| Audio / HDMI audio / 40-pin / fan | untested |
+| WLAN | disabled — the pinned kernel crash-loops on the older `wpss` firmware |
+
+---
+
+## Iteration cost (why the split matters)
+
+| Changed | Reflash | Time |
+|---|---|---|
+| DTB (embedded in the UKI) | `efi` only | ~3 s |
+| rootfs or kernel modules | `system` | ~60 s |
+| boot chain | never (vendor-signed) | — |
+
+Because the DTB lives **inside the UKI**, device-tree work never requires
+rebuilding `system.img`. `out/flash/efi-only.xml` is generated for that case.
+
+---
+
+## Credits / upstream
+
+- [qualcomm-linux/qcom-deb-images](https://github.com/qualcomm-linux/qcom-deb-images) — debos recipes (BSD-3-Clause-Clear)
+- [qualcomm-linux/meta-qcom](https://github.com/qualcomm-linux/meta-qcom) — LE/QLI layers (MIT)
+- [qualcomm-linux/kernel](https://github.com/qualcomm-linux/kernel) — `qcom-next` kernel
+- Vendor driver sources are included as patches against the vendor drop. The
+  vendor recipes declare `LICENSE = "CLOSED"` while the source files themselves
+  carry `Dual BSD/GPL` and `GPL-2.0` notices — verify licensing before any
+  commercial redistribution.
+- The ESP fallback loader `bootaa64.efi` is a vendor-signed binary and is not
+  redistributed; `tools/get-bootaa64.sh` extracts it locally.

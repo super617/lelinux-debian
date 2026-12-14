@@ -1,0 +1,14 @@
+FROM debian:trixie-slim
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      debos qemu-system-arm qemu-efi-aarch64 qemu-utils \
+      mmdebstrap mtools dosfstools e2fsprogs fdisk gdisk util-linux \
+      python3-defusedxml python3-jsonschema python3-pexpect python3-pytest \
+      xmlstarlet ca-certificates make git xz-utils debian-archive-keyring \
+      arch-test binfmt-support qemu-user-static \
+      curl less file kmod systemd-boot-efi \
+ && rm -rf /var/lib/apt/lists/*
+# ukify 在 systemd-ukify 包里（trixie: systemd 257）
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      systemd-ukify python3-pefile \
+ && rm -rf /var/lib/apt/lists/*

@@ -1,0 +1,396 @@
+# kmod-integrate: Integrating third-party kernel drivers into a QCS6490 Debian image
+
+For agents taking over this SDK. Use when a vendor ships an out-of-tree driver
+tree (e.g. `sources/quectel-src/ethernet-drivers/yt6801/`) that must run on
+**LE/QLI 2.1 kernel (7.2 qcom-next) + Debian 13 rootfs**, and must be baked into
+the shipping image.
+
+Every statement below was verified on real hardware — Quectel QuecPi Alpha
+(QCS6490) — on 2026-12-14. Pitfalls are ordered by how many hours they cost.
+
+---
+
+## 0. Three checks before you compile anything
+
+### Check 1 — Does mainline already have it?
+
+**Look first. Do not build what is already there.**
+
+```bash
+cd le2.1/kernel
+ls drivers/net/ethernet/ | grep -iE "motorcomm|realtek"
+grep -E "CONFIG_R8169|CONFIG_YT6801" out/flash/rootfs/boot/config-7.2.0-*
+```
+
+Measured on 7.2 qcom-next:
+
+| Driver | In mainline? | Consequence |
+|---|---|---|
+| `r8169` | **Yes** — `drivers/net/ethernet/realtek/r8169_main.c` | Covers RTL8168/8111. Do **not** build the vendor `r8168`. |
+| `yt6801` | **No** (no `motorcomm/` directory) | Must be built out-of-tree. |
+
+If mainline has it (e.g. r8169): just enable `CONFIG_*` and rebuild the kernel.
+Building the vendor driver anyway is wasted effort and worse code.
+
+### Check 2 — Is the chip actually on *this* board?
+
+Search the schematic for the part number. Do not infer "the SDK ships this
+driver directory, therefore this board uses it".
+
+```bash
+pdftotext <schematic>.pdf /tmp/sch.txt
+grep -icE "RTL8168|REALTEK" /tmp/sch.txt          # measured: 0 for Quectel Pi H1
+grep -oE "YT6801[A-Z0-9]*" /tmp/sch.txt | sort -u # YT6801SH / YT6801SH1
+```
+
+Measured: the Quectel Pi H1 schematic mentions Realtek **zero** times and only
+YT6801SH. Therefore `r8168_1.0.bb` stays in the SDK for other carriers but
+**is not part of this image**.
+
+### Check 3 — Can vermagic ever match? (the decisive one)
+
+**The kernel loads a module only if vermagic matches byte-for-byte.** This
+single fact determines which build route is legal.
+
+```bash
+adb shell 'modinfo -F vermagic /lib/modules/$(uname -r)/kernel/drivers/net/.../foo.ko'
+# measured: 7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+```
+
+| Build route | Resulting vermagic | Usable? |
+|---|---|---|
+| **Debian headers/config** (recommended) | `7.2.0-qcom-next-20260826 ...` | yes |
+| Yocto (LE2.1 `linux-qcom-next`) | `7.2.0 ...` | **no** |
+| Arbitrary kernel tree + defconfig | `7.2.0 ...` | **no** |
+
+> **Why the Yocto module cannot be reused**: LE2.1's
+> `meta-qcom-distro/conf/distro/include/qcom-base.inc` no longer defines
+> `LINUX_VERSION_EXTENSION` (1.7 had `"-qli-${DISTRO_VERSION}"`), so the Yocto
+> `uname -r` is plain `7.2.0`. The Debian `linux-image-qcom-next` package is
+> built with `LOCALVERSION=-qcom-next-20260826`. Different vermagic ⇒ the module
+> will not load.
+>
+> The Yocto recipes must still be provided (section 5) for future QLI images —
+> they are simply not the artifacts used by the Debian image.
+
+---
+
+## 1. Cross-compile environment (several guaranteed pitfalls)
+
+### 1.1 The compiler version must match the kernel's
+
+The kernel was built with **Debian trixie gcc 14.2**. Ubuntu 22.04's
+`aarch64-linux-gnu-gcc` (gcc 11) fails immediately:
+
+```
+aarch64-linux-gnu-gcc: error: unrecognized command-line option '-fmin-function-alignment=8'
+```
+
+(`-fmin-function-alignment` requires gcc 13+.) Use a container —
+`tools/Dockerfile.kmod`:
+
+```dockerfile
+FROM debian:trixie-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu \
+      make bc flex bison libelf-dev libssl-dev kmod python3 ca-certificates
+```
+
+### 1.2 Pitfall: binfmt_misc interferes
+
+The host registers qemu-aarch64:
+
+```bash
+cat /proc/sys/fs/binfmt_misc/qemu-aarch64
+# enabled / interpreter /usr/libexec/qemu-binfmt/aarch64-binfmt-P / flags: PF
+```
+
+With `flags: F` (fix-binary) qemu only looks for the loader at the fixed path
+`/lib/ld-linux-aarch64.so.1`. If the container lacks it you get:
+
+```
+aarch64-binfmt-P: Could not open '/lib/ld-linux-aarch64.so.1': No such file or directory
+```
+
+**This error is usually a symptom, not the cause** — something aarch64 was
+executed (see 1.3). Add the symlink anyway:
+
+```dockerfile
+RUN ln -sf /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 /lib/ld-linux-aarch64.so.1
+```
+
+### 1.3 Pitfall (most obscure): host tools in the Debian headers package are aarch64
+
+`linux-headers-*-arm64` ships `scripts/basic/fixdep` etc. as **aarch64
+binaries**. Build runs them, qemu intercepts, libc is missing:
+
+```
+/kbuild/linux-headers-7.2.0-*/scripts/basic/fixdep: error while loading shared
+  libraries: libc.so.6: cannot open shared object file
+```
+
+**Correct fix: do not use the headers package — use the full kernel source
+tree.** Every host tool (`fixdep`, `modpost`, `sorttable`, …) is C source there,
+so make builds them with the host gcc and the architecture is right by
+construction.
+
+"Delete the headers' `fixdep` so make rebuilds it" does **not** work — the
+headers package has no rule for it and you get `fixdep: not found` (verified).
+
+### 1.4 Pitfall: `LOCALVERSION` must be passed explicitly
+
+`CONFIG_LOCALVERSION` in the Debian `config-*` is **empty**; the version suffix
+is injected at package build time via `LOCALVERSION=`. Omitting it yields `7.2.0`:
+
+```bash
+make ... KDIR=/kbuild                                  # vermagic = 7.2.0            (wrong)
+make ... LOCALVERSION=-qcom-next-20260826 KDIR=/kbuild # vermagic = 7.2.0-qcom-next-20260826
+```
+
+`modules_prepare` must receive the same `LOCALVERSION`, otherwise
+`include/config/kernel.release` diverges.
+
+### 1.5 Working build invocation (verified)
+
+```bash
+docker run --rm \
+  -e LV="-qcom-next-20260826" \
+  -v "$PWD/le2.1/kernel:/k:ro" \
+  -v "$PWD/le2.1/sources/quectel-src/ethernet-drivers:/src:ro" \
+  -v "$PWD/out/kmod:/out" \
+  qcs6490-kmod:1 bash -c '
+    mkdir -p /kbuild && cp -a /k/. /kbuild/ && cd /kbuild
+    make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- HOSTCC=gcc \
+         LOCALVERSION="$LV" -j8 modules_prepare
+    cd /build && cp -r /src/yt6801 . && cd yt6801
+    make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- HOSTCC=gcc \
+         LOCALVERSION="$LV" KDIR=/kbuild
+    mkdir -p /out/yt6801 && cp yt6801.ko /out/yt6801/
+    modinfo yt6801.ko | grep vermagic
+  '
+# expect: vermagic: 7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+```
+
+---
+
+## 2. Adapting vendor drivers to a new kernel's API
+
+7.x changed a number of ethtool/timer APIs; older drivers fail to compile.
+**That failure is useful** — the compiler points at each call site. Fix them one
+at a time; never batch-replace.
+
+### 2.1 Observed breakages
+
+| Error | Change in 7.2 | Fix |
+|---|---|---|
+| `hex_to_bin` implicitly declared | moved from `kernel.h` to `linux/hex.h` | `#if __has_include(<linux/hex.h>) #include <linux/hex.h> #endif` |
+| `.get_rxfh` incompatible pointer | now `struct ethtool_rxfh_param *rxfh` (loose args removed) | see 2.2 |
+| `.set_rxfh` same | adds `struct netlink_ext_ack *extack` | see 2.2 |
+| `.get_eee` / `.set_eee` incompatible | `struct ethtool_eee` → `struct ethtool_keee` | change parameter type |
+| `del_timer_sync` undeclared | renamed `timer_delete_sync` | rename |
+| `from_timer` / `setup_timer` undeclared | moved to `linux/timer.h`; `setup_timer` → `timer_setup` | add include + switch API |
+
+### 2.2 ethtool rxfh adaptation template (verified)
+
+7.2 structure (`include/linux/ethtool.h`):
+
+```c
+struct ethtool_rxfh_param {
+        u8      hfunc;          /* a value, not a pointer */
+        u32     indir_size;
+        u32     *indir;
+        u32     key_size;
+        u8      *key;
+        u32     rss_context;
+        ...
+};
+```
+
+Dual-branch on `LINUX_VERSION_CODE` to keep older kernels working:
+
+```c
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 0, 0)
+static int drv_get_rxfh(struct net_device *netdev, struct ethtool_rxfh_param *rxfh)
+{
+        rxfh->hfunc = ETH_RSS_HASH_TOP;
+        if (rxfh->indir) /* fill indir */
+        if (rxfh->key)   /* fill key   */
+        return 0;
+}
+
+static int drv_set_rxfh(struct net_device *netdev, struct ethtool_rxfh_param *rxfh,
+                        struct netlink_ext_ack *extack)
+{
+        const u32 *indir = rxfh->indir;
+        const u8  *key   = rxfh->key;
+        u8 hfunc = rxfh->hfunc;
+        /* ... existing logic unchanged ... */
+}
+#else
+/* keep the original implementation verbatim */
+#endif
+```
+
+**Watch out**: in the getter `hfunc` is now assigned directly
+(`rxfh->hfunc = X`), not through a pointer (`*hfunc = X`). Easy to miss.
+
+### 2.3 Discipline when editing vendor code
+
+- Edit with the `edit` tool, one hunk at a time. **Never** script-based bulk
+  replacement — it silently deletes or skips neighbouring statements.
+- Keep each explanatory comment to at most two lines.
+- After editing, capture a patch and keep the vendor tree pristine and the change
+  auditable:
+
+```bash
+diff -u <upstream-orig> <modified> > patches/0001-<topic>.patch
+```
+
+---
+
+## 3. Baking the driver into the image
+
+**"Baked in" means: present in the final image, loaded automatically at boot —
+not requiring a manual `modprobe`.**
+
+### 3.1 Install location
+
+Follow the LE2.1/Yocto convention and use `updates/` (Debian honours it too, and
+it takes priority over `kernel/`):
+
+```
+rootfs/lib/modules/7.2.0-qcom-next-20260826/updates/yt6801.ko
+```
+
+Rebuild dependencies afterwards:
+
+```bash
+depmod -b <rootfs> 7.2.0-qcom-next-20260826
+```
+
+### 3.2 Autoload
+
+```bash
+# rootfs/etc/modules-load.d/yt6801.conf
+yt6801
+```
+
+`depmod -a` also generates `modules.alias`, so a driver exposing
+`MODULE_DEVICE_TABLE(pci, ...)` is bound by udev automatically.
+
+**Check for blacklists.** The 1.7 SDK's Debian image shipped
+`/etc/modprobe.d/blacklist-yt6801.conf` containing `blacklist yt6801`, which is
+why an early board booted with no `eth0`. Our image does not create it, but
+verify on the target:
+
+```bash
+adb shell 'ls /etc/modprobe.d/ | grep -i yt6801; lsmod | grep yt6801'
+```
+
+### 3.3 Acceptance criteria (all required)
+
+| Criterion | Command | Expected |
+|---|---|---|
+| vermagic matches | `modinfo yt6801.ko \| grep vermagic` | `7.2.0-qcom-next-20260826 ...` |
+| loads | `adb shell 'modprobe yt6801; lsmod \| grep yt6801'` | present |
+| interface exists | `adb shell 'ip -br link'` | `eth0` |
+| enumerated on PCI | `adb shell 'lspci -nn'` | `0000:01:00.0` Ethernet controller |
+| link | `ethtool eth0` | `Link detected: yes` (cable plugged) |
+| data path | `ping` / `wget` | works |
+
+---
+
+## 4. Enabling PCIe (YT6801 is on PCIe0, not PCIe1)
+
+**Confirm against the schematic and the vendor board DTS. Guessing here costs
+hours.**
+
+Quectel Pi H1:
+
+| Controller | Purpose | Key configuration |
+|---|---|---|
+| **PCIe0** | **YT6801SH gigabit Ethernet** (on-board) | `vdda-supply = <&rtl8111h_3v3_vreg>` (tlmm **116** — the name is historical), `perst-gpios = <&tlmm 87 GPIO_ACTIVE_LOW>` |
+| PCIe1 | M.2 FPC: NVMe *or* 5G (one at a time) | see `pcie-SKILL.md`; `max-link-speed = <1>` pins it to Gen1 |
+
+```dts
+&pcie0 {
+    status = "okay";
+    vdda-supply = <&rtl8111h_3v3_vreg>;
+    perst-gpios = <&tlmm 87 GPIO_ACTIVE_LOW>;
+};
+&pcie0_phy {
+    status = "okay";
+    vdda-phy-supply = <&vreg_l10c_0p88>;
+    vdda-pll-supply = <&vreg_l6b_1p2>;
+};
+```
+
+Two traps:
+
+- Upstream 7.2 `qcs6490-rb3gen2.dtb` has `pcie@1c00000` (pcie0) **`disabled`** and
+  carries none of the board-level properties above. Do not assume mainline
+  leaves it enabled.
+- Our current image boots the rb3gen2-derived DTB, where **pcie0 is still
+  disabled** — so `lspci` is empty and there is no `eth0`. The DTB must be
+  patched and the EFI partition reflashed before YT6801 can work.
+
+---
+
+## 5. Yocto (LE2.1) side: recipes must also be provided
+
+Even though the deliverable here is a Debian image, the LE2.1 recipes belong in
+the SDK for future QLI images. Canonical form (from
+`meta-quectel/recipes-quectel/eth-pcie-drv/`):
+
+```bitbake
+# yt6801_1.0.bb
+SUMMARY = "yt6801 driver"
+LICENSE = "CLOSED"
+inherit module
+
+FILESPATH:prepend = "${WORKSPACE}/sources/quectel-src:"
+SRC_URI = "file://ethernet-drivers/yt6801"
+S = "${WORKDIR}/ethernet-drivers/yt6801"
+
+EXTRA_OEMAKE += "KDIR=${STAGING_KERNEL_DIR}"
+
+RPROVIDES_${PN} += "kernel-module-yt6801"
+KERNEL_MODULE_AUTOLOAD += "yt6801"
+RM_WORK_EXCLUDE += "${PN}"
+```
+
+```bitbake
+# r8168_1.0.bb — note the different variable and MAKE_TARGETS
+MAKE_TARGETS = "modules"
+EXTRA_OEMAKE += "KERNELDIR=${STAGING_KERNEL_DIR}"
+```
+
+Do not mix up the two:
+
+| | yt6801 | r8168 |
+|---|---|---|
+| kernel-dir variable | `KDIR` | `KERNELDIR` |
+| extra | — | `MAKE_TARGETS = "modules"` |
+
+Layout: recipes in `le2.1/meta-quectel/recipes-quectel/eth-pcie-drv/`, sources in
+`le2.1/sources/quectel-src/ethernet-drivers/<drv>/`.
+
+---
+
+## 6. One-page checklist
+
+```
+1. Already mainline?      ls drivers/net/ethernet/ | grep -i <vendor>
+2. Chip on this board?    pdftotext schematic + grep part number
+3. vermagic match?        target modinfo -F vermagic  vs  your artifact
+4. Toolchain              debian:trixie + gcc-aarch64-linux-gnu (14.2)
+                          symlink /lib/ld-linux-aarch64.so.1   (binfmt trap)
+                          use full kernel source, NOT the headers package
+                          always pass LOCALVERSION=-qcom-next-20260826
+5. API adaptation         fix each compiler error, edit don't script, keep patch
+6. Bake in                lib/modules/<ver>/updates/*.ko + depmod
+                          + etc/modules-load.d/*.conf
+                          confirm no blacklist entry
+7. PCIe enable            schematic decides pcie0 vs pcie1; add regulator/perst
+8. Yocto recipe           follow eth-pcie-drv; KDIR vs KERNELDIR
+```
