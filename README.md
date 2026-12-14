@@ -175,6 +175,7 @@ le2.1/meta-quectel/          layer with vendor driver recipes + sources (files/)
 firmware/                    board DTS sources
 tools/                       image assembly, driver build, dockerfiles
   yocto-build-driver.sh        build the vendor driver recipes in kas
+  bench-ethernet.sh            iperf3 NIC benchmark (checks link speed first)
 ```
 
 Fetched at setup time (not tracked — hundreds of MB to several GB):

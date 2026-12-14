@@ -314,6 +314,35 @@ adb shell 'ls /etc/modprobe.d/ | grep -i yt6801; lsmod | grep yt6801'
 | enumerated on PCI | `adb shell 'lspci -nn'` | `0000:01:00.0` Ethernet controller |
 | link | `ethtool eth0` | `Link detected: yes` (cable plugged) |
 | data path | `ping` / `wget` | works |
+| throughput | `./tools/bench-ethernet.sh` | see below |
+
+**Throughput measurement — do not mistake the test path for the NIC.**
+`tools/bench-ethernet.sh` runs iperf3 both directions, multi-stream, and UDP. It
+first checks whether the host reaches the board over a wireless interface and
+says so, because that is the single most common false negative here.
+
+Signs that you are measuring the path rather than the port:
+
+- TCP throughput and UDP throughput are **the same number** (~95 Mbit/s) with
+  **0% UDP loss** — that is a 100BASE-TX ceiling somewhere in the middle, not
+  congestion and not a driver issue
+- both directions are symmetric to within a few percent
+- adding streams (`-P 4`) does not raise the aggregate
+
+Confirm the two ends independently before blaming the driver:
+
+```bash
+adb shell 'ethtool eth0 | grep -E "Speed|Duplex"'   # board side, expect 1000Mb/s Full
+ethtool <host-iface> | grep -E "Speed|Duplex"        # host side
+ip route get <board-ip>                              # must not print a wlan iface
+grep eth0 /proc/net/dev                              # errs/drop must stay 0
+```
+
+For a real number the host and the board must be wired into the same L2 segment
+with no 100 Mb switch between them. On the reference setup the host's NIC was
+gigabit but plugged into a different network, so traffic to the board went over
+Wi-Fi and capped the measurement at ~96 Mbit/s while the board itself reported
+1000 Mb/s full duplex with zero errors.
 
 ---
 
