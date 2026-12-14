@@ -40,7 +40,7 @@
 	rtl8111h_3v3_vreg: regulator-yt6801-3v3 {
 		compatible = "regulator-fixed";
 		regulator-name = "rtl8111h_3v3_vreg";
-		gpio = <&tlmm 116 GPIO_ACTIVE_HIGH>;
+		gpios = <&tlmm 116 GPIO_ACTIVE_HIGH>;
 		regulator-min-microvolt = <3300000>;
 		regulator-max-microvolt = <3300000>;
 		enable-active-high;
@@ -72,7 +72,8 @@
 	lt9611_3v3_vreg: lt9611-3v3-vreg {
 		compatible = "regulator-fixed";
 		regulator-name = "lt9611_3v3_vreg";
-		gpio = <&tlmm 46 GPIO_ACTIVE_HIGH>;
+		regulator-always-on;
+		gpios = <&tlmm 46 GPIO_ACTIVE_HIGH>;
 		regulator-min-microvolt = <3300000>;
 		regulator-max-microvolt = <3300000>;
 		enable-active-high;
@@ -81,7 +82,8 @@
 	lt9611_1v2_vreg: lt9611-1v2-vreg {
 		compatible = "regulator-fixed";
 		regulator-name = "lt9611_1v2_vreg";
-		gpio = <&tlmm 121 GPIO_ACTIVE_HIGH>;
+		regulator-always-on;
+		gpios = <&tlmm 121 GPIO_ACTIVE_HIGH>;
 		regulator-min-microvolt = <1200000>;
 		regulator-max-microvolt = <1200000>;
 		enable-active-high;
@@ -95,4 +97,68 @@
 	enable-gpios = <&tlmm 7 GPIO_ACTIVE_HIGH>;
 	vcc-supply = <&lt9611_3v3_vreg>;
 	vdd-supply = <&lt9611_1v2_vreg>;
+};
+
+/*
+ * LT9611 HDMI 桥：自适应 UXC(0x2b) / UXD(0x41)
+ *
+ * 移远 H1 的 HDMI 不是 SoC 原生，是 LT9611 DSI->HDMI 桥。板子上实际贴的是哪个
+ * 变体由 I2C 地址决定：0x2b=UXC、0x41=UXD。实测本板 0x41 有应答（UXD），
+ * 0x2b 无应答。两个节点都留在 DTS 里，各自驱动 probe，不应答的那路自然失败。
+ *
+ * UXC 用内核自带的 lontium-lt9611uxc 驱动（rb3gen2 基线已带 @2b 节点）；
+ * UXD 内核没有，由本 layer 的 gpu-drm 提供（见 recipes-quectel/gpu-drm）。
+ */
+/ {
+	hdmi-connector {
+		compatible = "hdmi-connector";
+		type = "a";
+
+		port {
+			hdmi_con: endpoint {
+				remote-endpoint = <&lt9611_uxd_out>;
+			};
+		};
+	};
+};
+
+&i2c0 {
+	lt9611_uxd_codec: hdmi-bridge@41 {
+		compatible = "lontium,lt9611uxd";
+		reg = <0x41>;
+		#sound-dai-cells = <1>;
+
+		interrupts-extended = <&tlmm 44 IRQ_TYPE_EDGE_FALLING>;
+		reset-gpios = <&tlmm 158 GPIO_ACTIVE_HIGH>;
+		enable-gpios = <&tlmm 7 GPIO_ACTIVE_HIGH>;
+
+		vcc-supply = <&lt9611_3v3_vreg>;
+		vdd-supply = <&lt9611_1v2_vreg>;
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				lt9611_uxd_in: endpoint {
+					remote-endpoint = <&mdss_dsi0_out>;
+					data-lanes = <0 1 2 3>;
+				};
+			};
+
+			port@2 {
+				reg = <2>;
+				lt9611_uxd_out: endpoint {
+					remote-endpoint = <&hdmi_con>;
+				};
+			};
+		};
+	};
+};
+
+/* DSI 输出接到 UXD（覆盖 rb3gen2 基线的 lt9611_a/@2b 连接） */
+&mdss_dsi0_out {
+	remote-endpoint = <&lt9611_uxd_in>;
+	data-lanes = <0 1 2 3>;
 };
