@@ -19,7 +19,10 @@ ROOTFS_TAR="${ROOTFS_TAR:-$HERE/out/rootfs.tar}"
 UKI="${UKI:-$HERE/out/linux-quecpi-alpha.efi}"
 DTB_REL="${DTB_REL:-qcom/qcs6490-quecpi-base.dtb}"   # UKI 里内嵌的 DTB（make-uki.sh 已打进去）
 WORK="${WORK:-$HERE/out/flash}"
-FW_SRC="${FW_SRC:-/home/igni/Downloads/debian/jenkins-fw/extracted/SG565DWFPARD2A01_BD01BP01K0M01V01_QDP_LP6.6.052.01.001V02}"
+# Firehose programmer + vendor partition XML. Not shipped (vendor binary, and
+# board-specific). Point FW_SRC at a vendor recovery/partition directory, or
+# drop the programmer into this directory yourself.
+FW_SRC="${FW_SRC:-}"
 SYSTEM_GIB="${SYSTEM_GIB:-8}"     # system 分区 115G，先用 8G 省烧录时间；扩到整分区由服务做
 
 say() { printf '\033[1;32m[+]\033[0m %s\n' "$*"; }
@@ -183,7 +186,19 @@ cat > "$WORK/rawprogram0.xml" <<'EOF'
   <program start_sector="138758" size_in_KB="0" physical_partition_number="0" partofsingleimage="false" file_sector_offset="0" num_partition_sectors="0" readbackverify="false" filename="system-small.img" sparse="false" start_byte_hex="0x21e06000" SECTOR_SIZE_IN_BYTES="4096" label="system"/>
 </data>
 EOF
-[ -f "$FW_SRC/prog_firehose_Qcm6490_ddr.elf" ] && cp "$FW_SRC/prog_firehose_Qcm6490_ddr.elf" "$WORK/" || true
+if [ -n "$FW_SRC" ] && [ -f "$FW_SRC/prog_firehose_Qcm6490_ddr.elf" ]; then
+  cp "$FW_SRC/prog_firehose_Qcm6490_ddr.elf" "$WORK/"
+elif [ -f "$WORK/prog_firehose_Qcm6490_ddr.elf" ]; then
+  : # already placed by the user
+else
+  cat >&2 <<'WARN'
+[!] prog_firehose_Qcm6490_ddr.elf not found.
+    Images are built, but qdl needs the vendor Firehose programmer to flash.
+    Provide it by either:
+      FW_SRC=/path/to/vendor/recovery ./tools/make-flash-image.sh
+    or copying prog_firehose_<soc>_ddr.elf into out/flash/ yourself.
+WARN
+fi
 
 say "完成"
 ls -lh "$WORK/efi.img" "$WORK/system-small.img" "$WORK/rawprogram0.xml"

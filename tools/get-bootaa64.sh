@@ -40,8 +40,9 @@ fi
 # --- 3. from a vendor recovery package ---
 FW_SRC="${FW_SRC:-}"
 if [ -z "$FW_SRC" ]; then
-  for d in /home/igni/Downloads/debian/jenkins-fw/extracted/*/; do
-    [ -f "$d/efi.bin" ] && FW_SRC="$d" && break
+  # look for any vendor recovery dir under ./vendor or ../ that ships efi.bin
+  for d in "$HERE"/vendor/*/ "$HERE"/../*/extracted/*/ "$HOME"/Downloads/*/extracted/*/; do
+    [ -f "${d}efi.bin" ] && FW_SRC="$d" && break
   done
 fi
 if [ -n "$FW_SRC" ] && [ -f "$FW_SRC/efi.bin" ]; then
