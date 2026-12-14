@@ -150,11 +150,16 @@ cross toolchain directly. Notes for native mode:
 
 ## Documentation — read these, they carry the hard-won details
 
+Skills live in `skills/<name>/SKILL.md`; `.agents/skills` is a symlink to that
+directory so coding agents discover them automatically. Any new guide must be
+English and follow [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKILL.md).
+
 | Skill | Contents |
 |---|---|
 | [skills/build/SKILL.md](skills/build/SKILL.md) | Build pipeline, LE/QLI pinning, and the measured pitfalls (arm64 UKI stub, `fakeroot` ownership, DTB base, `console=` order, …) |
 | [skills/flash/SKILL.md](skills/flash/SKILL.md) | EDL entry, `qdl`, what is and is not written, verification, iteration cost, rollback, symptom→cause table |
 | [skills/kmod-integrate/SKILL.md](skills/kmod-integrate/SKILL.md) | Adding a third-party driver to the LE/QLI kernel: vermagic matching, cross-toolchain, API adaptation, autoload, PCIe enablement |
+| [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKILL.md) | How to add a skill here: required path, English-only, frontmatter contract, body structure. **Read before writing another skill.** |
 
 ---
 

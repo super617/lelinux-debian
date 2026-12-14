@@ -12,6 +12,7 @@ They follow the Agent Skills layout, so an agent that discovers
 | [build/SKILL.md](build/SKILL.md) | You need to (re)build the firmware: rootfs, UKI, flash assets. LE/QLI version pinning, container vs native hosts, and the build pitfalls. |
 | [flash/SKILL.md](flash/SKILL.md) | You need to put the image on a board: entering EDL, `qdl`, verification, iteration cost, rollback, and a symptom-to-cause table. |
 | [kmod-integrate/SKILL.md](kmod-integrate/SKILL.md) | You need to add or port a third-party kernel driver: vermagic matching, cross-toolchain, API adaptation, autoload, PCIe enablement. |
+| [skill-authoring/SKILL.md](skill-authoring/SKILL.md) | You are adding or editing a skill. Defines the required location, English-only rule, frontmatter contract and body structure. Read it first; it is the rule the other three follow. |
 
 Tools these skills refer to:
 
