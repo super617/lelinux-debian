@@ -221,9 +221,7 @@ rebuilding `system.img`. `out/flash/efi-only.xml` is generated for that case.
 - [qualcomm-linux/qcom-deb-images](https://github.com/qualcomm-linux/qcom-deb-images) — debos recipes (BSD-3-Clause-Clear)
 - [qualcomm-linux/meta-qcom](https://github.com/qualcomm-linux/meta-qcom) — LE/QLI layers (MIT)
 - [qualcomm-linux/kernel](https://github.com/qualcomm-linux/kernel) — `qcom-next` kernel
-- Vendor driver sources are included as patches against the vendor drop. The
-  vendor recipes declare `LICENSE = "CLOSED"` while the source files themselves
-  carry `Dual BSD/GPL` and `GPL-2.0` notices — verify licensing before any
-  commercial redistribution.
+- Vendor network drivers (`yt6801`, `r8168`) are GPL kernel drivers. Our changes
+  are kept as patches so the vendor drop stays pristine and the diff is auditable.
 - The ESP fallback loader `bootaa64.efi` is a vendor-signed binary and is not
   redistributed; `tools/get-bootaa64.sh` extracts it locally.
