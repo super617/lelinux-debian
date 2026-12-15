@@ -577,7 +577,7 @@
          return PTR_ERR(ts->dsi_gpio);
      }
 
-     /* 先切到 panel 侧去读 ID；如果 panel 不在，下面会切回 LT9611 */
+     /* 先切到 LT9611（HDMI）侧读 ID；switch 高=HDMI，低=panel */
      gpiod_set_value_cansleep(ts->switch_gpio, 1);
      //power on panel
      gpiod_set_value_cansleep(ts->power_gpio, 1);
@@ -590,14 +590,11 @@
      data = ws_panel_i2c_read(ts, 0x01);
      if (data < 0) {
         /*
-         * 没接 MIPI 屏：把 DSI 信号切回 LT9611(HDMI)，并关掉 panel 供电，
-         * 否则 switch 停在 panel 侧，LT9611 收不到 DSI，HDMI 黑屏。
-         * detected = 2 表示"未接屏，LT9611 可以 probe"（见 lcd_panel_info.h）。
+         * 没接 MIPI 屏：什么都不用动。switch 已经停在 1（HDMI 侧），
+         * LT9611 能收到 DSI。detected=2 让 LT9611 的 probe 放行。
+         * 注意极性：switch 高=HDMI，低=panel，跟直觉相反。
          */
-        pr_info("panel not connected (%d), routing DSI to LT9611\n", data);
-        gpiod_set_value_cansleep(ts->dsi_gpio, 0);
-        gpiod_set_value_cansleep(ts->power_gpio, 0);
-        gpiod_set_value_cansleep(ts->switch_gpio, 0);
+        pr_info("panel not connected (%d), DSI stays on LT9611\n", data);
         lcd_info.detected = 2;
         return -ENODEV;
      }
@@ -648,8 +645,7 @@
      ts->base.funcs = &ws_panel_funcs;
      ts->base.dev = dev;
      ts->base.connector_type = DRM_MODE_CONNECTOR_DSI;
-     drm_panel_add(&ts->base);
- 
+
      ts->base.backlight = ws_panel_create_backlight(ts);
      if (IS_ERR(ts->base.backlight)) {
          ret = PTR_ERR(ts->base.backlight);

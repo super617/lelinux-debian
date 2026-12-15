@@ -28,7 +28,11 @@ struct lcd_panel_info {
 	bool swap_xy;
 };
 
-/* Defined once in panel-waveshare-dsi.c; the bridge drivers only read/update it. */
+/* Defined once in lontium-lt9611uxd.c with detected=2. It must live in the
+ * bridge driver, not here: if the panel module owned the symbol, the UXD module
+ * would fail to load whenever the panel module is absent, and a -1 default
+ * would make UXD defer forever on its own provider.
+ */
 extern struct lcd_panel_info lcd_info;
 
 #endif /* __QUECTEL_LCD_PANEL_INFO_H */

@@ -258,7 +258,7 @@ which is safer and board-independent.
 | Auto-grow rootfs to full partition | working |
 | On-board gigabit Ethernet (PCIe0) | working, incl. factory MAC and TCP data path |
 | GNOME desktop + `gnome-initial-setup` | installed, `gdm` active |
-| **Display output** | **working.** `card0-HDMI-A-1` connected, 2560x1440, DPMS On, GNOME on Wayland. Three independent fixes plus the LT9611UXD driver built in-tree; **no Qualcomm driver is modified** - see [skills/display/SKILL.md](skills/display/SKILL.md) |
+| **Display output** | **working.** `card0-HDMI-A-1` connected, 2560x1440, GNOME on Wayland, image visible. The LT9611UXD driver is built in-tree, its MCU firmware is vendored, and DSI reaches the bridge via the tlmm6 mux; **no Qualcomm driver is modified** - see [skills/display/SKILL.md](skills/display/SKILL.md) |
 | Audio / HDMI audio / 40-pin / fan | untested |
 | WLAN | disabled — the pinned kernel crash-loops on the older `wpss` firmware |
 

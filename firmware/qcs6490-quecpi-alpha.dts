@@ -134,6 +134,11 @@
 		reg = <0x41>;
 		#sound-dai-cells = <1>;
 
+		/* panel 驱动靠 I2C 探测屏在不在，并据此决定 tlmm6 的 DSI 去向；
+		 * 这里强制它先 probe，否则两边争 DSI 时谁先起来是不确定的。
+		 */
+		depends-on = <&panel_ws>;
+
 		interrupts-extended = <&tlmm 44 IRQ_TYPE_EDGE_FALLING>;
 		reset-gpios = <&tlmm 158 GPIO_ACTIVE_HIGH>;
 		enable-gpios = <&tlmm 7 GPIO_ACTIVE_HIGH>;

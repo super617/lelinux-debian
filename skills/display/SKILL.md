@@ -211,6 +211,80 @@ exclusive in DTS on 7.2.
 
 ---
 
+## 1b. The DSI mux polarity is inverted from intuition
+
+`panel-waveshare-dsi.c` drives three GPIOs. Getting the mux one backwards
+silently sends DSI to the MIPI side, so LT9611 receives nothing and the screen
+stays dark while DRM happily reports `connected` / `enabled` and the DSI pixel
+clock is running.
+
+```c
+//set route to HDMI for default
+gpiod_set_value_cansleep(ts->switch_gpio, 1);   // 1 = HDMI / LT9611
+...
+//panel detected now switch to LCM
+gpiod_set_value_cansleep(ts->switch_gpio, 0);   // 0 = MIPI panel
+```
+
+`switch` **high selects HDMI**, low selects the panel. Three more notes:
+
+- On the "no panel" path, **do not touch any GPIO** and just return `-ENODEV`.
+  The vendor tree does exactly this; the switch is already parked on the HDMI
+  side, and clearing it (an easy mistake) is what caused a long black-screen
+  hunt here.
+- `power-gpio` (tlmm 54) and `dsi-gpio` (tlmm 15) are panel-side only.
+- Verify from userspace, not by reading the code:
+
+```bash
+awk '/gpiochip4/,/gpiochip5/' /sys/kernel/debug/gpio | grep '^ gpio6 '
+# expect: gpio6 : out high
+```
+
+## 1c. The LT9611UXD MCU firmware is mandatory
+
+LT9611UXD is an MCU-based bridge. The driver loads `/lib/firmware/LT9611UXD.bin`
+and the chip **cannot drive TMDS without it**. The stock kernel ships no such
+file, so `quectel-hdmi-firmware_1.0.bb` vendors it (34 KB, from the vendor SDK).
+
+A missing firmware is easy to miss because probe still succeeds: the driver only
+requests it when the chip reports version `0`, otherwise it silently continues:
+
+```
+lt9611uxd 0-0041: current version:0x0101    # non-zero -> firmware never loaded
+```
+
+To install it manually on a running board:
+
+```bash
+adb push LT9611UXD.bin /tmp/ && adb shell \
+  'sudo cp /tmp/LT9611UXD.bin /lib/firmware/'
+adb shell 'echo 1 | sudo tee /sys/bus/i2c/devices/0-0041/lt9611uxd_firmware'
+# expect: erase flash done / 136 pages / firmware upgrade success, CRC=0xdc
+```
+
+## 1d. Detection order is panel -> UXD -> UXC
+
+`lcd_info.detected` is the state machine shared by all three drivers:
+
+| value | meaning | who acts |
+|---|---|---|
+| `-1` | panel detection not finished | LT9611 defers |
+| `1` | MIPI panel present | both LT9611s bow out |
+| `2` | no panel | UXD may probe |
+| `3` | UXD failed | UXC may probe |
+
+`hdmi-bridge@41` carries `depends-on = <&panel_ws>` so the panel probe always
+runs first; without it the two fight over DSI in a nondeterministic order.
+
+## 1e. Only one bridge per DSI controller
+
+See section 1a. Combined with the detection order above, the working
+arrangement is: `mdss_dsi0_out` (endpoint@0) points at LT9611UXD, the panel node
+declares **no `port` at all**, and the panel driver is used purely as an I2C
+presence probe plus DSI-mux flipper.
+
+---
+
 ## 2. Rebuild initrd or you will not get a root filesystem
 
 Changing the kernel invalidates the initrd: the modules inside it are built for
