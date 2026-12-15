@@ -256,7 +256,7 @@ awk '/gpiochip4/,/gpiochip5/' /sys/kernel/debug/gpio | grep '^ gpio6 '
 
 LT9611UXD is an MCU-based bridge. The driver loads `/lib/firmware/LT9611UXD.bin`
 and the chip **cannot drive TMDS without it**. The stock kernel ships no such
-file, so `quectel-hdmi-firmware_1.0.bb` vendors it (34 KB, from the vendor SDK).
+file, so `lontium-lt9611uxd-firmware_1.0.bb` vendors it (34 KB, from the vendor SDK).
 
 A missing firmware is easy to miss because probe still succeeds: the driver only
 requests it when the chip reports version `0`, otherwise it silently continues:
