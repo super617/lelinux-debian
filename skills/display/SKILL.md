@@ -376,11 +376,19 @@ DRM atomic commits and never updates the fbdev compat layer. Judge by
 ## 5. Files
 
 ```
-le2.1/meta-quectel/recipes-quectel/gpu-drm/files/
-  lontium-lt9611uxd.c          ported + 7.2 adapted (devm_drm_bridge_alloc)
-  lontium-lt9611uxc-quectel.c  staged, not built (needs get_edid/ELD work)
-  panel-waveshare-dsi.c        staged, not built
-  lcd_panel_info.h             vendor cross-driver handshake, out-of-tree
-  ADAPTATIONS.md               every change and why
-tools/integrate-lt9611.sh      install the driver into the kernel tree
+le2.1/meta-quectel/recipes-quectel/gpu-drm/
+  lontium-lt9611uxd_1.0.bb            bridge driver recipe
+  panel-waveshare-dsi_1.0.bb          panel driver recipe
+  lontium-lt9611uxd-firmware_1.0.bb   chip MCU firmware recipe
+  files/
+    lt9611uxd/lontium-lt9611uxd.c     ported + 7.2 adapted (devm_drm_bridge_alloc)
+    lt9611uxd/lcd_panel_info.h        cross-driver handshake, out-of-tree
+    lt9611uxd-firmware/LT9611UXD.bin  MCU firmware, mandatory
+    panel-waveshare/panel-waveshare-dsi.c
+    lontium-lt9611uxc-quectel.c       staged, not built (needs get_edid/ELD work)
+    ADAPTATIONS.md                    every change and why
+boards/quectel-pi-h1/README.md        board facts: GPIO map, I2C, mux polarity
+firmware/qcs6490-quectel-pi-h1.dts    the board DTS source
+firmware/qcs6490-quectel-pi-h1.dtb    built from it, embedded in the UKI
+tools/integrate-lt9611.sh             install the driver into the kernel tree
 ```
