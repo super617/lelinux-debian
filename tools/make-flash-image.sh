@@ -17,7 +17,6 @@ cd "$HERE"
 
 ROOTFS_TAR="${ROOTFS_TAR:-$HERE/out/rootfs.tar}"
 UKI="${UKI:-$HERE/out/linux-quectel-pi-h1.efi}"
-DTB_REL="${DTB_REL:-qcom/qcs6490-quectel-pi-h1.dtb}"   # UKI 里内嵌的 DTB（make-uki.sh 已打进去）
 WORK="${WORK:-$HERE/out/flash}"
 # Firehose programmer + vendor partition XML. Not shipped (vendor binary, and
 # board-specific). Point FW_SRC at a vendor recovery/partition directory, or

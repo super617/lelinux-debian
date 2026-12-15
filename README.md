@@ -261,6 +261,14 @@ The pipeline takes board specifics from a small, fixed set of places:
    board (`lsblk`, `blockdev`) or the vendor partition XML.
 4. **Flash programmer** — use the vendor `prog_firehose_<soc>_ddr.elf`.
 
+**This list is not sufficient on its own.** Board name, UKI name, console,
+CPU count, partition sectors and service names are hardcoded inside
+`build-firmware.sh`, `debian/<board>/make-uki.sh` and
+`tools/make-flash-image.sh`, so following only the four points above produces
+the current board's image under a new name. Parameterise `BOARD` first; the
+full order of work and the hardcoded-fact list are in
+[skills/add-board/SKILL.md](skills/add-board/SKILL.md).
+
 The upstream project's own `skills/qcom-deb-add-board` guide applies to the
 `qcom-deb-images` board list if you also want `make flash` to emit a full
 vendor-style flash bundle. This repo instead only replaces `efi` and `system`,
@@ -291,7 +299,18 @@ which is safer and board-independent.
 | boot chain | never (vendor-signed) | — |
 
 Because the DTB lives **inside the UKI**, device-tree work never requires
-rebuilding `system.img`. `out/flash/efi-only.xml` is generated for that case.
+rebuilding `system.img`. `make-flash-image.sh` only emits `rawprogram0.xml`
+(efi + system), so the efi-only XML has to be written by hand for that case:
+
+```xml
+<data>
+  <program start_sector="6" size_in_KB="524288.0" physical_partition_number="0"
+           partofsingleimage="false" file_sector_offset="0"
+           num_partition_sectors="131072" readbackverify="false"
+           filename="efi.img" sparse="false" start_byte_hex="0x6000"
+           SECTOR_SIZE_IN_BYTES="4096" label="efi"/>
+</data>
+```
 
 ---
 

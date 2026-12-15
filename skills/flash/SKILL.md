@@ -51,7 +51,7 @@ which is an unnecessary risk.
 ```
 out/flash/
   efi.img                512 MiB FAT32  (UKI + bootaa64.efi + loader.conf)
-  system-small.img       ext4           (Debian rootfs, default 10 GiB)
+  system-small.img       ext4           (Debian rootfs, default 8 GiB)
   rawprogram0.xml        describes the two writes above
   prog_firehose_Qcm6490_ddr.elf
 ```
@@ -118,7 +118,7 @@ cd out/flash
 qdl -s ufs -i . prog_firehose_Qcm6490_ddr.elf rawprogram0.xml
 ```
 
-Expected output (about 20 s for efi + 10 GiB system):
+Expected output (about 20 s for efi + 8 GiB system):
 
 ```
 Flashing device (PID 0x9008, serial: 44AFA12F)
@@ -201,7 +201,7 @@ Acceptance for a usable image:
 | What changed | Reflash | Time |
 |---|---|---|
 | DTB (inside UKI) | `efi` only | ~3 s write |
-| rootfs / modules | `system` | ~60 s write for 10 GiB |
+| rootfs / modules | `system` | ~60 s write for 8 GiB |
 | boot chain | never (vendor signed) | — |
 
 To reflash only the ESP:

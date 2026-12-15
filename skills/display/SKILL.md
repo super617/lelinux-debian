@@ -407,6 +407,7 @@ le2.1/meta-quectel/recipes-quectel/gpu-drm/
     ADAPTATIONS.md                    every change and why
 boards/quectel-pi-h1/README.md        board facts: GPIO map, I2C, mux polarity
 firmware/qcs6490-quectel-pi-h1.dts    the board DTS source
-firmware/qcs6490-quectel-pi-h1.dtb    built from it, embedded in the UKI
+firmware/qcs6490-quectel-pi-h1.dtb    built from it by make-uki.sh at build time
+                                      (gitignored; not a committed artefact)
 tools/integrate-lt9611.sh             install the driver into the kernel tree
 ```
