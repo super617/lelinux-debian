@@ -13,14 +13,17 @@ description: >-
 
 # display: getting a DSI/LT9611 panel up on QCS6490 Debian
 
-Target: Quectel Quectel Pi H1 (QCS6490) running Debian 13 with the QLI 2.1
-kernel (`7.2.0-qcom-next-20260826`). Everything below was measured on the board
-on 2026-12-15; nothing is inferred.
+Target: Debian 13 with the QLI 2.1 kernel (`7.2.0-qcom-next-20260826`) on a
+QCS6490 board. This file is the chip/DRM methodology; per-board facts (pin
+numbers, I2C bus and addresses, mux polarity, whether a mux even exists) are in
+that board's `boards/<board>/README.md`. The observations quoted below come
+from Quectel Pi H1 unless stated otherwise.
 
-The board's HDMI is **not** SoC-native. It is an LT9611 DSI-to-HDMI bridge on
-`i2c0`, and the hardware is the **UXD** variant at address **0x41** (0x2b, UXC,
-does not answer). Upstream has no UXD driver at all, so the driver had to be
-brought over from the vendor tree.
+On that board the HDMI is **not** SoC-native: it is an LT9611 DSI-to-HDMI bridge
+on `i2c0`, and the fitted part is the **UXD** variant at address **0x41** (0x2b,
+UXC, does not answer). Upstream has no UXD driver at all, so the driver had to
+be brought over from the vendor tree. A second board may use the UXC, both, or
+neither - check its board file.
 
 ---
 
@@ -57,10 +60,11 @@ successfully but can never be enabled. The chip stays unpowered and *every*
 I²C access fails:
 
 ```
-i2cdetect -y 0        -> all --      (no device at 0x2b or 0x41)
+# on the board this was measured on; substitute its own bus/addresses
+sudo i2cdetect -y 0  -> all --      (nothing answers)
+```
 lt9611uxc 0-002b: failed to read revision: -6
 ```
-
 Worse, it deadlocks: the driver's probe error path disables the regulators
 again, so the `state` file reads `disabled` and it looks like a driver bug.
 
@@ -223,34 +227,34 @@ exclusive in DTS on 7.2.
 
 ---
 
-## 1b. The DSI mux polarity is inverted from intuition
+## 1b. The DSI mux polarity may be inverted from intuition
 
-`panel-waveshare-dsi.c` drives three GPIOs. Getting the mux one backwards
-silently sends DSI to the MIPI side, so LT9611 receives nothing and the screen
-stays dark while DRM happily reports `connected` / `enabled` and the DSI pixel
-clock is running.
+`panel-waveshare-dsi.c` drives up to three GPIOs: a DSI mux plus panel power and
+panel DSI enable. The mux is a board design, not a chip feature: some boards
+route high to the bridge and low to the panel, others do the opposite, and a
+future board may not have a mux at all.
 
-```c
-//set route to HDMI for default
-gpiod_set_value_cansleep(ts->switch_gpio, 1);   // 1 = HDMI / LT9611
-...
-//panel detected now switch to LCM
-gpiod_set_value_cansleep(ts->switch_gpio, 0);   // 0 = MIPI panel
-```
+Getting it backwards fails silently: DSI goes to the MIPI side, LT9611 receives
+nothing, and the screen stays dark while DRM happily reports `connected` /
+`enabled` and the DSI pixel clock keeps running. **The polarity for the board in
+front of you is recorded in its `boards/<board>/README.md`, not here.**
 
-`switch` **high selects HDMI**, low selects the panel. Three more notes:
+Two rules hold regardless of polarity:
 
-- On the "no panel" path, **do not touch any GPIO** and just return `-ENODEV`.
-  The vendor tree does exactly this; the switch is already parked on the HDMI
-  side, and clearing it (an easy mistake) is what caused a long black-screen
-  hunt here.
-- `power-gpio` (tlmm 54) and `dsi-gpio` (tlmm 15) are panel-side only.
-- Verify from userspace, not by reading the code:
+- **Do not clear the mux on the "no panel" path.** Leave every GPIO untouched
+  and return `-ENODEV`. The mux is already parked on the bridge side, and
+  clearing it (an easy mistake) is what caused a long black-screen hunt here.
+- `power-gpio` and `dsi-gpio`, where present, are panel-side only.
+
+Verify from userspace rather than by reading the source, using the pin number
+from the board file:
 
 ```bash
-awk '/gpiochip4/,/gpiochip5/' /sys/kernel/debug/gpio | grep '^ gpio6 '
-# expect: gpio6 : out high
+awk '/gpiochip4/,/gpiochip5/' /sys/kernel/debug/gpio | grep '^ gpio<N> '
 ```
+
+If a board has no mux, this whole failure mode does not exist there; check the
+board file before spending time on it.
 
 ## 1c. The LT9611UXD MCU firmware is mandatory
 

@@ -72,7 +72,10 @@ reports version `0`, and this board reports `0x0101`, so probe succeeds anyway.
 
 | | |
 |---|---|
-| Controller | YT6801 (Motorcomm), PCIe0 |
+| Controller | YT6801SH (Motorcomm), PCIe0 |
+| `perst-gpios` | `tlmm 87 GPIO_ACTIVE_LOW` |
+| 3v3 rail | `rtl8111h_3v3_vreg`, enabled by `tlmm 116` (name is historical) |
+| M.2 slot | PCIe1, NVMe or 5G (one at a time), pinned to Gen1 |
 | MAC address | factory value in `persist`, restored by `quectel-pi-h1-restore-mac.service` |
 | Driver needs | `persist` mounted at `/var/persist` (the driver checks `dir_exists`) |
 

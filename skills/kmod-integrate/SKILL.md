@@ -359,12 +359,14 @@ Wi-Fi and capped the measurement at ~96 Mbit/s while the board itself reported
 **Confirm against the schematic and the vendor board DTS. Guessing here costs
 hours.**
 
-Quectel Pi H1:
+The per-board wiring for this section is in `boards/<board>/README.md`; the
+DTS snippets below are illustrative. Taken from Quectel Pi H1, whose on-board
+NIC is a YT6801SH on PCIe0 and whose M.2 slot is on PCIe1:
 
 | Controller | Purpose | Key configuration |
 |---|---|---|
 | **PCIe0** | **YT6801SH gigabit Ethernet** (on-board) | `vdda-supply = <&rtl8111h_3v3_vreg>` (tlmm **116** — the name is historical), `perst-gpios = <&tlmm 87 GPIO_ACTIVE_LOW>` |
-| PCIe1 | M.2 FPC: NVMe *or* 5G (one at a time) | see `pcie-SKILL.md`; `max-link-speed = <1>` pins it to Gen1 |
+| PCIe1 | M.2 FPC: NVMe *or* 5G (one at a time) | `max-link-speed = <1>` pins it to Gen1 |
 
 ```dts
 &pcie0 {
