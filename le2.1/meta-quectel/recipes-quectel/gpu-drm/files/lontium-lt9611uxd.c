@@ -1511,9 +1511,13 @@ static const struct drm_edid *lt9611uxd_recover_two_block_edid(
 		 goto err_out;
 	 }
  
-	 lt9611uxd = devm_kzalloc(dev, sizeof(*lt9611uxd), GFP_KERNEL);
-	 if (!lt9611uxd){
-		ret = -ENOMEM;
+	 /* 7.2 要求桥必须用 devm_drm_bridge_alloc 分配：drm_bridge_add() 会检查
+	  * bridge->container，kzalloc 时该字段为 NULL 且 list 未初始化，
+	  * 随后 list_empty()/list_del_init() 就会写野指针（实测崩溃）。 */
+	 lt9611uxd = devm_drm_bridge_alloc(dev, struct lt9611uxd, bridge,
+					   &lt9611uxd_bridge_funcs);
+	 if (IS_ERR(lt9611uxd)){
+		ret = PTR_ERR(lt9611uxd);
 		goto err_out;
 	 }
  
@@ -1634,7 +1638,7 @@ static const struct drm_edid *lt9611uxd_recover_two_block_edid(
 		 goto err_disable_regulators;
 	 }
  
-	 lt9611uxd->bridge.funcs = &lt9611uxd_bridge_funcs;
+	 /* funcs 已由 devm_drm_bridge_alloc 设置，不要重复赋值 */
 	 lt9611uxd->bridge.of_node = lt9611uxd->client->dev.of_node;
 	 lt9611uxd->bridge.ops = DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
 	 lt9611uxd->bridge.type = DRM_MODE_CONNECTOR_HDMIA;

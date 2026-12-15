@@ -159,6 +159,7 @@ English and follow [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKIL
 | [skills/build/SKILL.md](skills/build/SKILL.md) | Build pipeline, LE/QLI pinning, and the measured pitfalls (arm64 UKI stub, `fakeroot` ownership, DTB base, `console=` order, …) |
 | [skills/flash/SKILL.md](skills/flash/SKILL.md) | EDL entry, `qdl`, what is and is not written, verification, iteration cost, rollback, symptom→cause table |
 | [skills/kmod-integrate/SKILL.md](skills/kmod-integrate/SKILL.md) | Adding a third-party driver to the LE/QLI kernel: vermagic matching, cross-toolchain, API adaptation, autoload, PCIe enablement |
+| [skills/display/SKILL.md](skills/display/SKILL.md) | Display bring-up: three independent black-screen causes, why out-of-tree DRM modules break, rebuilding the kernel in-tree |
 | [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKILL.md) | How to add a skill here: required path, English-only, frontmatter contract, body structure. **Read before writing another skill.** |
 
 ---
@@ -257,7 +258,7 @@ which is safer and board-independent.
 | Auto-grow rootfs to full partition | working |
 | On-board gigabit Ethernet (PCIe0) | working, incl. factory MAC and TCP data path |
 | GNOME desktop + `gnome-initial-setup` | installed, `gdm` active |
-| **Display output** | **not working.** `/sys/class/drm` has no `card0`; the LT9611 HDMI bridge does not answer on I²C `0x2b` (`failed to read revision: -6`, `i2cdetect` finds neither `0x2b` nor `0x41`). Board-level power/reset sequencing still needs work |
+| **Display output** | **working.** `card0-HDMI-A-1` connected, 2560x1440, DPMS On, GNOME on Wayland. Required three fixes plus building the LT9611UXD driver in-tree - see [skills/display/SKILL.md](skills/display/SKILL.md) |
 | Audio / HDMI audio / 40-pin / fan | untested |
 | WLAN | disabled — the pinned kernel crash-loops on the older `wpss` firmware |
 

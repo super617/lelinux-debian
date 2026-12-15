@@ -1,0 +1,262 @@
+---
+name: display
+description: >-
+  Bring up MIPI-DSI / LT9611 DSI-to-HDMI display on a Qualcomm QCS6490 board
+  running Debian with a Qualcomm Linux kernel. Covers the three independent
+  failures that each black out the screen (regulator fixed-supply property name,
+  machine compatible missing from the UBWC table, and the 7.2 drm_bridge
+  allocation requirement), why an out-of-tree DRM module cannot work, and how to
+  rebuild the kernel with the bridge driver in-tree. Use when asked "why is there
+  no display", "HDMI not working", "/dev/dri missing", "card0 absent",
+  "lt9611 failed to read revision", "msm-mdss probe failed", or "no video output".
+---
+
+# display: getting a DSI/LT9611 panel up on QCS6490 Debian
+
+Target: Quectel QuecPi Alpha (QCS6490) running Debian 13 with the QLI 2.1
+kernel (`7.2.0-qcom-next-20260826`). Everything below was measured on the board
+on 2026-12-15; nothing is inferred.
+
+The board's HDMI is **not** SoC-native. It is an LT9611 DSI-to-HDMI bridge on
+`i2c0`, and the hardware is the **UXD** variant at address **0x41** (0x2b, UXC,
+does not answer). Upstream has no UXD driver at all, so the driver had to be
+brought over from the vendor tree.
+
+---
+
+## 0. Three independent failures, in the order they hit you
+
+Each one alone is enough to leave the screen black. Fixing only some of them
+produces misleading symptoms, so work through them in order.
+
+### 0.1 The bridge chip is never powered (regulator property name)
+
+`regulators` declared as `regulator-fixed` used the **deprecated singular**
+`gpio` property:
+
+```dts
+gpio = <&tlmm 46 GPIO_ACTIVE_HIGH>;      /* ignored by 7.x */
+```
+
+7.2's `drivers/regulator/fixed.c` calls
+`gpiod_get_optional(dev, NULL, flags)`, and with `con_id == NULL` it looks for
+**`gpios`**. With `gpio` the GPIO is never acquired, so the regulator registers
+successfully but can never be enabled. The chip stays unpowered and *every*
+I²C access fails:
+
+```
+i2cdetect -y 0        -> all --      (no device at 0x2b or 0x41)
+lt9611uxc 0-002b: failed to read revision: -6
+```
+
+Worse, it deadlocks: the driver's probe error path disables the regulators
+again, so the `state` file reads `disabled` and it looks like a driver bug.
+
+Fix:
+
+```dts
+gpios = <&tlmm 46 GPIO_ACTIVE_HIGH>;
+regulator-always-on;
+```
+
+`regulator-always-on` matters because the bridge is probed by I²C and an
+I²C-failing probe would otherwise keep the rail off.
+
+Verify before moving on:
+
+```bash
+for d in /sys/class/regulator/*; do n=$(cat $d/name); case $n in *lt9611*) echo "$n: $(cat $d/state)";; esac; done
+# both must be "enabled"
+i2cdetect -y 0     # must show 41
+```
+
+### 0.2 The display subsystem never probes (machine compatible)
+
+Even with the bridge powered, `/dev/dri` does not appear, and the boot log has
+been saying this all along:
+
+```
+Couldn't find UBWC config data for this platform!
+msm-mdss ae00000.display-subsystem: probe with driver msm-mdss failed with error -22
+```
+
+`drivers/soc/qcom/ubwc_config.c` matches the **machine** compatible against a
+table that contains `qcom,qcm6490` but **not** `qcom,qcs6490`:
+
+```c
+data = of_machine_get_match_data(qcom_ubwc_configs);
+if (!data) { pr_err("Couldn't find UBWC config data..."); return ERR_PTR(-EINVAL); }
+```
+
+`msm_mdss_init()` calls this first and returns the `-EINVAL`, so no display
+subsystem, no `card0`, and nothing downstream of it can work. The vendor DTS
+uses `"qcom,qcs6490-idp", "qcom,qcs6490"`, which matches nothing.
+
+Fix — 7.2's own rb3gen2 uses `"qcom,qcs6490-rb3gen2", "qcom,qcm6490"`:
+
+```dts
+compatible = "quectel,quecpi-alpha", "qcom,qcs6490-idp",
+             "qcom,qcm6490", "qcom,qcs6490";
+```
+
+### 0.3 `drm_bridge_add()` rejects the bridge (7.2 allocation rule)
+
+With 0.1 and 0.2 fixed, `msm-mdss` and `msm_dpu` bind, but the bridge still
+oopses:
+
+```
+[drm] DRM bridge corrupted or not allocated by devm_drm_bridge_alloc()
+Unable to handle kernel NULL pointer dereference at 0000000000000008
+  drm_bridge_add+0x48 -> list_del_init
+  lt9611uxd_probe
+```
+
+7.2's `drm_bridge_add()` is:
+
+```c
+if (!bridge->container)
+        DRM_WARN("DRM bridge corrupted or not allocated by devm_drm_bridge_alloc()");
+drm_bridge_get(bridge);                 /* continues anyway */
+if (!list_empty(&bridge->list))
+        list_del_init(&bridge->list);   /* writes a wild pointer */
+```
+
+A `devm_kzalloc`'d bridge has `container == NULL` and a zeroed `list`, so
+`list_empty()` is false and `list_del_init()` dereferences NULL.
+
+Fix — allocate through the managed helper, which sets `container`, initialises
+`list` and `kref_init`s the refcount:
+
+```c
+lt9611uxd = devm_drm_bridge_alloc(dev, struct lt9611uxd, bridge,
+                                   &lt9611uxd_bridge_funcs);
+if (IS_ERR(lt9611uxd)) { ret = PTR_ERR(lt9611uxd); goto err_out; }
+
+/* do NOT assign bridge.funcs by hand - the helper already did */
+```
+
+---
+
+## 1. Why the driver must be built in-tree
+
+An out-of-tree module **cannot** work here, and the proof is in the offsets:
+
+| field | board `drm.ko` | module built from `linux-headers-*` |
+|---|---|---|
+| `list.next` | **128** | — |
+| `list.prev` | 136 | — |
+| `of_node` | — | **136** |
+| `funcs` | 152 | — |
+| `container` | 160 | — |
+
+8 bytes apart: the module writes `of_node` onto the kernel's `list.prev`. The
+driver oopses inside `drm_bridge_add` regardless of 0.3.
+
+Ruled out while investigating:
+
+- the `.ko` on the board really was the one just built (`md5sum` matched)
+- `le2.1/kernel/include/drm/drm_bridge.h` and the Debian package's copy are
+  **byte-identical** (`diff` of the struct is empty)
+- headers and image are the same version (`7.2.0+20260826-0qli~bpo13+1`)
+- LOCKDEP-family debug options are off on both sides
+
+So the board's `drm.ko` was not built from these headers. Building the driver as
+part of the kernel makes the layout self-consistent by construction.
+
+Use `tools/integrate-lt9611.sh` (idempotent) and then:
+
+```bash
+cd le2.1/kernel
+make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
+     LOCALVERSION=-qcom-next-20260826 -j$(nproc) Image modules
+```
+
+---
+
+## 2. Rebuild initrd or you will not get a root filesystem
+
+Changing the kernel invalidates the initrd: the modules inside it are built for
+the old ABI, so the UFS driver will not load and boot stops at
+
+```
+ALERT! /dev/disk/by-partlabel/system does not exist.  Dropping to a shell!
+```
+
+The initrd is zstd-compressed, so `zcat` will not unpack it. Regenerate it in
+the target rootfs with qemu-user:
+
+```bash
+docker run --rm --privileged -v "$PWD/out/flash/rootfs:/rootfs" debos-trixie:3 bash -c "
+  mount -t proc proc /rootfs/proc; mount -t sysfs sys /rootfs/sys; mount --bind /dev /rootfs/dev
+  chroot /rootfs update-initramfs -u -k 7.2.0-qcom-next-20260826
+"
+```
+
+The resulting initrd grows from ~16 MB to ~91 MB because it now matches the
+kernel. That is expected.
+
+---
+
+## 3. Acceptance criteria
+
+Do not accept "the screen looks black" as either success or failure - use these:
+
+```bash
+ls /dev/dri/                                  # card0, renderD128
+for c in /sys/class/drm/card0-*/status; do echo "$c: $(cat $c)"; done
+cat /sys/class/drm/card0-HDMI-A-1/modes | head -1
+cat /sys/class/drm/card0-HDMI-A-1/enabled     # enabled
+cat /sys/class/drm/card0-HDMI-A-1/dpms        # On
+dmesg | grep -iE "lt9611uxd"                  # hactive/vactive/framerate
+ps -ef | grep gnome-shell
+```
+
+Measured on the reference board:
+
+```
+card0-HDMI-A-1/status   connected
+card0-HDMI-A-1/modes    2560x1440  (then 1920x1200, 1920x1080 ...)
+card0-HDMI-A-1/enabled  enabled
+card0-HDMI-A-1/dpms     On
+lt9611uxd 0-0041        hactive=2560, vactive=1440, framerate=60
+fb0: msmdrmfb           frame buffer device
+gdm-wayland-session     gnome-session running
+```
+
+**`/dev/fb0` reading all-black is NOT a failure.** GNOME/Wayland scans out via
+DRM atomic commits and never updates the fbdev compat layer. Judge by
+`enabled`/`dpms`/`modes`, not by `dd if=/dev/fb0`.
+
+---
+
+## 4. Other traps seen here
+
+- **`Cannot find any crtc or sizes`** during probe is normal: it is printed
+  before EDID is read. `fb0: msmdrmfb` appearing later is the success marker.
+- **`failed to read HPD status`** followed by `MCU HPD ready (retry 0)` is a
+  transient probe retry, not an error.
+- **Both LT9611 variants** should be present in the DTS (`hdmi-bridge@2b` for
+  UXC, `hdmi-bridge@41` for UXD) with the same three regulators; whichever is
+  populated answers and the other simply fails to probe. Only UXD needs the
+  out-of-tree driver - the in-tree mainline driver covers UXC.
+- **`sha256`/`md5` of `devcfg.mbn`, `secimage`-signed blobs** are not
+  reproducible; never compare them across builds. (Relevant when the boot chain,
+  not display, is under test.)
+- **HDMI and a MIPI panel are mutually exclusive** on this board: they share the
+  single MDSS DSI controller. Do not expect both at once.
+- **`i2cdetect` needs the rail on first** (0.1). Scanning before the regulators
+  are `enabled` shows nothing and tempts you to chase the wrong problem.
+
+---
+
+## 5. Files
+
+```
+le2.1/meta-quectel/recipes-quectel/gpu-drm/files/
+  lontium-lt9611uxd.c          ported + 7.2 adapted (devm_drm_bridge_alloc)
+  lontium-lt9611uxc-quectel.c  staged, not built (needs get_edid/ELD work)
+  panel-waveshare-dsi.c        staged, not built
+  lcd_panel_info.h             vendor cross-driver handshake, out-of-tree
+  ADAPTATIONS.md               every change and why
+tools/integrate-lt9611.sh      install the driver into the kernel tree
+```
