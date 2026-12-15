@@ -149,8 +149,8 @@ An out-of-tree module **cannot** work here, and the proof is in the offsets:
 | `funcs` | 152 | — |
 | `container` | 160 | — |
 
-8 bytes apart: the module writes `of_node` onto the kernel's `list.prev`. The
-driver oopses inside `drm_bridge_add` regardless of 0.3.
+8 bytes apart: the module writes `of_node` onto the kernel's `list.prev`, and
+the driver oopses inside `drm_bridge_add` regardless of §0.3.
 
 Ruled out while investigating:
 
@@ -170,6 +170,44 @@ cd le2.1/kernel
 make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
      LOCALVERSION=-qcom-next-20260826 -j$(nproc) Image modules
 ```
+
+---
+
+## 1a. Do not patch the Qualcomm DRM driver
+
+`drivers/gpu/drm/msm/dsi/dsi.c` in 7.2 hardcodes the next bridge lookup:
+
+```c
+ext_bridge = devm_drm_of_get_bridge(dev, of_node, 1, 0);   /* endpoint 0 */
+```
+
+6.6 (the vendor tree) does not look for a bridge at all in `dsi_bind`, which is
+why the vendor DTS can list several DSI endpoints. On 7.2 a single DSI
+controller therefore has exactly **one** next bridge, and it must be
+`endpoint@0`.
+
+Patching that line to pick the endpoint at runtime works, but it means carrying
+a modification to a Qualcomm driver, which this SDK avoids. The supported
+arrangement instead:
+
+- `mdss_dsi0_out` (the default, `endpoint@0`) points at **LT9611UXD**;
+- the waveshare panel node keeps **no `port`** at all — it is used purely as an
+  I2C probe for "is a panel fitted?", then switches the DSI mux back;
+- `panel-waveshare-dsi.c` probe sets `lcd_info.detected` and returns `-ENODEV`
+  when no panel answers, which is what routes DSI to the bridge.
+
+Verified on hardware:
+
+```
+panel not connected (-6), routing DSI to LT9611
+bind failures: 0
+/dev/dri/card0                     present
+card0-HDMI-A-1   connected         2560x1440
+```
+
+To run a real MIPI panel instead, swap the two: point `mdss_dsi0_out` at
+`<&panel_in>`, and give the panel node its `port` back. The two are mutually
+exclusive in DTS on 7.2.
 
 ---
 

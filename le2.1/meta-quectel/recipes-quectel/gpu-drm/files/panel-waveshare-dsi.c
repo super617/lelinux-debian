@@ -21,6 +21,7 @@
  #include <drm/drm_device.h>
  #include <drm/drm_mipi_dsi.h>
  #include <drm/drm_panel.h>
+ #include "lcd_panel_info.h"
  
  #include <linux/regulator/consumer.h>
  #include <linux/gpio/consumer.h>
@@ -49,10 +50,7 @@
      int height_mm;  /* physical height in mm, 0 = use default */
  };
 
- struct lcd_panel_info lcd_info = {
-    .detected = -1,
- };
- EXPORT_SYMBOL(lcd_info);
+ /* lcd_info 的实体定义在 lontium-lt9611uxd.c（见那里的说明），这里用头文件里的 extern */
 
  /* Panel ID definitions */
  enum ws_panel_id {
@@ -524,6 +522,14 @@
      const struct ws_panel_data *_ws_panel_data;
      int ret;
      int data;
+
+     /*
+      * 先预设为 2（未接屏，放行 LT9611）。本函数后续有十几处早退路径
+      * （regulator/GPIO/DSI 失败等），只要有一处停在默认的 -1，
+      * LT9611UXD 驱动就会一直 -EPROBE_DEFER，HDMI 反而彻底出不来。
+      * 确认屏真的存在后才改回 1。
+      */
+     lcd_info.detected = 2;
  
      ts = devm_kzalloc(dev, sizeof(*ts), GFP_KERNEL);
      if (!ts)
@@ -571,7 +577,7 @@
          return PTR_ERR(ts->dsi_gpio);
      }
 
-     //set route to HDMI for default
+     /* 先切到 panel 侧去读 ID；如果 panel 不在，下面会切回 LT9611 */
      gpiod_set_value_cansleep(ts->switch_gpio, 1);
      //power on panel
      gpiod_set_value_cansleep(ts->power_gpio, 1);
@@ -583,10 +589,20 @@
      ts->i2c = i2c;
      data = ws_panel_i2c_read(ts, 0x01);
      if (data < 0) {
-        pr_info( "Didn't read REG_ID reg: %d maybe panel is not connected\n", data);
-        lcd_info.detected = 2;    
+        /*
+         * 没接 MIPI 屏：把 DSI 信号切回 LT9611(HDMI)，并关掉 panel 供电，
+         * 否则 switch 停在 panel 侧，LT9611 收不到 DSI，HDMI 黑屏。
+         * detected = 2 表示"未接屏，LT9611 可以 probe"（见 lcd_panel_info.h）。
+         */
+        pr_info("panel not connected (%d), routing DSI to LT9611\n", data);
+        gpiod_set_value_cansleep(ts->dsi_gpio, 0);
+        gpiod_set_value_cansleep(ts->power_gpio, 0);
+        gpiod_set_value_cansleep(ts->switch_gpio, 0);
+        lcd_info.detected = 2;
         return -ENODEV;
      }
+     /* 屏在：占住 DSI，LT9611 驱动看到 detected==1 会退出 */
+     lcd_info.detected = 1;
      pr_info( "panel detected number:%d\n",data);
  
      ws_panel_i2c_write(ts, 0xc0, 0x01);
@@ -628,8 +644,11 @@
          return PTR_ERR(ts->dsi);
      }
  
-     drm_panel_init(&ts->base, dev, &ws_panel_funcs,
-                DRM_MODE_CONNECTOR_DSI);
+     /* 7.2 删除了 drm_panel_init()，改为直接赋值 funcs/dev/type 再 add */
+     ts->base.funcs = &ws_panel_funcs;
+     ts->base.dev = dev;
+     ts->base.connector_type = DRM_MODE_CONNECTOR_DSI;
+     drm_panel_add(&ts->base);
  
      ts->base.backlight = ws_panel_create_backlight(ts);
      if (IS_ERR(ts->base.backlight)) {

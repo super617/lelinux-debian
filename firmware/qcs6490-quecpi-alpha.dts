@@ -148,6 +148,7 @@
 			port@0 {
 				reg = <0>;
 				lt9611_uxd_in: endpoint {
+					/* 与 DSI 默认 endpoint 双向对应 */
 					remote-endpoint = <&mdss_dsi0_out>;
 					data-lanes = <0 1 2 3>;
 				};
@@ -163,8 +164,60 @@
 	};
 };
 
-/* DSI 输出接到 UXD（覆盖 rb3gen2 基线的 lt9611_a/@2b 连接） */
+/*
+ * DSI 多路复用（移远 H1 硬件设计）
+ *   endpoint@0 -> waveshare 8" MIPI 屏（panel_in）
+ *   endpoint@2 -> LT9611UXD -> HDMI
+ *
+ * 板上 tlmm 6 是 DSI 信号选择器：低=LT9611，高=panel。两个驱动都 probe，
+ * panel 驱动先读 I2C 判断屏在不在，把结果写进 lcd_info.detected：
+ *   屏在   -> detected=1，LT9611 驱动看到后退出
+ *   屏不在 -> detected=2，LT9611 驱动继续 probe，并已把 switch 切回低
+ * 二者共用唯一 DSI 控制器，所以不能同时点亮。
+ */
+/*
+ * DSI 只配一个 next_bridge。
+ *
+ * 7.2 的 dsi_bind 硬编码取 (port 1, endpoint 0)，一个 DSI 控制器只能挂一个
+ * bridge；6.6（移远）不检查，所以它的 DTS 能同时挂 panel 和 bridge。
+ * 为了不改高通驱动，这里让默认 endpoint 指向 LT9611UXD（HDMI）。
+ * 硬件上 tlmm 6 二选一，由 panel 驱动 probe 时切到 LT9611 侧。
+ *
+ * 要改用 waveshare 8" MIPI 屏：把下面改成 <&panel_in>，并把 panel 节点的
+ * port 段补回来（panel 驱动需要 of_graph 找 DSI host）。
+ */
 &mdss_dsi0_out {
 	remote-endpoint = <&lt9611_uxd_in>;
 	data-lanes = <0 1 2 3>;
 };
+
+&mdss_dsi_phy {
+	vdds-supply = <&vreg_l10c_0p88>;
+	status = "okay";
+};
+
+/* waveshare 8 寸 MIPI 屏：DSI0 上的 I2C 控制口 */
+&i2c3 {
+	clock-frequency = <100000>;
+	status = "okay";
+
+	panel_ws: waveshare-panel@45 {
+		reg = <0x45>;
+		compatible = "waveshare,8.0inch-panel";
+		vddio_i2c-supply = <&vreg_l18b_1p8>;
+
+		switch-gpio = <&tlmm 6 GPIO_ACTIVE_HIGH>;
+		power-gpio = <&tlmm 54 GPIO_ACTIVE_HIGH>;
+		dsi-gpio = <&tlmm 15 GPIO_ACTIVE_HIGH>;
+
+		/*
+		 * 不声明 port：本驱动只负责用 I2C 探测屏在不在，然后把 tlmm6 这个
+		 * DSI 选择器切到对应一侧（屏 / LT9611）。DSI 的 next_bridge 由 DTS
+		 * 静态指向 LT9611，所以这里绝不能抢 mdss_dsi0_out。
+		 * 真要接 MIPI 屏时，才需要补 port 并让 dsi 的 remote-endpoint
+		 * 改指 <&panel_in>。
+		 */
+		status = "okay";
+	};
+};
+

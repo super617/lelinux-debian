@@ -35,12 +35,15 @@
 #include "lcd_panel_info.h"
 
 /*
- * Ownership of lcd_info normally lives in panel-waveshare-dsi.c. That panel is
- * not built by default (no panel on this carrier), so define it here with
- * detected=0 meaning "undecided, may probe". If panel-waveshare-dsi.c is ever
- * enabled, move this definition there to avoid a duplicate symbol.
+ * lcd_info 的实体定义放在这里（而非 panel 驱动）：
+ *  - panel 和 LT9611UXD 都是模块，若由 panel 提供符号，panel 未加载时
+ *    LT9611UXD 会因 undefined symbol 直接加载失败，HDMI 连尝试的机会都没有。
+ *  - 初始值必须是 2（“未接屏，放行”）。若为 -1，LT9611UXD 会无限 -EPROBE_DEFER，
+ *    而它自己就是 lcd_info 的提供者，形成死锁。
+ * panel 驱动（后加载）检测到屏时会把该值改为 1，UXD 看到 1 则退出。
  */
-struct lcd_panel_info lcd_info = { .detected = 0 };
+struct lcd_panel_info lcd_info = { .detected = 2 };
+EXPORT_SYMBOL_GPL(lcd_info);
 
  struct lt9611uxd {
 	 struct device *dev;
