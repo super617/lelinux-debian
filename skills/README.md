@@ -14,6 +14,7 @@ They follow the Agent Skills layout, so an agent that discovers
 | [kmod-integrate/SKILL.md](kmod-integrate/SKILL.md) | You need to add or port a third-party kernel driver: vermagic matching, cross-toolchain, API adaptation, autoload, PCIe enablement. |
 | [display/SKILL.md](display/SKILL.md) | Screen stays black / no `/dev/dri`. The three independent failures (regulator `gpios`, UBWC machine compatible, `drm_bridge_alloc`), why out-of-tree DRM cannot work, and how to rebuild the kernel in-tree. |
 | [skill-authoring/SKILL.md](skill-authoring/SKILL.md) | You are adding or editing a skill. Defines the required location, English-only rule, frontmatter contract and body structure. Read it first; it is the rule the other three follow. |
+| [surgical-edits/SKILL.md](surgical-edits/SKILL.md) | You are about to modify any tracked file. Mandates the `edit` tool with unique old-text matches, bans python/sed -i/perl bulk rewrites, and states the config-block rules; two shipped-broken incidents document why. |
 
 Tools these skills refer to:
 

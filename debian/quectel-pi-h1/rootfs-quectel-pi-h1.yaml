@@ -741,8 +741,21 @@ actions:
       printf 'd /run/gnome-initial-setup 0700 gnome-initial-setup gnome-initial-setup -\n' \
         >/usr/lib/tmpfiles.d/gnome-initial-setup.conf
 
+      # Xwayland 需要 root:root 的 /tmp/.X11-unix，否则 gnome-shell 报归属错误后 SIGTRAP
+      printf 'd /tmp/.X11-unix 1777 root root -\n' >/usr/lib/tmpfiles.d/x11-unix.conf
+
+      # 本板桥是 LT9611UXD；c/uxc 也匹配同一 compatible，会抢 i2c0 0x41 导致 UXD 探不起来
+      install -d /etc/modprobe.d
+      printf 'blacklist lontium_lt9611c\nblacklist lontium_lt9611uxc\n' \
+        >/etc/modprobe.d/lt9611-uxd-only.conf
+
+      # overlay 注入的驱动/固件带着宿主属主，运行时应当是 root:root
+      chown root:root /lib/firmware/LT9611UXD.bin 2>/dev/null || true
+      chown root:root /lib/modules/*/kernel/drivers/gpu/drm/bridge/lontium-lt9611uxd.ko 2>/dev/null || true
+
       # 4) GDM autologin 到 GIS 系统用户，并指定它用 GIS 会话
-      mkdir -p /var/lib/AccountsService/users      cat > /var/lib/AccountsService/users/gnome-initial-setup <<'EOF'
+      mkdir -p /var/lib/AccountsService/users
+      cat > /var/lib/AccountsService/users/gnome-initial-setup <<'EOF'
       [User]
       Session=gnome-initial-setup
       XSession=gnome-initial-setup

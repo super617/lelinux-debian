@@ -87,6 +87,8 @@ actions:
       - gnome-backgrounds
       - gnome-bluetooth-sendto
       - gnome-control-center
+      # gnome-core 不含它；首启建号向导依赖这个包（二进制 + 系统用户 + 会话）
+      - gnome-initial-setup
       - gnome-keyring
       - gnome-menus
       - gnome-session
