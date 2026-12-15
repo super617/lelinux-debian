@@ -442,32 +442,111 @@ actions:
       sed -i "1s/^/127.0.1.1	debian\n/" /etc/hosts
 
   - action: run
-    description: Add a "debian" user, add it to sudoers and various groups
+    description: No pre-created account - gnome-initial-setup creates the first user
     chroot: true
     command: |
       set -eux
-      # pre-emptively create a sudo group if sudo isn't installed
+      # 镜像里不预置账号/密码：首个普通用户由首启的 GIS 向导创建。
+      # 原来的 useradd+chpasswd+`chage --lastday 0` 会让 pam_unix 把密码判为
+      # 已过期（GDM 直接拒登），这一块一并去掉。
       getent group sudo >/dev/null 2>&1 || groupadd --system sudo
-      # pre-emptively create a kvm group if udev isn't installed
       getent group kvm >/dev/null 2>&1 || groupadd --system kvm
-      # some useful groups for desktop scenarios, but also to run payloads
-      # from the serial console, over SSH, or in containers - where the desktop
-      # session has not updated ACLs to the device nodes
-      useradd --create-home --shell /usr/bin/bash --user-group \
-          --groups adm,audio,kvm,render,sudo,users,video debian
-      # set password to "debian"
-      echo debian:debian | chpasswd
-      # password must be changed on first login
-      chage --lastday 0 debian
-      # add to sudoers
+
+      # sudoers 改按组授权：用户名由用户在向导里自己填，没法写死。
       mkdir -v --mode 755 --parents /etc/sudoers.d
-      # subshell to override umask
       (
         umask 226
-        echo "debian ALL=(ALL) NOPASSWD:ALL" >/etc/sudoers.d/90-debos
+        echo "%sudo ALL=(ALL) NOPASSWD:ALL" >/etc/sudoers.d/90-debos
       )
-      # avoid unnecessary sudo hostname lookups
       echo "Defaults !fqdn" >/etc/sudoers.d/disable-fqdn
+
+      # ---- 让 Debian 的 GIS 真能建号（Debian 打包只支持“已有用户”模式）----
+      # 1) GDM 只从 wayland-sessions/ 选会话，Debian 把 GIS 会话只放在
+      #    gnome-session/sessions/ 里，所以补一个 entry
+      cat > /usr/share/wayland-sessions/gnome-initial-setup.desktop <<'EOF'
+      [Desktop Entry]
+      Name=GNOME Initial Setup
+      Comment=Create the first user account
+      Exec=gnome-session --session=gnome-initial-setup
+      Type=Application
+      DesktopNames=GNOME
+      EOF
+
+      # 2) 用户单元被 Debian 硬编码成 --existing-user，且与 GIS 会话 target 冲突
+      mkdir -p /etc/systemd/user/gnome-initial-setup-first-login.service.d
+      cat > /etc/systemd/user/gnome-initial-setup-first-login.service.d/override.conf <<'EOF'
+      [Unit]
+      Conflicts=
+      ConditionPathExists=
+      [Service]
+      ExecStart=
+      ExecStart=/usr/libexec/gnome-initial-setup
+      EOF
+
+      # 3) /run/gnome-initial-setup 的属主：Debian 没带 tmpfiles 片段，缺了
+      #    GIS 会 Permission denied 然后自我跳过
+      printf 'd /run/gnome-initial-setup 0700 gnome-initial-setup gnome-initial-setup -\n' \
+        >/usr/lib/tmpfiles.d/gnome-initial-setup.conf
+
+      # 4) GDM autologin 到 GIS 系统用户，并指定它用 GIS 会话
+      mkdir -p /var/lib/AccountsService/users
+      cat > /var/lib/AccountsService/users/gnome-initial-setup <<'EOF'
+      [User]
+      Session=gnome-initial-setup
+      XSession=gnome-initial-setup
+      SystemAccount=true
+      EOF
+      chmod 600 /var/lib/AccountsService/users/gnome-initial-setup
+      if [ -f /etc/gdm3/daemon.conf ] && ! grep -q '^AutomaticLoginEnable=true' /etc/gdm3/daemon.conf; then
+        sed -i '/^\[daemon\]/a AutomaticLoginEnable=true\nAutomaticLogin=gnome-initial-setup' \
+          /etc/gdm3/daemon.conf
+      fi
+
+      # 5) 向导建完号后的收尾（关 autologin、补 done 标记、加组、回登录界面）
+      install -d -m 755 /usr/lib/quectel-pi-h1
+      cat > /usr/lib/quectel-pi-h1/first-boot-finish.sh <<'EOF'
+      #!/bin/sh
+      set -e
+      MAX_WAIT="${MAX_WAIT:-3600}"
+      GROUPS="adm audio kvm render sudo users video fastrpc docker"
+      deadline=$(( $(date +%s) + MAX_WAIT ))
+      log() { echo "first-boot-finish: $*"; }
+      while [ "$(date +%s)" -lt "$deadline" ]; do
+        user="$(getent passwd | awk -F: '$3>=1000 && $3<60000 {print $1; exit}')"
+        if [ -n "$user" ]; then
+          home="$(getent passwd "$user" | cut -d: -f6)"
+          [ -n "$home" ] || home="/home/$user"
+          for g in $GROUPS; do
+            getent group "$g" >/dev/null 2>&1 && usermod -a -G "$g" "$user"
+          done
+          mkdir -p "$home/.config"
+          : > "$home/.config/gnome-initial-setup-done"
+          chown -R "$user:$user" "$home/.config"
+          sed -i 's/^AutomaticLoginEnable=.*/AutomaticLoginEnable=false/' /etc/gdm3/daemon.conf
+          sed -i '/^AutomaticLogin=/d' /etc/gdm3/daemon.conf
+          log "user '$user' exists -> autologin off, restarting gdm3"
+          systemctl restart gdm3
+          exit 0
+        fi
+        sleep 3
+      done
+      log "timeout without a normal user; leaving the wizard alone"
+      EOF
+      chmod 755 /usr/lib/quectel-pi-h1/first-boot-finish.sh
+      cat > /etc/systemd/system/quectel-pi-h1-first-boot-finish.service <<'EOF'
+      [Unit]
+      Description=Quectel Pi H1: finish first-boot setup once a normal user exists
+      After=gdm3.service
+      [Service]
+      Type=simple
+      ExecStart=/usr/lib/quectel-pi-h1/first-boot-finish.sh
+      Restart=no
+      [Install]
+      WantedBy=multi-user.target
+      EOF
+      mkdir -p /etc/systemd/system/multi-user.target.wants
+      ln -sf ../quectel-pi-h1-first-boot-finish.service \
+        /etc/systemd/system/multi-user.target.wants/quectel-pi-h1-first-boot-finish.service
 
 {{- if ne $variant "minimal" }}
   # Useful packages on top of the foundational ones above; the minimal
@@ -544,7 +623,9 @@ actions:
           systemd-sysusers /usr/lib/sysusers.d/fastrpc.conf
       fi
       if getent group fastrpc >/dev/null 2>&1; then
-          usermod -a -G fastrpc debian
+          # 镜像里没有预制用户（首启由 GIS 建），该组会在
+          # first-boot-finish 里补给新用户；这里只在用户存在时才改
+          getent passwd debian >/dev/null 2>&1 && usermod -a -G fastrpc debian || true
       fi
 
   # NB: Recommends pull in way too many packages, and we don't need to follow
@@ -605,7 +686,8 @@ actions:
     chroot: true
     command: |
       set -eux
-      usermod -a -G docker debian
+      # 无预制用户；新用户由 first-boot-finish 加入 docker 组
+      getent passwd debian >/dev/null 2>&1 && usermod -a -G docker debian || true
 
   - action: run
     description: Set default locale
