@@ -15,13 +15,15 @@ They follow the Agent Skills layout, so an agent that discovers
 | [display/SKILL.md](display/SKILL.md) | Screen stays black / no `/dev/dri`. The three independent failures (regulator `gpios`, UBWC machine compatible, `drm_bridge_alloc`), why out-of-tree DRM cannot work, and how to rebuild the kernel in-tree. |
 | [skill-authoring/SKILL.md](skill-authoring/SKILL.md) | You are adding or editing a skill. Defines the required location, English-only rule, frontmatter contract and body structure. Read it first; it is the rule the other three follow. |
 | [surgical-edits/SKILL.md](surgical-edits/SKILL.md) | You are about to modify any tracked file. Mandates the `edit` tool with unique old-text matches, bans python/sed -i/perl bulk rewrites, and states the config-block rules; two shipped-broken incidents document why. |
+| [vendor-packaging/SKILL.md](vendor-packaging/SKILL.md) | You need a driver or firmware file in the image. Defines the two supported channels (deb + local apt repo for in-tree modules and chip firmware; `out/kmod` for `build-kmods.sh` trees) and forbids copying files into the rootfs or inventing a debos overlay. |
 
 Tools these skills refer to:
 
 ```
 ./build-firmware.sh              full build           (build/SKILL.md)
 ./build-firmware.sh USE_NATIVE=1 native host build    (build/SKILL.md §3)
-./tools/build-kmods.sh           driver build         (kmod-integrate/SKILL.md)
+./tools/build-kmods.sh           out-of-tree driver build (kmod-integrate/SKILL.md)
+./tools/build-vendor-debs.sh     in-tree driver + firmware -> deb + local repo (vendor-packaging/SKILL.md)
 ./tools/get-qdl.sh               build + install qdl  (flash/SKILL.md)
 ./tools/make-flash-image.sh      image assembly       (build + flash)
 ./tools/yocto-build-driver.sh    Yocto/QLI driver build (kmod-integrate)

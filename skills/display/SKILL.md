@@ -262,6 +262,20 @@ LT9611UXD is an MCU-based bridge. The driver loads `/lib/firmware/LT9611UXD.bin`
 and the chip **cannot drive TMDS without it**. The stock kernel ships no such
 file, so `lontium-lt9611uxd-firmware_1.0.bb` vendors it (34 KB, from the vendor SDK).
 
+How it reaches the image, per build system — do not hand-roll a third way:
+
+| Build | Mechanism |
+|---|---|
+| Yocto | `lontium-lt9611uxd-firmware_1.0.bb` `do_install` copies it to `/lib/firmware/` |
+| Debian | drop the file in `firmware/` at the SDK root; `tools/build-vendor-debs.sh` packs every `firmware/*.bin` into the board's vendor `.deb`, which the rootfs build installs through the recipe's `aptlocalrepo` (see `skills/vendor-packaging/SKILL.md`) |
+
+For Debian that means: `firmware/LT9611UXD.bin` (tracked) ->
+`tools/build-vendor-debs.sh` -> `out/local-repo/quectel-pi-h1-vendor_*.deb` ->
+apt installs it to `/lib/firmware/`. No overlay, no shell copy in
+`build-firmware.sh`, no `chown` afterwards, and no dependency on the Yocto layer.
+Note that `make-flash-image.sh` does **not** handle firmware; that path was
+removed when the deb channel landed.
+
 A missing firmware is easy to miss because probe still succeeds: the driver only
 requests it when the chip reports version `0`, otherwise it silently continues:
 

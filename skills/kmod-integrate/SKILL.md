@@ -270,6 +270,32 @@ diff -Nru <pristine-vendor-drop>/yt6801 files/yt6801
 **"Baked in" means: present in the final image, loaded automatically at boot —
 not requiring a manual `modprobe`.**
 
+### 3.0 Two channels — pick the one that matches the source
+
+Do not copy `.ko` files by hand, and do not invent a debos overlay for them.
+Which channel applies depends on where the driver builds:
+
+| Driver source | Channel | How |
+|---|---|---|
+| out-of-tree vendor tree | `out/kmod` | `tools/build-kmods.sh <drv>` -> `out/kmod/<drv>/<drv>.ko` -> `make-flash-image.sh` |
+| built inside the kernel tree (`le2.1/kernel`) | **deb + local apt repo** | `boards/<board>/kmods.conf` -> `tools/build-vendor-debs.sh` -> `out/local-repo/` -> recipe `aptlocalrepo` |
+
+**In-tree modules go through the deb path, not `out/kmod`.** The rule lives in
+`skills/vendor-packaging/SKILL.md`; that skill is authoritative and this table
+must not contradict it.
+
+For the `out/kmod` channel, `tools/make-flash-image.sh` installs every
+`out/kmod/*/*.ko` into `lib/modules/<ver>/updates/`, writes
+`etc/modules-load.d/<name>.conf` when a file matches its directory name, and runs
+`depmod -b`. The directory name MUST be the **module** name
+(`lontium_lt9611uxd`), not the file base name, or autoload is skipped silently.
+
+For the deb channel, `tools/build-vendor-debs.sh` packs the module (`.BTF`
+stripped — QLI rejects a module built against the Yocto tree with `BTF: -22`)
+plus every `firmware/*.bin` into `out/local-repo/`, with `Depends:
+linux-image-<kver>` and a `postinst` that runs `depmod -a`. See
+`skills/vendor-packaging/SKILL.md §2` for the full package layout.
+
 ### 3.1 Install location
 
 Follow the LE2.1/Yocto convention and use `updates/` (Debian honours it too, and

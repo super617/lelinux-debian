@@ -55,26 +55,21 @@ echo "    out      = $OUT"
 say "1/4 构建 Debian rootfs（pin QLI 2.1 的 7.2 内核）"
 # recipe 必须放在 debos-recipes/ 下：debos 的 overlay 路径相对 recipe 目录解析，
 # 而 overlays/dtb-loader 在上游仓库里。放错位置会在 overlay 阶段报 lstat no such file。
-#
-# QLI 内核包只带 lt9611/c/uxc；本板是 UXD，缺它就没有 /dev/dri/card0。
-# 该 .ko 的 .BTF 段与 QLI 内核不符（加载报 BTF:-22），overlay 前剥掉。
+# 板级 vendor 资源（in-tree 驱动 + 芯片固件）打成 deb，走 recipe 的本地 apt repo。
+# 清单：boards/<board>/kmods.conf（驱动）与 firmware/*.bin（固件）。
+# deb 在 debos 的 rootfs 阶段安装，文件属主、depmod、modules-load 都由包管理。
 KVER="${KVER_PKG%%,*}"; KVER="${KVER#linux-image-}"
-LT9611_KO=le2.1/kernel/drivers/gpu/drm/bridge/lontium-lt9611uxd.ko
-LT9611_FW=le2.1/meta-quectel/recipes-quectel/gpu-drm/files/lt9611uxd-firmware/LT9611UXD.bin
-[ -f "$LT9611_KO" ] || die "缺 $LT9611_KO（先在 le2.1/kernel 里编出 lt9611uxd）"
-[ -f "$LT9611_FW" ] || die "缺 $LT9611_FW"
-OVL=debian/qcom-deb-images/debos-recipes/overlays/lt9611-uxd
-rm -rf "$OVL"
-install -d "$OVL/lib/firmware" \
-           "$OVL/lib/modules/$KVER/kernel/drivers/gpu/drm/bridge"
-install -m 644 "$LT9611_FW" "$OVL/lib/firmware/LT9611UXD.bin"
-aarch64-linux-gnu-objcopy --remove-section .BTF --remove-section .BTF.ext \
-    --remove-section .BTF_ids "$LT9611_KO" \
-    "$OVL/lib/modules/$KVER/kernel/drivers/gpu/drm/bridge/lontium-lt9611uxd.ko"
+KVER="$KVER" ./tools/build-vendor-debs.sh
+if [ "${USE_NATIVE:-0}" = "1" ]; then
+  APTLOCALREPO="$(cd "$OUT/local-repo" && pwd)"
+else
+  APTLOCALREPO="/recipes/$(realpath --relative-to="$HERE" "$OUT/local-repo")"
+fi
 
 ART="$OUT" ./tools/run-debos.sh \
   -t "snapshot:$SNAP" -t "suite:trixie" -t "variant:$VARIANT" \
-  -t "kernelpackages:$KVER_PKG" -t "overlays:lt9611-uxd" \
+  -t "kernelpackages:$KVER_PKG" \
+  -t "aptlocalrepo:$APTLOCALREPO" \
   debian/qcom-deb-images/debos-recipes/rootfs-quectel-pi-h1.yaml
 
 # ---- 2/3 抽 boot ----

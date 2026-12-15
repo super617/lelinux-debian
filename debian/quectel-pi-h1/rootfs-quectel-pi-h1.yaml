@@ -663,6 +663,16 @@ actions:
 {{- end }}
 {{- end }}
 
+{{- if ne $aptlocalrepo "none" }}
+  # 板级 vendor 资源（QLI 内核包不自带的 in-tree 驱动 + 芯片固件），
+  # 由 tools/build-vendor-debs.sh 打成 deb 放进本地 apt repo。
+  - action: apt
+    description: Install vendor drivers and chip firmware (local apt repo)
+    recommends: false
+    packages:
+      - quectel-pi-h1-vendor
+{{- end }}
+
 {{- range $overlay := split "," $overlays }}
 {{- if eq $overlay "dtb-loader" }}
   # The kernel-install hook installed by the dtb-loader overlay needs these at
@@ -748,10 +758,6 @@ actions:
       install -d /etc/modprobe.d
       printf 'blacklist lontium_lt9611c\nblacklist lontium_lt9611uxc\n' \
         >/etc/modprobe.d/lt9611-uxd-only.conf
-
-      # overlay 注入的驱动/固件带着宿主属主，运行时应当是 root:root
-      chown root:root /lib/firmware/LT9611UXD.bin 2>/dev/null || true
-      chown root:root /lib/modules/*/kernel/drivers/gpu/drm/bridge/lontium-lt9611uxd.ko 2>/dev/null || true
 
       # 4) GDM autologin 到 GIS 系统用户，并指定它用 GIS 会话
       mkdir -p /var/lib/AccountsService/users
