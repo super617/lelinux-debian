@@ -77,6 +77,7 @@ git clone https://github.com/super617/lelinux-debian.git
 cd lelinux-debian
 
 ./fetch-upstream.sh          # fetch pinned upstream trees + build containers (once)
+                             # also links the Qualcomm agent skills into ~/.agents/skills
 ./build-firmware.sh          # build everything (gnome desktop by default)
 
 # flash (hold the board's USB_BOOT button while powering on for EDL)
@@ -96,6 +97,18 @@ the vendor-signed ESP loader is extracted locally by `tools/get-bootaa64.sh`,
 and `qdl` is built from upstream at a pinned commit by `tools/get-qdl.sh`
 (`qdl` is not packaged by most distros; without this script flashing fails with
 `qdl: command not found`).
+
+The Qualcomm agent skills (`qcom-*`) are *not* files in this repo either. They
+come from upstream `qcom-linux-skills` (cloned into `third_party/`, gitignored)
+plus `qcom-deb-images/skills`, and `./fetch-upstream.sh` links them into
+`~/.agents/skills` (and `~/.claude`, `~/.codex`, `~/.cursor`) so a fresh clone
+behaves the same on any machine. Because the checkout lives inside the SDK, not
+in `$HOME`, two users (or two SDK checkouts) never share mutable state.
+
+Afterwards `.pi/extensions/qcom-skills.ts` re-checks at every agent session
+start (throttled to once per 6 h) and reports only when something changed.
+Manual control: `./tools/qcom-skills.sh update|status|list|exclude`,
+`/qcom-skills` inside a session, or `autoupdate on` for a daily user timer.
 
 ---
 
@@ -179,6 +192,7 @@ le2.1/meta-quectel/          layer with vendor driver recipes + sources (files/)
 firmware/                    board DTS sources
 tools/                       image assembly, driver build, dockerfiles
   get-qdl.sh                   build + install the pinned qdl (EDL flasher)
+  qcom-skills.sh               link/update the Qualcomm agent skills (install|update|status)
   yocto-build-driver.sh        build the vendor driver recipes in kas
   bench-ethernet.sh            iperf3 NIC benchmark (checks link speed first)
 ```

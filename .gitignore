@@ -10,6 +10,7 @@ debos-*/
 
 # ---- upstream trees fetched by fetch-upstream.sh (too large to vendor) ----
 debian/qcom-deb-images/
+third_party/qcom-linux-skills/
 le2.1/meta-qcom/
 le2.1/kernel/
 le2.1/ws/

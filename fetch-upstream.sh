@@ -79,6 +79,15 @@ docker image inspect qcs6490-kmod:1 >/dev/null 2>&1 || \
 say "obtaining ESP fallback loader (bootaa64.efi)"
 ./tools/get-bootaa64.sh || say "WARNING: bootaa64.efi not obtained - see tools/get-bootaa64.sh for options"
 
+# ---- 5. Agent skills (user-level, not part of this repo) ----
+# The Qualcomm skill catalog is a separate upstream project and the deb-images
+# skills live in the fetched tree above, so they are not committed here. This
+# links whatever is now available into every agent's skills directory, which is
+# what makes a fresh clone give the same set on another machine. Safe to
+# re-run; failure must not break the firmware setup.
+say "installing Qualcomm agent skills (pi/claude/codex/cursor)"
+./tools/qcom-skills.sh install || say "WARNING: skill install failed - run ./tools/qcom-skills.sh install manually"
+
 cat <<EOF
 
 $(printf '\033[1;32m[+]\033[0m') setup complete
@@ -96,4 +105,8 @@ Notes:
     (too large); this script recreates them at the validated commits.
   * The boot-chain fallback loader bootaa64.efi is intentionally not shipped;
     the board's own ESP copy is used (see skills/flash-SKILL.md).
+  * Qualcomm agent skills were linked into ~/.agents/skills (and ~/.claude,
+    ~/.codex, ~/.cursor). They are a separate upstream project, not files in
+    this repo: ./tools/qcom-skills.sh update follows upstream, `status` shows
+    state, `autoupdate on` does it daily.
 EOF
