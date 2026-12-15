@@ -100,6 +100,19 @@ mode, not EDL. `05c6:9008` is the only one `qdl` accepts.
 
 ## 4. Flash
 
+`qdl` is not in most distro repos and the SDK does not vendor it. Build the
+pinned version once (idempotent; `FORCE=1` to rebuild, `QDL_PREFIX=~/.local` to
+install without root):
+
+```bash
+./tools/get-qdl.sh      # -> qdl version v2.7-44-ga00d81b
+```
+
+The pin matters: the reported version string is upstream's `git describe`, so
+`qdl --version` containing `g` + the pinned short hash is what proves you are on
+the tested build. A different build usually still works (the firehose XML we emit
+is minimal, `>= 2.1` suffices), but that is untested here.
+
 ```bash
 cd out/flash
 qdl -s ufs -i . prog_firehose_Qcm6490_ddr.elf rawprogram0.xml

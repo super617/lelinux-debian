@@ -21,6 +21,7 @@ Tools these skills refer to:
 ./build-firmware.sh              full build           (build/SKILL.md)
 ./build-firmware.sh USE_NATIVE=1 native host build    (build/SKILL.md §3)
 ./tools/build-kmods.sh           driver build         (kmod-integrate/SKILL.md)
+./tools/get-qdl.sh               build + install qdl  (flash/SKILL.md)
 ./tools/make-flash-image.sh      image assembly       (build + flash)
 ./tools/yocto-build-driver.sh    Yocto/QLI driver build (kmod-integrate)
 ./tools/bench-ethernet.sh        iperf3 NIC benchmark    (kmod-integrate)

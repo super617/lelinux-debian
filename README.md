@@ -92,7 +92,10 @@ Requirements: `qdl >= 2.1`, `adb`, `fakeroot`, `mke2fs`, `mtools`, `curl`,
 disk per build.
 
 No binary artifacts are committed: the arm64 PE stub is downloaded on first use,
-and the vendor-signed ESP loader is extracted locally by `tools/get-bootaa64.sh`.
+the vendor-signed ESP loader is extracted locally by `tools/get-bootaa64.sh`,
+and `qdl` is built from upstream at a pinned commit by `tools/get-qdl.sh`
+(`qdl` is not packaged by most distros; without this script flashing fails with
+`qdl: command not found`).
 
 ---
 
@@ -175,6 +178,7 @@ le2.1/meta-quectel/          vendor driver recipes (for the Yocto/QLI side)
 le2.1/meta-quectel/          layer with vendor driver recipes + sources (files/)
 firmware/                    board DTS sources
 tools/                       image assembly, driver build, dockerfiles
+  get-qdl.sh                   build + install the pinned qdl (EDL flasher)
   yocto-build-driver.sh        build the vendor driver recipes in kas
   bench-ethernet.sh            iperf3 NIC benchmark (checks link speed first)
 ```
