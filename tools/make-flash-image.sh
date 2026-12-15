@@ -16,8 +16,8 @@ HERE="$(cd "$TOOLS/.." && pwd)"     # SDK 根目录
 cd "$HERE"
 
 ROOTFS_TAR="${ROOTFS_TAR:-$HERE/out/rootfs.tar}"
-UKI="${UKI:-$HERE/out/linux-quecpi-alpha.efi}"
-DTB_REL="${DTB_REL:-qcom/qcs6490-quecpi-base.dtb}"   # UKI 里内嵌的 DTB（make-uki.sh 已打进去）
+UKI="${UKI:-$HERE/out/linux-quectel-pi-h1.efi}"
+DTB_REL="${DTB_REL:-qcom/qcs6490-quectel-pi-h1.dtb}"   # UKI 里内嵌的 DTB（make-uki.sh 已打进去）
 WORK="${WORK:-$HERE/out/flash}"
 # Firehose programmer + vendor partition XML. Not shipped (vendor binary, and
 # board-specific). Point FW_SRC at a vendor recovery/partition directory, or
@@ -107,7 +107,7 @@ else
 fi
 
 echo "[*] 恢复出厂 MAC（yt6801 probe 早于 persist 挂载，会拿到随机 MAC）"
-cat > "$R/etc/systemd/system/quecpi-restore-mac.service" <<'EOF'
+cat > "$R/etc/systemd/system/quectel-pi-h1-restore-mac.service" <<'EOF'
 [Unit]
 Description=Restore factory MAC from persist partition
 After=var-persist.mount
@@ -123,15 +123,15 @@ ExecStart=/bin/sh -c 'M=$(cat /var/persist/mac_addr 2>/dev/null | tr -d "[:space
 [Install]
 WantedBy=multi-user.target
 EOF
-chown root:root "$R/etc/systemd/system/quecpi-restore-mac.service"
-ln -sf ../quecpi-restore-mac.service \
-  "$R/etc/systemd/system/multi-user.target.wants/quecpi-restore-mac.service"
+chown root:root "$R/etc/systemd/system/quectel-pi-h1-restore-mac.service"
+ln -sf ../quectel-pi-h1-restore-mac.service \
+  "$R/etc/systemd/system/multi-user.target.wants/quectel-pi-h1-restore-mac.service"
 
 echo "[*] 装 grow-rootfs（把文件系统扩到整个 system 分区）"
 mkdir -p "$R/etc/systemd/system/multi-user.target.wants"
-cat > "$R/etc/systemd/system/quecpi-grow-rootfs.service" <<'EOF'
+cat > "$R/etc/systemd/system/quectel-pi-h1-grow-rootfs.service" <<'EOF'
 [Unit]
-Description=Grow root filesystem to fill the system partition (quecpi)
+Description=Grow root filesystem to fill the system partition (quectel-pi-h1)
 After=local-fs.target
 ConditionPathExists=!/var/lib/.rootfs-grown
 
@@ -144,9 +144,9 @@ RemainAfterExit=yes
 [Install]
 WantedBy=multi-user.target
 EOF
-chown root:root "$R/etc/systemd/system/quecpi-grow-rootfs.service"
-ln -sf ../quecpi-grow-rootfs.service \
-  "$R/etc/systemd/system/multi-user.target.wants/quecpi-grow-rootfs.service"
+chown root:root "$R/etc/systemd/system/quectel-pi-h1-grow-rootfs.service"
+ln -sf ../quectel-pi-h1-grow-rootfs.service \
+  "$R/etc/systemd/system/multi-user.target.wants/quectel-pi-h1-grow-rootfs.service"
 
 echo "[*] 造 system.img（${GIB}GiB, ext4, mke2fs -d 直接灌目录，需 root 权限语义）"
 IMG="$WORK/system-small.img"
@@ -171,9 +171,9 @@ mkfs.vfat -F 32 -n efi "$EFI_IMG" >/dev/null 2>&1
 TMPD=$(mktemp -d)
 mkdir -p "$TMPD/EFI/Linux" "$TMPD/EFI/BOOT" "$TMPD/boot/loader/entries"
 cp "$UKI" "$TMPD/EFI/Linux/linux-qcm6490-idp.efi"
-[ -f "$HERE/debian/quecpi/hw/bootaa64.efi" ] && cp "$HERE/debian/quecpi/hw/bootaa64.efi" "$TMPD/EFI/BOOT/"
+[ -f "$HERE/debian/quectel-pi-h1/hw/bootaa64.efi" ] && cp "$HERE/debian/quectel-pi-h1/hw/bootaa64.efi" "$TMPD/EFI/BOOT/"
 printf 'default boot.conf\ntimeout 10\n' > "$TMPD/boot/loader/loader.conf"
-printf 'title QuecPi Alpha - Debian 13 (LE/QLI 2.1)\nlinux /EFI/Linux/linux-qcm6490-idp.efi\n' \
+printf 'title Quectel Pi H1 - Debian 13 (LE/QLI 2.1)\nlinux /EFI/Linux/linux-qcm6490-idp.efi\n' \
   > "$TMPD/boot/loader/entries/boot.conf"
 mcopy -s -i "$EFI_IMG" "$TMPD"/* ::/ 2>/dev/null
 rm -rf "$TMPD"

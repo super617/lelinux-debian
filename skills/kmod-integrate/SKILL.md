@@ -18,7 +18,7 @@ tree (e.g. the `yt6801` sources under `le2.1/meta-quectel/recipes-quectel/eth-pc
 **LE/QLI 2.1 kernel (7.2 qcom-next) + Debian 13 rootfs**, and must be baked into
 the shipping image.
 
-Every statement below was verified on real hardware — Quectel QuecPi Alpha
+Every statement below was verified on real hardware — Quectel Quectel Pi H1
 (QCS6490) — on 2026-12-14. Pitfalls are ordered by how many hours they cost.
 
 ---

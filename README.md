@@ -8,7 +8,7 @@ source plus a couple of build variables, so additional SoCs/boards (e.g. other
 QCS/QRB parts and the IQ-series EVKs) can be supported by adding a board, not by
 forking the pipeline.
 
-Current status: the pipeline is **validated end-to-end on Quectel QuecPi Alpha
+Current status: the pipeline is **validated end-to-end on Quectel Quectel Pi H1
 (QCS6490)**. Other boards are supported by the same machinery but have not been
 verified here — see [Adding a board](#adding-a-board).
 
@@ -170,7 +170,7 @@ English and follow [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKIL
 build-firmware.sh            one-shot build: rootfs -> UKI -> flash assets
 fetch-upstream.sh            fetch pinned upstream trees + docker images
 skills/                      build / flash / driver-integration guides
-debian/quecpi/               our debos recipe, UKI builder, arm64 PE stub hook
+debian/quectel-pi-h1/               our debos recipe, UKI builder, arm64 PE stub hook
 le2.1/meta-quectel/          vendor driver recipes (for the Yocto/QLI side)
 le2.1/meta-quectel/          layer with vendor driver recipes + sources (files/)
 firmware/                    board DTS sources
@@ -193,14 +193,14 @@ le2.1/kernel/                pinned qcom-next kernel (DTB sources + module build
 
 | Board | SoC | Status |
 |---|---|---|
-| Quectel QuecPi Alpha | QCS6490 | **validated** (see below) |
+| Quectel Quectel Pi H1 | QCS6490 | **validated** (see below) |
 | other QCS/QRB and IQ-series EVKs | — | supported by the pipeline; not yet verified here |
 
-### Validated result — QuecPi Alpha (QCS6490)
+### Validated result — Quectel Pi H1 (QCS6490)
 
 ```
 Linux version 7.2.0-qcom-next-20260826 ...              <- QLI 2.1 kernel
-Machine model: Quectel Technologies, Inc. QuecPi Alpha   <- board DTB matched
+Machine model: Quectel Technologies, Inc. Quectel Pi H1   <- board DTB matched
 EXT4-fs (sda3): mounted filesystem ... r/w
 [  OK  ] Reached target graphical.target
 Debian GNU/Linux 13 debian ttyMSM0
@@ -223,7 +223,7 @@ Board specifics for this one board (verified against its schematic):
 | R8168 | not present on this board — recipe kept for other carriers |
 | Factory data | `persist` partition holds `mac_addr`; the driver returns `-EPROBE_DEFER` until `/var/persist` exists |
 
-The image mounts `persist` and installs `quecpi-restore-mac.service` so `eth0`
+The image mounts `persist` and installs `quectel-pi-h1-restore-mac.service` so `eth0`
 carries the factory MAC rather than a random one.
 
 ---
@@ -237,7 +237,7 @@ The pipeline takes board specifics from a small, fixed set of places:
    (both are done by `fetch-upstream.sh` for the current board).
 2. **Build variables** — `SNAPSHOT`, `KVER_PKG`, `VARIANT`, `SYSTEM_GIB` in
    `build-firmware.sh`; the DTS is selected by the third argument to
-   `debian/quecpi/make-uki.sh`.
+   `debian/quectel-pi-h1/make-uki.sh`.
 3. **Partition layout** — `out/flash/rawprogram0.xml` carries the `efi`/`system`
    start sectors. These must match the board's GPT; read them from a running
    board (`lsblk`, `blockdev`) or the vendor partition XML.

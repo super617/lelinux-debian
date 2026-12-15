@@ -1,7 +1,7 @@
 # SDK skills
 
 Operational guides for this SDK, written from measured results on real hardware
-(Quectel QuecPi Alpha, QCS6490, 2026-12-14) rather than documentation alone.
+(Quectel Quectel Pi H1, QCS6490, 2026-12-14) rather than documentation alone.
 
 They follow the Agent Skills layout, so an agent that discovers
 `.agents/skills/` picks them up automatically (that path is a symlink to this
@@ -26,6 +26,18 @@ Tools these skills refer to:
 ./tools/bench-ethernet.sh        iperf3 NIC benchmark    (kmod-integrate)
 qdl -s ufs -i . ...              flashing             (flash/SKILL.md)
 ```
+
+## Board files
+
+Board-specific facts are not duplicated in the skills. Each board has one file
+under `boards/<board>/` containing its DTS, compatible strings, GPIO map, I2C
+addresses and known-good state:
+
+- `boards/quectel-pi-h1/` - Quectel Pi H1 (QCS6490)
+
+When a skill says "check the board file", it means the matching directory here.
+To add a board: new DTS plus `boards/<name>/README.md`, then list it in
+`skills/display/SKILL.md` and this file.
 
 ## Library use
 

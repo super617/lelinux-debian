@@ -32,9 +32,9 @@ fi
 
 # our recipe must live next to the upstream overlays (debos resolves
 # overlay paths relative to the recipe directory)
-cp -f debian/quecpi/rootfs-quecpi.yaml \
-      debian/qcom-deb-images/debos-recipes/rootfs-quecpi.yaml
-cp -f debian/quecpi/qualcomm-linux-debian-rootfs-variant.yaml \
+cp -f debian/quectel-pi-h1/rootfs-quectel-pi-h1.yaml \
+      debian/qcom-deb-images/debos-recipes/rootfs-quectel-pi-h1.yaml
+cp -f debian/quectel-pi-h1/qualcomm-linux-debian-rootfs-variant.yaml \
       debian/qcom-deb-images/debos-recipes/qualcomm-linux-debian-rootfs-variant.yaml
 say "recipe staged into debos-recipes/"
 
@@ -63,11 +63,11 @@ HAVE=$(git -C le2.1/kernel rev-parse HEAD)
   || say "WARNING: kernel HEAD $HAVE != expected $KERNEL_SRCREV"
 
 # ---- 4. Board DTS (ours) + Makefile registration ----
-cp -f firmware/qcs6490-quecpi-alpha.dts \
-      le2.1/kernel/arch/arm64/boot/dts/qcom/qcs6490-quecpi-alpha.dts
+cp -f firmware/qcs6490-quectel-pi-h1.dts \
+      le2.1/kernel/arch/arm64/boot/dts/qcom/qcs6490-quectel-pi-h1.dts
 MK=le2.1/kernel/arch/arm64/boot/dts/qcom/Makefile
-grep -q "qcs6490-quecpi-alpha.dtb" "$MK" || \
-  sed -i 's|^dtb-$(CONFIG_ARCH_QCOM)\t+= qcs6490-rb3gen2.dtb|dtb-$(CONFIG_ARCH_QCOM)\t+= qcs6490-rb3gen2.dtb\ndtb-$(CONFIG_ARCH_QCOM)\t+= qcs6490-quecpi-alpha.dtb|' "$MK"
+grep -q "qcs6490-quectel-pi-h1.dtb" "$MK" || \
+  sed -i 's|^dtb-$(CONFIG_ARCH_QCOM)\t+= qcs6490-rb3gen2.dtb|dtb-$(CONFIG_ARCH_QCOM)\t+= qcs6490-rb3gen2.dtb\ndtb-$(CONFIG_ARCH_QCOM)\t+= qcs6490-quectel-pi-h1.dtb|' "$MK"
 say "board DTS installed"
 
 # ---- 5. Build containers ----

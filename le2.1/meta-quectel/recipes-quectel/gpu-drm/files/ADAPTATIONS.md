@@ -57,7 +57,7 @@ The definition lives in `lontium-lt9611uxd.c` with `.detected = 0` ("undecided,
 may probe") because the panel driver is not built. **If `panel-waveshare-dsi.c`
 is ever enabled, move the definition there** or there will be a duplicate symbol.
 
-## 3. Board DTS (in firmware/qcs6490-quecpi-alpha.dts)
+## 3. Board DTS (in firmware/qcs6490-quectel-pi-h1.dts)
 
 - `hdmi-connector` node (`type = "a"`) so the bridge has an output endpoint
 - `lt9611_uxd_codec: hdmi-bridge@41` on i2c0 with the vendor pinout:

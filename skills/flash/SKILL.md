@@ -16,7 +16,7 @@ How to get the Debian firmware onto a Qualcomm QCS/QRB board over EDL/Firehose
 with `qdl`, verify it booted, and roll back if it did not.
 
 Partition names, sector offsets and the firehose programmer below are
-**validated on Quectel QuecPi Alpha (QCS6490)**; for another board, re-derive
+**validated on Quectel Quectel Pi H1 (QCS6490)**; for another board, re-derive
 them from its GPT and vendor partition XML (see README "Adding a board").
 
 Verified on 2026-12-14 against real hardware.
@@ -242,5 +242,5 @@ data survive both our flashing and the vendor recovery.
 | Serial prints kernel logs, typing does nothing, `Cannot open access to console` | `console=` order — serial must be **last** |
 | `lspci` empty, no `eth0` | `pcie0` still `disabled` in the DTB |
 | `lspci` shows `1f0a:6801` but no `eth0` | `/var/persist` missing/unmounted → driver returns `-EPROBE_DEFER` forever |
-| `eth0` exists but MAC is `02:xx…` | probe ran before `persist` mounted; `quecpi-restore-mac.service` fixes it post-mount |
+| `eth0` exists but MAC is `02:xx…` | probe ran before `persist` mounted; `quectel-pi-h1-restore-mac.service` fixes it post-mount |
 | `qdl` cannot see the device | board is `05c6:902d` (device mode), not `05c6:9008` (EDL) |

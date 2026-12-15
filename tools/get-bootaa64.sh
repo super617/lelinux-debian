@@ -3,7 +3,7 @@
 #
 # Why this is not committed: it is a Qualcomm-signed binary. We do not
 # redistribute it. Three ways to get it, tried in order:
-#   1. already present at debian/quecpi/hw/bootaa64.efi
+#   1. already present at debian/quectel-pi-h1/hw/bootaa64.efi
 #   2. pull from a board that still has its factory ESP (adb)
 #   3. extract from a vendor recovery package's efi.bin (mtools)
 #
@@ -13,7 +13,7 @@
 set -e
 TOOLS="$(cd "$(dirname "$0")" && pwd)"
 HERE="$(cd "$TOOLS/.." && pwd)"
-DEST="$HERE/debian/quecpi/hw/bootaa64.efi"
+DEST="$HERE/debian/quectel-pi-h1/hw/bootaa64.efi"
 
 say() { printf '\033[1;32m[+]\033[0m %s\n' "$*"; }
 die() { printf '\033[1;31m[x]\033[0m %s\n' "$*" >&2; exit 1; }
@@ -60,11 +60,11 @@ cat >&2 <<'EOF'
 [x] could not obtain bootaa64.efi.
 
 Provide it one of these ways:
-  a) copy it from the board's factory ESP to debian/quecpi/hw/bootaa64.efi
+  a) copy it from the board's factory ESP to debian/quectel-pi-h1/hw/bootaa64.efi
   b) set FW_SRC=/path/to/vendor/recovery/dir (must contain efi.bin) and re-run
   c) extract it yourself:
        mcopy -i <vendor>/efi.bin ::/EFI/BOOT/bootaa64.efi \
-             debian/quecpi/hw/bootaa64.efi
+             debian/quectel-pi-h1/hw/bootaa64.efi
 
 Without it, tools/make-flash-image.sh still builds an image, but it relies on
 the board's existing NVRAM boot entry pointing at EFI/Linux/linux-qcm6490-idp.efi.

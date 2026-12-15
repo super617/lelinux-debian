@@ -17,8 +17,8 @@ le2.1/ws/
 # ---- binaries are never committed; both are fetched on first use ----
 # bootaa64.efi      : vendor-signed ESP loader  -> tools/get-bootaa64.sh
 # linuxaa64.efi.stub: arm64 PE stub for ukify   -> auto-downloaded by make-uki.sh
-debian/quecpi/hw/bootaa64.efi
-debian/quecpi/hw/linuxaa64.efi.stub
+debian/*/hw/bootaa64.efi
+debian/*/hw/linuxaa64.efi.stub
 
 # ---- board backups (contain vendor firmware + device-unique data) ----
 backup/

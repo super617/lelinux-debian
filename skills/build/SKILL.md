@@ -17,7 +17,7 @@ Qualcomm Linux (LE/QLI) release, for a Qualcomm QCS/QRB board.
 
 The pipeline is board-agnostic; everything board-specific is a device-tree file
 plus a few build variables. Values marked **validated** below were measured on
-Quectel QuecPi Alpha (QCS6490) on 2026-12-14 — use them as the worked example for
+Quectel Quectel Pi H1 (QCS6490) on 2026-12-14 — use them as the worked example for
 pinning a different LE/QLI release, and see the top-level README for the
 board-addition checklist.
 
@@ -61,10 +61,10 @@ build-firmware.sh               one-shot: rootfs -> UKI -> flash assets
 debian/
   qcom-deb-images/              upstream debos recipes (full clone required)
     debos-recipes/
-      rootfs-quecpi.yaml          our recipe (snapshot + 7.2 kernel pinned)
+      rootfs-quectel-pi-h1.yaml          our recipe (snapshot + 7.2 kernel pinned)
       qualcomm-linux-debian-rootfs-variant.yaml   desktop package lists
       overlays/                   dtb-loader etc. (REQUIRED, see pitfall 1)
-  quecpi/
+  quectel-pi-h1/
     make-uki.sh                   builds arm64 UKI with embedded DTB
     hw/linuxaa64.efi.stub         arm64 PE stub, auto-downloaded (pitfall 2)
 le2.1/
@@ -153,7 +153,7 @@ Four stages:
 |---|---|---|
 | 1/4 | debos builds rootfs (Debian 13 + QLI packages) | `out/rootfs.tar` |
 | 2/4 | extract `./boot` and `os-release` | `out/rootfs-x/` |
-| 3/4 | `ukify` wraps kernel+initrd+DTB into a UKI | `out/linux-quecpi-alpha.efi` |
+| 3/4 | `ukify` wraps kernel+initrd+DTB into a UKI | `out/linux-quectel-pi-h1.efi` |
 | 4/4 | assemble FAT + ext4 images and rawprogram XML | `out/flash/*` |
 
 Available knobs:
@@ -182,7 +182,7 @@ Overlaying /recipes/overlays/dtb-loader on ...
 Action failed: lstat /recipes/overlays/dtb-loader: no such file or directory
 ```
 
-⇒ Keep `rootfs-quecpi.yaml` inside `debian/qcom-deb-images/debos-recipes/`.
+⇒ Keep `rootfs-quectel-pi-h1.yaml` inside `debian/qcom-deb-images/debos-recipes/`.
 Also: the vendor snapshot in `deploy/vendor/` was **incomplete** (missing
 `overlays/` and `local-debs/`) — always vendor the full clone.
 
@@ -193,7 +193,7 @@ produces a UKI with PE machine `0x8664`. An AArch64 UEFI cannot execute it: the
 board **reset-loops with zero kernel log** (serial shows only PBL/UEFI).
 
 ```
-$ python3 -c "import struct;d=open('out/linux-quecpi-alpha.efi','rb').read();
+$ python3 -c "import struct;d=open('out/linux-quectel-pi-h1.efi','rb').read();
   pe=struct.unpack('<I',d[0x3c:0x40])[0];print(hex(struct.unpack('<H',d[pe+4:pe+6])[0]))"
 0x8664     # wrong - board will not boot
 0xaa64     # correct
@@ -229,8 +229,8 @@ the 7.2 kernel crashes at 7.9 s writing audio clock registers
 
 ⇒ Embed a 7.2-compatible DTB **inside the UKI** (`.dtb` section,
 `ukify --devicetree`). The kernel prefers it over `dtb_a`. Current baseline:
-`firmware/qcs6490-quecpi-base.dtb`, built from
-`le2.1/kernel/arch/arm64/boot/dts/qcom/qcs6490-quecpi-alpha.dts`.
+`firmware/qcs6490-quectel-pi-h1.dtb`, built from
+`le2.1/kernel/arch/arm64/boot/dts/qcom/qcs6490-quectel-pi-h1.dts`.
 
 ### Pitfall 5 — `console=` ordering decides where the login prompt lives
 
@@ -273,7 +273,7 @@ tar -tf out/rootfs.tar | grep vmlinuz
 # expect: ./boot/vmlinuz-7.2.0-qcom-next-20260826
 
 # UKI architecture
-python3 -c "import struct;d=open('out/linux-quecpi-alpha.efi','rb').read();\
+python3 -c "import struct;d=open('out/linux-quectel-pi-h1.efi','rb').read();\
 pe=struct.unpack('<I',d[0x3c:0x40])[0];print('PE=0x%04x'%struct.unpack('<H',d[pe+4:pe+6])[0])"
 # expect: PE=0xaa64
 

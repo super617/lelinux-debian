@@ -13,7 +13,7 @@ description: >-
 
 # display: getting a DSI/LT9611 panel up on QCS6490 Debian
 
-Target: Quectel QuecPi Alpha (QCS6490) running Debian 13 with the QLI 2.1
+Target: Quectel Quectel Pi H1 (QCS6490) running Debian 13 with the QLI 2.1
 kernel (`7.2.0-qcom-next-20260826`). Everything below was measured on the board
 on 2026-12-15; nothing is inferred.
 
@@ -23,6 +23,18 @@ does not answer). Upstream has no UXD driver at all, so the driver had to be
 brought over from the vendor tree.
 
 ---
+
+## Board-specific details
+
+Everything below is chip/DRM methodology and applies to any board using these
+parts. Per-board facts (GPIO numbers, I2C addresses, compatible strings, the
+DSI mux polarity on that board) live in a separate file per board:
+
+- **Quectel Pi H1 (QCS6490)** -> [`boards/quectel-pi-h1/README.md`](../../boards/quectel-pi-h1/README.md)
+
+Read that file too before touching display on a known board. When adding a
+board, create `boards/<name>/README.md` next to its DTS and list it here; do not
+copy board facts back into this document.
 
 ## 0. Three independent failures, in the order they hit you
 
@@ -95,7 +107,7 @@ uses `"qcom,qcs6490-idp", "qcom,qcs6490"`, which matches nothing.
 Fix — 7.2's own rb3gen2 uses `"qcom,qcs6490-rb3gen2", "qcom,qcm6490"`:
 
 ```dts
-compatible = "quectel,quecpi-alpha", "qcom,qcs6490-idp",
+compatible = "quectel,quectel-pi-h1", "qcom,qcs6490-idp",
              "qcom,qcm6490", "qcom,qcs6490";
 ```
 

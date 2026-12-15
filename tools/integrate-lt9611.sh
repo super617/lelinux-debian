@@ -47,7 +47,7 @@ entry = '''config DRM_LONTIUM_LT9611UXD
 \thelp
 \t  Driver for Lontium LT9611UXD DSI to HDMI bridge
 \t  chip driver that converts dual DSI and I2S to
-\t  HDMI signals. The Quectel QuecPi Alpha carries this
+\t  HDMI signals. The Quectel Quectel Pi H1 carries this
 \t  variant (i2c address 0x41); upstream has no driver for it.
 
 \t  Please say Y if you have such hardware.

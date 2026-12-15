@@ -1,9 +1,9 @@
 #!/bin/bash
-# 构建 QCS6490（移远 QuecPi Alpha）Debian 13 固件，内核用 LE/QLI 2.1 (= 7.2 qcom-next)。
+# 构建 QCS6490（移远 Quectel Pi H1）Debian 13 固件，内核用 LE/QLI 2.1 (= 7.2 qcom-next)。
 #
 # 产物（默认 out/）:
 #   rootfs.tar                  Debian 13 rootfs
-#   linux-quecpi-alpha.efi      UKI（arm64，AArch64 校验通过才会留下）
+#   linux-quectel-pi-h1.efi      UKI（arm64，AArch64 校验通过才会留下）
 #   dtbs.tar.gz                 内核 DTB 包（本板不用，UEFI 从 dtb_a 加载移远 DTB）
 #
 # 关键事实（2026-12-14 实测，别再踩）：
@@ -46,7 +46,7 @@ say "1/4 构建 Debian rootfs（pin QLI 2.1 的 7.2 内核）"
 ART="$OUT" ./tools/run-debos.sh \
   -t "snapshot:$SNAP" -t "suite:trixie" -t "variant:$VARIANT" \
   -t "kernelpackages:$KVER_PKG" \
-  debian/qcom-deb-images/debos-recipes/rootfs-quecpi.yaml
+  debian/qcom-deb-images/debos-recipes/rootfs-quectel-pi-h1.yaml
 
 # ---- 2/3 抽 boot ----
 say "2/4 抽出 boot/ 供打 UKI"
@@ -56,15 +56,15 @@ tar -xf "$OUT/rootfs.tar" -C "$OUT/rootfs-x" ./boot ./usr/lib/os-release
 
 # ---- 3/3 UKI（带 arm64 架构校验）----
 say "3/4 打包 UKI（arm64 stub + 内嵌 DTB）"
-./debian/quecpi/make-uki.sh "$OUT/rootfs-x" "$OUT"
+./debian/quectel-pi-h1/make-uki.sh "$OUT/rootfs-x" "$OUT"
 
 # ---- 4/4 打包成 qdl 可烧的固件 ----
 say "4/4 打包刷机固件（efi.img + system.img + rawprogram0.xml）"
-ROOTFS_TAR="$OUT/rootfs.tar" UKI="$OUT/linux-quecpi-alpha.efi" WORK="$OUT/flash" \
+ROOTFS_TAR="$OUT/rootfs.tar" UKI="$OUT/linux-quectel-pi-h1.efi" WORK="$OUT/flash" \
   USE_NATIVE="$USE_NATIVE" ./tools/make-flash-image.sh
 
 say "全部完成"
-ls -lh "$OUT/rootfs.tar" "$OUT/linux-quecpi-alpha.efi" "$OUT/flash/efi.img" "$OUT/flash/system-small.img"
+ls -lh "$OUT/rootfs.tar" "$OUT/linux-quectel-pi-h1.efi" "$OUT/flash/efi.img" "$OUT/flash/system-small.img"
 echo
 echo "烧录（板子按住 USB_BOOT 上电进 9008，lsusb | grep 05c6:9008）:"
 echo "  cd $OUT/flash"

@@ -13,8 +13,8 @@ set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOTFS="${1:?用法: make-uki.sh <rootfs目录> <输出目录> [dtb路径]}"
 OUT="${2:?缺输出目录}"
-DTB_ARG="${3:-qcs6490-quecpi-alpha}"
-PIDNAME=quecpi-alpha
+DTB_ARG="${3:-qcs6490-quectel-pi-h1}"
+PIDNAME=quectel-pi-h1
 
 kver=$(ls "$ROOTFS"/boot/vmlinuz-* | sed 's|.*vmlinuz-||' | sort -V | tail -1)
 vmlinuz="$ROOTFS/boot/vmlinuz-$kver"
