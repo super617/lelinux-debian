@@ -226,3 +226,26 @@
 	};
 };
 
+
+/*
+ * USB 主机口：4 个 USB-A 全部挂在外置 hub U1701(CH334F) 上，hub 上行接的是
+ * SoC 的 usb_2(0x8c00000)，不是 Type-C 那个 usb_1。usb_2 在 kodiak.dtsi 里
+ * status=disabled，这里按厂家 dtb_a 里的取值打开：host 模式、只跑 USB2、
+ * 带一串禁用 U1/U2/LPM 的 quirk（hub 对 LPM 支持不好，去掉会枚举失败）。
+ */
+&usb_2 {
+	dr_mode = "host";
+	maximum-speed = "high-speed";
+	snps,dis_u2_susphy_quirk;
+	snps,dis_enblslpm_quirk;
+	snps,dis-u2-entry-quirk;
+	snps,dis-u1-entry-quirk;
+	status = "okay";
+};
+
+&usb_2_hsphy {
+	vdda-pll-supply = <&vreg_l10c_0p88>;
+	vdda18-supply = <&vreg_l1c_1p8>;
+	vdda33-supply = <&vreg_l2b_3p072>;
+	status = "okay";
+};
