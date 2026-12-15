@@ -462,12 +462,21 @@ actions:
 
       # ---- 让 Debian 的 GIS 真能建号（Debian 打包只支持“已有用户”模式）----
       # 1) GDM 只从 wayland-sessions/ 选会话，Debian 把 GIS 会话只放在
-      #    gnome-session/sessions/ 里，所以补一个 entry
+      #    gnome-session/sessions/ 里，所以补一个 entry；并且必须用包装脚本
+      #    设 GNOME_SHELL_SESSION_MODE（Debian 没设，shell 会停在普通桌面模式，
+      #    向导就飘在带顶栏的桌面里）
+      install -d -m 755 /usr/lib/quectel-pi-h1
+      cat > /usr/lib/quectel-pi-h1/gis-session.sh <<'EOF'
+      #!/bin/sh
+      export GNOME_SHELL_SESSION_MODE=initial-setup
+      exec gnome-session --session=gnome-initial-setup
+      EOF
+      chmod 755 /usr/lib/quectel-pi-h1/gis-session.sh
       cat > /usr/share/wayland-sessions/gnome-initial-setup.desktop <<'EOF'
       [Desktop Entry]
       Name=GNOME Initial Setup
       Comment=Create the first user account
-      Exec=gnome-session --session=gnome-initial-setup
+      Exec=/usr/lib/quectel-pi-h1/gis-session.sh
       Type=Application
       DesktopNames=GNOME
       EOF
@@ -503,8 +512,7 @@ actions:
       fi
 
       # 5) 向导建完号后的收尾（关 autologin、补 done 标记、加组、回登录界面）
-      install -d -m 755 /usr/lib/quectel-pi-h1
-      cat > /usr/lib/quectel-pi-h1/first-boot-finish.sh <<'EOF'
+      install -d -m 755 /usr/lib/quectel-pi-h1      cat > /usr/lib/quectel-pi-h1/first-boot-finish.sh <<'EOF'
       #!/bin/sh
       set -e
       MAX_WAIT="${MAX_WAIT:-3600}"
