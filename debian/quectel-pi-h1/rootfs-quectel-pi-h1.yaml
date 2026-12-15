@@ -460,121 +460,6 @@ actions:
       )
       echo "Defaults !fqdn" >/etc/sudoers.d/disable-fqdn
 
-      # ---- 让 Debian 的 GIS 真能建号（Debian 打包只支持“已有用户”模式）----
-      # 1) GDM 只从 wayland-sessions/ 选会话，Debian 把 GIS 会话只放在
-      #    gnome-session/sessions/ 里，所以补一个 entry；并且必须用包装脚本
-      #    设 GNOME_SHELL_SESSION_MODE（Debian 没设，shell 会停在普通桌面模式，
-      #    向导就飘在带顶栏的桌面里）
-      install -d -m 755 /usr/lib/quectel-pi-h1
-      cat > /usr/lib/quectel-pi-h1/gis-session.sh <<'EOF'
-      #!/bin/sh
-      export GNOME_SHELL_SESSION_MODE=initial-setup
-      exec gnome-session --session=gnome-initial-setup
-      EOF
-      chmod 755 /usr/lib/quectel-pi-h1/gis-session.sh
-      cat > /usr/share/wayland-sessions/gnome-initial-setup.desktop <<'EOF'
-      [Desktop Entry]
-      Name=GNOME Initial Setup
-      Comment=Create the first user account
-      Exec=/usr/lib/quectel-pi-h1/gis-session.sh
-      Type=Application
-      DesktopNames=GNOME
-      EOF
-
-      # 2) 用户单元被 Debian 硬编码成 --existing-user，且与 GIS 会话 target 冲突。
-      #    ConditionPathExists 不要清：它保证“已有普通用户”的会话不再跑向导，
-      #    清掉的话新用户首次登录会又弹一次（实测 p 用户登录后又起了一个 GIS）
-      mkdir -p /etc/systemd/user/gnome-initial-setup-first-login.service.d
-      cat > /etc/systemd/user/gnome-initial-setup-first-login.service.d/override.conf <<'EOF'
-      [Unit]
-      Conflicts=
-      [Service]
-      ExecStart=
-      ExecStart=/usr/libexec/gnome-initial-setup
-      EOF
-
-      # 3) /run/gnome-initial-setup 的属主：Debian 没带 tmpfiles 片段，缺了
-      #    GIS 会 Permission denied 然后自我跳过
-      printf 'd /run/gnome-initial-setup 0700 gnome-initial-setup gnome-initial-setup -\n' \
-        >/usr/lib/tmpfiles.d/gnome-initial-setup.conf
-
-      # 4) GDM autologin 到 GIS 系统用户，并指定它用 GIS 会话
-      mkdir -p /var/lib/AccountsService/users      cat > /var/lib/AccountsService/users/gnome-initial-setup <<'EOF'
-      [User]
-      Session=gnome-initial-setup
-      XSession=gnome-initial-setup
-      SystemAccount=true
-      EOF
-      chmod 600 /var/lib/AccountsService/users/gnome-initial-setup
-      if [ -f /etc/gdm3/daemon.conf ]; then
-        # 先删后插，保证幂等（重复在 [daemon] 下累加会让 gdm 读到空的
-        # AutomaticLogin= 然后退回 greeter，实测踩过）
-        sed -i '/^AutomaticLogin/d' /etc/gdm3/daemon.conf
-        sed -i '/^\[daemon\]/a AutomaticLoginEnable=true\nAutomaticLogin=gnome-initial-setup' \
-          /etc/gdm3/daemon.conf
-      fi
-
-      # 4b) polkit 授权：Debian 自带的 20-gnome-initial-setup.rules 要求
-      #     subject.local，实测被判非本地 -> auth_admin，GIS 报
-      #     "Failed to create user: Authentication is required"。
-      #     本版 polkit(126) 又不能用 action.id（一碰规则就静默作废），
-      #     所以只按 subject.user 放行；该文件在第一个用户建好后被删掉。
-      cat > /etc/polkit-1/rules.d/49-qcom-first-user.rules <<'EOF'
-      polkit.addRule(function(action, subject) {
-          if (subject.user === "gnome-initial-setup")
-              return polkit.Result.YES;
-          return undefined;
-      });
-      EOF
-
-      # 5) 向导建完号后的收尾（关 autologin、补 done 标记、加组、回登录界面）
-      install -d -m 755 /usr/lib/quectel-pi-h1
-      cat > /usr/lib/quectel-pi-h1/first-boot-finish.sh <<'EOF'
-      #!/bin/sh
-      set -e
-      MAX_WAIT="${MAX_WAIT:-3600}"
-      GROUPS="adm audio kvm render sudo users video fastrpc docker"
-      deadline=$(( $(date +%s) + MAX_WAIT ))
-      log() { echo "first-boot-finish: $*"; }
-      while [ "$(date +%s)" -lt "$deadline" ]; do
-        user="$(getent passwd | awk -F: '$3>=1000 && $3<60000 {print $1; exit}')"
-        if [ -n "$user" ]; then
-          home="$(getent passwd "$user" | cut -d: -f6)"
-          [ -n "$home" ] || home="/home/$user"
-          for g in $GROUPS; do
-            getent group "$g" >/dev/null 2>&1 && usermod -a -G "$g" "$user"
-          done
-          mkdir -p "$home/.config"
-          : > "$home/.config/gnome-initial-setup-done"
-          chown -R "$user:$user" "$home/.config"
-          sed -i 's/^AutomaticLoginEnable=.*/AutomaticLoginEnable=false/' /etc/gdm3/daemon.conf
-          sed -i '/^AutomaticLogin=/d' /etc/gdm3/daemon.conf
-          # 首启阶段的宽放行只留到这个时刻
-          rm -f /etc/polkit-1/rules.d/49-qcom-first-user.rules
-          systemctl restart polkit || true
-          log "user '$user' exists -> autologin off, restarting gdm3"
-          systemctl restart gdm3
-          exit 0
-        fi
-        sleep 3
-      done
-      log "timeout without a normal user; leaving the wizard alone"
-      EOF
-      chmod 755 /usr/lib/quectel-pi-h1/first-boot-finish.sh
-      cat > /etc/systemd/system/quectel-pi-h1-first-boot-finish.service <<'EOF'
-      [Unit]
-      Description=Quectel Pi H1: finish first-boot setup once a normal user exists
-      After=gdm3.service
-      [Service]
-      Type=simple
-      ExecStart=/usr/lib/quectel-pi-h1/first-boot-finish.sh
-      Restart=no
-      [Install]
-      WantedBy=multi-user.target
-      EOF
-      mkdir -p /etc/systemd/system/multi-user.target.wants
-      ln -sf ../quectel-pi-h1-first-boot-finish.service \
-        /etc/systemd/system/multi-user.target.wants/quectel-pi-h1-first-boot-finish.service
 
 {{- if ne $variant "minimal" }}
   # Useful packages on top of the foundational ones above; the minimal
@@ -811,6 +696,128 @@ actions:
       suite: {{ $suite }}
       variant: {{ $variant }}
 
+
+  - action: run
+    description: Configure gnome-initial-setup as the first-boot account creator
+    chroot: true
+    command: |
+      set -eux
+      # ---- 让 Debian 的 GIS 真能建号（Debian 打包只支持“已有用户”模式）----
+      # 1) GDM 只从 wayland-sessions/ 选会话，Debian 把 GIS 会话只放在
+      #    gnome-session/sessions/ 里，所以补一个 entry；并且必须用包装脚本
+      #    设 GNOME_SHELL_SESSION_MODE（Debian 没设，shell 会停在普通桌面模式，
+      #    向导就飘在带顶栏的桌面里）
+      install -d -m 755 /usr/lib/quectel-pi-h1
+      cat > /usr/lib/quectel-pi-h1/gis-session.sh <<'EOF'
+      #!/bin/sh
+      export GNOME_SHELL_SESSION_MODE=initial-setup
+      exec gnome-session --session=gnome-initial-setup
+      EOF
+      chmod 755 /usr/lib/quectel-pi-h1/gis-session.sh
+      mkdir -p /usr/share/wayland-sessions
+      cat > /usr/share/wayland-sessions/gnome-initial-setup.desktop <<'EOF'
+      [Desktop Entry]
+      Name=GNOME Initial Setup
+      Comment=Create the first user account
+      Exec=/usr/lib/quectel-pi-h1/gis-session.sh
+      Type=Application
+      DesktopNames=GNOME
+      EOF
+
+      # 2) 用户单元被 Debian 硬编码成 --existing-user，且与 GIS 会话 target 冲突。
+      #    ConditionPathExists 不要清：它保证“已有普通用户”的会话不再跑向导，
+      #    清掉的话新用户首次登录会又弹一次（实测 p 用户登录后又起了一个 GIS）
+      mkdir -p /etc/systemd/user/gnome-initial-setup-first-login.service.d
+      cat > /etc/systemd/user/gnome-initial-setup-first-login.service.d/override.conf <<'EOF'
+      [Unit]
+      Conflicts=
+      [Service]
+      ExecStart=
+      ExecStart=/usr/libexec/gnome-initial-setup
+      EOF
+
+      # 3) /run/gnome-initial-setup 的属主：Debian 没带 tmpfiles 片段，缺了
+      #    GIS 会 Permission denied 然后自我跳过
+      printf 'd /run/gnome-initial-setup 0700 gnome-initial-setup gnome-initial-setup -\n' \
+        >/usr/lib/tmpfiles.d/gnome-initial-setup.conf
+
+      # 4) GDM autologin 到 GIS 系统用户，并指定它用 GIS 会话
+      mkdir -p /var/lib/AccountsService/users      cat > /var/lib/AccountsService/users/gnome-initial-setup <<'EOF'
+      [User]
+      Session=gnome-initial-setup
+      XSession=gnome-initial-setup
+      SystemAccount=true
+      EOF
+      chmod 600 /var/lib/AccountsService/users/gnome-initial-setup
+      if [ -f /etc/gdm3/daemon.conf ]; then
+        # 先删后插，保证幂等（重复在 [daemon] 下累加会让 gdm 读到空的
+        # AutomaticLogin= 然后退回 greeter，实测踩过）
+        sed -i '/^AutomaticLogin/d' /etc/gdm3/daemon.conf
+        sed -i '/^\[daemon\]/a AutomaticLoginEnable=true\nAutomaticLogin=gnome-initial-setup' \
+          /etc/gdm3/daemon.conf
+      fi
+
+      # 4b) polkit 授权：Debian 自带的 20-gnome-initial-setup.rules 要求
+      #     subject.local，实测被判非本地 -> auth_admin，GIS 报
+      #     "Failed to create user: Authentication is required"。
+      #     本版 polkit(126) 又不能用 action.id（一碰规则就静默作废），
+      #     所以只按 subject.user 放行；该文件在第一个用户建好后被删掉。
+      cat > /etc/polkit-1/rules.d/49-qcom-first-user.rules <<'EOF'
+      polkit.addRule(function(action, subject) {
+          if (subject.user === "gnome-initial-setup")
+              return polkit.Result.YES;
+          return undefined;
+      });
+      EOF
+
+      # 5) 向导建完号后的收尾（关 autologin、补 done 标记、加组、回登录界面）
+      install -d -m 755 /usr/lib/quectel-pi-h1
+      cat > /usr/lib/quectel-pi-h1/first-boot-finish.sh <<'EOF'
+      #!/bin/sh
+      set -e
+      MAX_WAIT="${MAX_WAIT:-3600}"
+      GROUPS="adm audio kvm render sudo users video fastrpc docker"
+      deadline=$(( $(date +%s) + MAX_WAIT ))
+      log() { echo "first-boot-finish: $*"; }
+      while [ "$(date +%s)" -lt "$deadline" ]; do
+        user="$(getent passwd | awk -F: '$3>=1000 && $3<60000 {print $1; exit}')"
+        if [ -n "$user" ]; then
+          home="$(getent passwd "$user" | cut -d: -f6)"
+          [ -n "$home" ] || home="/home/$user"
+          for g in $GROUPS; do
+            getent group "$g" >/dev/null 2>&1 && usermod -a -G "$g" "$user"
+          done
+          mkdir -p "$home/.config"
+          : > "$home/.config/gnome-initial-setup-done"
+          chown -R "$user:$user" "$home/.config"
+          sed -i 's/^AutomaticLoginEnable=.*/AutomaticLoginEnable=false/' /etc/gdm3/daemon.conf
+          sed -i '/^AutomaticLogin=/d' /etc/gdm3/daemon.conf
+          # 首启阶段的宽放行只留到这个时刻
+          rm -f /etc/polkit-1/rules.d/49-qcom-first-user.rules
+          systemctl restart polkit || true
+          log "user '$user' exists -> autologin off, restarting gdm3"
+          systemctl restart gdm3
+          exit 0
+        fi
+        sleep 3
+      done
+      log "timeout without a normal user; leaving the wizard alone"
+      EOF
+      chmod 755 /usr/lib/quectel-pi-h1/first-boot-finish.sh
+      cat > /etc/systemd/system/quectel-pi-h1-first-boot-finish.service <<'EOF'
+      [Unit]
+      Description=Quectel Pi H1: finish first-boot setup once a normal user exists
+      After=gdm3.service
+      [Service]
+      Type=simple
+      ExecStart=/usr/lib/quectel-pi-h1/first-boot-finish.sh
+      Restart=no
+      [Install]
+      WantedBy=multi-user.target
+      EOF
+      mkdir -p /etc/systemd/system/multi-user.target.wants
+      ln -sf ../quectel-pi-h1-first-boot-finish.service \
+        /etc/systemd/system/multi-user.target.wants/quectel-pi-h1-first-boot-finish.service
 {{- if ne $localdebs "none" }}
   - action: overlay
     description: Overlay local debs directory {{ $localdebs }} to /root/

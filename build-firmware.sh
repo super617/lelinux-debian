@@ -32,6 +32,18 @@ die() { printf '\033[1;31m[x]\033[0m %s\n' "$*" >&2; exit 1; }
 
 mkdir -p "$OUT"
 
+# recipe 必须放在 debos-recipes/ 下（overlay 路径相对 recipe 目录解析），而那份是
+# fetch-upstream.sh 拉下来的副本。这里每次构建前重新 stage 一次，否则改了本仓库里的
+# recipe 却仍然用旧副本构建 —— 实测踩过（日志里还是旧 description）。
+if [ -d debian/qcom-deb-images/debos-recipes ]; then
+  cp -f debian/quectel-pi-h1/rootfs-quectel-pi-h1.yaml \
+        debian/qcom-deb-images/debos-recipes/rootfs-quectel-pi-h1.yaml
+  cp -f debian/quectel-pi-h1/qualcomm-linux-debian-rootfs-variant.yaml \
+        debian/qcom-deb-images/debos-recipes/qualcomm-linux-debian-rootfs-variant.yaml
+else
+  die "缺 debian/qcom-deb-images/debos-recipes（先跑 ./fetch-upstream.sh）"
+fi
+
 say "LE/QLI 2.1 对齐参数"
 echo "    snapshot = $SNAP"
 echo "    kernel   = $KVER_PKG"
@@ -70,5 +82,5 @@ echo "烧录（板子按住 USB_BOOT 上电进 9008，lsusb | grep 05c6:9008）:
 echo "  cd $OUT/flash"
 echo "  qdl -s ufs -i . prog_firehose_Qcm6490_ddr.elf rawprogram0.xml"
 echo
-echo "串口登录: stty -F /dev/ttyUSB0 115200 raw -echo && picocom -b 115200 /dev/ttyUSB0"
-echo "  账号 root / debian，密码都是 debian"
+echo "  首次启动: HDMI 上跑 gnome-initial-setup 向导创建第一个账号（镜像不预置账号）"
+echo "  串口: 没有账号之前串口只能看到启动日志，不能登录"
