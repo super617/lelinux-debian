@@ -481,12 +481,13 @@ actions:
       DesktopNames=GNOME
       EOF
 
-      # 2) 用户单元被 Debian 硬编码成 --existing-user，且与 GIS 会话 target 冲突
+      # 2) 用户单元被 Debian 硬编码成 --existing-user，且与 GIS 会话 target 冲突。
+      #    ConditionPathExists 不要清：它保证“已有普通用户”的会话不再跑向导，
+      #    清掉的话新用户首次登录会又弹一次（实测 p 用户登录后又起了一个 GIS）
       mkdir -p /etc/systemd/user/gnome-initial-setup-first-login.service.d
       cat > /etc/systemd/user/gnome-initial-setup-first-login.service.d/override.conf <<'EOF'
       [Unit]
       Conflicts=
-      ConditionPathExists=
       [Service]
       ExecStart=
       ExecStart=/usr/libexec/gnome-initial-setup
@@ -498,21 +499,37 @@ actions:
         >/usr/lib/tmpfiles.d/gnome-initial-setup.conf
 
       # 4) GDM autologin 到 GIS 系统用户，并指定它用 GIS 会话
-      mkdir -p /var/lib/AccountsService/users
-      cat > /var/lib/AccountsService/users/gnome-initial-setup <<'EOF'
+      mkdir -p /var/lib/AccountsService/users      cat > /var/lib/AccountsService/users/gnome-initial-setup <<'EOF'
       [User]
       Session=gnome-initial-setup
       XSession=gnome-initial-setup
       SystemAccount=true
       EOF
       chmod 600 /var/lib/AccountsService/users/gnome-initial-setup
-      if [ -f /etc/gdm3/daemon.conf ] && ! grep -q '^AutomaticLoginEnable=true' /etc/gdm3/daemon.conf; then
+      if [ -f /etc/gdm3/daemon.conf ]; then
+        # 先删后插，保证幂等（重复在 [daemon] 下累加会让 gdm 读到空的
+        # AutomaticLogin= 然后退回 greeter，实测踩过）
+        sed -i '/^AutomaticLogin/d' /etc/gdm3/daemon.conf
         sed -i '/^\[daemon\]/a AutomaticLoginEnable=true\nAutomaticLogin=gnome-initial-setup' \
           /etc/gdm3/daemon.conf
       fi
 
+      # 4b) polkit 授权：Debian 自带的 20-gnome-initial-setup.rules 要求
+      #     subject.local，实测被判非本地 -> auth_admin，GIS 报
+      #     "Failed to create user: Authentication is required"。
+      #     本版 polkit(126) 又不能用 action.id（一碰规则就静默作废），
+      #     所以只按 subject.user 放行；该文件在第一个用户建好后被删掉。
+      cat > /etc/polkit-1/rules.d/49-qcom-first-user.rules <<'EOF'
+      polkit.addRule(function(action, subject) {
+          if (subject.user === "gnome-initial-setup")
+              return polkit.Result.YES;
+          return undefined;
+      });
+      EOF
+
       # 5) 向导建完号后的收尾（关 autologin、补 done 标记、加组、回登录界面）
-      install -d -m 755 /usr/lib/quectel-pi-h1      cat > /usr/lib/quectel-pi-h1/first-boot-finish.sh <<'EOF'
+      install -d -m 755 /usr/lib/quectel-pi-h1
+      cat > /usr/lib/quectel-pi-h1/first-boot-finish.sh <<'EOF'
       #!/bin/sh
       set -e
       MAX_WAIT="${MAX_WAIT:-3600}"
@@ -532,6 +549,9 @@ actions:
           chown -R "$user:$user" "$home/.config"
           sed -i 's/^AutomaticLoginEnable=.*/AutomaticLoginEnable=false/' /etc/gdm3/daemon.conf
           sed -i '/^AutomaticLogin=/d' /etc/gdm3/daemon.conf
+          # 首启阶段的宽放行只留到这个时刻
+          rm -f /etc/polkit-1/rules.d/49-qcom-first-user.rules
+          systemctl restart polkit || true
           log "user '$user' exists -> autologin off, restarting gdm3"
           systemctl restart gdm3
           exit 0
