@@ -14,6 +14,11 @@ description: >-
 
 Audit date: 2026-12-16, after the board refactor (commit `f62e6ed`). Evidence
 for the build/boot facts lives in `log/2026-12-16-board-refactor/README.txt`.
+
+> **The tree is Debian-only.** The tracked Yocto layer `le2.1/meta-quectel` was
+dissolved into `boards/quectel-pi-h1/` on 2026-12-16 (path-only move, no source
+change); only `le2.1/meta-qcom` remains, as the kernel pin.
+
 **When you fix an item: delete its row here, say so in the commit message, and
 add any new pitfall to the skill that owns that area.**
 
@@ -35,7 +40,7 @@ several things here are correct only for the Quectel Pi H1 display hardware.
 | B1 | Board names in shared code | `debian/recipes/rootfs.yaml` (`/usr/lib/quectel-pi-h1/gis-session.sh`, first-boot unit), `tools/get-bootaa64.sh` (DEST path) | move board files into `boards/<board>/rootfs/` (vendor deb); give get-bootaa64.sh a `<board>` argument |
 | B2 | Board binaries in two places: `boards/<board>/` and `debian/<board>/hw/` (stub, bootaa64.efi) | tools/make-uki.sh, tools/make-flash-image.sh | single `boards/<board>/hw/` (git-ignored binaries) |
 | B3 | Container tags bumped by hand; `tools/run-debos.sh` defaults to `debos-trixie:2`, `tools/lib.sh` to `:3` | a Dockerfile fix without a tag bump is silently ignored (hit once) | tag = short hash of the Dockerfile; run-debos.sh sources lib.sh |
-| B4 | Legacy tools and outputs still present | `tools/integrate-lt9611.sh`, `tools/yocto-build-driver.sh`; `out/{kernel-build,kernel-deb,kmod,drmmod,drmmod2,offtest,local-repo,flash,rootfs.tar,rootfs-x,*.efi}` | delete or move to `legacy/` with a note; clean `out/` top level |
+| B4 | Legacy tools and outputs still present | `out/{kernel-build,kernel-deb,kmod,drmmod,drmmod2,offtest,local-repo,flash,rootfs.tar,rootfs-x,*.efi}` | **done 2026-12-16**: `tools/integrate-lt9611.sh` and `tools/yocto-build-driver.sh` deleted with the Yocto layer; cleaning the `out/` top level is still open |
 | B5 | A board's display logic lives in the **shared** recipe: `debian/recipes/rootfs.yaml` writes `/etc/modprobe.d/lt9611-uxd-only.conf` (a driver blacklist) and the GIS session wrapper | found 2026-12-16 while fixing the UXC path; removing the blacklist entry there changed all boards at once | move every such file to `boards/<board>/rootfs/` and ship it in the vendor deb |
 | B6 | `patches/0002-lt9611uxc-respect-panel-arbitration.patch` reads `lcd_info`, a symbol that only exists because the vendor UXD driver defines it | any other board copying the patch needs the vendor tree too | re-implement without the symbol: `depends-on = <&panel_ws>` in the DTS, each bridge deciding from its own I2C answer |
 | B7 | One full kernel build (~30 min cold) per board, for a handful of fragments and patches | `tools/build-kernel-deb.sh <board>` builds per board by design | fine for one or two boards; with more, share one kernel + `of_machine_is_compatible()`-guarded patches + per-board DTBs |
@@ -73,7 +78,7 @@ several things here are correct only for the Quectel Pi H1 display hardware.
 
 ## 6. LT9611 adaptive detection (fixed 2026-12-16)
 
-The design (`le2.1/meta-quectel/recipes-quectel/gpu-drm/files/ADAPTATIONS.md`,
+The design (`boards/quectel-pi-h1/kernel/drivers/ADAPTATIONS.md`,
 sources in the same directory) is one DTB declaring all three display clients and
 letting them arbitrate at runtime through the global `struct lcd_panel_info
 lcd_info`, whose `detected` byte means:
@@ -87,9 +92,9 @@ lcd_info`, whose `detected` byte means:
 
 The variant is decided by which I2C address answers (0x2b = UXC, 0x41 = UXD),
 and the DSI owner by `tlmm6` (low = LT9611, high = panel). Both LT9611 drivers
-are built from vendor sources (`lontium-lt9611uxd.c`, ported;
-`lontium-lt9611uxc-quectel.c`, also ported — the "not built yet" section of
-ADAPTATIONS.md is stale).
+are built from vendor sources (`lontium-lt9611uxd.c`, now under
+`boards/quectel-pi-h1/kernel/drivers/lt9611uxd/`; the vendor UXC port was deleted —
+UXC runs from the in-tree driver plus `patches/0002`).
 
 Measured on the UXC board (2026-12-16 17:15, serial capture):
 
@@ -137,7 +142,7 @@ Open: this fix has not been booted on hardware yet (image rebuilt 2026-12-16).
    second board in the tree.
 3. F1 (stage selection) — the user asked for a `buildall`-style flow;
    `./build-firmware.sh <board>` already chains all stages.
-4. I1, I2, B1–B4.
+4. I1, I2, B1–B3.
 5. F2–F4, then I3/I4 investigations.
 
 Done and verified on hardware 2026-12-16: I5 (LT9611UXC display) and I6 (adb needs

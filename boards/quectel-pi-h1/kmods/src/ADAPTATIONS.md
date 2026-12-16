@@ -12,7 +12,7 @@ indirection buys nothing when the source is owned by this repo anyway.
 To see the diff against a fresh vendor drop:
 
 ```bash
-diff -Nru <pristine>/yt6801 le2.1/meta-quectel/recipes-quectel/eth-pcie-drv/files/yt6801
+diff -Nru <pristine>/yt6801 boards/quectel-pi-h1/kmods/src/yt6801
 ```
 
 ---

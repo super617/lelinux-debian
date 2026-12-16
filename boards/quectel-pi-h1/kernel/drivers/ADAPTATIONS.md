@@ -14,7 +14,7 @@ only the in-tree UXC driver reported `failed to read revision: -6`.
 | File | Origin | Notes |
 |---|---|---|
 | `lontium-lt9611uxd.c` | vendor 6.6 tree | ported and built, see below |
-| `lontium-lt9611uxc-quectel.c` | vendor 6.6 tree | ported and built, see 5 |
+| `lontium-lt9611uxc-quectel.c` | vendor 6.6 tree | **dropped**, see 5 |
 | `panel-waveshare-dsi.c` | vendor 6.6 tree | ported and built, see 5 |
 | `lcd_panel_info.h` | extracted from vendor `drm_mipi_dsi.h` | the vendor patches that header; we keep it out-of-tree |
 
@@ -61,7 +61,7 @@ driver is itself the symbol provider. The panel driver, which loads later, sets
 Since 2026-12-16 the value no longer decides which bridge variant is fitted; see
 5 for the presence-based arbitration and the measured failure it fixes.
 
-## 3. Board DTS (in boards/quectel-pi-h1/qcs6490-quectel-pi-h1.dts)
+## 3. Board DTS (in boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts)
 
 - `hdmi-connector` node (`type = "a"`) so the bridge has an output endpoint
 - `lt9611_uxd_codec: hdmi-bridge@41` on i2c0 with the vendor pinout:
@@ -101,14 +101,15 @@ lt9611uxd 0-0041: current version:0x0101
 | Source | Module | Matches | DTS node |
 |---|---|---|---|
 | `lt9611uxd/lontium-lt9611uxd.c` | `lontium_lt9611uxd` | `lontium,lt9611uxd` | `hdmi-bridge@41` |
-| `lontium-lt9611uxc-quectel.c` | `lontium_lt9611uxc` | `lontium,lt9611uxc` | `hdmi-bridge@2b` |
+| in-tree `drivers/gpu/drm/bridge/lontium-lt9611uxc.c` + `patches/0002` | `lontium_lt9611uxc` | `lontium,lt9611uxc` | `hdmi-bridge@2b` |
 | `panel-waveshare/panel-waveshare-dsi.c` | `panel-waveshare-dsi` | MIPI panel | panel node |
 
 The UXC port needed the same class of work as UXD: `.get_edid` is gone from
 `drm_bridge_funcs`, `.detect` has the new signature, `drm_do_get_edid()` is no
 longer exported (a local `drm_edid` copy is used), and
 `DRM_ELD_SAD_COUNT_CONN_TYPE` / `DRM_ELD_SAD_COUNT_MASK` were renamed. All of it
-is done and compiles; the module is produced by the kernel deb.
+was done and compiled, and it still never lit the screen (see below), so the
+file was deleted: UXC now runs from the in-tree driver plus `patches/0002`.
 
 ### Measured failure on a UXC carrier (2026-12-16)
 
@@ -169,7 +170,7 @@ and `/sys/class/drm/card0-HDMI-A-1` reports `connected`, `enabled`, first mode
 still logs `0-0041: failed to read chip id`, which is the expected answer from a
 carrier that has no chip at that address.
 
-### The vendor UXC port is not used: it probes but never lights the screen
+### The vendor UXC port was dropped: it probed but never lit the screen
 
 All of the above still produced a black screen. The vendored driver's
 `mode_set` only writes the raw timing registers (`0xd00d`..`0xd01b`) and it has
@@ -180,8 +181,9 @@ Switching `drivers/gpu/drm/bridge/lontium-lt9611uxc.c` back to the in-tree 7.2
 driver (`.hpd_notify` plus the HDMI-audio ops) gives a picture immediately
 (1920x1080 on the same monitor). It needs no `lcd_info`: it binds by compatible
 and fails on its own when 0x2b does not answer, which is the arbitration we
-want. The vendor file stays here as the Yocto reference and for its extra
-logic, but it is no longer in `KERNEL_FILES`.
+want. The vendor file was deleted on 2026-12-16 together with the rest of the
+Yocto layer (`le2.1/meta-quectel`): this repo is Debian-only now, and the in-tree
+driver plus `boards/quectel-pi-h1/kernel/patches/0002` is the whole UXC story.
 
 Measured A/B on the DSI mux: `pin 6 (GPIO_6)` is UNCLAIMED — the panel probe sets
 it and releases it on `-ENODEV` — and the display still works, so the mux rests

@@ -58,7 +58,7 @@ How it resolves for QLI 2.1 — the recipe for any other release:
 | Kernel version | `recipes-kernel/linux/linux-qcom-next_git.bb` `LINUX_VERSION` | **7.2** |
 | Kernel revision | same file `SRCREV` | `d49c3386` = tag `qcom-next-7.2-20260826` |
 | `uname -r` | derived (`tools/lib.sh:kernel_pins`) | `7.2.0-qcom-next-20260826` |
-| Debian version | derived | `7.2.0-qcom-next-20260826-1quecpih1` |
+| Debian version | derived | `7.2.0-qcom-next-20260826-5quecpih1` |
 | apt snapshot | `SNAPSHOT` (only when `DEBIAN_MODE=pinned`) | `20261001T000000Z` |
 
 **The trap this avoids**: `linux-image-qcom-next` is a *rolling metapackage*.
@@ -206,7 +206,6 @@ skills/                      the operational guides (index: skills/README.md)
 boards/<board>/              every board fact: board.env, dts/, kernel/, kmods/, rootfs/, flash/
 debian/recipes/              debos recipes (shared); debian/<board>/hw/ = arm64 PE stub cache
 le2.1/meta-qcom/             LE/QLI release tag (kernel pin lives here)
-le2.1/meta-quectel/          layer with vendor driver recipes + sources (files/)
 tools/                       the six build stages, image assembly, dockerfiles
   lib.sh                       sdk_init / kernel_pins / repo_put / repo_index
   build-kernel-deb.sh          kernel -> linux-image + linux-headers debs
@@ -216,7 +215,6 @@ tools/                       the six build stages, image assembly, dockerfiles
   make-flash-image.sh          efi.img + system-small.img + rawprogram0.xml
   get-qdl.sh                   build + install the pinned qdl (EDL flasher)
   qcom-skills.sh               link/update the Qualcomm agent skills (install|update|status)
-  yocto-build-driver.sh        build the vendor driver recipes in kas
   bench-ethernet.sh            iperf3 NIC benchmark (checks link speed first)
 out/<board>/                 artifacts: local-repo/, kernel/, rootfs.tar, UKI, flash/
 ```
@@ -263,7 +261,7 @@ Board specifics for this one board (verified against its schematic):
 |---|---|
 | On-board NIC | YT6801SH on **PCIe0** (PCIe1 is an unpopulated M.2 FPC) |
 | PCIe0 supply / PERST# | `rtl8111h_3v3_vreg` (`tlmm 116`) / `tlmm 87` |
-| R8168 | not present on this board — recipe kept for other carriers |
+| R8168 | not present on this board; no driver source shipped |
 | Factory data | `persist` partition holds `mac_addr`; the driver returns `-EPROBE_DEFER` until `/var/persist` exists |
 
 The image mounts `persist` and installs `quectel-pi-h1-restore-mac.service` so `eth0`
@@ -344,7 +342,7 @@ rebuilding `system.img`. `make-flash-image.sh` only emits `rawprogram0.xml`
 - [qualcomm-linux/qcom-deb-images](https://github.com/qualcomm-linux/qcom-deb-images) — debos recipes (BSD-3-Clause-Clear)
 - [qualcomm-linux/meta-qcom](https://github.com/qualcomm-linux/meta-qcom) — LE/QLI layers (MIT)
 - [qualcomm-linux/kernel](https://github.com/qualcomm-linux/kernel) — `qcom-next` kernel
-- Vendor network drivers (`yt6801`, `r8168`) are GPL kernel drivers. Our changes
-  are kept as patches so the vendor drop stays pristine and the diff is auditable.
+- The vendor network driver (`yt6801`) is a GPL kernel driver, adapted in place
+  under `boards/<board>/kmods/src/`; `ADAPTATIONS.md` records every change.
 - The ESP fallback loader `bootaa64.efi` is a vendor-signed binary and is not
   redistributed; `tools/get-bootaa64.sh` extracts it locally.

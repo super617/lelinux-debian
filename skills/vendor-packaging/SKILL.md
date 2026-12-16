@@ -70,7 +70,7 @@ Packages`. `repo_packages` prints the package names for `build-firmware.sh`'s
 A descriptor is a sourced shell file:
 
 ```bash
-KMOD_SRC=le2.1/meta-quectel/recipes-quectel/eth-pcie-drv/files/yt6801
+KMOD_SRC=boards/<board>/kmods/src/yt6801
 KMOD_MAKE_ARGS='KDIR=$KBUILD'     # $KBUILD = out/<board>/kernel/obj
 KMOD_AUTOLOAD=yes                 # write etc/modules-load.d/<module>.conf
 KMOD_ENABLED=yes                  # no = kept in the tree, never built
@@ -78,7 +78,7 @@ KMOD_ENABLED=yes                  # no = kept in the tree, never built
 
 | Variable | Meaning |
 |---|---|
-| `KMOD_SRC` | driver source directory, relative to the SDK root |
+| `KMOD_SRC` | driver source directory under `boards/<board>/kmods/src/`, relative to the SDK root |
 | `KMOD_MAKE_ARGS` | make arguments; `$KBUILD` is the kernel object tree |
 | `KMOD_AUTOLOAD` | `yes` installs `/etc/modules-load.d/<module>.conf` |
 | `KMOD_ENABLED` | `no` skips the driver (the directory list is the build list) |
@@ -109,14 +109,14 @@ with `module verification failed` or `disagrees about version of symbol`.
 VENDOR_PKG=quectel-pi-h1-vendor
 VENDOR_VER=2
 FIRMWARE_FILES="
-le2.1/meta-quectel/recipes-quectel/gpu-drm/files/lt9611uxd-firmware/LT9611UXD.bin
-le2.1/meta-quectel/recipes-quectel/gpu-drm/files/lt9611uxc-firmware/lt9611uxc_fw.bin
+boards/quectel-pi-h1/firmware/LT9611UXD.bin
+boards/quectel-pi-h1/firmware/lt9611uxc_fw.bin
 "
 ```
 
 - `FIRMWARE_FILES` are copied to `/lib/firmware/` under their base name, which
-  must be what `request_firmware()` asks for. The same file backs the Yocto
-  recipe's `SRC_URI`, so there is exactly one copy per blob.
+  must be what `request_firmware()` asks for. One file per blob, under
+  `boards/<board>/firmware/`.
 - `boards/<board>/rootfs/` is copied **verbatim** to `/` — systemd units in
   `etc/systemd/system/`, their `multi-user.target.wants/` symlinks (relative on
   purpose), `/etc` snippets. `cp -a` keeps symlinks as symlinks and

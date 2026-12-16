@@ -43,9 +43,9 @@ relative to the SDK root.
 |---|---|---|
 | `BOARD_NAME` | `Quectel Pi H1` | package descriptions, UKI title, build banner |
 | `SOC` | `qcs6490` | documentation, firehose programmer name |
-| `BOARD_KERNEL_REV` | `1quecpih1` | `KDEBVER = $KVER-$BOARD_KERNEL_REV`; **bump on every patch/fragment/DTS change** |
-| `KERNEL_PATCH_DIRS` | `le2.1/meta-quectel/recipes-kernel/linux/files boards/quectel-pi-h1/kernel/patches` | `build-kernel-deb.sh`, applied in order |
-| `KERNEL_FILES` | `src:dst-in-tree` lines | driver sources copied into the kernel tree before patching |
+| `BOARD_KERNEL_REV` | `5quecpih1` | `KDEBVER = $KVER-$BOARD_KERNEL_REV`; **bump on every patch/fragment/DTS change** |
+| `KERNEL_PATCH_DIRS` | `boards/quectel-pi-h1/kernel/patches` | `build-kernel-deb.sh`, applied in order |
+| `KERNEL_FILES` | `src:dst-in-tree` lines | driver sources (`boards/<board>/kernel/drivers/`) copied into the kernel tree before patching |
 | `KERNEL_DTS` | `boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts` | copied to `arch/arm64/boot/dts/qcom/` + registered in its Makefile |
 | `KERNEL_CONFIG_FRAGMENTS` | `boards/quectel-pi-h1/kernel/board.config` | last fragment in the config merge |
 | `DTB` | `qcom/qcs6490-quectel-pi-h1.dtb` | embedded in the UKI (path inside `usr/lib/linux-image-$KVER/`) |

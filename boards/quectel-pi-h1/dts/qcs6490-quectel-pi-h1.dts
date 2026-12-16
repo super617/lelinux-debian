@@ -204,8 +204,8 @@
  * All three share the single DSI controller, so only one can be lit at a time.
  *
  * 7.2's dsi_bind only looked at (port 1, endpoint 0), so a single DSI controller
- * could carry one bridge only. The patch in
- * le2.1/meta-quectel/recipes-kernel/linux/files/ restores the 6.6 behaviour
+ * could carry one bridge only. The patch in boards/quectel-pi-h1/kernel/patches/
+ * restores the 6.6 behaviour
  * (endpoints 0-4 fallback, keep going when nothing is found), which is what lets
  * panel, UXC and UXD all be described here at once.
  */

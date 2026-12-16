@@ -35,7 +35,7 @@ flash images are `build`, out-of-tree drivers are `kmod-integrate`.
 | `LINUX_VERSION` | `LINUX_VERSION ?= "<x.y>"` | `7.2` |
 | `KERNEL_LOCALVERSION` | `-qcom-next-${KERNEL_TAG##*-}` | `-qcom-next-20260826` |
 | `KVER` | `${LINUX_VERSION}.0${KERNEL_LOCALVERSION}` | `7.2.0-qcom-next-20260826` |
-| `KDEBVER` | `${KVER}-${BOARD_KERNEL_REV}` | `7.2.0-qcom-next-20260826-1quecpih1` |
+| `KDEBVER` | `${KVER}-${BOARD_KERNEL_REV}` | `7.2.0-qcom-next-20260826-5quecpih1` |
 
 Consequences:
 
@@ -85,10 +85,10 @@ and applied to a **clean** clone on every run (`git reset --hard` +
 | `KERNEL_CONFIG_FRAGMENTS` | config fragments | step 6 above |
 | `BOARD_KERNEL_REV` | Debian revision of the package | `KDEBVER = $KVER-$BOARD_KERNEL_REV` |
 
-In-tree driver sources (the LT9611UXD bridge, the waveshare panel) stay in
-`le2.1/meta-quectel/recipes-quectel/gpu-drm/files/` and reach the kernel tree
-through `KERNEL_FILES`, so Yocto and Debian compile one copy. Only real diffs
-against the upstream tag belong in `boards/<board>/kernel/patches/`.
+In-tree driver sources (the LT9611UXD bridge, the waveshare panel) live in
+`boards/<board>/kernel/drivers/` and reach the kernel tree through
+`KERNEL_FILES`, so there is exactly one copy per driver. Only real diffs against
+the upstream tag belong in `boards/<board>/kernel/patches/`.
 
 **Bump `BOARD_KERNEL_REV` whenever a patch, a `KERNEL_FILES` entry, a fragment
 or a DTS changes.** apt only replaces an installed kernel when the version

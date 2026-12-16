@@ -39,7 +39,7 @@ the tree types a kernel version.
 | Kernel tag | `qcom-next-7.2-20260826` | `# tag:` in the recipe |
 | Kernel SRCREV | `d49c3386…` | `SRCREV ?=` in the recipe |
 | `uname -r` | `7.2.0-qcom-next-20260826` | `$KVER` |
-| Debian version | `7.2.0-qcom-next-20260826-1quecpih1` | `$KDEBVER = $KVER-$BOARD_KERNEL_REV` |
+| Debian version | `7.2.0-qcom-next-20260826-5quecpih1` | `$KDEBVER = $KVER-$BOARD_KERNEL_REV` |
 | QLI apt snapshot | `20261001T000000Z` | `SNAPSHOT` (pinned mode only) |
 
 **The trap this replaces**: `linux-image-qcom-next` is a *rolling metapackage*.
@@ -72,7 +72,6 @@ debian/recipes/                 debos recipes, shared by every board
 debian/<board>/hw/              arm64 PE stub cache (bootaa64.efi)
 le2.1/
   meta-qcom/                    qli-2.1.1 (the kernel pin lives here)
-  meta-quectel/                 vendor layer: recipes + driver sources under files/
 tools/
   lib.sh                        sdk_init/repo_put/repo_index/kernel_pins
   build-kernel-deb.sh           kernel -> linux-image + linux-headers debs
@@ -355,9 +354,10 @@ debugfs -R "stat /usr/bin/sudo" out/<board>/flash/system-small.img | grep -E "Us
 
 ---
 
-## 9. Yocto (QLI image) side — optional
+## 9. Yocto (QLI image) side — not part of this SDK
 
-The full LE 2.1 layer stack is checked out and pinned to `ci/base.lock.yml`:
+This SDK is Debian-only: it tracks no Yocto layer of its own. Building a QLI
+image is a separate exercise on the gitignored upstream clones:
 
 ```bash
 cd le2.1/ws

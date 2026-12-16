@@ -71,9 +71,9 @@ UKI, `flash/`). Nothing generated is committed.
 ```
 versions.env        upstream pins (META_QCOM_TAG is the kernel pin)
 build-firmware.sh   six-stage orchestrator
-boards/<board>/     board.env, dts/, kernel/, kmods/, rootfs/, flash/, docs/
+boards/<board>/     board.env, dts/, kernel/ (patches, drivers), kmods/ (src), rootfs/, flash/, docs/
 debian/recipes/     debos recipes (shared); debian/<board>/hw/ = PE stub cache
-le2.1/              meta-qcom (kernel pin) + meta-quectel (vendor sources)
+le2.1/              meta-qcom only (the kernel pin); gitignored upstream clones
 tools/              the six stages + helpers (lib.sh)
 skills/             these guides
 log/<date>-<topic>/ evidence: commands, raw output, README.txt

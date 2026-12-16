@@ -272,12 +272,12 @@ early `-ENODEV` — not "the fix did not work".
 run. **A fix that lives only in `src/` disappears on the next build.**
 
 1. Copy the file back to its repo path — the `KERNEL_FILES` source, e.g.
-   `le2.1/meta-quectel/recipes-quectel/gpu-drm/files/lontium-lt9611uxc-quectel.c`.
+   `boards/<board>/kernel/drivers/lt9611uxd/lontium-lt9611uxd.c`.
    (Check `grep <file> boards/<board>/board.env` for the exact mapping; a file
    edited in `src/` that is *not* a `KERNEL_FILES` entry is a patch candidate
    under `boards/<board>/kernel/patches/` instead.)
 2. **Bump `BOARD_KERNEL_REV`** in `boards/<board>/board.env`, e.g.
-   `2quecpih1` -> `3quecpih1`. Same version with different content is a silent
+   `4quecpih1` -> `5quecpih1`. Same version with different content is a silent
    overwrite (`repo_put` cannot tell them apart) and apt will not replace the
    installed kernel — known-issues **S1/S2**.
 3. `tools/build-kernel-deb.sh <board>`, then reflash or install the deb.
@@ -288,7 +288,7 @@ Verify the round trip rather than trusting it:
 
 ```bash
 diff out/<board>/kernel/src/drivers/gpu/drm/bridge/<file>.c \
-     le2.1/meta-quectel/recipes-quectel/gpu-drm/files/<file>.c && echo identical
+     boards/<board>/kernel/drivers/<dir>/<file>.c && echo identical
 ```
 
 ---

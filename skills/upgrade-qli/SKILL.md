@@ -84,12 +84,11 @@ make -C out/<board>/kernel/src O=$PWD/out/<board>/kernel/obj \
 
 ## 3. Check the expensive failure mode: driver API
 
-The three display drivers were ported against one kernel's DRM/EDID/ASoC API:
+The two display drivers are ported against one kernel's DRM/EDID/ASoC API:
 
 | file | what broke last time (1.7 -> 7.2) |
 |---|---|
-| `lontium-lt9611uxc-quectel.c` | `drm_edid_read_custom`, `drm_edid_alloc`, `bridge->detect(connector)`, ELD removal, `snd_soc` `void *data` |
-| `lontium-lt9611uxd.c` | same family |
+| `lontium-lt9611uxd.c` | `drm_edid_read_custom`, `drm_edid_alloc`, `bridge->detect(connector)`, ELD removal, `snd_soc` `void *data` |
 | `panel-waveshare-dsi.c` | `drm_panel_init()` removed (assign `funcs`/`dev`/`type` directly) |
 
 Diff the structures they touch between the old and new tag:

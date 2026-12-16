@@ -90,7 +90,7 @@ for name in "${names[@]}"; do
     [ -d "$src" ] || die "$conf: no driver source at $KMOD_SRC"
 
     # Build out of a copy: make writes .o/.ko next to the sources, which are
-    # tracked files under le2.1/.
+    # tracked files under boards/<board>/kmods/src/.
     bdir="$BUILD_ROOT/$name"
     rm -rf "$bdir"
     mkdir -p "$bdir"

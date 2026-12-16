@@ -67,8 +67,6 @@ tools/lib.sh                        shared: sdk_init, kernel_pins, repo_put, rep
 tools/run-debos.sh                  debos container entry (called by build-firmware.sh)
 tools/get-qdl.sh                    build + install qdl (flash/SKILL.md)
 tools/get-bootaa64.sh               extract the vendor-signed ESP loader
-tools/integrate-lt9611.sh           idempotent display-driver integration (display/SKILL.md)
-tools/yocto-build-driver.sh         Yocto/QLI driver build (kmod-integrate)
 tools/bench-ethernet.sh             iperf3 NIC benchmark (kmod-integrate)
 tools/check-skills.sh               skill discovery lint (skill-authoring)
 qdl -s ufs -i . <firehose> rawprogram0.xml     flashing (flash/SKILL.md)
@@ -84,8 +82,8 @@ boards/<board>/
   board.env       every fact the pipeline uses (variables listed in add-board §1)
   README.md       schematic sheet map, GPIO/I2C map, known-good state
   dts/            board device tree
-  kernel/         board.config fragment + patches/
-  kmods/          one .conf per out-of-tree driver
+  kernel/         board.config fragment + patches/ + drivers/ (in-tree sources)
+  kmods/          one .conf per out-of-tree driver; kmods/src/ holds the sources
   rootfs/         files shipped verbatim in the vendor deb
   flash/          rawprogram0.xml + fstab.extra
 ```

@@ -178,7 +178,8 @@ Ruled out while investigating:
 So the board's `drm.ko` was not built from these headers. Building the driver as
 part of the kernel makes the layout self-consistent by construction.
 
-Use `tools/integrate-lt9611.sh` (idempotent) and then rebuild the kernel deb:
+The driver and the patch are already declared in `boards/<board>/board.env`
+(`KERNEL_FILES`, `KERNEL_PATCH_DIRS`); rebuild the kernel deb to apply them:
 
 ```bash
 tools/build-kernel-deb.sh <board>     # clone @ tag, KERNEL_FILES, patches, bindeb-pkg
@@ -275,20 +276,19 @@ board file before spending time on it.
 
 LT9611UXD is an MCU-based bridge. The driver loads `/lib/firmware/LT9611UXD.bin`
 and the chip **cannot drive TMDS without it**. The stock kernel ships no such
-file, so `lontium-lt9611uxd-firmware_1.0.bb` vendors it (34 KB, from the vendor SDK).
+file, so the board directory ships it (34 KB, from the vendor SDK).
 
-How it reaches the image, per build system — do not hand-roll a third way:
+How it reaches the image — do not hand-roll a second way:
 
 | Build | Mechanism |
 |---|---|
-| Yocto | `lontium-lt9611uxd-firmware_1.0.bb` `do_install` copies it to `/lib/firmware/` |
-| Debian | list the file in `FIRMWARE_FILES` (`boards/<board>/board.env`); `tools/build-vendor-debs.sh` packs all of them into the board's vendor `.deb`, which the rootfs build installs through the recipe's `aptlocalrepo` (see `skills/vendor-packaging/SKILL.md`) |
+| Debian (the only build) | list the file in `FIRMWARE_FILES` (`boards/<board>/board.env`); `tools/build-vendor-debs.sh` packs all of them into the board's vendor `.deb`, which the rootfs build installs through the recipe's `aptlocalrepo` (see `skills/vendor-packaging/SKILL.md`) |
 
-For Debian that means: `…/gpu-drm/files/lt9611uxd-firmware/LT9611UXD.bin`
-(tracked, next to the driver) -> `tools/build-vendor-debs.sh` ->
+That means: `boards/quectel-pi-h1/firmware/LT9611UXD.bin` (tracked) ->
+`tools/build-vendor-debs.sh` ->
 `out/<board>/local-repo/quectel-pi-h1-vendor_*.deb` -> apt installs it to
 `/lib/firmware/`. No overlay, no shell copy in `build-firmware.sh`, no `chown`
-afterwards, and no dependency on the Yocto layer.
+afterwards.
 Note that `make-flash-image.sh` does **not** handle firmware; that path was
 removed when the deb channel landed.
 
@@ -360,8 +360,8 @@ only ever look at `endpoint@0`.
 
 ### 1f. A driver that probes, reads EDID and still shows nothing (2026-12-16)
 
-The vendor UXC port (`lontium-lt9611uxc-quectel.c`) passes every visible check on
-a UXC carrier:
+The vendor UXC port (deleted with the Yocto layer; the path is historical) passes
+every visible check on a UXC carrier:
 
 ```
 lt9611uxc 0-002b: LT9611 revision: 0x17.04.93
@@ -386,7 +386,7 @@ Two more things learned in the same session:
 | vendor UXC probe oopsed at `drm_bridge_add+0x48` then at `pc : 0x0` | bridge allocated with `devm_kzalloc` (7.2 needs `devm_drm_bridge_alloc`), and `DRM_BRIDGE_OP_EDID` advertised without `funcs->edid_read` | both only become reachable once the driver actually probes |
 | DSI mux (`tlmm6`, `switch-gpio`) reported UNCLAIMED yet HDMI works | the panel probe sets it, then releases it on `-ENODEV`; the line rests on the LT9611 side in hardware | an explicit non-devm `gpiod_get(..., GPIOD_OUT_HIGH)` changed nothing and was removed |
 
-Details and register-level evidence: `le2.1/meta-quectel/recipes-quectel/gpu-drm/files/ADAPTATIONS.md` §5.
+Details and register-level evidence: `boards/quectel-pi-h1/kernel/drivers/ADAPTATIONS.md` §5.
 
 ---
 
@@ -469,20 +469,22 @@ DRM atomic commits and never updates the fbdev compat layer. Judge by
 ## 5. Files
 
 ```
-le2.1/meta-quectel/recipes-quectel/gpu-drm/
-  lontium-lt9611uxd_1.0.bb            bridge driver recipe
-  panel-waveshare-dsi_1.0.bb          panel driver recipe
-  lontium-lt9611uxd-firmware_1.0.bb   chip MCU firmware recipe
-  files/
+boards/quectel-pi-h1/
+  kernel/drivers/
     lt9611uxd/lontium-lt9611uxd.c     ported + 7.2 adapted (devm_drm_bridge_alloc)
     lt9611uxd/lcd_panel_info.h        cross-driver handshake, out-of-tree
-    lt9611uxd-firmware/LT9611UXD.bin  MCU firmware, mandatory
     panel-waveshare/panel-waveshare-dsi.c
-    lontium-lt9611uxc-quectel.c       staged, not built (needs get_edid/ELD work)
     ADAPTATIONS.md                    every change and why
-boards/quectel-pi-h1/README.md        board facts: GPIO map, I2C, mux polarity
-boards/quectel-pi-h1/qcs6490-quectel-pi-h1.dts   the board DTS source
+  firmware/LT9611UXD.bin              MCU firmware, mandatory
+  firmware/lt9611uxc_fw.bin           UXC firmware
+  kernel/patches/0001-dsi-bind-allow-missing-ext-bridge.patch
+  kernel/patches/0001-drm-register-quectel-pi-h1-display-drivers.patch
+  kernel/patches/0002-lt9611uxc-respect-panel-arbitration.patch
+  dts/qcs6490-quectel-pi-h1.dts       the board DTS source
                                       (the DTB is built from it at image build time;
                                       not committed)
-tools/integrate-lt9611.sh             install the driver into the kernel tree
+boards/quectel-pi-h1/README.md        board facts: GPIO map, I2C, mux polarity
 ```
+
+The drivers reach the kernel tree through `KERNEL_FILES` in
+`boards/quectel-pi-h1/board.env`; there is no Yocto layer and no install script.
