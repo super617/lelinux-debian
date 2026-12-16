@@ -18,7 +18,10 @@ cd "$SDK"
 
 BOARD="${BOARD:-quectel-pi-h1}"
 OUT="${OUT:-out}"
-KVER="${KVER:-7.2.0-qcom-next-20260826}"
+# every version pin lives in versions.env
+[ -f "$SDK/versions.env" ] || die "missing $SDK/versions.env"
+# shellcheck source=versions.env
+. "$SDK/versions.env"
 PKG="${PKG:-quectel-pi-h1-vendor}"
 VER="${VER:-1.0}"
 OBJCOPY="${OBJCOPY:-aarch64-linux-gnu-objcopy}"

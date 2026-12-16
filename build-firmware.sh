@@ -22,9 +22,12 @@ set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "$HERE"
 
-# LE/QLI 2.1 alignment
-SNAP="${SNAPSHOT:-20261001T000000Z}"       # QLI 2.1 release snapshot
-KVER_PKG="${KVER_PKG:-linux-image-7.2.0-qcom-next-20260826,linux-headers-7.2.0-qcom-next-20260826}"
+# LE/QLI alignment: every pin lives in versions.env
+[ -f versions.env ] || { echo "missing versions.env" >&2; exit 1; }
+# shellcheck source=versions.env
+. ./versions.env
+SNAP="${SNAPSHOT}"
+KVER_PKG="${KVER_PKG}"
 VARIANT="${VARIANT:-gnome}"
 OUT="${OUT:-$HERE/out}"
 export IMAGE="${IMAGE:-debos-trixie:3}"

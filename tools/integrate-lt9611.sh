@@ -77,7 +77,9 @@ else
 fi
 
 # 在板上内核的 config 基础上打开 UXD（olddefconfig 对新选项默认关闭）
-CFG="$HERE/out/flash/rootfs/boot/config-7.2.0-qcom-next-20260826"
+# Build against the config the board's kernel actually ships (from the QLI package)
+. "$HERE/versions.env"
+CFG="$HERE/out/flash/rootfs/boot/config-$KVER"
 if [ -f "$CFG" ]; then
   say "以 Debian 的 config 为基线"
   cp -f "$CFG" "$KSRC/.config"

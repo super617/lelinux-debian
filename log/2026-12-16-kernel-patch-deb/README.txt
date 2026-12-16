@@ -39,6 +39,43 @@ KVER_PKG="linux-image-7.2.0-qcom-next-20260826,linux-headers-7.2.0-qcom-next-202
 - `dsi_bind()` 里把单次 `(port 1, endpoint 0)` 查询改成 0-4 循环回退；
 - 全部找不到时 `ext_bridge = NULL`，不再 `return PTR_ERR()`。
 
+### 2a. 错误：只编 Image 没用（2026-12-16 发现并修正）
+
+第一版 `build-kernel-deb.sh` 只 `make Image`，`.ko`/DTB/headers 从 QLI 包复制。
+这个机制对 `dsi.c` 补丁**完全无效**：
+
+```
+CONFIG_DRM_MSM=m                        →  msm 是模块
+nm msm.ko        →  00000000000c6778 t dsi_bind
+nm vmlinux       →  空
+```
+
+`dsi_bind` 在 `msm.ko` 里，不在 `vmlinuz` 里。只编 Image 等于改了源码却没编进任何
+产物，而且它会正常启动——症状看起来像“补丁没用”，实际是“补丁根本没编”。
+
+修正：全编全替换。
+
+```
+make Image modules dtbs          →  vmlinuz + 1152 个 .ko + DTB
+modules_install                  →  /lib/modules/<ver>/（自编）
+dtbs_install                     →  /usr/lib/linux-image-<ver>/（自编）
+include/ arch/arm64/include/ scripts/ Makefile Module.symvers
+                                 →  /usr/src/linux-headers-<ver>/（自编）
+```
+
+只有 `/boot/config-<ver>` 仍从 QLI 包取，作为配置基线（它就是 Yocto 的
+defconfig + prune.config + qcom.config 合并结果，ABI 与板上现有的一致）。
+
+代价：32 线程下 Image ~40-60 分钟，模块再 ~60-90 分钟，共 **2-2.5 小时**；
+deb 从 44 M 变成 ~200 M。
+
+判据（脚本末尾会打印）：
+
+```
+aarch64-linux-gnu-nm vmlinux | grep -w dsi_bind    # 必须为空
+nm <pkg>/lib/modules/<ver>/.../msm.ko | grep dsi_bind   # 必须有
+```
+
 ### 3. 目录重构：干掉 `firmware/`
 
 原来的 `firmware/` 目录混了两类完全不同的东西，已经拆掉：

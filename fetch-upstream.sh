@@ -12,11 +12,10 @@ cd "$HERE"
 say() { printf '\033[1;32m[+]\033[0m %s\n' "$*"; }
 die() { printf '\033[1;31m[x]\033[0m %s\n' "$*" >&2; exit 1; }
 
-# ---- pinned versions (validated) ----
-QCOM_DEB_IMAGES_COMMIT="d4db691b59e16c9da564ce9ee9d0744208c2256d"   # upstream main, 2026-12-10
-META_QCOM_TAG="qli-2.1.1"                                          # LE/QLI 2.1 = b094cfc, 2026-10-01
-KERNEL_TAG="qcom-next-7.2-20260826"                                # = meta-qcom LINUX_VERSION 7.2 SRCREV
-KERNEL_SRCREV="d49c33864d06e9672dce57738be8851384578fcf"
+# ---- pinned versions: kept in versions.env so a QLI bump is one file ----
+[ -f versions.env ] || die "missing versions.env"
+# shellcheck source=versions.env
+. ./versions.env
 
 # ---- 1. Debian side: qcom-deb-images (full clone; overlays/ is required) ----
 if [ ! -d debian/qcom-deb-images/.git ]; then

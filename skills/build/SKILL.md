@@ -173,10 +173,9 @@ SYSTEM_GIB=10               # system.img size (rootfs + headroom)
 ## 5a. When you must change the kernel itself
 
 The QLI kernel is a prebuilt apt package — there is no source in the rootfs and
-`build-firmware.sh` never compiles it. That is fine for boards that only need
-out-of-tree `.ko` files, but some board features live in the core (the msm DSI
-bridge lookup is the canonical example). For those, rebuild `Image` and ship it
-as your own deb. Source is never kept in the tree; it is cloned at build time.
+`build-firmware.sh` never compiles it. For board features that need a change,
+rebuild the kernel and ship it as your own deb. Source is never kept in the tree;
+it is cloned at build time.
 
 ```
 le2.1/meta-quectel/recipes-kernel/linux/files/*.patch     git-tracked patches
@@ -185,7 +184,7 @@ out/kernel-build/                                        clone target (gitignore
 
 ```bash
 # 1. clone @ the exact tag QLI built, apply every patch, build, pack deb
-./tools/build-kernel-deb.sh        # ~40-60 min on 32 threads
+./tools/build-kernel-deb.sh        # ~2-2.5 h on 32 threads (Image + modules + dtbs)
 
 # CLONE_ONLY=1 applies the patches and stops, for checking whether they still
 # apply against a newer tag without paying for a full build:
@@ -196,11 +195,33 @@ KVER_PKG="linux-image-7.2.0-qcom-next-20260826,linux-headers-7.2.0-qcom-next-202
   ./build-firmware.sh
 ```
 
-How the deb keeps QLI's `.ko` files usable: `build-kernel-deb.sh` copies
-`/boot/config-<ver>` out of the existing rootfs, so `CONFIG_LOCALVERSION` stays
-empty and `vermagic` remains `7.2.0-qcom-next-20260826 SMP preempt mod_unload
-aarch64` — identical to the QLI package. Only `vmlinuz` is rebuilt; the
-tree's `.ko`, DTB and headers are copied from the QLI package into the new deb.
+**Rebuild everything, not just `Image`.** The msm driver is a module
+(`CONFIG_DRM_MSM=m`), so `dsi_bind` lives in `msm.ko`, not in `vmlinuz`. A build
+that compiles only `Image` while copying `.ko` files from the QLI package
+produces a kernel in which **the patch is not present at all** — and it boots,
+which makes it look like the patch did not work rather than like it was never
+compiled. Verify with:
+
+```bash
+aarch64-linux-gnu-nm out/kernel-build/vmlinux | grep -w dsi_bind   # empty
+nm <pkg>/lib/modules/<ver>/kernel/drivers/gpu/drm/msm/msm.ko | grep dsi_bind
+```
+
+`build-kernel-deb.sh` therefore runs `make Image modules dtbs`, installs the
+modules with `modules_install`, installs DTBs with `dtbs_install`, and copies
+`include/`, `arch/arm64/include/`, `scripts/`, `Makefile` and `Module.symvers`
+into the headers package — the same layout the QLI `linux-headers` package ships.
+Nothing is taken from the QLI package except `/boot/config-<ver>`, which is the
+configuration baseline (it is what Yocto's defconfig + `prune.config` +
+`qcom.config` merge produces, so the ABI matches what the board already runs).
+
+The upstream procedure is documented in the `qcom-kernel-qcom-next-build` skill:
+clone `qualcomm-linux/kernel`, run `make defconfig`, merge
+`arch/arm64/configs/prune.config` and `arch/arm64/configs/qcom.config` with
+`scripts/kconfig/merge_config.sh`, then `make Image dtbs modules`. This SDK does
+not re-merge those fragments; it uses the merged `.config` from the QLI package,
+which is that same result and cannot drift from what the board already boots.
+Use the fragment route only when building a configuration QLI never shipped.
 
 **Do not hand-edit the kernel tree with `sed`/`python`.** The clone is thrown
 away and re-fetched, so an edit that is not a patch file simply vanishes. A
