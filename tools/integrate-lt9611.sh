@@ -21,18 +21,18 @@ SRC="$HERE/le2.1/meta-quectel/recipes-quectel/gpu-drm/files"
 say() { printf '\033[1;32m[+]\033[0m %s\n' "$*"; }
 die() { printf '\033[1;31m[x]\033[0m %s\n' "$*" >&2; exit 1; }
 
-[ -d "$KSRC/drivers/gpu/drm/bridge" ] || die "缺内核树: $KSRC（先跑 fetch-upstream.sh）"
-[ -f "$SRC/lontium-lt9611uxd.c" ]     || die "缺驱动源: $SRC/lontium-lt9611uxd.c"
+[ -d "$KSRC/drivers/gpu/drm/bridge" ] || die "missing kernel tree: $KSRC (run fetch-upstream.sh first)"
+[ -f "$SRC/lontium-lt9611uxd.c" ]     || die "missing driver source: $SRC/lontium-lt9611uxd.c"
 
 BR="$KSRC/drivers/gpu/drm/bridge"
 
-say "安装 LT9611UXD 驱动到 $BR"
+say "installing the LT9611UXD driver into $BR"
 cp -f "$SRC/lontium-lt9611uxd.c" "$BR/lontium-lt9611uxd.c"
 cp -f "$SRC/lcd_panel_info.h"    "$BR/lcd_panel_info.h"
 
-# Kconfig: 在 LT9611UXC 之前插入 UXD 条目（若尚未存在）
+# Kconfig: insert the UXD entry just before LT9611UXC (if not present)
 if ! grep -q "config DRM_LONTIUM_LT9611UXD" "$BR/Kconfig"; then
-  say "注册 Kconfig 条目"
+  say "registering the Kconfig entry"
   python3 - "$BR/Kconfig" <<'PY'
 import sys, pathlib
 p = pathlib.Path(sys.argv[1]); s = p.read_text()
@@ -47,64 +47,64 @@ entry = '''config DRM_LONTIUM_LT9611UXD
 \thelp
 \t  Driver for Lontium LT9611UXD DSI to HDMI bridge
 \t  chip driver that converts dual DSI and I2S to
-\t  HDMI signals. The Quectel Quectel Pi H1 carries this
+\t  HDMI signals. The Quectel Pi H1 carries this
 \t  variant (i2c address 0x41); upstream has no driver for it.
 
 \t  Please say Y if you have such hardware.
 
 '''
 anchor = 'config DRM_LONTIUM_LT9611UXC'
-assert anchor in s, "Kconfig 里找不到 DRM_LONTIUM_LT9611UXC"
+assert anchor in s, "DRM_LONTIUM_LT9611UXC not found in Kconfig"
 p.write_text(s.replace(anchor, entry + anchor, 1))
 PY
 else
-  say "Kconfig 已注册"
+  say "Kconfig already registered"
 fi
 
-# Makefile: obj 行
+# Makefile: add the obj line
 if ! grep -q "lontium-lt9611uxd.o" "$BR/Makefile"; then
-  say "注册 Makefile"
+  say "registering the Makefile entry"
   python3 - "$BR/Makefile" <<'PY'
 import sys, pathlib
 p = pathlib.Path(sys.argv[1]); s = p.read_text()
 anchor = 'obj-$(CONFIG_DRM_LONTIUM_LT9611UXC) += lontium-lt9611uxc.o'
-assert anchor in s, "Makefile 里找不到 LT9611UXC 的 obj 行"
+assert anchor in s, "LT9611UXC obj line not found in the Makefile"
 p.write_text(s.replace(anchor,
     'obj-$(CONFIG_DRM_LONTIUM_LT9611UXD) += lontium-lt9611uxd.o\n' + anchor, 1))
 PY
 else
-  say "Makefile 已注册"
+  say "Makefile already registered"
 fi
 
-# 在板上内核的 config 基础上打开 UXD（olddefconfig 对新选项默认关闭）
-# Build against the config the board's kernel actually ships (from the QLI package)
+# Enable UXD on top of the board's own config (olddefconfig defaults new options
+# to off). Read the version pins so this follows a QLI bump automatically.
 . "$HERE/versions.env"
 CFG="$HERE/out/flash/rootfs/boot/config-$KVER"
 if [ -f "$CFG" ]; then
-  say "以 Debian 的 config 为基线"
+  say "using the Debian config as the baseline"
   cp -f "$CFG" "$KSRC/.config"
   ( cd "$KSRC" && ./scripts/config --module DRM_LONTIUM_LT9611UXD \
       && make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig >/dev/null )
   grep -q "^CONFIG_DRM_LONTIUM_LT9611UXD=m" "$KSRC/.config" \
-    || die "CONFIG_DRM_LONTIUM_LT9611UXD 未启用"
+    || die "CONFIG_DRM_LONTIUM_LT9611UXD is not enabled"
   say "CONFIG_DRM_LONTIUM_LT9611UXD=m"
 else
-  say "WARN: 找不到 $CFG，请手工配置 .config"
+  say "WARN: $CFG not found, configure .config by hand"
 fi
 
 cat <<EOF
 
-$(printf '\033[1;32m[+]\033[0m') 集成完成
+$(printf '\033[1;32m[+]\033[0m') integration done
 
-编译（首次约 40-60 分钟，32 核）:
+Build (about 40-60 minutes on 32 cores, first time):
   cd $KSRC
   make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \\
        LOCALVERSION=-qcom-next-20260826 -j\$(nproc) Image modules
 
-装到 rootfs 并重打镜像:
-  见 skills/display-SKILL.md 的 "构建与烧录" 一节
+Install into the rootfs and rebuild the image: see the "build and flash"
+section of skills/display/SKILL.md.
 
-注意: 换内核后 initrd 必须重建，否则会卡在
+Note: after a kernel change the initrd must be rebuilt, otherwise boot stops at
   ALERT! /dev/disk/by-partlabel/system does not exist
-因为旧 initrd 里的 UFS 模块与新内核 ABI 不兼容。
+because the UFS module inside the old initrd does not match the new kernel ABI.
 EOF
