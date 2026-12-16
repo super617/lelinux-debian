@@ -16,6 +16,7 @@ renaming one.
 | know what is still broken or left to do before changing anything (`已知问题`, `继续改造`) | [known-issues](known-issues/SKILL.md) |
 | build the whole image (`./build-firmware.sh <board>`), or understand the six stages | [build](build/SKILL.md) |
 | build or patch the kernel (`编内核`, "my patch is not in `msm.ko`") | [kernel-build](kernel-build/SKILL.md) |
+| iterate on one driver without rebuilding the image (`驱动调试`, `单编 ko`, "为什么我的改动没生效") | [kernel-driver-debug](kernel-driver-debug/SKILL.md) |
 | add an out-of-tree driver, or fix a module that will not load (`加驱动`) | [kmod-integrate](kmod-integrate/SKILL.md) |
 | get a driver, a firmware blob or a systemd unit into the image (the deb channel) | [vendor-packaging](vendor-packaging/SKILL.md) |
 | decide rolling vs pinned rootfs, or what `apt upgrade` on the board may move (`滚动更新`, `锁版本`) | [rootfs-update](rootfs-update/SKILL.md) |

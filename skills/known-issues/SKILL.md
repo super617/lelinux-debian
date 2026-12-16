@@ -42,8 +42,8 @@ add any new pitfall to the skill that owns that area.**
 | I2 | No default `FW_SRC` for the firehose programmer since outputs moved to `out/<board>/` | builder had to copy `prog_firehose_Qcm6490_ddr.elf` by hand | default FW_SRC from `board.env` (e.g. `boards/<board>/hw/`), clear error otherwise |
 | I3 | `tee-supplicant.service` failed on boot | `systemctl --failed` on board 44AFA12F | not investigated |
 | I4 | `WARNING kernel/sched/idle.c:269 do_idle` once on CPU5 at ~3.5 s, non-fatal | serial log of board 44AFA12F | compare with the QLI prebuilt kernel; try `cpuidle.off=1` as A/B |
-| I5 | LT9611UXC boards get no display: the UXC module is never autoloaded, and when loaded it defers forever (`Waiting for LT9611UXD probe`) | UXC board log 2026-12-16 17:15; `lsmod` has no `lontium_lt9611uxc`, dmesg 0 UXC lines; `modprobe` by hand loads it and defers | see §6 below |
-| I6 | adbd starts but no adb device appears on the host | `adb devices` empty while `lsusb` shows no gadget (board 44AFA12F booted fine) | check dwc3/typec role and UDC binding |
+| I5 | LT9611UXC boards got no display: the image **blacklisted** `lontium_lt9611uxc` (`/etc/modprobe.d/lt9611-uxd-only.conf`), and once loaded the driver also refused to probe unless `lcd_info.detected == 3` | UXC board log 2026-12-16 17:15: `lsmod` has no `lontium_lt9611uxc`, dmesg 0 UXC lines; `modprobe` by hand loads it and defers; `tar xOf rootfs.tar ./etc/modprobe.d/lt9611-uxd-only.conf` shows the blacklist | fixed 2026-12-16: blacklist entry removed, `detected == 3` gate removed, `boards/quectel-pi-h1/rootfs/etc/modules-load.d/lt9611.conf` loads both bridges; needs a board re-test |
+| I6 | adbd starts but no adb device appears on the host | `adb devices` empty while `lsusb` shows no 18d1 gadget (board 44AFA12F booted fine). Host-side evidence: `/usr/lib/android-sdk/platform-tools/adbd-usb-gadget` starts with `UDC="${ADBD_GADGET_UDC}"` then `[ "${UDC}" ] || exit 0`, so with an empty `/sys/class/udc` it silently skips the whole gadget setup and adbd runs with nothing to talk to. The board DTS has `usb@8c00000` (usb_2) `dr_mode = "host"` for the USB-A hub and `usb@a600000` (usb_1, the Type-C port) `dr_mode = "otg"`, and the boot log shows the Type-C plumbing is incomplete (`pmic-glink: Failed to create device link ... connector@0`, `qcom_eud: failed to get controller node for port 1`) | on the board: `ls /sys/class/udc`, `cat /sys/class/udc/*/state`, `cat /sys/class/usb_role/*/role`, `dmesg | grep -i dwc3`; if a role switch exists, force `device`; otherwise decide whether the Type-C port is wired as device at all and set `dr_mode` accordingly |
 
 ## 4. Missing features
 
@@ -93,12 +93,15 @@ Measured on the UXC board (2026-12-16 17:15, serial capture):
 [  223.907082] lt9611uxc 0-002b: Waiting for LT9611UXD probe   <- manual modprobe
 ```
 
-Three independent defects:
+Three independent defects (the first one is the root cause; my first reading blamed a
+lost udev autoload before the rootfs existed, which was **wrong** — the module was
+blacklisted in the recipe):
 
-1. **UXC is never autoloaded.** `lontium_lt9611uxc` is absent from `lsmod` and
-dmesg at boot, although `/sys/bus/i2c/devices/0-002b/modalias` exists and a manual
-`modprobe lontium-lt9611uxc` succeeds. Nothing loads it, and nothing in the UXD
-failure path asks for it (`request_module` is missing).
+1. **The image blacklisted the UXC driver.** `debian/recipes/rootfs.yaml` wrote
+   `/etc/modprobe.d/lt9611-uxd-only.conf` with `blacklist lontium_lt9611uxc`, a
+   leftover from when only UXD carriers existed. Blacklists stop alias autoload,
+   so nothing ever loaded it. The manual `modprobe` succeeded, which is what made
+   the blacklist visible at all.
 2. **Last writer wins.** UXD sets `3` at 11.34 s, then the panel probe overwrites
 it with `2` at 11.36 s. UXC requires exactly `3`, so it defers forever.
 3. **`-EPROBE_DEFER` with nothing pending is a permanent defer.** UXD returns
@@ -107,13 +110,16 @@ it with `2` at 11.36 s. UXC requires exactly `3`, so it defers forever.
 Board 44AFA12F works only because the UXD chip itself answers at 0x41; the
 adaptive path that is supposed to cover UXC carriers has never run.
 
-Fix direction: decide by I2C, not by a shared byte — each bridge does a one-byte
-read of its own address and returns `-ENODEV` when nothing answers (that is a
-fact about the board, not about probe order); keep `lcd_info` only for the DSI
-mux handshake; and make the bridges load deterministically (`modules-load.d` or
-`request_module` from the UXD failure path). `lcd_info` is defined in the UXD
-module, so a carrier with UXC and the panel but no UXD would need the definition
-moved to the panel driver.
+Fix applied 2026-12-16: drop the `detected == 3` gate entirely (the UXC driver now
+probes whenever the panel does not own the DSI and returns `-ENODEV` when 0x2b is
+silent), un-blacklist the module, and load both bridges from
+`boards/quectel-pi-h1/rootfs/etc/modules-load.d/lt9611.conf`. A presence check
+(`i2c_smbus_read_byte` before the driver's reset sequence) was written first and
+**rejected**: a chip that is really there can NACK before reset, which would break
+the working UXD board. `lcd_info` is still defined in the UXD module, so a carrier
+with UXC and the panel but no UXD would need the definition moved.
+
+Open: this fix has not been booted on hardware yet (image rebuilt 2026-12-16).
 
 ## 7. Work order
 
