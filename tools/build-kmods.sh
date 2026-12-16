@@ -1,131 +1,185 @@
 #!/bin/bash
-# Build out-of-tree third-party kernel drivers -> out/kmod/<drv>/<drv>.ko
+# Build the out-of-tree drivers described by boards/<board>/kmods/*.conf and ship
+# each one as a deb in the local apt repo, so the rootfs build installs it with
+# apt instead of copying .ko files into the image afterwards.
 #
-# Pitfalls this script exists to avoid (see skills/kmod-integrate-SKILL.md):
-#  1. The toolchain must be gcc 14.2 because that is what built the kernel.
-#     Ubuntu's aarch64-linux-gnu-gcc 11 fails on -fmin-function-alignment=8.
-#     Handled by the qcs6490-kmod container (tools/Dockerfile.kmod).
-#  2. Build against the full kernel source tree, NOT the linux-headers package —
-#     the headers package ships scripts/basic/fixdep as an aarch64 binary, which
-#     gets picked up by qemu binfmt and then fails to find libc.
-#  3. LOCALVERSION must be passed explicitly, otherwise vermagic is plain
-#     "7.2.0" and the board's kernel ("7.2.0-qcom-next-20260826") refuses it.
+# Usage: tools/build-kmods.sh <board> [name...]      (default: every enabled conf)
+# Env:   KMOD_IMAGE (default qcs6490-kmod:4)
 #
-# Usage: ./tools/build-kmods.sh [driver...]        default: yt6801
-# Env:   OUT=<build output dir>  (default: out)
+# The drivers are built against the kernel this image ships ($OUT/kernel/obj),
+# inside the gcc 14.2 container: the kernel is Debian trixie gcc and vermagic
+# must match byte for byte or the module never loads.
 set -e
-TOOLS="$(cd "$(dirname "$0")" && pwd)"
-SDK="$(cd "$TOOLS/.." && pwd)"
+TOOLS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=tools/lib.sh
+. "$TOOLS/lib.sh"
+
+[ $# -ge 1 ] || die "usage: $0 <board> [kmod...]   (see boards/*/kmods/*.conf)"
+BOARD_ARG="$1"
+shift
+sdk_init "$BOARD_ARG"
 cd "$SDK"
 
-KMOD_IMAGE="${KMOD_IMAGE:-qcs6490-kmod:1}"
-LV="${LOCALVERSION:--qcom-next-20260826}"
-KV="7.2.0$LV"
-DRIVERS="${*:-yt6801}"
-OUT="${OUT:-out}"
-# Sources live inside the layer (LE/QLI convention), see yt6801_1.0.bb
-SRC_ROOT="le2.1/meta-quectel/recipes-quectel/eth-pcie-drv/files"
+KMODS_DIR="$BOARD_DIR/kmods"
+SRC_TREE="$OUT/kernel/src"       # kernel source, needed to build modules
+OBJ_TREE="$OUT/kernel/obj"       # kernel objects + Module.symvers, the KDIR
+BUILD_ROOT="$OUT/kmod-build"     # per-driver copies, so tracked sources stay clean
 
-say() { printf '\033[1;32m[+]\033[0m %s\n' "$*"; }
-die() { printf '\033[1;31m[x]\033[0m %s\n' "$*" >&2; exit 1; }
+# conf_var <file> <name>: read one variable out of a descriptor without polluting
+# the current shell (the descriptors are sourced shell, so plain `source` leaks)
+conf_var() {
+    # shellcheck disable=SC1090
+    ( set +u; . "$1" 2>/dev/null; eval "printf '%s' \"\$$2\"" )
+}
 
-[ -d le2.1/kernel ] || die "缺 le2.1/kernel —— 先跑 ./fetch-upstream.sh"
-
-# ---------------------------------------------------------------------------
-# Kernel .config and Module.symvers must come from the exact Debian kernel
-# package that will run on the board, otherwise vermagic/ABI mismatch.
-# Both live inside the rootfs, so a rootfs build must have happened first.
-# ---------------------------------------------------------------------------
-if [ ! -s le2.1/kernel/.config ]; then
-  CFG="$OUT/flash/rootfs/boot/config-$KV"
-  SYMV="$OUT/flash/rootfs/usr/src/linux-headers-$KV/Module.symvers"
-
-  if [ -f "$CFG" ]; then
-    say "初始化内核 .config（来自已解包的 rootfs）"
-    cp "$CFG" le2.1/kernel/.config
-    [ -f "$SYMV" ] && cp "$SYMV" le2.1/kernel/
-  elif [ -f "$OUT/rootfs.tar" ]; then
-    say "从 $OUT/rootfs.tar 提取内核 config 与 Module.symvers"
-    tar -xOf "$OUT/rootfs.tar" "./boot/config-$KV" > le2.1/kernel/.config 2>/dev/null || true
-    tar -xOf "$OUT/rootfs.tar" "./usr/src/linux-headers-$KV/Module.symvers" \
-        > le2.1/kernel/Module.symvers 2>/dev/null || true
-  fi
-
-  if [ ! -s le2.1/kernel/.config ]; then
-    die "找不到内核 config（$KV）
-    config 与 Module.symvers 来自 Debian 内核包（在 rootfs 内）。请先跑一次：
-        ./build-firmware.sh
-    若输出不在默认 out/，请传 OUT=<你的输出目录>。
-    不要用 defconfig 代替 —— vermagic 会不匹配，模块加载不上。"
-  fi
-  ( cd le2.1/kernel && make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig >/dev/null )
+# ---- which drivers -------------------------------------------------------
+names=()
+if [ $# -gt 0 ]; then
+    for name in "$@"; do
+        [ -f "$KMODS_DIR/$name.conf" ] || die "no such kmod: $KMODS_DIR/$name.conf"
+    done
+    names=("$@")
+else
+    for conf in "$KMODS_DIR"/*.conf; do
+        [ -e "$conf" ] || die "no descriptors in $KMODS_DIR (nothing to build)"
+        [ "$(conf_var "$conf" KMOD_ENABLED)" = "no" ] && continue
+        names+=("$(basename "$conf" .conf)")
+    done
+    [ ${#names[@]} -gt 0 ] || die "every descriptor in $KMODS_DIR is KMOD_ENABLED=no"
 fi
 
-# USE_NATIVE=1: 宿主机已有 aarch64 gcc 14 时直接编，不用容器
-if [ "${USE_NATIVE:-0}" = "1" ]; then
-  CC="${CROSS_COMPILE:-aarch64-linux-gnu-}"
-  command -v "${CC}gcc" >/dev/null || { echo "USE_NATIVE=1 但缺 ${CC}gcc"; exit 1; }
-  say "native 编译驱动: $DRIVERS  ($(${CC}gcc -dumpversion 2>/dev/null) / LOCALVERSION=$LV)"
-  mkdir -p "$KMOD_OUT"
-  for d in $DRIVERS; do
-    [ -d "$SRC_ROOT/$d" ] || { echo "    [!] 没有源码 $SRC_ROOT/$d"; continue; }
-    rm -rf "$OUT/build-$d"; mkdir -p "$OUT"
-    cp -r "$SRC_ROOT/$d" "$OUT/build-$d"
-    if [ "$d" = r8168 ]; then
-      make -C "$OUT/build-$d" ARCH=arm64 CROSS_COMPILE="$CC" LOCALVERSION="$LV" \
-           KERNELDIR="$PWD/le2.1/kernel" modules >/dev/null 2>&1 \
-        || { echo "    [x] $d 编译失败"; continue; }
-    else
-      make -C "$OUT/build-$d" ARCH=arm64 CROSS_COMPILE="$CC" LOCALVERSION="$LV" \
-           KDIR="$PWD/le2.1/kernel" >/dev/null 2>&1 \
-        || { echo "    [x] $d 编译失败"; continue; }
+# ---- kernel prerequisite (checked once, before anything expensive) --------
+# The kernel must have been built already: an out-of-tree module needs the
+# tree's Module.symvers and the exact kernelrelease it was built with.
+[ -s "$OBJ_TREE/Module.symvers" ] || die "no kernel build tree at $OBJ_TREE
+    Out-of-tree drivers must be compiled against the kernel this image ships,
+    never against a distribution kernel or a defconfig build (vermagic differs
+    and the board refuses to load the module). Build the kernel first:
+        tools/build-kernel-deb.sh $BOARD
+    Then re-run: tools/build-kmods.sh $BOARD"
+[ -s "$SRC_TREE/Makefile" ] || die "missing kernel source at $SRC_TREE (run tools/build-kernel-deb.sh $BOARD)"
+
+krelease=$(cat "$OBJ_TREE/include/config/kernel.release" 2>/dev/null || true)
+[ "$krelease" = "$KVER" ] || die "$OBJ_TREE was built for '$krelease', expected '$KVER'
+    Rebuild it with tools/build-kernel-deb.sh $BOARD"
+
+kmod_image
+mkdir -p "$BUILD_ROOT" "$REPO"
+# $KBUILD in a descriptor is this object tree; export it so the conf text can
+# be expanded into real make arguments below.
+export KBUILD="$OBJ_TREE"
+
+# ---- build + package one deb per driver ----------------------------------
+for name in "${names[@]}"; do
+    conf="$KMODS_DIR/$name.conf"
+    [ -f "$conf" ] || die "no such kmod: $conf"
+
+    # per-driver defaults, then the descriptor overrides them
+    KMOD_SRC=""
+    KMOD_MAKE_ARGS=""
+    KMOD_AUTOLOAD=no
+    KMOD_ENABLED=yes
+    # shellcheck disable=SC1090
+    . "$conf"
+    if [ "$KMOD_ENABLED" = "no" ]; then
+        warn "$name: KMOD_ENABLED=no, not built (kept for other carriers)"
+        continue
     fi
-    mkdir -p "$KMOD_OUT/$d" && cp "$OUT/build-$d"/*.ko "$KMOD_OUT/$d"/
-    echo "    [ok] $d: $(modinfo -F vermagic "$KMOD_OUT/$d/$d.ko") ver=$(modinfo -F version "$KMOD_OUT/$d/$d.ko" 2>/dev/null)"
-  done
-  say "产物"
-  ls -lh "$KMOD_OUT"/*/*.ko 2>/dev/null || die "没有产出 .ko"
-  exit 0
-fi
+    [ -n "$KMOD_SRC" ] || die "$conf: KMOD_SRC is empty"
+    src="$SDK/$KMOD_SRC"
+    [ -d "$src" ] || die "$conf: no driver source at $KMOD_SRC"
 
-if ! docker image inspect "$KMOD_IMAGE" >/dev/null 2>&1; then
-  say "构建编译镜像 $KMOD_IMAGE"
-  docker build -q -f tools/Dockerfile.kmod -t "$KMOD_IMAGE" . >/dev/null
-fi
+    # Build out of a copy: make writes .o/.ko next to the sources, which are
+    # tracked files under le2.1/.
+    bdir="$BUILD_ROOT/$name"
+    rm -rf "$bdir"
+    mkdir -p "$bdir"
+    cp -a "$src/." "$bdir/"
 
-# OUT 可能是相对的（out）也可能是绝对的（/tmp/x），挂载路径要分别处理
-case "$OUT" in
-  /*) KMOD_OUT="$OUT/kmod" ;;
-  *)  KMOD_OUT="$SDK/$OUT/kmod" ;;
-esac
-mkdir -p "$KMOD_OUT"
+    # $KBUILD inside the descriptor is the kernel object tree, expanded here so
+    # the make arguments reach make as plain words.
+    make_args=()
+    eval "make_args=($KMOD_MAKE_ARGS)"
 
-say "编译驱动: $DRIVERS  (LOCALVERSION=$LV)"
-docker run --rm \
-  -e LV="$LV" \
-  -e DRV="$DRIVERS" \
-  -v "$SDK/le2.1/kernel:/k:ro" \
-  -v "$SDK/$SRC_ROOT:/src:ro" \
-  -v "$KMOD_OUT:/out" \
-  "$KMOD_IMAGE" bash -c '
+    say "building $name in $KMOD_IMAGE (LOCALVERSION=$KERNEL_LOCALVERSION)"
+    docker run --rm \
+        -u "$(id -u):$(id -g)" \
+        -e HOME=/tmp \
+        -e LV="$KERNEL_LOCALVERSION" \
+        -e KV="$KVER" \
+        -e KBUILD="$OBJ_TREE" \
+        -v "$SRC_TREE:$SRC_TREE:ro" \
+        -v "$OBJ_TREE:$OBJ_TREE" \
+        -v "$bdir:$bdir" \
+        -w "$bdir" \
+        "$KMOD_IMAGE" bash -c '
 set -e
-mkdir -p /kbuild && cp -a /k/. /kbuild/ && cd /kbuild
-make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- HOSTCC=gcc LOCALVERSION="$LV" -j4 modules_prepare >/dev/null 2>&1
-echo "    kernel.release = $(cat include/config/kernel.release)"
-for d in $DRV; do
-  if [ ! -d "/src/$d" ]; then echo "    [!] 没有源码 /src/$d"; continue; fi
-  rm -rf /build/$d && cp -r /src/$d /build/$d && cd /build/$d
-  if [ "$d" = r8168 ]; then
-    make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- HOSTCC=gcc LOCALVERSION="$LV" KERNELDIR=/kbuild >/dev/null 2>&1 || { echo "    [x] $d 编译失败"; continue; }
-  else
-    make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- HOSTCC=gcc LOCALVERSION="$LV" KDIR=/kbuild >/dev/null 2>&1 || { echo "    [x] $d 编译失败"; continue; }
-  fi
-  mkdir -p /out/$d && cp *.ko /out/$d/
-  echo "    [ok] $d: $(modinfo -F vermagic *.ko) ver=$(modinfo -F version *.ko 2>/dev/null)"
+make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LOCALVERSION="$LV" \
+     modules "$@"
+for ko in ./*.ko; do
+    [ -f "$ko" ] || continue
+    vm=$(modinfo -F vermagic "$ko")
+    echo "    $(basename "$ko"): $vm"
+    case "$vm" in
+        "$KV "*) ;;
+        *) echo "    [x] vermagic \"$vm\" does not match \"$KV\""; exit 1 ;;
+    esac
 done
-'
+' build "${make_args[@]}"
 
-say "产物"
-ls -lh "$OUT"/kmod/*/*.ko 2>/dev/null || die "没有产出 .ko"
+    kos=$(ls "$bdir"/*.ko 2>/dev/null || true)
+    [ -n "$kos" ] || die "$name: build produced no .ko in $bdir"
+
+    for ko in $kos; do
+        mod=$(modinfo -F name "$ko" 2>/dev/null || basename "$ko" .ko)
+        pkg="$BOARD-kmod-$mod"
+        stage="$OUT/kmod-deb/$pkg"
+        rm -rf "$stage"
+        mkdir -p "$stage/DEBIAN" "$stage/lib/modules/$KVER/updates"
+        # No stripping: the module was built against this very kernel, so BTF
+        # and the layout already match and the kernel validates them fine.
+        install -m 644 "$ko" "$stage/lib/modules/$KVER/updates/$mod.ko"
+        echo "    + $mod.ko -> lib/modules/$KVER/updates/"
+        if [ "$KMOD_AUTOLOAD" = "yes" ]; then
+            mkdir -p "$stage/etc/modules-load.d"
+            printf '%s\n' "$mod" > "$stage/etc/modules-load.d/$mod.conf"
+            echo "    + modules-load.d/$mod.conf"
+        fi
+
+        cat > "$stage/DEBIAN/control" <<EOF
+Package: $pkg
+Version: $KDEBVER
+Architecture: arm64
+Maintainer: $BOARD_NAME SDK <devnull@example.invalid>
+Depends: linux-image-$KVER (= $KDEBVER)
+Section: kernel
+Priority: optional
+Description: $name out-of-tree driver for $BOARD_NAME
+ Vendor driver that is not in the Qualcomm Linux kernel tree, built against
+ $KVER and installed into lib/modules/$KVER/updates/.
+EOF
+
+        cat > "$stage/DEBIAN/postinst" <<EOF
+#!/bin/sh
+set -e
+# The module dir may not be populated yet when this is installed during a rootfs
+# build, so a failure here is not fatal; the next depmod run picks it up.
+depmod -a $KVER 2>/dev/null || true
+exit 0
+EOF
+        chmod 755 "$stage/DEBIAN/postinst"
+        # The build umask must not leak into the image: 0644 files, 0755 dirs
+        chmod -R go-w "$stage"
+
+        deb="$REPO/${pkg}_${KDEBVER}_arm64.deb"
+        mkdir -p "$REPO"
+        dpkg-deb --build --root-owner-group "$stage" "$deb" >/dev/null
+        repo_put "$deb"
+        say "artifact: $deb"
+    done
+done
+
 echo
-echo "下一步: ./tools/make-flash-image.sh   （会把 .ko 固化进 rootfs）"
+say "local repo: $REPO"
+ls -l "$REPO"/*.deb 2>/dev/null | sed 's/^/    /' || true
+echo "Next: tools/build-vendor-debs.sh $BOARD, then the image build."

@@ -1,0 +1,24 @@
+$ ls -l out/quectel-pi-h1/local-repo
+total 43140
+-rw-r--r-- 1 igni igni 10081524 Dec 16 15:41 linux-headers-7.2.0-qcom-next-20260826_7.2.0-qcom-next-20260826-1quecpih1_arm64.deb
+-rw-r--r-- 1 igni igni 32742980 Dec 16 15:41 linux-image-7.2.0-qcom-next-20260826_7.2.0-qcom-next-20260826-1quecpih1_arm64.deb
+-rw-rw-r-- 1 igni igni     3060 Dec 16 15:43 Packages
+-rw-rw-r-- 1 igni igni     1160 Dec 16 15:43 Packages.gz
+-rw-r--r-- 1 igni igni  1302968 Dec 16 15:43 quectel-pi-h1-kmod-yt6801_7.2.0-qcom-next-20260826-1quecpih1_arm64.deb
+-rw-r--r-- 1 igni igni    26726 Dec 16 15:43 quectel-pi-h1-vendor_2+7.2.0-qcom-next-20260826-1quecpih1_arm64.deb
+
+$ grep -E "^(Package|Version|Filename):" local-repo/Packages
+Package: linux-headers-7.2.0-qcom-next-20260826
+Version: 7.2.0-qcom-next-20260826-1quecpih1
+Filename: ./linux-headers-7.2.0-qcom-next-20260826_7.2.0-qcom-next-20260826-1quecpih1_arm64.deb
+Package: linux-image-7.2.0-qcom-next-20260826
+Version: 7.2.0-qcom-next-20260826-1quecpih1
+Filename: ./linux-image-7.2.0-qcom-next-20260826_7.2.0-qcom-next-20260826-1quecpih1_arm64.deb
+Package: quectel-pi-h1-kmod-yt6801
+Version: 7.2.0-qcom-next-20260826-1quecpih1
+Depends: linux-image-7.2.0-qcom-next-20260826 (= 7.2.0-qcom-next-20260826-1quecpih1)
+Filename: ./quectel-pi-h1-kmod-yt6801_7.2.0-qcom-next-20260826-1quecpih1_arm64.deb
+Package: quectel-pi-h1-vendor
+Version: 2+7.2.0-qcom-next-20260826-1quecpih1
+Depends: linux-image-7.2.0-qcom-next-20260826 (= 7.2.0-qcom-next-20260826-1quecpih1)
+Filename: ./quectel-pi-h1-vendor_2+7.2.0-qcom-next-20260826-1quecpih1_arm64.deb

@@ -1,0 +1,40 @@
+$ dpkg-deb -I linux-image deb
+ new Debian package, version 2.0.
+ size 32742980 bytes: control archive=47400 bytes.
+     457 bytes,    12 lines      control              
+  201979 bytes,  1817 lines      md5sums              
+     586 bytes,    20 lines   *  postinst             #!/bin/sh
+     582 bytes,    20 lines   *  postrm               #!/bin/sh
+     584 bytes,    20 lines   *  preinst              #!/bin/sh
+     580 bytes,    20 lines   *  prerm                #!/bin/sh
+ Package: linux-image-7.2.0-qcom-next-20260826
+ Source: linux-upstream
+ Version: 7.2.0-qcom-next-20260826-1quecpih1
+ Architecture: arm64
+ Maintainer: Quectel Pi H1 SDK <devnull@example.invalid>
+ Installed-Size: 167467
+ Section: kernel
+ Priority: optional
+ Homepage: https://www.kernel.org/
+ Description: Linux kernel, version 7.2.0-qcom-next-20260826
+  This package contains the Linux kernel, modules and corresponding other
+  files, version: 7.2.0-qcom-next-20260826.
+
+$ dpkg-deb -I linux-headers deb
+ new Debian package, version 2.0.
+ size 10081524 bytes: control archive=182028 bytes.
+     500 bytes,    13 lines      control              
+  840341 bytes,  7419 lines      md5sums              
+ Package: linux-headers-7.2.0-qcom-next-20260826
+ Source: linux-upstream
+ Version: 7.2.0-qcom-next-20260826-1quecpih1
+ Architecture: arm64
+ Maintainer: Quectel Pi H1 SDK <devnull@example.invalid>
+ Installed-Size: 59373
+ Section: kernel
+ Priority: optional
+ Homepage: https://www.kernel.org/
+ Description: Linux kernel headers for 7.2.0-qcom-next-20260826 on arm64
+  This package provides kernel header files for 7.2.0-qcom-next-20260826 on arm64
+  .
+  This is useful for people who need to build external modules

@@ -1,13 +1,13 @@
 ---
 name: build
 description: >-
-  Build Debian firmware whose kernel comes from a pinned Qualcomm Linux (LE/QLI)
-  release: rootfs, arm64 UKI with an embedded board DTB, and the flash assets.
-  Covers LE/QLI version pinning (read LINUX_VERSION/SRCREV from meta-qcom, then
-  pin concrete Debian packages instead of the rolling metapackage) and the
-  measured pitfalls: x86 UKI stub, fakeroot ownership, vendor DTB vs kernel
-  version, console= ordering. Use when asked to "build the Debian image",
-  "build the firmware", "rebuild rootfs/UKI", or "which kernel does LE 2.1 use".
+  Build Debian firmware for one board: kernel deb, driver debs, vendor deb,
+  rootfs, arm64 UKI with an embedded board DTB, and the flash assets. Covers the
+  six-stage pipeline (./build-firmware.sh <board>), rolling vs pinned rootfs, and
+  the measured pitfalls: x86 UKI stub, fakeroot ownership, vendor DTB vs kernel
+  version, console= ordering. Use when asked to "build the Debian image", "build
+  the firmware", "rebuild the rootfs/UKI", "出镜像", "编镜像". Not for the
+  kernel itself (see kernel-build) or for a new board (see add-board).
 ---
 
 # build: building Debian firmware with a Qualcomm Linux (LE/QLI) kernel
@@ -27,24 +27,24 @@ Every pitfall listed here was hit on real hardware, not theorised.
 
 ## 1. What "LE/QLI 2.1" pins
 
-| Item | Value | Where it comes from |
+One line: `META_QCOM_TAG` in `versions.env`. Everything kernel-related is
+derived from `le2.1/meta-qcom/recipes-kernel/linux/linux-qcom-next_git.bb` by
+`tools/lib.sh:kernel_pins` — see `kernel-build §1` for the table. Nothing in
+the tree types a kernel version.
+
+| Item | Value for QLI 2.1 | Derived from |
 |---|---|---|
-| `meta-qcom` tag | `qli-2.1.1` = `b094cfc` (2026-10-01) | `le2.1/meta-qcom` |
-| Kernel version | **7.2** | `recipes-kernel/linux/linux-qcom-next_git.bb:13` `LINUX_VERSION ?= "7.2"` |
-| Kernel SRCREV | `d49c3386...` = tag `qcom-next-7.2-20260826` | same file `:22` |
-| QLI apt snapshot | `20261001T000000Z` | `deb.debusine.qualcomm.com` |
-| Debian package | `linux-image-7.2.0-qcom-next-20260826` | snapshot `Packages` |
+| `meta-qcom` tag | `qli-2.1.1` (2026-10-01) | `META_QCOM_TAG` |
+| Kernel version | **7.2** | `LINUX_VERSION ?=` in the recipe |
+| Kernel tag | `qcom-next-7.2-20260826` | `# tag:` in the recipe |
+| Kernel SRCREV | `d49c3386…` | `SRCREV ?=` in the recipe |
+| `uname -r` | `7.2.0-qcom-next-20260826` | `$KVER` |
+| Debian version | `7.2.0-qcom-next-20260826-1quecpih1` | `$KDEBVER = $KVER-$BOARD_KERNEL_REV` |
+| QLI apt snapshot | `20261001T000000Z` | `SNAPSHOT` (pinned mode only) |
 
-**The critical trap**: `linux-image-qcom-next` is a **rolling metapackage**.
-What it resolves to changes over time even inside one snapshot. On 2026-12-11 it
-resolved to `7.3.0-rc2+...20260930`, which is *not* the 2.1 kernel. You must pin
-the real package names:
-
-```bash
-KVER_PKG=linux-image-7.2.0-qcom-next-20260826,linux-headers-7.2.0-qcom-next-20260826
-```
-
-Resolved metapackage per snapshot (measured):
+**The trap this replaces**: `linux-image-qcom-next` is a *rolling metapackage*.
+What it resolves to drifts even inside one snapshot — on 2026-12-11 it pointed at
+`7.3.0-rc2`, which is not the 2.1 kernel. Measured, per snapshot:
 
 | Snapshot | `linux-image-qcom-next` resolves to | Is it 2.1? |
 |---|---|---|
@@ -52,35 +52,37 @@ Resolved metapackage per snapshot (measured):
 | `20261101T000000Z` | `7.3.0+git20261030` | no |
 | `20261201T000000Z` | `7.4.0~rc3+git20261124` | no |
 
+The metapackage is never installed: the image runs the kernel this SDK builds
+(`kernel-build`) and `/etc/apt/preferences.d/local-kernel.pref` pins every
+`linux-image-*` / `linux-headers-*` / `linux-libc-dev` at `Pin-Priority: -1`, so
+the QLI repo cannot supply or upgrade one (`rootfs-update §2`).
+
 ---
 
 ## 2. Layout
 
 ```
-build-firmware.sh               one-shot: rootfs -> UKI -> flash assets
-debian/
-  qcom-deb-images/              upstream debos recipes (full clone required)
-    debos-recipes/
-      rootfs-quectel-pi-h1.yaml          our recipe (snapshot + 7.2 kernel pinned)
-      qualcomm-linux-debian-rootfs-variant.yaml   desktop package lists
-      overlays/                   dtb-loader etc. (REQUIRED, see pitfall 1)
-  quectel-pi-h1/
-    make-uki.sh                   builds arm64 UKI with embedded DTB
-    hw/linuxaa64.efi.stub         arm64 PE stub, auto-downloaded (pitfall 2)
+build-firmware.sh               one-shot: kernel -> drivers -> vendor deb -> rootfs -> UKI -> flash
+versions.env                    upstream pins (META_QCOM_TAG, debos recipes, rolling/pinned)
+boards/<board>/                 EVERY board fact (see add-board); scripts name no board
+  board.env                     the only machine-readable board definition
+debian/recipes/                 debos recipes, shared by every board
+  rootfs.yaml                   rootfs: snapshot/local repo/kernel pin
+  variant.yaml                 desktop package lists
+debian/<board>/hw/              arm64 PE stub cache (bootaa64.efi)
 le2.1/
-  meta-qcom/                    qli-2.1.1
-  kernel/                       qcom-next-7.2-20260826
-  ws/                           full kas layer stack, pinned to base.lock.yml
-  meta-quectel/                 vendor layer: conf/layer.conf + eth-pcie-drv
-                                recipes and their sources under files/
-firmware/                       board DTB baseline used inside the UKI
+  meta-qcom/                    qli-2.1.1 (the kernel pin lives here)
+  meta-quectel/                 vendor layer: recipes + driver sources under files/
 tools/
+  lib.sh                        sdk_init/repo_put/repo_index/kernel_pins
+  build-kernel-deb.sh           kernel -> linux-image + linux-headers debs
+  build-kmods.sh                one deb per boards/<board>/kmods/*.conf
+  build-vendor-debs.sh          chip firmware + boards/<board>/rootfs -> vendor deb
+  make-uki.sh                   arm64 UKI with the embedded board DTB
+  make-flash-image.sh           rootfs.tar -> efi.img + system-small.img + rawprogram
   run-debos.sh                  debos container entry
-  make-flash-image.sh           rootfs.tar -> efi.img + system.img + rawprogram
-  build-kmods.sh                out-of-tree driver build
-  Dockerfile.debos              debos build container
-  Dockerfile.kmod               cross-toolchain container (gcc 14.2)
 skills/                         these documents
+out/<board>/                    artifacts: local-repo/, kernel/, rootfs.tar, UKI, flash/
 ```
 
 ---
@@ -94,7 +96,7 @@ containers.
 |---|---|---|
 | rootfs (debos) | debos ≥ 1.1.5, mmdebstrap ≥ 1.5.7, qemu-user-static | `debos-trixie:3` |
 | UKI (ukify) | `systemd-ukify` (systemd ≥ 252) | `debos-trixie:3` |
-| out-of-tree driver | aarch64 gcc **14.x** (kernel was built with 14.2) | `qcs6490-kmod:1` |
+| out-of-tree driver | aarch64 gcc **14.x** (kernel was built with 14.2) | `qcs6490-kmod:4` |
 | image assembly | `fakeroot`, `mke2fs`, `mtools` | host (no container) |
 | building a board DTB | host `dtc` only | host (no container) |
 
@@ -113,7 +115,7 @@ sudo apt install debos mmdebstrap systemd-ukify gcc-aarch64-linux-gnu \
      ca-certificates curl git make bc flex bison libelf-dev libssl-dev
 
 USE_NATIVE=1 ./build-firmware.sh
-USE_NATIVE=1 ./tools/build-kmods.sh yt6801
+USE_NATIVE=1 ./tools/build-kmods.sh quectel-pi-h1 yt6801
 ```
 
 Native-mode gotchas:
@@ -147,23 +149,28 @@ cd QCS6490-LE2.1-Debian-SDK
 VARIANT=console ./build-firmware.sh # smaller, use this to iterate fast
 ```
 
-Four stages:
+Six stages, all in `build-firmware.sh`:
 
 | Stage | Action | Output |
 |---|---|---|
-| 1/4 | debos builds rootfs (Debian 13 + QLI packages) | `out/rootfs.tar` |
-| 2/4 | extract `./boot` and `os-release` | `out/rootfs-x/` |
-| 3/4 | `ukify` wraps kernel+initrd+DTB into a UKI | `out/linux-quectel-pi-h1.efi` |
-| 4/4 | assemble FAT + ext4 images and rawprogram XML | `out/flash/*` |
+| 1/6 | kernel deb, skipped when `$REPO` already holds it at `$KDEBVER` | `out/<board>/local-repo/linux-image-*`, `linux-headers-*` |
+| 2/6 | one deb per `boards/<board>/kmods/*.conf` | `out/<board>/local-repo/<board>-kmod-*.deb` |
+| 3/6 | chip firmware + `boards/<board>/rootfs/` | `out/<board>/local-repo/<vendor>_*.deb` |
+| 4/6 | `repo_index`, then assert `Packages` lists `linux-image-$KVER` at `$KDEBVER` | `out/<board>/local-repo/Packages` |
+| 5/6 | debos builds the rootfs (Debian 13 + the local repo + QLI userspace) | `out/<board>/rootfs.tar` |
+| 6/6 | `ukify` wraps kernel + initrd + board DTB, then FAT/ext4 images | `out/<board>/<UKI_NAME>`, `out/<board>/flash/*` |
 
 Available knobs:
 
 ```bash
-SNAPSHOT=20261001T000000Z   # QLI apt snapshot
-KVER_PKG=linux-image-...    # kernel packages to pin
+FORCE_KERNEL=1              # rebuild the kernel deb even if it is in $REPO
 VARIANT=gnome|console|minimal|xfce|weston|weston-multimedia
-OUT=out                     # artifact dir
+DEBIAN_MODE=rolling|pinned  # live mirrors vs snapshot.debian.org (rootfs-update)
+SNAPSHOT=20261001T000000Z   # read only when pinned
+OUT=out/<board>             # artifact dir (per board, not shared)
+USE_NATIVE=1                # host debos/ukify/cross-gcc instead of containers
 SYSTEM_GIB=10               # system.img size (rootfs + headroom)
+JOBS=32                     # kernel build parallelism
 ```
 
 `VARIANT=gnome` adds ~1.8 GB and roughly doubles build time versus `console`.
@@ -172,27 +179,27 @@ SYSTEM_GIB=10               # system.img size (rootfs + headroom)
 
 ## 5a. When you must change the kernel itself
 
-The QLI kernel is a prebuilt apt package — there is no source in the rootfs and
-`build-firmware.sh` never compiles it. For board features that need a change,
-rebuild the kernel and ship it as your own deb. Source is never kept in the tree;
-it is cloned at build time.
+The kernel is always ours: stage 1 builds it from the `meta-qcom` pin + local
+patches and publishes `linux-image` / `linux-headers` debs (`kernel-build`).
+There is no QLI kernel in the image, so "patch the kernel" is a normal build —
+what you must not forget is the Debian revision.
 
 ```
-le2.1/meta-quectel/recipes-kernel/linux/files/*.patch     git-tracked patches
-out/kernel-build/                                        clone target (gitignored)
+boards/<board>/kernel/patches/*.patch          git-tracked diffs against the tag
+boards/<board>/kernel/board.config              config fragment
+boards/<board>/board.env  KERNEL_FILES/…/BOARD_KERNEL_REV
+tools/build-kernel-deb.sh                        clone -> patch -> config -> deb
+out/<board>/kernel/{src,obj}                    clone + objects (gitignored)
 ```
 
 ```bash
-# 1. clone @ the exact tag QLI built, apply every patch, build, pack deb
-./tools/build-kernel-deb.sh        # ~2-2.5 h on 32 threads (Image + modules + dtbs)
+# a patch/fragment/DTS change needs a new package version, or the board keeps
+# the kernel it already has (apt only upgrades on a version increase)
+$EDITOR boards/<board>/board.env          # BOARD_KERNEL_REV=1quecpih2
 
-# CLONE_ONLY=1 applies the patches and stops, for checking whether they still
-# apply against a newer tag without paying for a full build:
-CLONE_ONLY=1 ./tools/build-kernel-deb.sh
-
-# 2. build the image; apt picks the higher +quectel1 version from out/local-repo
-KVER_PKG="linux-image-7.2.0-qcom-next-20260826,linux-headers-7.2.0-qcom-next-20260826" \
-  ./build-firmware.sh
+CLONE_ONLY=1  ./tools/build-kernel-deb.sh <board>   # do the patches still apply?
+CONFIG_ONLY=1 ./tools/build-kernel-deb.sh <board>   # config merge + kernelrelease
+./build-firmware.sh <board>                        # everything (hours)
 ```
 
 **Rebuild everything, not just `Image`.** The msm driver is a module
@@ -203,28 +210,26 @@ which makes it look like the patch did not work rather than like it was never
 compiled. Verify with:
 
 ```bash
-aarch64-linux-gnu-nm out/kernel-build/vmlinux | grep -w dsi_bind   # empty
-nm <pkg>/lib/modules/<ver>/kernel/drivers/gpu/drm/msm/msm.ko | grep dsi_bind
+aarch64-linux-gnu-nm out/<board>/kernel/obj/vmlinux | grep -w dsi_bind   # empty
+find out/<board>/kernel -name msm.ko -exec aarch64-linux-gnu-nm {} \; | grep dsi_bind
 ```
 
-`build-kernel-deb.sh` therefore runs `make Image modules dtbs`, installs the
-modules with `modules_install`, installs DTBs with `dtbs_install`, and copies
-`include/`, `arch/arm64/include/`, `scripts/`, `Makefile` and `Module.symvers`
-into the headers package — the same layout the QLI `linux-headers` package ships.
-Nothing is taken from the QLI package except `/boot/config-<ver>`, which is the
-configuration baseline (it is what Yocto's defconfig + `prune.config` +
-`qcom.config` merge produces, so the ABI matches what the board already runs).
+`build-kernel-deb.sh` therefore runs `bindeb-pkg` (Image + modules + dtbs, then
+the Debian packaging), which produces `linux-image` (vmlinuz, every `.ko`,
+DTBs), `linux-headers` (the layout the QLI headers package ships: `include/`,
+`arch/arm64/include/`, `scripts/`, `Makefile`, `Module.symvers`) and
+`linux-libc-dev` — the last one is deliberately **not** published to the local
+repo, the Debian one is used.
 
-The upstream procedure is documented in the `qcom-kernel-qcom-next-build` skill:
-clone `qualcomm-linux/kernel`, run `make defconfig`, merge
-`arch/arm64/configs/prune.config` and `arch/arm64/configs/qcom.config` with
-`scripts/kconfig/merge_config.sh`, then `make Image dtbs modules`. This SDK does
-not re-merge those fragments; it uses the merged `.config` from the QLI package,
-which is that same result and cannot drift from what the board already boots.
-Use the fragment route only when building a configuration QLI never shipped.
+The configuration is no longer taken from the QLI package. `build-kernel-deb.sh`
+merges the same fragments `qcom-deb-images` uses and then the board's own; see
+`kernel-build §2` for the order. Every fragment option that fails to survive is
+reported in `out/<board>/kernel/dropped-fragments.txt`, and
+`out/<board>/kernel/config-diff.txt` shows the diff against the QLI `.config`
+when one is available under `out/<board>/flash/rootfs/boot/`.
 
-**Do not hand-edit the kernel tree with `sed`/`python`.** The clone is thrown
-away and re-fetched, so an edit that is not a patch file simply vanishes. A
+**Do not hand-edit the kernel tree with `sed`/`python`.** The clone is reset and
+re-fetched on every run, so an edit that is not a patch file simply vanishes. A
 patch that no longer applies fails loudly (`CLONE_ONLY=1` is the cheap way to
 find out) instead of silently producing a kernel that does not contain your
 change.
@@ -243,7 +248,8 @@ Overlaying /recipes/overlays/dtb-loader on ...
 Action failed: lstat /recipes/overlays/dtb-loader: no such file or directory
 ```
 
-⇒ Keep `rootfs-quectel-pi-h1.yaml` inside `debian/qcom-deb-images/debos-recipes/`.
+⇒ Keep the recipes in `debian/recipes/` and let `build-firmware.sh` stage them
+into `debian/qcom-deb-images/debos-recipes/` on every run.
 Also: the vendor snapshot in `deploy/vendor/` was **incomplete** (missing
 `overlays/` and `local-debs/`) — always vendor the full clone.
 
@@ -290,9 +296,10 @@ the 7.2 kernel crashes at 7.9 s writing audio clock registers
 
 ⇒ Embed a 7.2-compatible DTB **inside the UKI** (`.dtb` section,
 `ukify --devicetree`). The kernel prefers it over `dtb_a`. Current baseline:
-`boards/quectel-pi-h1/qcs6490-quectel-pi-h1.dts`, copied into
-`le2.1/kernel/arch/arm64/boot/dts/qcom/` by `fetch-upstream.sh` and compiled
-there by `make-uki.sh`.
+`boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts`, listed in
+`KERNEL_DTS`, copied into `arch/arm64/boot/dts/qcom/` and registered in its
+Makefile by `tools/build-kernel-deb.sh`; `tools/make-uki.sh` then embeds it from
+`usr/lib/linux-image-$KVER/` inside the rootfs.
 
 ### Pitfall 5 — `console=` ordering decides where the login prompt lives
 
@@ -317,31 +324,32 @@ Cannot open access to console, the root account is locked.
 
 | Change | Rebuild | Time |
 |---|---|---|
-| DTB only | `make-uki.sh` + `make-flash-image.sh`, reflash **efi only** | ~1 min |
-| Kernel modules | `build-kmods.sh` + `make-flash-image.sh`, reflash **system** | ~3 min |
+| DTB only | `build-kernel-deb.sh` (bump `BOARD_KERNEL_REV`) + `build-firmware.sh`, reflash **efi only** | ~1 h + ~1 min |
+| Kernel modules (out-of-tree) | `build-kmods.sh` + `build-firmware.sh`, reflash **system** | ~40 min |
 | Desktop packages | full `build-firmware.sh` | 40-60 min |
-| Kernel version pin | full `build-firmware.sh` | 40-60 min |
+| Kernel pin (`META_QCOM_TAG`) | `fetch-upstream.sh` + full build | hours |
 
 Because the DTB is inside the UKI (512 MiB FAT), DTB iteration does **not**
-require rebuilding `system.img`.
+require rebuilding `system.img` — but the DTB now comes from the kernel package,
+so the kernel deb has to be rebuilt first.
 
 ---
 
 ## 8. Build verification
 
 ```bash
-# kernel inside rootfs is the QLI 2.1 one
-tar -tf out/rootfs.tar | grep vmlinuz
+# the rootfs carries the kernel this SDK built, not the QLI one
+tar -tf out/<board>/rootfs.tar | grep vmlinuz
 # expect: ./boot/vmlinuz-7.2.0-qcom-next-20260826
 
 # UKI architecture
-python3 -c "import struct;d=open('out/linux-quectel-pi-h1.efi','rb').read();\
+python3 -c "import struct;d=open('out/<board>/linux-quectel-pi-h1.efi','rb').read();\
 pe=struct.unpack('<I',d[0x3c:0x40])[0];print('PE=0x%04x'%struct.unpack('<H',d[pe+4:pe+6])[0])"
 # expect: PE=0xaa64
 
 # UKI sections must include .dtb
 # image ownership must be root
-debugfs -R "stat /usr/bin/sudo" out/flash/system-small.img | grep -E "User:|Mode:"
+debugfs -R "stat /usr/bin/sudo" out/<board>/flash/system-small.img | grep -E "User:|Mode:"
 # expect: User: 0 ... Mode: 04755
 ```
 
@@ -359,4 +367,4 @@ kas build meta-qcom/ci/qcs6490-rb3gen2-core-kit.yml
 
 Dry-run validated: 6307 tasks resolve. Note this produces a **QLI/Yocto** image,
 not Debian, and its kernel `uname -r` is plain `7.2.0` — modules from it will not
-load on the Debian kernel (see `skills/kmod-integrate-SKILL.md` §0).
+load on the Debian kernel (see `skills/kmod-integrate/SKILL.md` §0).

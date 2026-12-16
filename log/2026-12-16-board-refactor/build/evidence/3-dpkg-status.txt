@@ -1,0 +1,35 @@
+$ tar xOf rootfs.tar ./var/lib/dpkg/status | grep -A6 -E "^Package: (linux-image|linux-headers|quectel-pi-h1-kmod-yt6801|quectel-pi-h1-vendor)"
+Package: linux-headers-7.2.0-qcom-next-20260826
+Status: install ok installed
+Priority: optional
+Section: kernel
+Installed-Size: 59373
+Maintainer: Quectel Pi H1 SDK <devnull@example.invalid>
+Architecture: arm64
+--
+Package: linux-image-7.2.0-qcom-next-20260826
+Status: install ok installed
+Priority: optional
+Section: kernel
+Installed-Size: 167467
+Maintainer: Quectel Pi H1 SDK <devnull@example.invalid>
+Architecture: arm64
+--
+Package: quectel-pi-h1-kmod-yt6801
+Status: install ok installed
+Priority: optional
+Section: kernel
+Maintainer: Quectel Pi H1 SDK <devnull@example.invalid>
+Architecture: arm64
+Version: 7.2.0-qcom-next-20260826-1quecpih1
+--
+Package: quectel-pi-h1-vendor
+Status: install ok installed
+Priority: optional
+Section: misc
+Maintainer: Quectel Pi H1 SDK <devnull@example.invalid>
+Architecture: arm64
+Version: 2+7.2.0-qcom-next-20260826-1quecpih1
+
+$ yt6801 in modules.dep
+updates/yt6801.ko:

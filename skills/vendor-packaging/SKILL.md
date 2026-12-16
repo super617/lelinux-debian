@@ -1,136 +1,168 @@
 ---
 name: vendor-packaging
 description: >-
-  How board-level vendor resources reach the Debian image: build them into a
-  .deb and let the rootfs build install it through the recipe's local apt
-  repository (aptlocalrepo). Covers which resources take this path (in-tree
-  kernel modules and chip firmware that the QLI kernel package does not ship),
-  which take the existing out/kmod channel instead (out-of-tree drivers from
-  build-kmods.sh), and why copying files into the rootfs after the build or
-  inventing a debos overlay is forbidden. Use when adding a driver or firmware
-  file to the image, or when asked "how does this .ko / .bin get in".
+  The one channel for board resources in this SDK: a .deb in
+  out/<board>/local-repo, published with repo_put and installed by the rootfs
+  build through the recipe's local apt repository (aptlocalrepo). Covers the
+  three producers (kernel deb, one deb per boards/<board>/kmods/*.conf, vendor
+  deb with FIRMWARE_FILES + boards/<board>/rootfs/) and why copying files into
+  the rootfs, using a debos overlay, or the retired out/kmod directory is
+  forbidden. Use when adding a driver, a chip firmware blob or a systemd unit to
+  the image, or when asked "how does this .ko / .bin get in", "加驱动", "固件怎么
+  进镜像".
 ---
 
-# vendor-packaging: vendor resources go in as packages, not as copied files
+# vendor-packaging: vendor resources are debs in the local apt repo
 
-This is the rule. Read it before adding anything to the image that is not a
-regular Debian package.
+One channel, no exceptions. Anything that is not a plain Debian package coming
+from the Debian or QLI mirrors is built into a `.deb` here, published into
+`out/<board>/local-repo/`, and installed by debos through the recipe's
+`aptlocalrepo` hook.
 
----
+Forbidden, in every case:
 
-## 1. The two supported channels — pick one, never invent a third
+- `cp`/`install` into `out/<board>/flash/rootfs/` (or any other post-build
+  copy). It bypasses ownership, `depmod`, dependency tracking and leaves no
+  record of what the image is supposed to contain.
+- A debos overlay per file. The overlay mechanism is for boot-chain tweaks, not
+  for shipping vendor blobs.
+- The retired `out/kmod` directory. It was a second channel with different
+  ownership and no `Depends:`; it no longer exists. `make-flash-image.sh` does
+  not install modules any more.
 
-| Resource | Channel | Mechanism |
-|---|---|---|
-| in-tree kernel modules (built in `le2.1/kernel`, e.g. `lontium_lt9611uxd.ko`) | **deb → local apt repo** | `tools/build-vendor-debs.sh` + recipe `aptlocalrepo` |
-| chip firmware (e.g. `LT9611UXD.bin`) | **deb → local apt repo** | same package, same pass |
-| out-of-tree vendor drivers (`tools/build-kmods.sh`, e.g. `yt6801`) | `out/kmod/<module>/` | `make-flash-image.sh` installs to `updates/`, writes `modules-load.d`, runs `depmod` |
+## 1. The three producers
 
-Both channels end with the file present in the image and loaded at boot. The
-difference is who owns the install: a package (deb) or the image builder
-(`out/kmod`). Do not hand-copy `.ko` or `.bin` files into `out/flash/rootfs/`,
-and do not create a debos overlay for them — those two habits are exactly what
-this skill exists to stop. Both bypass ownership, `depmod`, dependency
-tracking, and leave no record of what the image should contain.
+| Producer | Script | Package | Contents |
+|---|---|---|---|
+| kernel | `tools/build-kernel-deb.sh <board>` | `linux-image-$KVER`, `linux-headers-$KVER` | `vmlinuz`, **every** module, DTBs, headers (`linux-libc-dev` deliberately not published) |
+| driver | `tools/build-kmods.sh <board> [name…]` | `<board>-kmod-<module>` | one out-of-tree module per `boards/<board>/kmods/<name>.conf` |
+| vendor | `tools/build-vendor-debs.sh <board>` | `$VENDOR_PKG` (`quectel-pi-h1-vendor`) | `FIRMWARE_FILES` → `/lib/firmware/`, plus everything under `boards/<board>/rootfs/` |
 
-## 2. The deb channel
+`build-firmware.sh <board>` runs all three in that order, then `repo_index`, then
+the rootfs. Running them by hand is fine and is how you iterate; the order
+matters because each later package `Depends:` on the kernel at exactly
+`$KDEBVER`.
 
-### 2.1 Inputs
+## 2. Publishing — `repo_put`
 
-```
-boards/<board>/kmods.conf     one .ko file per line, path relative to le2.1/kernel
-le2.1/meta-quectel/recipes-quectel/gpu-drm/files/<chip>-firmware/*.bin
-                              chip firmware, filename must match request_firmware()
-```
-
-`kmods.conf` lines are **paths to `.ko` files**, not module names and not `.c`
-sources — `tools/build-vendor-debs.sh` reads the first column as a path and
-obtains the module name with `modinfo -F name`. A module name or a `.c` path
-there dies with "missing <path> (build it in le2.1/kernel first)".
-
-**Chip firmware lives next to its driver**, in that chip's own subdirectory
-(`files/lt9611uxd-firmware/LT9611UXD.bin`, `files/lt9611uxc-firmware/lt9611uxc_fw.bin`).
-The same file backs both channels: the Yocto recipe's `SRC_URI` and
-`build-vendor-debs.sh`'s `FW_GLOB`, so there is exactly one copy per blob and it
-cannot drift between build systems. The script packs every `*-firmware/*.bin`
-it finds into `/lib/firmware/`; keep debug or unrelated `.bin` files out of
-those directories.
-
-There is no top-level `firmware/` directory. Board DTS files belong to the board
-(`boards/<board>/`), firmware belongs to the chip — putting either in a shared
-`firmware/` bucket is what made the layout ambiguous before.
-
-### 2.2 Build the package
+Every producer ends with `repo_put <deb>…` (`tools/lib.sh`), never with a bare
+`cp`:
 
 ```bash
-./tools/build-vendor-debs.sh            # -> out/local-repo/<pkg>_<ver>_arm64.deb
+# what every producer ends with; the deb may already be in $REPO
+repo_put out/<board>/local-repo/quectel-pi-h1-vendor_2_arm64.deb
 ```
 
-Host requirements: `dpkg-deb`, `dpkg-scanpackages` (dpkg-dev), `fakeroot`,
-`modinfo` (kmod), and `aarch64-linux-gnu-objcopy` (binutils-aarch64-linux-gnu).
-Without the cross objcopy the `.BTF` strip step fails, and the error you get is
-not obviously about toolchains.
+`repo_put` deletes every older deb of the same **package name** in `$REPO`,
+copies the new one in, and regenerates the index. Both halves matter:
 
-The package also carries a `Packages` index next to the `.deb`; apt cannot use a
-`file://` source without it, and a missing index fails the build much later at
-an unrelated-looking action.
+- stale revisions cannot accumulate and confuse apt's candidate selection;
+- a `file://` source without a `Packages` index is silently dropped by
+  `apt-get update`, so a missing index fails much later, in an action that looks
+  unrelated.
 
-What the package contains and why:
+`repo_index` = `dpkg-scanpackages --multiversion . > Packages && gzip -9kf
+Packages`. `repo_packages` prints the package names for `build-firmware.sh`'s
+`-t kernelpackages:` list.
 
-- modules under `/lib/modules/<kver>/updates/`, the LE2.1/Yocto convention
-  Debian honours and which takes priority over `kernel/`
-- `/etc/modules-load.d/<module>.conf` so it loads at boot
-- firmware under `/lib/firmware/`, named after the chip
-- `Depends: linux-image-<kver>` so it cannot be installed against another kernel
-- `postinst` runs `depmod -a <kver>`
-- `.BTF` is stripped from the module: QLI's kernel rejects a module built
-  against the Yocto tree with `failed to validate module BTF: -22`
+## 3. Out-of-tree drivers — `boards/<board>/kmods/<name>.conf`
 
-Ownership is fixed at build time by `dpkg-deb --root-owner-group`; never rely on
-`chown` in a later stage.
+A descriptor is a sourced shell file:
 
-### 2.3 Install it from the recipe
+```bash
+KMOD_SRC=le2.1/meta-quectel/recipes-quectel/eth-pcie-drv/files/yt6801
+KMOD_MAKE_ARGS='KDIR=$KBUILD'     # $KBUILD = out/<board>/kernel/obj
+KMOD_AUTOLOAD=yes                 # write etc/modules-load.d/<module>.conf
+KMOD_ENABLED=yes                  # no = kept in the tree, never built
+```
 
-The recipe already has the hook, it just has to be enabled:
+| Variable | Meaning |
+|---|---|
+| `KMOD_SRC` | driver source directory, relative to the SDK root |
+| `KMOD_MAKE_ARGS` | make arguments; `$KBUILD` is the kernel object tree |
+| `KMOD_AUTOLOAD` | `yes` installs `/etc/modules-load.d/<module>.conf` |
+| `KMOD_ENABLED` | `no` skips the driver (the directory list is the build list) |
+
+Package layout, all fixed by the script:
+
+```
+lib/modules/$KVER/updates/<module>.ko      (not stripped: BTF matches the kernel we built)
+etc/modules-load.d/<module>.conf           when KMOD_AUTOLOAD=yes
+DEBIAN/control      Depends: linux-image-$KVER (= $KDEBVER)
+DEBIAN/postinst     depmod -a $KVER  (failure tolerated: the module dir may be empty)
+```
+
+The script builds out of a copy under `out/<board>/kmod-build/<name>` so the
+tracked sources stay clean, inside `$KMOD_IMAGE` as the calling uid, against
+`out/<board>/kernel/{src,obj}` mounted at their own paths. It refuses to run
+without a kernel object tree and points at `tools/build-kernel-deb.sh` — a
+module built against any other kernel has the wrong vermagic and does not load.
+
+vermagic is checked before packaging (`modinfo -F vermagic` must start with
+`"$KVER "`); the build fails rather than shipping a module the board rejects
+with `module verification failed` or `disagrees about version of symbol`.
+
+## 4. Chip firmware and board files — the vendor deb
+
+```bash
+# boards/<board>/board.env
+VENDOR_PKG=quectel-pi-h1-vendor
+VENDOR_VER=2
+FIRMWARE_FILES="
+le2.1/meta-quectel/recipes-quectel/gpu-drm/files/lt9611uxd-firmware/LT9611UXD.bin
+le2.1/meta-quectel/recipes-quectel/gpu-drm/files/lt9611uxc-firmware/lt9611uxc_fw.bin
+"
+```
+
+- `FIRMWARE_FILES` are copied to `/lib/firmware/` under their base name, which
+  must be what `request_firmware()` asks for. The same file backs the Yocto
+  recipe's `SRC_URI`, so there is exactly one copy per blob.
+- `boards/<board>/rootfs/` is copied **verbatim** to `/` — systemd units in
+  `etc/systemd/system/`, their `multi-user.target.wants/` symlinks (relative on
+  purpose), `/etc` snippets. `cp -a` keeps symlinks as symlinks and
+  `dpkg-deb --root-owner-group` makes the result `root/root`; the script also
+  normalises modes (`chmod -R go-w`) so the build host's umask cannot leak into
+  the image.
+- `Depends: linux-image-$KVER (= $KDEBVER)`, so the vendor deb cannot be
+  installed against a different kernel.
+- No kernel modules here any more: in-tree drivers (LT9611UXD, waveshare panel)
+  are built by the kernel deb, out-of-tree ones by `build-kmods.sh`.
+
+Debug or scratch `.bin` files must not live in those directories — everything
+found is packaged.
+
+## 5. What the recipe does with the repo
+
+`debian/recipes/rootfs.yaml`, after the kernel packages and before the desktop
+packages:
 
 ```yaml
 {{- if ne $aptlocalrepo "none" }}
-  - action: apt
-    description: Install vendor drivers and chip firmware (local apt repo)
-    recommends: false
-    packages:
-      - quectel-pi-h1-vendor
-{{- end }}
+  - action: run
+    description: Setup bind mount of local APT repository
+    ...
+mount --bind {{$aptlocalrepo}} "${ROOTDIR}/media/apt-local-repo"
+# then /etc/apt/sources.list.d/apt-local-repo.sources (Trusted: yes) and
+# /etc/apt/preferences.d/local-kernel.pref (Pin-Priority: -1 for kernels)
 ```
 
-`tools/run-debos.sh` mounts the SDK at `/recipes`, so `build-firmware.sh` passes
-`aptlocalrepo:/recipes/out/local-repo` (container) or the host absolute path
-when `USE_NATIVE=1`.
+`build-firmware.sh` passes `aptlocalrepo:/recipes/out/<board>/local-repo` in
+container mode, or the host absolute path with `USE_NATIVE=1`, and lists every
+package in the repo through `-t kernelpackages:` (the name is historical: it is
+now "every local deb", kernel first).
 
-The `apt action` must run **after** the kernel package is installed, otherwise
-the `Depends:` cannot be satisfied.
+The local repo is a **build-time** bind mount. It is not a source on the booted
+board, so `apt upgrade` there cannot install a newer vendor deb — that is
+reflash territory, see `rootfs-update §3`.
 
-## 3. The out/kmod channel (out-of-tree drivers only)
+## 6. Acceptance criteria
 
-`tools/build-kmods.sh <drv>` compiles a third-party tree into `out/kmod/<drv>/`.
-`tools/make-flash-image.sh` then installs every `out/kmod/*/*.ko` into
-`lib/modules/<kver>/updates/`, writes `modules-load.d/<name>.conf` when the file
-matches its directory name, and runs `depmod`.
-
-The directory name MUST be the module name (`lontium_lt9611uxd`), not the file
-base name, or autoload is skipped silently. This channel exists for trees the
-kernel does not build; do not use it for modules that already build inside
-`le2.1/kernel`.
-
-## 4. Checklist
-
-- [ ] resource is either in `boards/<board>/kmods.conf` + a
-      `gpu-drm/files/<chip>-firmware/*.bin` (deb) or produced by
-      `build-kmods.sh` (`out/kmod`)
-- [ ] `./tools/build-vendor-debs.sh` produces the package, `dpkg-deb -c` shows
-      files owned by `root/root`
-- [ ] recipe installs it only when `aptlocalrepo` is set, after the kernel
-- [ ] no `install`/`cp`/`chown` of `.ko` or `.bin` in `build-firmware.sh`,
-      `make-flash-image.sh` or any debos overlay
-- [ ] after flashing: `depmod -n` lists the module, `modules.alias` has an entry,
-      and the device probes at boot with no manual `modprobe`
+| Check | Command | Expected |
+|---|---|---|
+| ownership | `dpkg-deb -c out/<board>/local-repo/*.deb \| grep -v 'root/root'` | no output |
+| symlinks kept | `dpkg-deb -c out/<board>/local-repo/*vendor.deb \| grep '^l'` | the `multi-user.target.wants` links, still relative |
+| kernel dep | `dpkg-deb -I out/<board>/local-repo/*.deb \| grep Depends` | `linux-image-$KVER (= $KDEBVER)` |
+| index fresh | `grep -c '^Package:' out/<board>/local-repo/Packages` | equals the number of debs |
+| no stray copies | `git grep -n 'install .*\.ko' -- build-firmware.sh tools/make-flash-image.sh` | no output |
+| in the image | `dpkg -l 'quectel-pi-h1-*'` on the board | vendor + kmod debs `ii` |
+| loaded at boot | `lsmod \| grep yt6801`, `depmod -n` | present, no manual `modprobe` |

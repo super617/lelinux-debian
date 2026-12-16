@@ -1,0 +1,13 @@
+[Unit]
+Description=Grow root filesystem to fill the system partition (quectel-pi-h1)
+After=local-fs.target
+ConditionPathExists=!/var/lib/.rootfs-grown
+
+[Service]
+Type=oneshot
+ExecStart=-/usr/sbin/resize2fs /dev/disk/by-partlabel/system
+ExecStartPost=/usr/bin/touch /var/lib/.rootfs-grown
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

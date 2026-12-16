@@ -1,0 +1,79 @@
+$ mdir -i flash/efi.img -/ ::
+ Volume in drive : is efi        
+ Volume Serial Number is B4E0-27F0
+Directory for ::/
+
+boot         <DIR>     2026-12-16  16:26 
+EFI          <DIR>     2026-12-16  16:26 
+        2 files                   0 bytes
+
+Directory for ::/boot
+
+.            <DIR>     2026-12-16  16:26 
+..           <DIR>     2026-12-16  16:26 
+loader       <DIR>     2026-12-16  16:26 
+        3 files                   0 bytes
+
+Directory for ::/boot/loader
+
+.            <DIR>     2026-12-16  16:26 
+..           <DIR>     2026-12-16  16:26 
+LOADER~1 CON        29 2026-12-16  16:26  loader.conf
+entries      <DIR>     2026-12-16  16:26 
+        4 files                  29 bytes
+
+Directory for ::/boot/loader/entries
+
+.            <DIR>     2026-12-16  16:26 
+..           <DIR>     2026-12-16  16:26 
+BOOT~1   CON        95 2026-12-16  16:26  boot.conf
+        3 files                  95 bytes
+
+Directory for ::/EFI
+
+.            <DIR>     2026-12-16  16:26 
+..           <DIR>     2026-12-16  16:26 
+BOOT         <DIR>     2026-12-16  16:26 
+LINUX        <DIR>     2026-12-16  16:26  Linux
+        4 files                   0 bytes
+
+Directory for ::/EFI/BOOT
+
+.            <DIR>     2026-12-16  16:26 
+..           <DIR>     2026-12-16  16:26 
+bootaa64 efi    103936 2026-12-16  16:26 
+        3 files             103 936 bytes
+
+Directory for ::/EFI/Linux
+
+.            <DIR>     2026-12-16  16:26 
+..           <DIR>     2026-12-16  16:26 
+LINUX-~1 EFI  32971264 2026-12-16  16:26  linux-qcm6490-idp.efi
+        3 files          32 971 264 bytes
+
+Total files listed:
+       22 files          33 075 324 bytes
+                        502 685 696 bytes free
+
+
+$ mdir ::/EFI/LINUX
+ Volume in drive : is efi        
+ Volume Serial Number is B4E0-27F0
+Directory for ::/EFI/LINUX
+
+.            <DIR>     2026-12-16  16:26 
+..           <DIR>     2026-12-16  16:26 
+LINUX-~1 EFI  32971264 2026-12-16  16:26  linux-qcm6490-idp.efi
+        3 files          32 971 264 bytes
+                        502 685 696 bytes free
+
+
+$ loader.conf / entries/boot.conf
+default boot.conf
+timeout 10
+title Quectel Pi H1 - Debian 13 (Qualcomm Linux kernel)
+linux /EFI/Linux/linux-qcm6490-idp.efi
+
+$ sha256 of UKI (host) vs ESP copy
+e39d94e5fff67042b86431fe26eb30487621b1db2563f5852ca33ab9ce25ff14  out/quectel-pi-h1/linux-quectel-pi-h1.efi
+e39d94e5fff67042b86431fe26eb30487621b1db2563f5852ca33ab9ce25ff14  /tmp/esp-uki.efi

@@ -1,0 +1,65 @@
+diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/Kconfig
+index d1597548e..aee654acb 100644
+--- a/drivers/gpu/drm/bridge/Kconfig
++++ b/drivers/gpu/drm/bridge/Kconfig
+@@ -195,6 +195,18 @@ config DRM_LONTIUM_LT9611C
+ 	  output. Supports HDMI 1.4 (LT9611C/EX) and HDMI 2.0 (LT9611UXD).
+ 	  Say Y if you have hardware using this chip.
+ 
++config DRM_LONTIUM_LT9611UXD
++	tristate "Lontium LT9611UXD DSI/HDMI bridge"
++	select SND_SOC_HDMI_CODEC if SND_SOC
++	depends on OF
++	select DRM_PANEL_BRIDGE
++	select DRM_KMS_HELPER
++	select DRM_MIPI_DSI
++	select REGMAP_I2C
++	help
++	  Driver for the Lontium LT9611UXD DSI to HDMI bridge
++	  (Quectel Pi H1 carries this variant at i2c 0x41).
++
+ config DRM_LONTIUM_LT9611UXC
+ 	tristate "Lontium LT9611UXC DSI/HDMI bridge"
+ 	select SND_SOC_HDMI_CODEC if SND_SOC
+diff --git a/drivers/gpu/drm/bridge/Makefile b/drivers/gpu/drm/bridge/Makefile
+index f322f3f89..cb0e6daf9 100644
+--- a/drivers/gpu/drm/bridge/Makefile
++++ b/drivers/gpu/drm/bridge/Makefile
+@@ -17,6 +17,7 @@ obj-$(CONFIG_DRM_LONTIUM_LT8912B) += lontium-lt8912b.o
+ obj-$(CONFIG_DRM_LONTIUM_LT9211) += lontium-lt9211.o
+ obj-$(CONFIG_DRM_LONTIUM_LT9611) += lontium-lt9611.o
+ obj-$(CONFIG_DRM_LONTIUM_LT9611C) += lontium-lt9611c.o
++obj-$(CONFIG_DRM_LONTIUM_LT9611UXD) += lontium-lt9611uxd.o
+ obj-$(CONFIG_DRM_LONTIUM_LT9611UXC) += lontium-lt9611uxc.o
+ obj-$(CONFIG_DRM_LONTIUM_LT8713SX) += lontium-lt8713sx.o
+ obj-$(CONFIG_DRM_LVDS_CODEC) += lvds-codec.o
+diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
+index 70556c00c..d7a998436 100644
+--- a/drivers/gpu/drm/panel/Kconfig
++++ b/drivers/gpu/drm/panel/Kconfig
+@@ -1289,6 +1289,16 @@ config DRM_PANEL_TRULY_NT35597_WQXGA
+ 	  Say Y here if you want to enable support for Truly NT35597 WQXGA Dual DSI
+ 	  Video Mode panel
+ 
++config DRM_PANEL_WAVESHARE_DSI
++	tristate "Waveshare 8.0inch MIPI-DSI panel"
++	depends on OF
++	depends on DRM_MIPI_DSI
++	depends on BACKLIGHT_CLASS_DEVICE
++	help
++	  Waveshare 8.0inch 1280x800 MIPI-DSI panel used on the
++	  Quectel Pi H1. Its DSI signal shares a switch with the LT9611
++	  HDMI bridge, so only one of the two can be active at a time.
++
+ config DRM_PANEL_VISIONOX_G2647FB105
+ 	tristate "Visionox G2647FB105"
+ 	depends on OF
+diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
+index 3a8314b43..55e820bf2 100644
+--- a/drivers/gpu/drm/panel/Makefile
++++ b/drivers/gpu/drm/panel/Makefile
+@@ -132,3 +132,4 @@ obj-$(CONFIG_DRM_PANEL_VISIONOX_VTDR6130) += panel-visionox-vtdr6130.o
+ obj-$(CONFIG_DRM_PANEL_VISIONOX_R66451) += panel-visionox-r66451.o
+ obj-$(CONFIG_DRM_PANEL_WIDECHIPS_WS2401) += panel-widechips-ws2401.o
+ obj-$(CONFIG_DRM_PANEL_XINPENG_XPP055C272) += panel-xinpeng-xpp055c272.o
++obj-$(CONFIG_DRM_PANEL_WAVESHARE_DSI) += panel-waveshare-dsi.o

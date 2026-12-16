@@ -20,47 +20,55 @@ The upstream `qcom-deb-images` project already knows how to build Debian rootfs
 images with a Qualcomm kernel, and knows the Qualcomm board list. This repo adds
 what it does not cover:
 
-1. **Version pinning** — bind the Debian rootfs to a specific LE/QLI release
-   instead of whatever the rolling metapackages resolve to today.
-2. **Board bring-up** — a board DTS that matches the LE/QLI kernel, embedded in
-   the UKI so the vendor `dtb_a` partition does not have to be trusted.
-3. **Vendor drivers** — a repeatable way to build and bake in out-of-tree
-   drivers that are not in mainline.
+1. **Kernel from source** — the kernel is built from the tag `meta-qcom` pins,
+   with local patches, and shipped as `linux-image` / `linux-headers` debs. The
+   QLI prebuilt kernel is never installed (`skills/kernel-build`).
+2. **Board bring-up** — one `boards/<board>/` directory (DTS, config fragment,
+   driver descriptors, systemd units, flash layout); the board DTB is embedded
+   in the UKI so the vendor `dtb_a` partition does not have to be trusted.
+3. **Vendor resources as debs** — out-of-tree drivers, chip firmware and board
+   files all reach the rootfs through a local apt repo (`skills/vendor-packaging`).
 4. **A safe flash path** — replace only `efi` and `system`; never rewrite GPT or
    the signed boot chain.
+5. **Rolling or pinned userland** — `DEBIAN_MODE` selects live apt mirrors or a
+   fixed snapshot (`skills/rootfs-update`).
 
 ```
-  LE/QLI release tag ──┐
-                       ├──► pinned kernel + apt snapshot ──► Debian rootfs
-  Debian trixie ───────┘                                          │
-                                                                  v
+  meta-qcom tag ──► kernel deb (patched) ──┐
+                                           ├──► local apt repo ──► Debian rootfs
+  Debian trixie (+ rolling | snapshot) ────┘                             │
+                                                                        v
   board DTS ──► arm64 UKI (kernel + initrd + .dtb) ──► efi.img ──► qdl ──► board
-                                          rootfs ──► system.img ─┘
+                                          rootfs ──► system.img ──┘
 ```
 
 ---
 
-## LE/QLI version pinning (the core of "which kernel do I get")
+## Which kernel do I get (the core of the LE/QLI pin)
 
-A LE/QLI release is defined by a `meta-qcom` git tag. From that tag you read the
-kernel version and revision, then pin the matching Debian packages.
+A LE/QLI release is defined by a `meta-qcom` git tag. That tag pins the kernel,
+and this SDK builds that kernel itself (`skills/kernel-build`) — nothing here
+types a kernel version.
 
-How it was resolved for QLI 2.1 — use this as the recipe for any other release:
+How it resolves for QLI 2.1 — the recipe for any other release:
 
 | Step | Where | Value for QLI 2.1 |
 |---|---|---|
-| Release tag | `meta-qcom` tags | `qli-2.1.1` (2026-10-01) |
+| Release tag | `versions.env` -> `META_QCOM_TAG` | `qli-2.1.1` (2026-10-01) |
 | Kernel version | `recipes-kernel/linux/linux-qcom-next_git.bb` `LINUX_VERSION` | **7.2** |
 | Kernel revision | same file `SRCREV` | `d49c3386` = tag `qcom-next-7.2-20260826` |
-| apt snapshot | `deb.debusine.qualcomm.com` dated archive | `20261001T000000Z` |
-| Debian packages | that snapshot's `Packages` index | `linux-image-7.2.0-qcom-next-20260826` |
+| `uname -r` | derived (`tools/lib.sh:kernel_pins`) | `7.2.0-qcom-next-20260826` |
+| Debian version | derived | `7.2.0-qcom-next-20260826-1quecpih1` |
+| apt snapshot | `SNAPSHOT` (only when `DEBIAN_MODE=pinned`) | `20261001T000000Z` |
 
 **The trap this avoids**: `linux-image-qcom-next` is a *rolling metapackage*.
 What it resolves to drifts even inside one snapshot — on 2026-12-11 it pointed at
-`7.3.0-rc2`, which is not the 2.1 kernel. Always pin the concrete package names
-(`KVER_PKG` in `build-firmware.sh`).
+`7.3.0-rc2`, which is not the 2.1 kernel. It is never installed: the image runs
+the kernel this SDK builds, and `/etc/apt/preferences.d/local-kernel.pref` pins
+every `linux-image-*` / `linux-headers-*` / `linux-libc-dev` at
+`Pin-Priority: -1`.
 
-Resolved metapackage per snapshot (measured):
+Resolved metapackage per snapshot (measured, for reference):
 
 | Snapshot | resolves to | matches QLI 2.1? |
 |---|---|---|
@@ -78,15 +86,16 @@ cd lelinux-debian
 
 ./fetch-upstream.sh          # fetch pinned upstream trees + build containers (once)
                              # also links the Qualcomm agent skills into ~/.agents/skills
-./build-firmware.sh          # build everything (gnome desktop by default)
+./build-firmware.sh quectel-pi-h1   # build everything (gnome desktop by default)
 
 # flash (hold the board's USB_BOOT button while powering on for EDL)
-cd out/flash
+cd out/quectel-pi-h1/flash
 qdl -s ufs -i . prog_firehose_<soc>_ddr.elf rawprogram0.xml
 ```
 
-`VARIANT=console ./build-firmware.sh` is much smaller and roughly twice as fast —
-use it while iterating.
+`VARIANT=console ./build-firmware.sh quectel-pi-h1` is much smaller and roughly
+twice as fast — use it while iterating. With exactly one directory in `boards/`
+the board argument may be omitted.
 
 Requirements: `qdl >= 2.1`, `adb`, `fakeroot`, `mke2fs`, `mtools`, `curl`,
 `dpkg-deb`, plus either Docker or the native packages below. About 15 GB free
@@ -125,13 +134,13 @@ Two things in the pipeline want versions newer than older distros ship:
 | building a DTB | host `dtc` only | no cross compiler required |
 
 **Container mode (default).** Everything above runs inside two images
-(`debos-trixie:3`, `qcs6490-kmod:1`) that `fetch-upstream.sh` builds once. This is
+(`debos-trixie:3`, `qcs6490-kmod:4`) that `fetch-upstream.sh` builds once. This is
 the path that works on any host, including Ubuntu 22.04 whose native debos is
 1.0.0, systemd 249 has no `ukify`, and cross gcc is 11.
 
 ```bash
-./fetch-upstream.sh     # builds the container images
-./build-firmware.sh
+./fetch-upstream.sh                 # builds the container images
+./build-firmware.sh quectel-pi-h1
 ```
 
 **Native mode.** On a **Debian 13** host every version requirement is already
@@ -146,8 +155,8 @@ sudo apt install debos mmdebstrap systemd-ukify \
      ca-certificates curl git make bc flex bison libelf-dev libssl-dev
 
 # build without containers
-USE_NATIVE=1 ./build-firmware.sh
-USE_NATIVE=1 ./tools/build-kmods.sh yt6801
+USE_NATIVE=1 ./build-firmware.sh quectel-pi-h1
+USE_NATIVE=1 ./tools/build-kmods.sh quectel-pi-h1 yt6801
 ```
 
 `USE_NATIVE=1` skips the `docker run` wrappers and calls `debos`, `ukify` and the
@@ -172,10 +181,16 @@ English and follow [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKIL
 
 | Skill | Contents |
 |---|---|
-| [skills/build/SKILL.md](skills/build/SKILL.md) | Build pipeline, LE/QLI pinning, and the measured pitfalls (arm64 UKI stub, `fakeroot` ownership, DTB base, `console=` order, …) |
+| [skills/build/SKILL.md](skills/build/SKILL.md) | Six-stage build pipeline and the measured pitfalls (arm64 UKI stub, `fakeroot` ownership, DTB base, `console=` order, …) |
+| [skills/kernel-build/SKILL.md](skills/kernel-build/SKILL.md) | Kernel deb: pins derived from `meta-qcom`, config merge order, local patches, `CLONE_ONLY`/`CONFIG_ONLY`, artifacts |
+| [skills/kmod-integrate/SKILL.md](skills/kmod-integrate/SKILL.md) | Adding a third-party driver: vermagic matching, cross-toolchain, API adaptation, autoload, PCIe enablement |
+| [skills/vendor-packaging/SKILL.md](skills/vendor-packaging/SKILL.md) | The single deb channel: three producers, `repo_put`, `aptlocalrepo`, ownership criteria |
+| [skills/rootfs-update/SKILL.md](skills/rootfs-update/SKILL.md) | Rolling vs pinned userland, what `apt upgrade` on the board may move, `apt-snapshot-toggle` |
+| [skills/add-board/SKILL.md](skills/add-board/SKILL.md) | Adding a board: every `board.env` variable, layout, order of work |
+| [skills/upgrade-qli/SKILL.md](skills/upgrade-qli/SKILL.md) | Moving to a newer LE/QLI release, in dependency order |
 | [skills/flash/SKILL.md](skills/flash/SKILL.md) | EDL entry, `qdl`, what is and is not written, verification, iteration cost, rollback, symptom→cause table |
-| [skills/kmod-integrate/SKILL.md](skills/kmod-integrate/SKILL.md) | Adding a third-party driver to the LE/QLI kernel: vermagic matching, cross-toolchain, API adaptation, autoload, PCIe enablement |
-| [skills/display/SKILL.md](skills/display/SKILL.md) | Display bring-up: three independent black-screen causes, why out-of-tree DRM modules break, rebuilding the kernel in-tree |
+| [skills/display/SKILL.md](skills/display/SKILL.md) | Display bring-up: three independent black-screen causes, why out-of-tree DRM modules break |
+| [skills/surgical-edits/SKILL.md](skills/surgical-edits/SKILL.md) | How to modify a tracked file: `edit` tool, English-only, ≤2-line comments |
 | [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKILL.md) | How to add a skill here: required path, English-only, frontmatter contract, body structure. **Read before writing another skill.** |
 
 ---
@@ -183,26 +198,36 @@ English and follow [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKIL
 ## Layout
 
 ```
-build-firmware.sh            one-shot build: rootfs -> UKI -> flash assets
+build-firmware.sh            one-shot build: kernel -> drivers -> vendor deb -> rootfs -> UKI -> flash
 fetch-upstream.sh            fetch pinned upstream trees + docker images
-skills/                      build / flash / driver-integration guides
-debian/quectel-pi-h1/               our debos recipe, UKI builder, arm64 PE stub hook
-le2.1/meta-quectel/          vendor driver recipes (for the Yocto/QLI side)
+versions.env                 upstream pins (META_QCOM_TAG is the kernel pin)
+AGENTS.md                    rules for agents working in this tree
+skills/                      the operational guides (index: skills/README.md)
+boards/<board>/              every board fact: board.env, dts/, kernel/, kmods/, rootfs/, flash/
+debian/recipes/              debos recipes (shared); debian/<board>/hw/ = arm64 PE stub cache
+le2.1/meta-qcom/             LE/QLI release tag (kernel pin lives here)
 le2.1/meta-quectel/          layer with vendor driver recipes + sources (files/)
-firmware/                    board DTS sources
-tools/                       image assembly, driver build, dockerfiles
+tools/                       the six build stages, image assembly, dockerfiles
+  lib.sh                       sdk_init / kernel_pins / repo_put / repo_index
+  build-kernel-deb.sh          kernel -> linux-image + linux-headers debs
+  build-kmods.sh               one deb per boards/<board>/kmods/*.conf
+  build-vendor-debs.sh          chip firmware + boards/<board>/rootfs -> vendor deb
+  make-uki.sh                  arm64 UKI with the embedded board DTB
+  make-flash-image.sh          efi.img + system-small.img + rawprogram0.xml
   get-qdl.sh                   build + install the pinned qdl (EDL flasher)
   qcom-skills.sh               link/update the Qualcomm agent skills (install|update|status)
   yocto-build-driver.sh        build the vendor driver recipes in kas
   bench-ethernet.sh            iperf3 NIC benchmark (checks link speed first)
+out/<board>/                 artifacts: local-repo/, kernel/, rootfs.tar, UKI, flash/
 ```
 
 Fetched at setup time (not tracked — hundreds of MB to several GB):
 
 ```
 debian/qcom-deb-images/      upstream debos recipes (overlays/ is required)
-le2.1/meta-qcom/             LE/QLI release tag
-le2.1/kernel/                pinned qcom-next kernel (DTB sources + module build)
+le2.1/meta-qcom/             LE/QLI release tag (the kernel pin)
+le2.1/kernel/                optional legacy Yocto checkout (WITH_LE_KERNEL=1); the
+                             Debian kernel is cloned into out/<board>/kernel/src
 ```
 
 ---
@@ -248,25 +273,25 @@ carries the factory MAC rather than a random one.
 
 ## Adding a board
 
-The pipeline takes board specifics from a small, fixed set of places:
+A board is one directory, and nothing else:
 
-1. **Board DTS** — `firmware/<board>.dts`, based on the LE/QLI kernel's closest
-   existing board DTS. Register it in the kernel's `arch/arm64/boot/dts/qcom/Makefile`
-   (both are done by `fetch-upstream.sh` for the current board).
-2. **Build variables** — `SNAPSHOT`, `KVER_PKG`, `VARIANT`, `SYSTEM_GIB` in
-   `build-firmware.sh`; the DTS is selected by the third argument to
-   `debian/quectel-pi-h1/make-uki.sh`.
-3. **Partition layout** — `out/flash/rawprogram0.xml` carries the `efi`/`system`
-   start sectors. These must match the board's GPT; read them from a running
-   board (`lsblk`, `blockdev`) or the vendor partition XML.
-4. **Flash programmer** — use the vendor `prog_firehose_<soc>_ddr.elf`.
+```
+boards/<board>/
+  board.env       every fact the pipeline reads (see skills/add-board §1 for the list)
+  README.md       schematic sheet map, GPIO/I2C map, known-good state
+  dts/            board device tree (registered in the kernel's qcom Makefile by KERNEL_DTS)
+  kernel/         board.config fragment + patches/
+  kmods/          one .conf per out-of-tree driver
+  rootfs/         files shipped verbatim in the vendor deb (systemd units)
+  flash/          rawprogram0.xml (partition sectors) + fstab.extra
+  docs/           schematic PDFs
+```
 
-**This list is not sufficient on its own.** Board name, UKI name, console,
-CPU count, partition sectors and service names are hardcoded inside
-`build-firmware.sh`, `debian/<board>/make-uki.sh` and
-`tools/make-flash-image.sh`, so following only the four points above produces
-the current board's image under a new name. Parameterise `BOARD` first; the
-full order of work and the hardcoded-fact list are in
+Then `./build-firmware.sh <board>`. The shared scripts contain no board names:
+if adding one needs an edit there, that is a bug in the layout.
+
+The order of work (hardware facts → baseline → board dir → build → flash efi
+first), every `board.env` variable and the acceptance checks are in
 [skills/add-board/SKILL.md](skills/add-board/SKILL.md).
 
 The upstream project's own `skills/qcom-deb-add-board` guide applies to the

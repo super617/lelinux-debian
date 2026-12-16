@@ -1,0 +1,33 @@
+$ debugfs listing (system-small.img)
+    543   40755 (2)      0      0    4096 16-Dec-2026 15:45 .
+    530   40755 (2)      0      0    4096 16-Dec-2026 16:00 ..
+    544  100644 (1)      0      0     593 16-Dec-2026 15:45 debian-backports.pref
+    545  100644 (1)      0      0      95 16-Dec-2026 15:45 local-kernel.pref
+    546  100644 (1)      0      0     235 16-Dec-2026 15:45 qli.pref
+
+   8602  100644 (1)      0      0   34697 16-Dec-2026 15:43 LT9611UXD.bin
+   8852  100644 (1)      0      0   17932 16-Dec-2026 15:43 lt9611uxc_fw.bin
+  12309  100644 (1)      0      0   6551160 16-Dec-2026 15:43 yt6801.ko
+
+$ cat /etc/fstab
+# <file>                                    <dir>     <type>  <options>                                                            <dump> <pass>
+/dev/disk/by-partlabel/system               /         ext4    rw,errors=remount-ro                                                 0      1
+# nofail on the ESP: the board UEFI has already loaded the UKI, and a failed
+# vfat mount here breaks systemd-remount-fs and drops to emergency mode.
+PARTLABEL=efi                               /boot/efi vfat    umask=0077,fmask=0177,dmask=0077,shortname=mixed,nofail,noauto      0      0
+# The yt6801 driver's probe needs /var/persist (factory MAC) or it returns
+# -EPROBE_DEFER forever and eth0 never appears; nofail keeps boot alive.
+PARTLABEL=persist                       /var/persist  ext4    defaults,nofail      0      2
+
+$ all linux-image packages in dpkg status
+1
+Package: linux-base
+Package: linux-headers-7.2.0-qcom-next-20260826
+Package: linux-image-7.2.0-qcom-next-20260826
+Package: linux-sysctl-defaults
+
+$ kernel cmdline inside UKI (strings)
+root=/dev/disk/by-partlabel/system rw rootwait console=tty0 console=ttyMSM0,115200n8 earlycon qcom_geni_serial.con_enabled=1 pcie_pme=nomsi rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off kasan=off kasan.stacktrace=off no-steal-acc nokaslr swiotlb=128 mitigations=auto net.ifnames=0
+
+$ kernelrelease / pin
+7.2.0-qcom-next-20260826

@@ -1,0 +1,26 @@
+$ dpkg-deb -I kmod-yt6801
+ new Debian package, version 2.0.
+ size 1302968 bytes: control archive=551 bytes.
+     500 bytes,    10 lines      control              
+     234 bytes,     6 lines   *  postinst             #!/bin/sh
+ Package: quectel-pi-h1-kmod-yt6801
+ Version: 7.2.0-qcom-next-20260826-1quecpih1
+ Architecture: arm64
+ Maintainer: Quectel Pi H1 SDK <devnull@example.invalid>
+ Depends: linux-image-7.2.0-qcom-next-20260826 (= 7.2.0-qcom-next-20260826-1quecpih1)
+ Section: kernel
+ Priority: optional
+ Description: yt6801 out-of-tree driver for Quectel Pi H1
+  Vendor driver that is not in the Qualcomm Linux kernel tree, built against
+  7.2.0-qcom-next-20260826 and installed into lib/modules/7.2.0-qcom-next-20260826/updates/.
+
+$ dpkg-deb -c kmod-yt6801
+drwxr-xr-x root/root         0 2026-12-16 15:43 ./
+drwxr-xr-x root/root         0 2026-12-16 15:43 ./etc/
+drwxr-xr-x root/root         0 2026-12-16 15:43 ./etc/modules-load.d/
+-rw-r--r-- root/root         7 2026-12-16 15:43 ./etc/modules-load.d/yt6801.conf
+drwxr-xr-x root/root         0 2026-12-16 15:43 ./lib/
+drwxr-xr-x root/root         0 2026-12-16 15:43 ./lib/modules/
+drwxr-xr-x root/root         0 2026-12-16 15:43 ./lib/modules/7.2.0-qcom-next-20260826/
+drwxr-xr-x root/root         0 2026-12-16 15:43 ./lib/modules/7.2.0-qcom-next-20260826/updates/
+-rw-r--r-- root/root   6551160 2026-12-16 15:43 ./lib/modules/7.2.0-qcom-next-20260826/updates/yt6801.ko

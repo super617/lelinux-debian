@@ -1,0 +1,247 @@
+$ uname -a
+
+<<<SENT uname -a>>>
+uname -a
+
+[?2004l
+Linux debian 7.2.0-qcom-next-20260826 #1quecpih1 SMP PREEMPT Wed Dec 16 07:34:26 UTC 2026 aarch64 GNU/Linux
+
+[?2004hroot@debian:~# $ cat /etc/os-release | head -6; echo; systemctl is-system-running
+
+<<<SENT cat /etc/os-release | head -6; echo; systemctl is-system-running>>>
+cat /etc/os-release | head -6; echo; systemctl is-system-running
+
+[?2004l
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+
+NAME="Debian GNU/Linux"
+
+VERSION_ID="13"
+
+VERSION="13 (trixie)"
+
+VERSION_CODENAME=trixie
+
+DEBIAN_VERSION_FULL=13.8
+
+
+
+degraded
+
+[?2004hroot@debian:~# $ dpkg -l | grep -E 'linux-image|kmod|vendor'
+
+<<<SENT dpkg -l | grep -E 'linux-image|kmod|vendor'>>>
+dpkg -l | grep -E 'linux-image|kmod|vendor'
+
+[?2004l
+ii  kmod                                                34.2-2                               arm64        tools for managing Linux kernel modules
+
+ii  libegl-mesa0:arm64                                  26.1.6-1~bpo13+1                     arm64        free implementation of the EGL API -- Mesa vendor library
+
+ii  libglx-mesa0:arm64                                  26.1.6-1~bpo13+1                     arm64        free implementation of the OpenGL API -- GLX vendor library
+
+ii  libkmod2:arm64                                      34.2-2                               arm64        libkmod shared library
+
+ii  linux-image-7.2.0-qcom-next-20260826                7.2.0-qcom-next-20260826-1quecpih1   arm64        Linux kernel, version 7.2.0-qcom-next-20260826
+
+ii  quectel-pi-h1-kmod-yt6801                           7.2.0-qcom-next-20260826-1quecpih1   arm64        yt6801 out-of-tree driver for Quectel Pi H1
+
+ii  quectel-pi-h1-vendor                                2+7.2.0-qcom-next-20260826-1quecpih1 arm64        Quectel Pi H1 chip firmware and system files
+
+[?2004hroot@debian:~# $ dpkg -l | grep -E 'linux-image-|quectel-pi-h1' | cat
+
+<<<SENT dpkg -l | grep -E 'linux-image-|quectel-pi-h1' | cat>>>
+dpkg -l | grep -E 'linux-image-|quectel-pi-h1' | cat
+
+[?2004l
+ii  linux-image-7.2.0-qcom-next-20260826                7.2.0-qcom-next-20260826-1quecpih1   arm64        Linux kernel, version 7.2.0-qcom-next-20260826
+
+ii  quectel-pi-h1-kmod-yt6801                           7.2.0-qcom-next-20260826-1quecpih1   arm64        yt6801 out-of-tree driver for Quectel Pi H1
+
+ii  quectel-pi-h1-vendor                                2+7.2.0-qcom-next-20260826-1quecpih1 arm64        Quectel Pi H1 chip firmware and system files
+
+[?2004hroot@debian:~# $ apt-cache policy linux-image-7.2.0-qcom-next-20260826
+
+<<<SENT apt-cache policy linux-image-7.2.0-qcom-next-20260826>>>
+apt-cache policy linux-image-7.2.0-qcom-next-20260826
+
+[?2004l
+linux-image-7.2.0-qcom-next-20260826:
+
+  Installed: 7.2.0-qcom-next-20260826-1quecpih1
+
+  Candidate: 7.2.0-qcom-next-20260826-1quecpih1
+
+  Version table:
+
+ *** 7.2.0-qcom-next-20260826-1quecpih1 100
+
+        100 /var/lib/dpkg/status
+
+     7.2.0+20260826-0qli~bpo13+1 -1
+
+        500 https://deb.debusine.qualcomm.com/qualcomm/qli trixie/main arm64 Packages
+
+[?2004hroot@debian:~# $ cat /etc/apt/preferences.d/local-kernel.pref
+
+<<<SENT cat /etc/apt/preferences.d/local-kernel.pref>>>
+cat /etc/apt/preferences.d/local-kernel.pref
+
+[?2004l
+Package: linux-image-* linux-headers-* linux-libc-dev
+
+Pin: release o=Qualcomm
+
+Pin-Priority: -1
+
+[?2004hroot@debian:~# $ lsmod | grep -E 'yt6801|lt9611|msm|waveshare'; echo rc=$?
+
+<<<SENT lsmod | grep -E 'yt6801|lt9611|msm|waveshare'; echo rc=$?>>>
+lsmod | grep -E 'yt6801|lt9611|msm|waveshare'; echo rc=$?
+
+[?2004l
+panel_waveshare_dsi    20480  0
+
+lontium_lt9611uxd      28672  1 panel_waveshare_dsi
+
+yt6801                176128  0
+
+msm                  1863680  11
+
+ubwc_config            24576  2 qcom_iris,msm
+
+drm_client_lib         12288  1 msm
+
+mdt_loader             12288  3 qcom_iris,msm,qcom_q6v5_pas
+
+ocmem                  16384  1 msm
+
+drm_gpuvm              45056  1 msm
+
+drm_exec               12288  2 msm,drm_gpuvm
+
+gpu_sched              69632  1 msm
+
+drm_display_helper    233472  1 msm
+
+drm_dp_aux_bus         16384  1 msm
+
+drm_kms_helper        221184  6 msm,display_connector,lontium_lt9611uxd,aux_bridge,drm_display_helper,drm_client_lib
+
+drm                   729088  20 gpu_sched,panel_waveshare_dsi,drm_kms_helper,msm,drm_exec,display_connector,drm_gpuvm,lontium_lt9611uxd,aux_bridge,drm_display_helper,drm_client_lib,aux_hpd_bridge
+
+llcc_qcom              53248  1 msm
+
+backlight              24576  3 panel_waveshare_dsi,drm_display_helper,drm
+
+rc=0
+
+[?2004hroot@debian:~# $ ip -br link
+
+<<<SENT ip -br link>>>
+ip -br link
+
+[?2004l
+[36mlo               [0mUNKNOWN        [33m00:00:00:00:00:00 [0m<LOOPBACK,UP,LOWER_UP> 
+
+[36meth0             [0m[32mUP             [0m[33mdc:2e:97:af:4e:a2 [0m<BROADCAST,MULTICAST,UP,LOWER_UP> 
+
+[36mdocker0          [0m[31mDOWN           [0m[33m02:42:56:ff:ee:d7 [0m<NO-CARRIER,BROADCAST,MULTICAST,UP> 
+
+[?2004hroot@debian:~# $ ls -l /dev/dri/
+
+<<<SENT ls -l /dev/dri/>>>
+ls -l /dev/dri/
+
+[?2004l
+total 0
+
+drwxr-xr-x  2 root root         80 Apr 13  2026 by-path
+
+crw-rw----+ 1 root video  226,   0 Apr 13  2026 card0
+
+crw-rw----+ 1 root render 226, 128 Apr 13  2026 renderD128
+
+[?2004hroot@debian:~# $ dmesg | grep -iE 'lt9611|dsi|hdmi' | tail -20
+
+<<<SENT dmesg | grep -iE 'lt9611|dsi|hdmi' | tail -20>>>
+dmesg | grep -iE 'lt9611|dsi|hdmi' | tail -20
+
+[?2004l
+[    5.334839] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+
+[    5.334869] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41
+
+[    5.334887] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b
+
+[    5.334903] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45
+
+[   12.208279] lt9611uxd 0-0041: current version:0x0101
+
+[   12.221961] lt9611uxd 0-0041: LINE:691
+
+[   12.221964] lt9611uxd 0-0041: dsi_node=/soc@0/display-subsystem@ae00000/dsi@ae94000
+
+[   12.221971] lt9611uxd 0-0041: LINE:699
+
+[   12.222133] lt9611uxd 0-0041: LINE:705
+
+[   12.222135] lt9611uxd 0-0041: LINE:710
+
+[   12.222235] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops [msm])
+
+[   12.529881] lt9611uxd 0-0041: LINE:716
+
+[   12.568594] lt9611uxd 0-0041: HDMI disconnected
+
+[   13.048805] lt9611uxd 0-0041: HDMI connected
+
+[   13.158063] lt9611uxd 0-0041: MCU HPD ready (retry 0)
+
+[   13.393238] lt9611uxd 0-0041: hactive=2560, vactive=1440
+
+[   13.393265] lt9611uxd 0-0041: framerate=60
+
+[   13.393268] lt9611uxd 0-0041: vic = 0x00
+
+[   13.559610] panel not connected (-6), DSI stays on LT9611
+
+[   16.492963] lt9611uxd 0-0041: MCU HPD ready (retry 0)
+
+[?2004hroot@debian:~# $ systemctl --failed --no-pager
+
+<<<SENT systemctl --failed --no-pager>>>
+systemctl --failed --no-pager
+
+[?2004l
+[4m [0m[4m [0m[4mUNIT                  [0m[4m [0m[4mLOAD  [0m[4m [0m[4mACTIVE[0m[4m [0m[4mSUB   [0m[4m [0m[4mDESCRIPTION   [0m
+
+[0;1;31m●[0m [0;1;31mtee-supplicant.service[0m loaded [0;1;31mfailed[0m [0;1;31mfailed[0m TEE Supplicant
+
+
+
+[0;38:5:245mLegend: LOAD   → Reflects whether the unit definition was properly loaded.[0m
+
+[0;38:5:245m        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.[0m
+
+[0;38:5:245m        SUB    → The low-level unit activation state, values depend on unit type.[0m
+
+
+
+1 loaded units listed.
+
+[?2004hroot@debian:~# $ df -h / /boot/efi /var/persist 2>&1 | cat
+
+<<<SENT df -h / /boot/efi /var/persist 2>&1 | cat>>>
+df -h / /boot/efi /var/persist 2>&1 | cat
+
+[?2004l
+df: /boot/efi: No such file or directory
+
+Filesystem                     Size  Used Avail Use% Mounted on
+
+/dev/disk/by-partlabel/system  114G  5.0G  104G   5% /
+
+/dev/sda2                       25M  7.7M   15M  35% /var/persist
+
+[?2004hroot@debian:~# 

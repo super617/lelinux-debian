@@ -1,0 +1,48 @@
+$ efi.img: fs type + label
+out/quectel-pi-h1/flash/efi.img: DOS/MBR boot sector, code offset 0x58+2, OEM-ID "mkfs.fat", sectors/cluster 8, Media descriptor 0xf8, sectors/track 63, heads 32, sectors 1048572 (volumes > 32 MB), FAT (32 bit), sectors/FAT 1024, serial number 0xb4e027f0, label: "efi        "
+
+$ system-small.img: fs
+out/quectel-pi-h1/flash/system-small.img: Linux rev 1.0 ext4 filesystem data, UUID=d6fa92f4-567e-4a72-8317-1cff1e5cfc9c, volume name "system" (extents) (64bit) (large files) (huge files)
+Filesystem features:      has_journal ext_attr resize_inode dir_index filetype extent 64bit flex_bg sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+Block count:              2097152
+Free blocks:              754240
+Block size:               4096
+
+$ rawprogram0.xml: only efi+system (GPT untouched)
+2
+
+$ firehose in flash dir (vendor binary, out/ only)
+-rw-r--r-- 1 igni igni 1040384 Dec 16 16:28 out/quectel-pi-h1/flash/prog_firehose_Qcm6490_ddr.elf
+out/quectel-pi-h1/flash/prog_firehose_Qcm6490_ddr.elf: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, no section header
+
+$ git: nothing tracked touched by this run
+ M README.md
+R  boards/quectel-pi-h1/qcs6490-quectel-pi-h1.dts -> boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts
+D  boards/quectel-pi-h1/kmods.conf
+ M build-firmware.sh
+RM debian/quectel-pi-h1/rootfs-quectel-pi-h1.yaml -> debian/recipes/rootfs.yaml
+RM debian/quectel-pi-h1/qualcomm-linux-debian-rootfs-variant.yaml -> debian/recipes/variant.yaml
+ M fetch-upstream.sh
+ M skills/README.md
+ M skills/add-board/SKILL.md
+ M skills/build/SKILL.md
+ M skills/display/SKILL.md
+ M skills/flash/SKILL.md
+ M skills/kmod-integrate/SKILL.md
+ M skills/surgical-edits/SKILL.md
+ M skills/upgrade-qli/SKILL.md
+ M skills/vendor-packaging/SKILL.md
+ M tools/Dockerfile.kmod
+ M tools/build-kernel-deb.sh
+ M tools/build-kmods.sh
+ M tools/build-vendor-debs.sh
+ M tools/make-flash-image.sh
+RM debian/quectel-pi-h1/make-uki.sh -> tools/make-uki.sh
+ M versions.env
+?? AGENTS.md
+?? boards/quectel-pi-h1/board.env
+?? boards/quectel-pi-h1/flash/
+?? boards/quectel-pi-h1/kernel/
+?? boards/quectel-pi-h1/kmods/
+?? boards/quectel-pi-h1/rootfs/
+?? log/2026-12-16-board-refactor/

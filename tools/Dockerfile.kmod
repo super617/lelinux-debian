@@ -1,24 +1,18 @@
 FROM debian:trixie-slim
 ENV DEBIAN_FRONTEND=noninteractive
-# 内核是 Debian trixie 的 gcc 14.2 编的，交叉工具链必须同版本，
-# 否则老 gcc 不认识 -fmin-function-alignment=8（gcc 13+ 才有）直接编不过。
-# 这个镜像只用来把 out-of-tree 驱动（yt6801/r8168）编成 .ko。
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Everything builds here: the cross toolchain matches QLI's trixie gcc 14.2, and
+# build-essential gives kbuild its host tools plus bindeb-pkg's implicit dep.
+# bindeb-pkg also needs arm64 libssl/libc headers (headers deb rebuilds scripts/).
+RUN dpkg --add-architecture arm64 && apt-get update && apt-get install -y --no-install-recommends \
+      build-essential libssl-dev:arm64 libc6-dev:arm64 \
       gcc-aarch64-linux-gnu \
       binutils-aarch64-linux-gnu \
-      make bc flex bison libelf-dev libssl-dev kmod \
-      python3 ca-certificates \
+      make bc flex bison libelf-dev libssl-dev libdw-dev kmod \
+      pahole python3 ca-certificates \
+      dpkg-dev debhelper fakeroot rsync cpio git \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /build
 
-# 宿主机 binfmt_misc 注册了 qemu-aarch64（flags=F 固定 interpreter 路径），
-# 交叉编译时若有 aarch64 程序被调用，qemu 只会去 /lib 找 loader，找不到就报
-# "aarch64-binfmt-P: Could not open /lib/ld-linux-aarch64.so.1"。
-# 软链一份即可，不影响正常的 host 侧 gcc/as/ld。
+# binfmt_misc pins qemu-aarch64 to /lib/ld-linux-aarch64.so.1; one symlink keeps
+# target binaries runnable during a cross build.
 RUN ln -sf /usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 /lib/ld-linux-aarch64.so.1
-
-# Debian 的 linux-headers-*-arm64 包里 scripts/basic/fixdep 等是 aarch64 二进制，
-# 交叉编译时会被 qemu 拉起却找不到 libc。装 host gcc 后由 make 重新生成这些
-# host 工具（编译脚本里会删掉旧的），比给 qemu 凑 sysroot 干净。
-RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev \
- && rm -rf /var/lib/apt/lists/*

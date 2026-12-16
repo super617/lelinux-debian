@@ -1,0 +1,16 @@
+$ debos image + call (from 3-firmware.log)
+[*] writing /etc/fstab (debos leaves it UNCONFIGURED)
+
+$ UKI .dtb section
+using /usr/bin/aarch64-linux-gnu-objcopy
+/tmp/uki.dtb: Device Tree Blob version 17, size=153770, boot CPU=0, string block size=5038, DT structure block size=148676
+	model = "Quectel Pi H1";
+	compatible = "quectel,pi-h1\0qcom,qcs6490-idp\0qcom,qcm6490\0qcom,qcs6490";
+			compatible = "fixed-clock";
+
+$ headers deb: Module.symvers + scripts
+-rw-r--r-- root/root   1281233 2026-12-16 15:40 ./usr/src/linux-headers-7.2.0-qcom-next-20260826/Module.symvers
+-rw-r--r-- root/root      2467 2026-12-16 14:29 ./usr/src/linux-headers-7.2.0-qcom-next-20260826/scripts/Makefile
+-rwxr-xr-x root/root    144112 2026-12-16 15:40 ./usr/src/linux-headers-7.2.0-qcom-next-20260826/scripts/mod/modpost
+-rw-r--r-- root/root     61563 2026-12-16 14:29 ./usr/src/linux-headers-7.2.0-qcom-next-20260826/scripts/mod/modpost.c
+-rw-r--r-- root/root      6818 2026-12-16 14:29 ./usr/src/linux-headers-7.2.0-qcom-next-20260826/scripts/mod/modpost.h

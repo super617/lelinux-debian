@@ -1,0 +1,14 @@
+[Unit]
+Description=Restore factory MAC from persist partition
+After=var-persist.mount
+Wants=var-persist.mount
+Before=network-pre.target
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'M=$(cat /var/persist/mac_addr 2>/dev/null | tr -d "[:space:]"); if [ -n "$M" ] && [ -e /sys/class/net/eth0 ]; then ip link set dev eth0 address "$M"; fi'
+
+[Install]
+WantedBy=multi-user.target

@@ -4,11 +4,11 @@ description: >-
   Integrate a third-party out-of-tree kernel driver into a Debian image running a
   Qualcomm Linux (LE/QLI) kernel. Covers deciding whether mainline already has the
   driver, proving the board really has that chip, matching vermagic (Yocto and
-  Debian kernels differ, so their modules are not interchangeable), setting up the
-  exact-version cross toolchain, adapting driver code to newer ethtool/timer APIs,
-  baking modules into the image with depmod and modules-load, and enabling the
-  PCIe port. Use when asked to "add a vendor driver", "make this NIC work", "port
-  the driver to this kernel", or "why is my module not loading".
+  Debian kernels differ), the exact-version cross toolchain, adapting driver code
+  to newer ethtool/timer APIs, and shipping the module as a deb through
+  boards/<board>/kmods/*.conf. Use when asked to "add a vendor driver", "make this
+  NIC work", "why is my module not loading", "加驱动". Not for building the kernel
+  (see kernel-build) or the packaging channel in general (see vendor-packaging).
 ---
 
 # kmod-integrate: Integrating third-party kernel drivers into a QCS6490 Debian image
@@ -30,9 +30,9 @@ Every statement below was verified on real hardware — Quectel Quectel Pi H1
 **Look first. Do not build what is already there.**
 
 ```bash
-cd le2.1/kernel
+cd out/<board>/kernel/src          # the tree this image ships (kernel-build §5)
 ls drivers/net/ethernet/ | grep -iE "motorcomm|realtek"
-grep -E "CONFIG_R8169|CONFIG_YT6801" out/flash/rootfs/boot/config-7.2.0-*
+grep -E "CONFIG_R8169|CONFIG_YT6801" /obj/.config   # or ../obj/.config
 ```
 
 Measured on 7.2 qcom-next:
@@ -165,24 +165,32 @@ make ... LOCALVERSION=-qcom-next-20260826 KDIR=/kbuild # vermagic = 7.2.0-qcom-n
 
 ### 1.5 Working build invocation (verified)
 
+This is what `tools/build-kmods.sh <board>` does; do not retype it, and do not
+build against a copied kernel tree — the module must see the exact
+`Module.symvers` of the kernel the image ships.
+
 ```bash
-docker run --rm \
-  -e LV="-qcom-next-20260826" \
-  -v "$PWD/le2.1/kernel:/k:ro" \
-  -v "$PWD/le2.1/meta-quectel/recipes-quectel/eth-pcie-drv/files:/src:ro" \
-  -v "$PWD/out/kmod:/out" \
-  qcs6490-kmod:1 bash -c '
-    mkdir -p /kbuild && cp -a /k/. /kbuild/ && cd /kbuild
-    make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- HOSTCC=gcc \
-         LOCALVERSION="$LV" -j8 modules_prepare
-    cd /build && cp -r /src/yt6801 . && cd yt6801
-    make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- HOSTCC=gcc \
-         LOCALVERSION="$LV" KDIR=/kbuild
-    mkdir -p /out/yt6801 && cp yt6801.ko /out/yt6801/
-    modinfo yt6801.ko | grep vermagic
+tools/build-kmods.sh quectel-pi-h1 yt6801
+# internally:
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp \
+  -e LV="-qcom-next-20260826" -e KV="7.2.0-qcom-next-20260826" \
+  -e KBUILD="$PWD/out/quectel-pi-h1/kernel/obj" \
+  -v "$PWD/out/quectel-pi-h1/kernel/src:$PWD/out/quectel-pi-h1/kernel/src:ro" \
+  -v "$PWD/out/quectel-pi-h1/kernel/obj:$PWD/out/quectel-pi-h1/kernel/obj" \
+  -v "$PWD/out/quectel-pi-h1/kmod-build/yt6801:$PWD/out/quectel-pi-h1/kmod-build/yt6801" \
+  -w "$PWD/out/quectel-pi-h1/kmod-build/yt6801" \
+  qcs6490-kmod:4 bash -c '
+    make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
+         LOCALVERSION="$LV" modules KDIR="$KBUILD"
+    modinfo -F vermagic ./yt6801.ko
   '
 # expect: vermagic: 7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
 ```
+
+The source is copied to `out/<board>/kmod-build/<name>` first, so the tracked
+vendor tree under `le2.1/` stays clean. `kernel/src` and `kernel/obj` are mounted
+at their own paths (`make O=` recorded them), and the whole thing runs as the
+calling uid — a root-owned `out/` breaks the next incremental build.
 
 ---
 
@@ -270,31 +278,29 @@ diff -Nru <pristine-vendor-drop>/yt6801 files/yt6801
 **"Baked in" means: present in the final image, loaded automatically at boot —
 not requiring a manual `modprobe`.**
 
-### 3.0 Two channels — pick the one that matches the source
+### 3.0 One channel — the driver deb
 
 Do not copy `.ko` files by hand, and do not invent a debos overlay for them.
-Which channel applies depends on where the driver builds:
+Every out-of-tree driver is a deb in `out/<board>/local-repo`, installed by the
+rootfs build through the recipe's local apt repo:
 
-| Driver source | Channel | How |
-|---|---|---|
-| out-of-tree vendor tree | `out/kmod` | `tools/build-kmods.sh <drv>` -> `out/kmod/<drv>/<drv>.ko` -> `make-flash-image.sh` |
-| built inside the kernel tree (`le2.1/kernel`) | **deb + local apt repo** | `boards/<board>/kmods.conf` -> `tools/build-vendor-debs.sh` -> `out/local-repo/` -> recipe `aptlocalrepo` |
+```
+boards/<board>/kmods/yt6801.conf  ->  tools/build-kmods.sh <board>  ->  <board>-kmod-yt6801 deb
+                                       out/<board>/local-repo/     ->  recipe aptlocalrepo
+```
 
-**In-tree modules go through the deb path, not `out/kmod`.** The rule lives in
-`skills/vendor-packaging/SKILL.md`; that skill is authoritative and this table
-must not contradict it.
+A driver that builds **inside** the kernel tree is not a kmod at all: it goes in
+through `KERNEL_FILES` + the kernel deb (`kernel-build`). The channel rules live
+in `skills/vendor-packaging/SKILL.md`; that skill is authoritative and this
+section must not contradict it.
 
-For the `out/kmod` channel, `tools/make-flash-image.sh` installs every
-`out/kmod/*/*.ko` into `lib/modules/<ver>/updates/`, writes
-`etc/modules-load.d/<name>.conf` when a file matches its directory name, and runs
-`depmod -b`. The directory name MUST be the **module** name
-(`lontium_lt9611uxd`), not the file base name, or autoload is skipped silently.
-
-For the deb channel, `tools/build-vendor-debs.sh` packs the module (`.BTF`
-stripped — QLI rejects a module built against the Yocto tree with `BTF: -22`)
-plus every `firmware/*.bin` into `out/local-repo/`, with `Depends:
-linux-image-<kver>` and a `postinst` that runs `depmod -a`. See
-`skills/vendor-packaging/SKILL.md §2` for the full package layout.
+`tools/build-kmods.sh` builds against `out/<board>/kernel/obj`, packages the
+module into `lib/modules/<kver>/updates/` with `Depends: linux-image-<kver> (= <kdebver>)`,
+writes `etc/modules-load.d/<name>.conf` when `KMOD_AUTOLOAD=yes`, and adds a
+`postinst` that runs `depmod -a <kver>`. Nothing is stripped: the module was
+built against this very kernel, so BTF matches. See
+`skills/vendor-packaging/SKILL.md §3` for the full descriptor and package
+layout.
 
 ### 3.1 Install location
 
@@ -305,7 +311,8 @@ it takes priority over `kernel/`):
 rootfs/lib/modules/7.2.0-qcom-next-20260826/updates/yt6801.ko
 ```
 
-Rebuild dependencies afterwards:
+`build-kmods.sh` already installs there and runs `depmod -a` from the package's
+`postinst`. To inspect a built rootfs by hand:
 
 ```bash
 depmod -b <rootfs> 7.2.0-qcom-next-20260826
@@ -570,7 +577,8 @@ Keep the two drivers' kernel-dir variable straight:
                           use full kernel source, NOT the headers package
                           always pass LOCALVERSION=-qcom-next-20260826
 5. API adaptation         fix each compiler error, edit don't script, keep patch
-6. Bake in                lib/modules/<ver>/updates/*.ko + depmod
+6. Bake in                boards/<board>/kmods/<name>.conf -> deb -> local apt repo
+                          lib/modules/<ver>/updates/*.ko + depmod
                           + etc/modules-load.d/*.conf
                           confirm no blacklist entry
 7. PCIe enable            schematic decides pcie0 vs pcie1; add regulator/perst

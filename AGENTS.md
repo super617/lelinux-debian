@@ -1,0 +1,72 @@
+# AGENTS.md — working in this SDK
+
+Build **Debian** firmware for Qualcomm boards on the **Qualcomm Linux (LE/QLI)
+kernel**, without touching the vendor boot chain. One board directory drives
+everything; the shared scripts name no board.
+
+## First step, every task
+
+Read `skills/README.md` and open the skill that matches the task. The skills are
+written from real hardware results and contain the pitfalls that cost hours;
+re-deriving them is how the same bug gets fixed twice.
+
+| Task | Skill |
+|---|---|
+| full build, rootfs, UKI, flash images | `skills/build/SKILL.md` |
+| kernel, patches, config fragments | `skills/kernel-build/SKILL.md` |
+| out-of-tree driver, module will not load | `skills/kmod-integrate/SKILL.md` |
+| any resource into the image (driver/firmware/unit) | `skills/vendor-packaging/SKILL.md` |
+| rolling vs pinned userland, `apt upgrade` on the board | `skills/rootfs-update/SKILL.md` |
+| add a board | `skills/add-board/SKILL.md` |
+| move to a newer LE/QLI release | `skills/upgrade-qli/SKILL.md` |
+| flash, EDL, recovery | `skills/flash/SKILL.md` |
+| display / LT9611 / no `/dev/dri` | `skills/display/SKILL.md` |
+| editing any tracked file | `skills/surgical-edits/SKILL.md` |
+| writing a new skill | `skills/skill-authoring/SKILL.md` |
+
+## Iron rules
+
+1. **Debs only.** Every board resource reaches the rootfs as a package built
+   into `out/<board>/local-repo/` and installed through the recipe's
+   `aptlocalrepo`. No `cp`/`install` into a rootfs, no per-file debos overlay.
+2. **No board names in shared code.** `build-firmware.sh`, `tools/*.sh`,
+   `debian/recipes/` and `versions.env` are board-agnostic; board facts live in
+   `boards/<board>/board.env`.
+3. **Surgical edits.** Modify existing files with the `edit` tool and a unique
+   old-text match. No `sed -i`, `perl -pi`, `python` rewriting, `awk -i`.
+4. **English only** in code, comments, scripts, recipes, skills and commit
+   messages. Reply to the user in their language.
+5. **Comments: two lines maximum.** The investigation, the measurements and the
+   dead ends belong in `log/<date>-<topic>/README.txt`.
+6. **Never claim what was not measured.** Mark unverified steps as unverified,
+   in the same sentence, in the skill and in the log.
+7. **Record and fix gaps.** A file that is needed at runtime but missing from
+   the recipe gets a `log/<date>-<topic>/README.txt` and a fix in the build.
+
+## Entry commands
+
+```bash
+./fetch-upstream.sh                 # upstream trees + containers (once per pin)
+./build-firmware.sh <board>         # kernel -> drivers -> vendor deb -> rootfs -> UKI -> images
+tools/build-kernel-deb.sh <board>   # kernel deb only (CLONE_ONLY=1 / CONFIG_ONLY=1)
+tools/build-kmods.sh <board> [drv]  # one deb per boards/<board>/kmods/*.conf
+tools/build-vendor-debs.sh <board>  # chip firmware + boards/<board>/rootfs
+tools/make-uki.sh <board>           # arm64 UKI with the embedded board DTB
+tools/make-flash-image.sh <board>   # efi.img + system-small.img + rawprogram0.xml
+```
+
+Artifacts land in `out/<board>/` (`local-repo/`, `kernel/`, `rootfs.tar`, the
+UKI, `flash/`). Nothing generated is committed.
+
+## Layout
+
+```
+versions.env        upstream pins (META_QCOM_TAG is the kernel pin)
+build-firmware.sh   six-stage orchestrator
+boards/<board>/     board.env, dts/, kernel/, kmods/, rootfs/, flash/, docs/
+debian/recipes/     debos recipes (shared); debian/<board>/hw/ = PE stub cache
+le2.1/              meta-qcom (kernel pin) + meta-quectel (vendor sources)
+tools/              the six stages + helpers (lib.sh)
+skills/             these guides
+log/<date>-<topic>/ evidence: commands, raw output, README.txt
+```

@@ -1,0 +1,3 @@
+# The yt6801 driver's probe needs /var/persist (factory MAC) or it returns
+# -EPROBE_DEFER forever and eth0 never appears; nofail keeps boot alive.
+PARTLABEL=persist                       /var/persist  ext4    defaults,nofail      0      2

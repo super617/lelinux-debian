@@ -62,7 +62,6 @@ I²C access fails:
 ```
 # on the board this was measured on; substitute its own bus/addresses
 sudo i2cdetect -y 0  -> all --      (nothing answers)
-```
 lt9611uxc 0-002b: failed to read revision: -6
 ```
 Worse, it deadlocks: the driver's probe error path disables the regulators
@@ -171,20 +170,18 @@ the driver oopses inside `drm_bridge_add` regardless of §0.3.
 Ruled out while investigating:
 
 - the `.ko` on the board really was the one just built (`md5sum` matched)
-- `le2.1/kernel/include/drm/drm_bridge.h` and the Debian package's copy are
-  **byte-identical** (`diff` of the struct is empty)
+- `out/<board>/kernel/src/include/drm/drm_bridge.h` and the Debian package's
+  copy are **byte-identical** (`diff` of the struct is empty)
 - headers and image are the same version (`7.2.0+20260826-0qli~bpo13+1`)
 - LOCKDEP-family debug options are off on both sides
 
 So the board's `drm.ko` was not built from these headers. Building the driver as
 part of the kernel makes the layout self-consistent by construction.
 
-Use `tools/integrate-lt9611.sh` (idempotent) and then:
+Use `tools/integrate-lt9611.sh` (idempotent) and then rebuild the kernel deb:
 
 ```bash
-cd le2.1/kernel
-make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
-     LOCALVERSION=-qcom-next-20260826 -j$(nproc) Image modules
+tools/build-kernel-deb.sh <board>     # clone @ tag, KERNEL_FILES, patches, bindeb-pkg
 ```
 
 ---
@@ -225,20 +222,19 @@ SDK forbids is carrying that patch as an ad-hoc `sed`/`python` edit of the
 kernel tree. Ship it as a real deb instead:
 
 ```
-tools/build-kernel-deb.sh                     clone @ tag, apply patches, make Image, dpkg-deb
-le2.1/meta-quectel/recipes-kernel/linux/files/*.patch     the patches (git-tracked)
+tools/build-kernel-deb.sh                     clone @ pin, files, patches, bindeb-pkg
+boards/<board>/kernel/patches/*.patch          the patches (git-tracked)
 ```
 
-`build-kernel-deb.sh` clones `qualcomm-linux/kernel` at the exact tag QLI 2.1
-built (`qcom-next-7.2-20260826`), applies every patch in that directory, copies
-the QLI `.config` (so `vermagic` stays `7.2.0-qcom-next-20260826 SMP preempt
-mod_unload aarch64` and the QLI `.ko` files keep loading), builds `Image`, and
-packs a `linux-image-<ver>_<ver>+quectel1_arm64.deb` into `out/local-repo/`.
-Then build with:
+`build-kernel-deb.sh` clones `qualcomm-linux/kernel` at the tag `meta-qcom`
+pins (`qcom-next-7.2-20260826`), applies every patch of `KERNEL_PATCH_DIRS`,
+merges the config so `vermagic` stays
+`7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64`, and publishes
+`linux-image` / `linux-headers` debs into `out/<board>/local-repo/`
+(`kernel-build`). Then build the image:
 
 ```bash
-KVER_PKG="linux-image-7.2.0-qcom-next-20260826,linux-headers-7.2.0-qcom-next-20260826" \
-  ./build-firmware.sh       # apt picks the higher +quectel1 from out/local-repo
+./build-firmware.sh <board>   # apt installs the kernel from out/<board>/local-repo
 ```
 
 Patches applied by that script (see the directory for the current list):
@@ -286,12 +282,13 @@ How it reaches the image, per build system — do not hand-roll a third way:
 | Build | Mechanism |
 |---|---|
 | Yocto | `lontium-lt9611uxd-firmware_1.0.bb` `do_install` copies it to `/lib/firmware/` |
-| Debian | drop the file in `firmware/` at the SDK root; `tools/build-vendor-debs.sh` packs every `firmware/*.bin` into the board's vendor `.deb`, which the rootfs build installs through the recipe's `aptlocalrepo` (see `skills/vendor-packaging/SKILL.md`) |
+| Debian | list the file in `FIRMWARE_FILES` (`boards/<board>/board.env`); `tools/build-vendor-debs.sh` packs all of them into the board's vendor `.deb`, which the rootfs build installs through the recipe's `aptlocalrepo` (see `skills/vendor-packaging/SKILL.md`) |
 
-For Debian that means: `firmware/LT9611UXD.bin` (tracked) ->
-`tools/build-vendor-debs.sh` -> `out/local-repo/quectel-pi-h1-vendor_*.deb` ->
-apt installs it to `/lib/firmware/`. No overlay, no shell copy in
-`build-firmware.sh`, no `chown` afterwards, and no dependency on the Yocto layer.
+For Debian that means: `…/gpu-drm/files/lt9611uxd-firmware/LT9611UXD.bin`
+(tracked, next to the driver) -> `tools/build-vendor-debs.sh` ->
+`out/<board>/local-repo/quectel-pi-h1-vendor_*.deb` -> apt installs it to
+`/lib/firmware/`. No overlay, no shell copy in `build-firmware.sh`, no `chown`
+afterwards, and no dependency on the Yocto layer.
 Note that `make-flash-image.sh` does **not** handle firmware; that path was
 removed when the deb channel landed.
 
@@ -376,7 +373,7 @@ The initrd is zstd-compressed, so `zcat` will not unpack it. Regenerate it in
 the target rootfs with qemu-user:
 
 ```bash
-docker run --rm --privileged -v "$PWD/out/flash/rootfs:/rootfs" debos-trixie:3 bash -c "
+docker run --rm --privileged -v "$PWD/out/<board>/flash/rootfs:/rootfs" debos-trixie:3 bash -c "
   mount -t proc proc /rootfs/proc; mount -t sysfs sys /rootfs/sys; mount --bind /dev /rootfs/dev
   chroot /rootfs update-initramfs -u -k 7.2.0-qcom-next-20260826
 "

@@ -1,105 +1,79 @@
 #!/bin/bash
-# Pack board vendor resources (in-tree drivers + chip firmware) as a deb and put
-# it in the local apt repo, so debos can install it with apt during the rootfs
-# stage (the recipe's aptlocalrepo mechanism).
+# Pack the board's vendor resources into one deb and put it in the local apt
+# repo, so debos installs it with apt during the rootfs build (the recipe's
+# aptlocalrepo mechanism) instead of files being copied into the image later.
 #
-# Inputs:
-#   boards/<board>/kmods.conf        in-tree driver list (paths relative to le2.1/kernel)
-#   gpu-drm/files/*-firmware/*.bin   chip firmware (next to its driver)
-# Output:
-#   out/local-repo/<pkg>_<ver>_arm64.deb
+# Usage: tools/build-vendor-debs.sh <board>
 #
-# .BTF is stripped before packing: the QLI kernel rejects modules built from the
-# Yocto tree ("failed to validate module BTF: -22").
+#   FIRMWARE_FILES (board.env)      -> usr/lib/firmware/   (chip blobs, merged-/usr path)
+#   boards/<board>/rootfs/          -> / verbatim      (systemd units + symlinks)
+#
+# Kernel modules are not here any more: in-tree drivers live in the kernel deb
+# (tools/build-kernel-deb.sh) and out-of-tree ones in boards/<board>/kmods/
+# (tools/build-kmods.sh).
 set -e
-TOOLS="$(cd "$(dirname "$0")" && pwd)"
-SDK="$(cd "$TOOLS/.." && pwd)"
+TOOLS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=tools/lib.sh
+. "$TOOLS/lib.sh"
+
+[ $# -ge 1 ] || die "usage: $0 <board>"
+sdk_init "$1"
 cd "$SDK"
-
-BOARD="${BOARD:-quectel-pi-h1}"
-OUT="${OUT:-out}"
-# every version pin lives in versions.env
-[ -f "$SDK/versions.env" ] || die "missing $SDK/versions.env"
-# shellcheck source=versions.env
-. "$SDK/versions.env"
-PKG="${PKG:-quectel-pi-h1-vendor}"
-VER="${VER:-1.0}"
-OBJCOPY="${OBJCOPY:-aarch64-linux-gnu-objcopy}"
-REPO="$OUT/local-repo"
-
-say() { printf '\033[1;32m[+]\033[0m %s\n' "$*"; }
-die() { printf '\033[1;31m[x]\033[0m %s\n' "$*" >&2; exit 1; }
 
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
-chmod 755 "$STAGE"   # mktemp -d is 0700, which gives the package a wrong / mode
-mkdir -p "$STAGE/DEBIAN" "$STAGE/lib/modules/$KVER/updates" \
-         "$STAGE/etc/modules-load.d" "$STAGE/lib/firmware"
+# mktemp -d is 0700, which would give the package a wrong / mode
+chmod 755 "$STAGE"
+mkdir -p "$STAGE/DEBIAN" "$STAGE/usr/lib/firmware"
 
-have_driver=0
-have_firmware=0
+count=0
 
-CONF="boards/$BOARD/kmods.conf"
-if [ -f "$CONF" ]; then
-    say "packing in-tree drivers ($CONF)"
-    while read -r rel _; do
-        case "$rel" in ''|'#'*) continue ;; esac
-        src="le2.1/kernel/$rel"
-        [ -f "$src" ] || die "missing $src (build it in le2.1/kernel first)"
-        name=$(modinfo -F name "$src" 2>/dev/null) || die "cannot read module name from $src"
-        "$OBJCOPY" --remove-section .BTF --remove-section .BTF.ext \
-            --remove-section .BTF_ids "$src" \
-            "$STAGE/lib/modules/$KVER/updates/$name.ko"
-        printf '%s\n' "$name" > "$STAGE/etc/modules-load.d/$name.conf"
-        echo "    + $name -> lib/modules/$KVER/updates/"
-        have_driver=1
-    done < "$CONF"
+# ---- chip firmware -------------------------------------------------------
+say "packing chip firmware"
+for fw in $FIRMWARE_FILES; do
+    [ -f "$fw" ] || die "missing firmware $fw"
+    install -m 644 "$fw" "$STAGE/usr/lib/firmware/$(basename "$fw")"
+    echo "    + $(basename "$fw") -> usr/lib/firmware/"
+    count=$((count + 1))
+done
+
+# ---- files the board ships verbatim (systemd units, /etc snippets) --------
+# -a keeps symlinks as symlinks: systemd wants-links are relative on purpose.
+if [ -d "$BOARD_DIR/rootfs" ]; then
+    say "packing $BOARD_DIR/rootfs"
+    cp -a "$BOARD_DIR/rootfs/." "$STAGE/"
+    ( cd "$BOARD_DIR/rootfs" && find . -mindepth 1 | sort ) | sed 's|^\./|    + |'
+    count=$((count + 1))
 fi
 
-# Firmware source: next to its driver (le2.1/meta-quectel/.../files/*-firmware/).
-# The Yocto SRC_URI uses the same file, so there is only one copy per blob.
-FW_GLOB="le2.1/meta-quectel/recipes-quectel/gpu-drm/files/*-firmware/*.bin"
-if compgen -G "$FW_GLOB" >/dev/null; then
-    say "packing firmware ($FW_GLOB)"
-    for fw in $FW_GLOB; do
-        install -m 644 "$fw" "$STAGE/lib/firmware/$(basename "$fw")"
-        echo "    + $(basename "$fw") -> lib/firmware/"
-        have_firmware=1
-    done
-fi
+[ "$count" -gt 0 ] || die "no vendor resources for $BOARD (FIRMWARE_FILES empty and no rootfs/)"
+# The working tree's umask must not leak into the image: 0644 files, 0755 dirs
+chmod -R go-w "$STAGE"
 
-[ "$have_driver" = 1 ] || [ "$have_firmware" = 1 ] || die "no vendor resources to pack"
-
+# ---- package -------------------------------------------------------------
+# Version carries the kernel build so a kernel bump also rebuilds this package.
+PKGVER="${VENDOR_VER}+${KDEBVER}"
 cat > "$STAGE/DEBIAN/control" <<EOF
-Package: $PKG
-Version: $VER
+Package: $VENDOR_PKG
+Version: $PKGVER
 Architecture: arm64
-Maintainer: Quectel Pi H1 SDK <noreply@example.com>
-Depends: linux-image-$KVER
+Maintainer: $BOARD_NAME SDK <devnull@example.invalid>
+Depends: linux-image-$KVER (= $KDEBVER)
 Section: misc
 Priority: optional
-Description: Quectel Pi H1 vendor drivers and chip firmware
- In-tree kernel modules that the QLI kernel package does not ship, plus the
- chip firmware they load. Installed through the local apt repo so the rootfs
- build owns the file layout, ownership and depmod run.
+Description: $BOARD_NAME chip firmware and system files
+ Firmware blobs the board's display bridge needs, plus the systemd units that
+ are board specific. Installed through the local apt repo so a rootfs build
+ always carries them and their ownership/layout come from dpkg.
 EOF
-
-cat > "$STAGE/DEBIAN/postinst" <<EOF
-#!/bin/sh
-set -e
-# Rebuild module dependencies after install; the module dir may not be populated
-# by the kernel package yet, so a failure here is not fatal.
-depmod -a $KVER 2>/dev/null || true
-exit 0
-EOF
-chmod 755 "$STAGE/DEBIAN/postinst"
 
 mkdir -p "$REPO"
-rm -f "$REPO"/*.deb "$REPO"/Packages "$REPO"/Packages.gz
-fakeroot dpkg-deb --build --root-owner-group "$STAGE" \
-    "$REPO/${PKG}_${VER}_arm64.deb" >/dev/null
-# apt needs a package index to install from a file:// source; without it
-# apt-get update silently drops the source
-( cd "$REPO" && dpkg-scanpackages . /dev/null > Packages && gzip -kf Packages )
-say "artifact: $REPO/${PKG}_${VER}_arm64.deb (with Packages index)"
-dpkg-deb -c "$REPO/${PKG}_${VER}_arm64.deb" | sed 's/^/    /'
+DEB="$REPO/${VENDOR_PKG}_${PKGVER}_arm64.deb"
+# --root-owner-group: every file must end up root:root, not the calling uid
+dpkg-deb --build --root-owner-group "$STAGE" "$DEB" >/dev/null
+repo_put "$DEB"
+
+say "artifact: $DEB"
+dpkg-deb -I "$DEB" | sed 's/^/    /'
+echo
+dpkg-deb -c "$DEB" | sed 's/^/    /'

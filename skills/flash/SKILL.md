@@ -49,7 +49,7 @@ which is an unnecessary risk.
 `tools/make-flash-image.sh` produces:
 
 ```
-out/flash/
+out/<board>/flash/
   efi.img                512 MiB FAT32  (UKI + bootaa64.efi + loader.conf)
   system-small.img       ext4           (Debian rootfs, default 8 GiB)
   rawprogram0.xml        describes the two writes above
@@ -114,7 +114,7 @@ the tested build. A different build usually still works (the firehose XML we emi
 is minimal, `>= 2.1` suffices), but that is untested here.
 
 ```bash
-cd out/flash
+cd out/<board>/flash
 qdl -s ufs -i . prog_firehose_Qcm6490_ddr.elf rawprogram0.xml
 ```
 
@@ -207,7 +207,7 @@ Acceptance for a usable image:
 To reflash only the ESP:
 
 ```bash
-cd out/flash
+cd out/<board>/flash
 qdl -s ufs -i . prog_firehose_Qcm6490_ddr.elf efi-only.xml
 # where efi-only.xml contains just the single <program ... label="efi"/> line
 ```

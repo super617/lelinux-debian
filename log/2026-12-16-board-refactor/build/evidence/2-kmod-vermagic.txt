@@ -1,0 +1,9 @@
+$ modinfo yt6801.ko (from inside deb)
+filename:       /tmp/tmp.902EZohaYp/lib/modules/7.2.0-qcom-next-20260826/updates/yt6801.ko
+version:        1.0.27
+depends:        
+name:           yt6801
+vermagic:       7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+
+$ strings: srcversion
+7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64

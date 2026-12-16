@@ -4,13 +4,13 @@
 #
 # The repo deliberately does NOT vendor these (they are hundreds of MB to
 # several GB). Run this once after cloning; afterwards ./build-firmware.sh
-# works offline.
+# works offline. Safe to re-run: it follows whatever versions.env now says.
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "$HERE"
 
-say() { printf '\033[1;32m[+]\033[0m %s\n' "$*"; }
-die() { printf '\033[1;31m[x]\033[0m %s\n' "$*" >&2; exit 1; }
+# shellcheck source=tools/lib.sh
+. "$HERE/tools/lib.sh"
 
 # ---- pinned versions: kept in versions.env so a QLI bump is one file ----
 [ -f versions.env ] || die "missing versions.env"
@@ -29,53 +29,57 @@ fi
 [ -d debian/qcom-deb-images/debos-recipes/overlays ] \
   || die "qcom-deb-images is missing debos-recipes/overlays (a trimmed snapshot will not do, needs a full clone)"
 
-# our recipe must live next to the upstream overlays (debos resolves
-# overlay paths relative to the recipe directory)
-cp -f debian/quectel-pi-h1/rootfs-quectel-pi-h1.yaml \
-      debian/qcom-deb-images/debos-recipes/rootfs-quectel-pi-h1.yaml
-cp -f debian/quectel-pi-h1/qualcomm-linux-debian-rootfs-variant.yaml \
-      debian/qcom-deb-images/debos-recipes/qualcomm-linux-debian-rootfs-variant.yaml
-say "recipe staged into debos-recipes/"
+# Our recipes stay in debian/recipes/ (shared by every board); build-firmware.sh
+# stages them next to the upstream overlays, because debos resolves relative paths.
 
-# ---- 2. LE/QLI 2.1: meta-qcom at the release tag ----
+# ---- 2. LE/QLI: meta-qcom at the release tag (this is the kernel pin) ----
 if [ ! -d le2.1/meta-qcom/.git ]; then
   say "cloning meta-qcom @ $META_QCOM_TAG"
   mkdir -p le2.1
   git clone --branch "$META_QCOM_TAG" --depth 50 \
       https://github.com/qualcomm-linux/meta-qcom.git le2.1/meta-qcom
 else
-  say "meta-qcom already present"
+  # a re-run must follow versions.env, otherwise the checkout keeps the old tag
+  cur=$(git -C le2.1/meta-qcom describe --tags --exact-match 2>/dev/null || git -C le2.1/meta-qcom rev-parse --short HEAD)
+  if [ "$cur" = "$META_QCOM_TAG" ]; then
+    say "meta-qcom already at $META_QCOM_TAG"
+  else
+    say "meta-qcom: $cur -> $META_QCOM_TAG"
+    git -C le2.1/meta-qcom fetch --quiet --depth 50 origin \
+        "refs/tags/$META_QCOM_TAG:refs/tags/$META_QCOM_TAG"
+    git -C le2.1/meta-qcom checkout --quiet "$META_QCOM_TAG"
+  fi
 fi
-grep -q 'LINUX_VERSION ?= "7.2"' le2.1/meta-qcom/recipes-kernel/linux/linux-qcom-next_git.bb \
-  || die "meta-qcom LINUX_VERSION is not 7.2, the tag is wrong"
+BB=le2.1/meta-qcom/recipes-kernel/linux/linux-qcom-next_git.bb
+[ -f "$BB" ] || die "missing $BB (wrong META_QCOM_TAG?)"
+grep -q '^LINUX_VERSION ?=' "$BB" || die "$BB has no LINUX_VERSION line"
+say "kernel pin: $(sed -n 's/^# tag: *//p' "$BB") / LINUX_VERSION $(sed -n 's/^LINUX_VERSION ?= "\([^"]*\)"/\1/p' "$BB")"
 
-# ---- 3. Kernel source at the exact qcom-next tag (needed for DTS + modules) ----
-if [ ! -d le2.1/kernel/.git ]; then
-  say "cloning qualcomm-linux/kernel @ $KERNEL_TAG (about 2.1 GB)"
-  git clone --branch "$KERNEL_TAG" --depth 1 \
-      https://github.com/qualcomm-linux/kernel.git le2.1/kernel
-else
-  say "kernel already present"
+# ---- 3. Kernel source, optional (legacy Yocto tools only) ----
+# Debian builds clone their own copy under out/; this one is only for the
+# le2.1/ Yocto tooling, so it is opt-in (about 2.1 GB).
+if [ "${WITH_LE_KERNEL:-0}" = "1" ]; then
+  KREV=$(sed -n 's/^SRCREV ?= "\([0-9a-f]\{40\}\)"/\1/p' "$BB")
+  KTAG=$(sed -n 's/^# tag: *\(qcom-next-[^ ]*\)/\1/p' "$BB")
+  if [ -z "$KREV" ] || [ -z "$KTAG" ]; then
+    die "cannot read kernel SRCREV/tag from $BB"
+  fi
+  if [ ! -d le2.1/kernel/.git ]; then
+    say "cloning qualcomm-linux/kernel @ $KTAG (about 2.1 GB)"
+    git clone --branch "$KTAG" --depth 1 \
+        https://github.com/qualcomm-linux/kernel.git le2.1/kernel
+  else
+    say "kernel already present"
+  fi
+  HAVE=$(git -C le2.1/kernel rev-parse HEAD)
+  [ "$HAVE" = "$KREV" ] || warn "kernel HEAD $HAVE != expected $KREV"
 fi
-HAVE=$(git -C le2.1/kernel rev-parse HEAD)
-[ "$HAVE" = "$KERNEL_SRCREV" ] \
-  || say "WARNING: kernel HEAD $HAVE != expected $KERNEL_SRCREV"
 
-# ---- 4. Board DTS (ours) + Makefile registration ----
-# Board DTS belongs to the board: boards/<board>/, no separate firmware/ dir
-cp -f boards/quectel-pi-h1/qcs6490-quectel-pi-h1.dts \
-      le2.1/kernel/arch/arm64/boot/dts/qcom/qcs6490-quectel-pi-h1.dts
-MK=le2.1/kernel/arch/arm64/boot/dts/qcom/Makefile
-grep -q "qcs6490-quectel-pi-h1.dtb" "$MK" || \
-  sed -i 's|^dtb-$(CONFIG_ARCH_QCOM)\t+= qcs6490-rb3gen2.dtb|dtb-$(CONFIG_ARCH_QCOM)\t+= qcs6490-rb3gen2.dtb\ndtb-$(CONFIG_ARCH_QCOM)\t+= qcs6490-quectel-pi-h1.dtb|' "$MK"
-say "board DTS installed"
-
-# ---- 5. Build containers ----
-say "building debos container (debos-trixie:3)"
-docker build -q -f tools/Dockerfile.debos -t debos-trixie:3 . >/dev/null
-say "building cross-toolchain container (qcs6490-kmod:1)"
-docker image inspect qcs6490-kmod:1 >/dev/null 2>&1 || \
-  docker build -q -f tools/Dockerfile.kmod -t qcs6490-kmod:1 . >/dev/null
+# ---- 4. Build containers ----
+say "building debos container ($DEBOS_IMAGE)"
+docker build -q -f tools/Dockerfile.debos -t "$DEBOS_IMAGE" . >/dev/null
+say "cross-toolchain container ($KMOD_IMAGE)"
+kmod_image
 say "obtaining ESP fallback loader (bootaa64.efi)"
 ./tools/get-bootaa64.sh || say "WARNING: bootaa64.efi not obtained - see tools/get-bootaa64.sh for options"
 
@@ -93,16 +97,16 @@ cat <<EOF
 $(printf '\033[1;32m[+]\033[0m') setup complete
 
 Next:
-  ./build-firmware.sh                  # full build (gnome by default)
-  VARIANT=console ./build-firmware.sh  # smaller/faster
-  ./tools/build-kmods.sh yt6801        # out-of-tree vendor driver
-  ./tools/make-flash-image.sh          # rootfs.tar -> flash images
+  ./build-firmware.sh <board>                  # full build (gnome by default)
+  VARIANT=console ./build-firmware.sh <board>  # smaller/faster
+  ./tools/build-kmods.sh <board> [name..]      # out-of-tree vendor drivers
+  ./tools/make-flash-image.sh <board>          # rootfs.tar -> flash images
 
 Then follow skills/flash-SKILL.md to put it on the board.
 
 Notes:
-  * debian/qcom-deb-images and le2.1/kernel are NOT tracked by this repo
-    (too large); this script recreates them at the validated commits.
+  * debian/qcom-deb-images and le2.1/ are NOT tracked by this repo
+    (too large); this script recreates them at the pinned tag/commit.
   * The boot-chain fallback loader bootaa64.efi is intentionally not shipped;
     the board's own ESP copy is used (see skills/flash-SKILL.md).
   * Qualcomm agent skills were linked into ~/.agents/skills (and ~/.claude,

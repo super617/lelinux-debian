@@ -1,160 +1,177 @@
 ---
 name: add-board
 description: >-
-  Bring a second board into this Debian SDK. The repository is laid out per
-  board (firmware/, debian/<board>/, boards/<board>/) but the pipeline is
-  hardcoded to one board: board name, UKI name, partition sectors, console,
-  CPU count and service names live inside build-firmware.sh, make-uki.sh and
-  make-flash-image.sh. Use when asked to "add a board", "support another
-  SoC/EVK", "port this to board X", or when someone follows the one-line
-  "Adding a board" note in README.md and ends up with a Pi H1 image again.
+  Add a second board to this Debian SDK: one directory boards/<board>/ (board.env,
+  dts/, kernel/, kmods/, rootfs/, flash/) plus the DTB embedded in the UKI, and
+  `./build-firmware.sh <board>` for everything else. Covers every board.env
+  variable, what must stay shared (no board names in tools/ or build-firmware.sh),
+  the order of work (hardware facts -> baseline -> board dir -> build -> flash
+  efi first) and the acceptance checks. Use when asked to "add a board",
+  "support another SoC/EVK", "port this to board X", "加板子", or when a build
+  produces the previous board's image under a new name. Not for moving to a
+  newer Qualcomm Linux release (see upgrade-qli).
 ---
 
-# add-board: adding a second board without shipping the first one's image
+# add-board: a board is one directory, and nothing else
 
-Read this before touching anything. The short "Adding a board" note in
-`README.md` (new DTS + `boards/<name>/README.md` + two index lines) is **not
-enough** — it predates the pipeline and misses every hardcoded board fact.
+Everything board-specific lives under `boards/<board>/`. The shared scripts take
+the board name and contain **no** board names — if adding a board requires
+editing `tools/*.sh` or `build-firmware.sh`, that is a bug in the layout, not a
+step in the procedure.
 
----
+```
+boards/<board>/
+  board.env                     every board fact the pipeline reads (sourced by tools/lib.sh)
+  README.md                     hardware notes, schematic sheet map, known-good state
+  dts/<soc>-<board>.dts        board device tree, copied into the kernel tree
+  kernel/board.config           config fragment merged after prune/qcom/kernel-configs
+  kernel/patches/*.patch        real diffs against the upstream tag (git apply)
+  kmods/<driver>.conf          out-of-tree driver descriptors (see vendor-packaging)
+  rootfs/                       files shipped verbatim in the vendor deb (systemd units)
+  flash/rawprogram0.xml         partition sectors for qdl
+  flash/fstab.extra            extra /etc/fstab lines (root + ESP are generic)
+  docs/                        schematic PDFs (large; keep out of the DTS)
+```
 
-## 1. What is actually per-board today
+## 1. `board.env` — every variable
 
-| Layer | Where | Read by the pipeline? |
+Sourced by `tools/lib.sh:sdk_init`. Environment always wins
+(`${VAR:=default}`), so a one-off experiment can override any line. Paths are
+relative to the SDK root.
+
+| Variable | Example | Used by |
 |---|---|---|
-| Board facts (GPIO, I2C, mux, partitions, console) | `boards/<board>/README.md` | **no**, documentation only |
-| In-tree module list | `boards/<board>/kmods.conf` | yes, but `BOARD` defaults to `quectel-pi-h1` |
-| Board DTS/DTB | `firmware/<soc>-<board>.dts` | yes, paths hardcoded |
-| Pipeline (recipe, UKI, flash layout) | `build-firmware.sh`, `debian/<board>/*`, `tools/make-flash-image.sh` | yes, **all board facts hardcoded** |
+| `BOARD_NAME` | `Quectel Pi H1` | package descriptions, UKI title, build banner |
+| `SOC` | `qcs6490` | documentation, firehose programmer name |
+| `BOARD_KERNEL_REV` | `1quecpih1` | `KDEBVER = $KVER-$BOARD_KERNEL_REV`; **bump on every patch/fragment/DTS change** |
+| `KERNEL_PATCH_DIRS` | `le2.1/meta-quectel/recipes-kernel/linux/files boards/quectel-pi-h1/kernel/patches` | `build-kernel-deb.sh`, applied in order |
+| `KERNEL_FILES` | `src:dst-in-tree` lines | driver sources copied into the kernel tree before patching |
+| `KERNEL_DTS` | `boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts` | copied to `arch/arm64/boot/dts/qcom/` + registered in its Makefile |
+| `KERNEL_CONFIG_FRAGMENTS` | `boards/quectel-pi-h1/kernel/board.config` | last fragment in the config merge |
+| `DTB` | `qcom/qcs6490-quectel-pi-h1.dtb` | embedded in the UKI (path inside `usr/lib/linux-image-$KVER/`) |
+| `VENDOR_PKG` | `quectel-pi-h1-vendor` | vendor deb name |
+| `VENDOR_VER` | `2` | vendor deb version |
+| `FIRMWARE_FILES` | `…/lt9611uxd-firmware/LT9611UXD.bin` | copied to `/lib/firmware/` |
+| `UKI_NAME` | `linux-quectel-pi-h1.efi` | artifact name in `out/<board>/` |
+| `ESP_UKI_NAME` | `linux-qcm6490-idp.efi` | file name the **board UEFI** loads from the ESP (not necessarily `UKI_NAME`) |
+| `BOOT_TITLE` | `Quectel Pi H1 - Debian 13 (…kernel)` | ESP boot entry title |
+| `CMDLINE` | `root=/dev/disk/by-partlabel/system … console=tty0 console=ttyMSM0,115200n8` | kernel cmdline inside the UKI |
+| `RAWPROGRAM` | `boards/quectel-pi-h1/flash/rawprogram0.xml` | partition layout for `qdl` |
+| `FIREHOSE` | `prog_firehose_Qcm6490_ddr.elf` | programmer the flash command references |
+| `SYSTEM_GIB` | `8` | `system.img` size (grown to the partition on first boot) |
+| `FSTAB_EXTRA` | `boards/quectel-pi-h1/flash/fstab.extra` | extra `/etc/fstab` lines |
 
-So `boards/<board>/` is a convention, not a mechanism. There is no single
-machine-readable board definition, which is why every script carries its own
-copy of "quectel-pi-h1", "console=ttyMSM0", "8 GiB", "start_sector=6".
+Derived, never written in `board.env`: `KERNEL_TAG`, `KERNEL_SRCREV`,
+`KERNEL_LOCALVERSION`, `LINUX_VERSION`, `KVER`, `KDEBVER` (from
+`le2.1/meta-qcom`, see `kernel-build §1`), plus `OUT=out/<board>`,
+`REPO=$OUT/local-repo`, `DEBIAN_MODE`, `SNAPSHOT`, `META_QCOM_TAG`,
+`QCOM_DEB_IMAGES_COMMIT` (from `versions.env`), `KMOD_IMAGE`, `DEBOS_IMAGE`.
 
-## 2. Order of work — hardware first, then parameterise, then add the board
+## 2. What is shared, and must stay shared
 
-Do not start with the DTS. A second board built on the current scripts is the
-first board's image with a different name.
+| Path | Contents |
+|---|---|
+| `versions.env` | upstream pins (QLI release, debos recipes commit, rolling/pinned) |
+| `build-firmware.sh` | orchestrates kernel → drivers → vendor deb → rootfs → UKI → images |
+| `tools/*.sh` | the six stages; all take `<board>` |
+| `debian/recipes/*.yaml` | debos recipes, one set for every board |
+| `debian/<board>/hw/` | boot-stub cache (arm64 `linuxaa64.efi.stub`), per board |
+| `skills/`, `AGENTS.md` | documentation |
 
-### Phase A — establish the hardware facts (read-only)
+`debian/<board>/` holds **only** the stub cache; recipes and the UKI builder
+moved to `debian/recipes/` and `tools/`.
 
-1. **SoC and `soc_id`**: on a board running the vendor image, read
-   `/proc/device-tree/compatible`, `/sys/devices/soc0/{soc_id,machine}`,
-   `uname -r`, `/etc/os-release`. The `qcom-device-info` skill does this in one
-   pass and can also parse a pasted capture.
-2. **Partition table**: `lsblk -b -o NAME,SIZE,START,TYPE`, `sgdisk -p`, or the
-   vendor recovery package's `partition_<storage>/rawprogram*.xml` +
-   `partitions.conf`.
-3. **Storage and sector size**: UFS / eMMC / NVMe, 512 B vs 4 KB. This sets
-   `qdl -s` and `SECTOR_SIZE_IN_BYTES`.
-4. **Firehose programmer**: `prog_firehose_<soc>_ddr.elf`.
-5. **Console**: UART device name, baud, and how to enter EDL.
-6. **Schematic**: GPIO map, power tree, display chain, Ethernet/PCIe, USB, Wi-Fi.
-   Use `pdftotext` + `grep` to confirm a chip is really fitted — an SDK recipe
-   is not evidence (`kmod-integrate §0 Check 2`).
-7. **QLI version the SoC is supported by** (decides `META_QCOM_TAG`,
-   `KERNEL_TAG`, `KVER_PKG`).
+## 3. Order of work
 
-Stop here if any of these is missing. Writing a DTS from guesses wastes a flash
-cycle per guess.
+### Phase A — hardware facts (read-only)
 
-### Phase B — pick the upstream baseline
+Do not start with the DTS; a board written from guesses costs one flash cycle
+per guess. Collect, from a board running the vendor image:
 
-- Does `le2.1/meta-qcom` have a machine conf and does
-  `le2.1/kernel/arch/arm64/boot/dts/qcom/` have a DTS for this SoC?
-  If yes, derive from it. If no, this is a kernel backport job
-  (`qcom-kernel-platform-backport`), not a board job.
-- Write down one line: `baseline = <meta-qcom tag> + <kernel tag> + <DTS base>`.
+1. `cat /proc/device-tree/compatible`, `/sys/devices/soc0/{soc_id,machine}`,
+   `uname -r`, `/etc/os-release`.
+2. Partitions: `lsblk -b -o NAME,SIZE,START,TYPE`, `sgdisk -p`, or the vendor
+   `rawprogram*.xml` + `partitions.conf`.
+3. Storage and sector size (UFS/eMMC/NVMe, 512 B vs 4 KB) — sets
+   `SECTOR_SIZE_IN_BYTES` in `rawprogram0.xml`.
+4. Firehose programmer, console device + baud, EDL entry method.
+5. Schematic (`pdftotext` + `grep`): display chain, Ethernet/PCIe, USB, Wi-Fi.
+   A driver recipe in the SDK is **not** evidence the chip is fitted.
+6. Which QLI release supports the SoC — that is `META_QCOM_TAG`, and it decides
+   the kernel.
 
-### Phase C — parameterise the pipeline before adding the board
+### Phase B — baseline
 
-This phase must be a separate, reviewable commit with **no behaviour change**
-when `BOARD=quectel-pi-h1`.
+Does `le2.1/meta-qcom` have a machine conf, and does the kernel tree have a
+DTS for this SoC? If yes, derive from it. If no, this is a kernel backport
+(`qcom-kernel-platform-backport`), not a board job. Write the one-line answer
+down: `baseline = <meta-qcom tag> + <kernel tag> + <DTS base>`.
 
-1. `boards/<board>/board.conf` — the missing single source of truth. One key per
-   line: `SOC`, `DTS`, `DTB`, `UKI_NAME`, `KVER`, `STORAGE`, `FIREHOSE_ELF`,
-   `EFI_START_SECTOR`, `SYSTEM_START_SECTOR`, `SECTOR_SIZE`, `SYSTEM_GIB`,
-   `PART_LABEL_ROOT/EFI/PERSIST`, `CONSOLE`, `RCU_NOCBS`.
-2. `build-firmware.sh` — add `BOARD`/`DTS`/`UKI_NAME`, read `board.conf`, and
-   replace the hardcoded `debian/quectel-pi-h1/...`, `make-uki.sh`,
-   `linux-quectel-pi-h1.efi`. **Pass `BOARD="$BOARD"` to
-   `tools/build-vendor-debs.sh`** — today it silently defaults to the first
-   board, so a second board would get the first board's vendor package.
-3. `tools/build-vendor-debs.sh` — `BOARD`/`PKG` no longer fall back to a board
-   name; require them or read `board.conf`.
-4. `tools/make-flash-image.sh` — lift `UKI`, `DTB_REL` (currently a dead
-   variable), `FW_ELF`, `STORAGE`, sectors, `SYSTEM_GIB` and the
-   `PARTLABEL=` names out of the heredoc into variables sourced from
-   `board.conf`. `rawprogram0.xml` must be generated from those values, never
-   hand-edited per board.
-5. `fetch-upstream.sh` — DTS install path and kernel `Makefile` registration
-   driven by `BOARD`. Replace the existing `sed -i` with an idempotent append:
-   `surgical-edits` §2 forbids pattern-rewrite of source, and a non-matching
-   pattern silently fails to register the DTB.
+### Phase C — board directory
 
-### Phase D — board artefacts
+```bash
+mkdir -p boards/<board>/{dts,kernel/patches,kmods,rootfs,flash,docs}
+cp boards/quectel-pi-h1/board.env boards/<board>/board.env   # then edit every line
+```
 
-- `boards/<board>/README.md` (facts from Phase A), `boards/<board>/docs/` (schematic).
-- `firmware/<soc>-<board>.dts` — derive from the Phase B base; keep the SoC
-  fallback compatibles (UBWC lookup needs them).
-- `debian/<board>/make-uki.sh` — derive; rewrite `CMDLINE` (`console=` order
-  matters, see `build/SKILL.md` Pitfall 5), `rcu_nocbs`, core count.
-- `debian/<board>/rootfs-<board>.yaml` — derive; rename the vendor package, the
-  `/usr/lib/<board>` paths and the first-boot service names.
+If the board needs no local kernel patches or drivers, delete the empty
+directories rather than leaving them: the directory listing is the build list
+for `kmods/` (an empty `kmods/` makes `build-kmods.sh` stop with "nothing to
+build").
+
+### Phase D — build
+
+```bash
+./fetch-upstream.sh                  # QLI layers + containers (once per pin)
+CLONE_ONLY=1 tools/build-kernel-deb.sh <board>    # do the patches still apply?
+CONFIG_ONLY=1 tools/build-kernel-deb.sh <board>   # config merge + kernelrelease check
+./build-firmware.sh <board>          # everything (hours)
+```
+
+`./build-firmware.sh` with no argument only works when exactly one board exists
+— it refuses to guess between two.
 
 ### Phase E — verify in the cheapest order
 
-1. **efi only** (a few seconds): flash a hand-written XML with one
-   `<program ... label="efi"/>` entry. `make-flash-image.sh` does not generate
-   an `efi-only.xml` despite what `flash/SKILL.md §7` says — write it.
-   `qcom-boot-validate` watches the console and reports PASS/FAIL.
-2. **rootfs**: full flash of efi + system, then confirm `login:`, `/` grown,
-   `systemctl --failed` empty except known items.
-3. **drivers and firmware**: `vendor-packaging` channel (deb + apimlocal repo),
-   then `depmod -n`, `lsmod`, `dmesg` free of `-12`/`-22`.
-4. **display/peripherals**: each gets its own objective check
-   (`/dev/dri/card0`, `CanGraphical=yes`, `lspci`, `ip -br link`).
+1. **efi only** (~seconds): write a one-entry XML with just
+   `<program … label="efi"/>` (or use `BOOT_TITLE`/`ESP_UKI_NAME` output) and
+   confirm the serial console prints the new `Machine model:`.
+2. **rootfs + system**: full flash, `login:`, `df -h /` grown,
+   `systemctl --failed` empty.
+3. **drivers/firmware**: `depmod -n`, `lsmod`, `dmesg` free of `-12`/`-22`.
+4. **peripherals**: each gets an objective check (`/dev/dri/card0`,
+   `lspci -nn`, `ip -br link`, `ethtool`).
 
 ### Phase F — solidify
 
-- `skills/README.md` "Board files" + `README.md` "Supported boards".
-- `log/<date>-board-<name>/README.txt` with the commands and raw output behind
-  every claim above.
-- If the new board contradicts a chip-level skill (display, flash partition
-  table), put the difference in `boards/<board>/README.md` and cross-reference
-  it from the skill; do not fork the skill.
+- `boards/<board>/README.md`: facts from Phase A, schematic sheet map,
+  known-good state.
+- `skills/README.md` board list + `README.md` "Supported boards".
+- `log/<date>-board-<name>/README.txt`: commands and raw output behind every
+  claim. Unverified items are labelled as such there and in the README.
 
-## 3. Hardcoded board facts to hunt down
+## 4. Traps
 
-Grep before declaring the pipeline parameterised:
+| Trap | Symptom | Cause |
+|---|---|---|
+| Board name in a shared script | new board builds the old board's image | parameterise via `board.env`; `grep -rn quectel-pi-h1 tools/ build-firmware.sh` must be empty |
+| `ESP_UKI_NAME` = `UKI_NAME` assumed | board ignores the ESP and boots the vendor kernel | the vendor UEFI loads one hardcoded file name |
+| `console=` order | serial shows logs, typing does nothing | Linux takes the **last** `console=` as `/dev/console` |
+| `BOARD_KERNEL_REV` unchanged | new kernel deb installs but `uname -r` stays old | apt only upgrades on a version increase |
+| DTB from `dtb_a` | 7.9 s SError panic | the vendor partition holds a 6.6 DTB; embed ours in the UKI |
+| `KERNEL_FILES` path typo | `missing KERNEL_FILES source …` | paths are `<repo file>:<path in tree>`, relative to the SDK root |
 
-```bash
-grep -rn "quectel-pi-h1\|qcs6490\|ttyMSM0\|138758\|start_sector\|SYSTEM_GIB\|yt6801" \
-    build-firmware.sh fetch-upstream.sh tools/ debian/ boards/
-```
+## 5. Acceptance criteria
 
-Known offenders (line numbers as of the deb packaging change):
+| Check | Command | Expected |
+|---|---|---|
+| no board names in shared code | `grep -rn quectel-pi-h1 tools/ build-firmware.sh` | no output |
+| board discovered | `./build-firmware.sh` (with 2 boards) | dies asking for a name |
+| artifacts isolated | `ls out/<board>/` | `local-repo/ rootfs.tar <UKI_NAME> flash/ kernel/` |
+| kernel is ours | `dpkg -l 'linux-image-*'` on the board | `$KDEBVER` from `versions.env` |
+| DTB is ours | `cat /proc/device-tree/model` | the new board's model string |
+| console | serial `login:` and a working keyboard | serial is the primary console |
 
-| File | What |
-|---|---|
-| `build-firmware.sh` | recipe paths, `make-uki.sh` path, `linux-quectel-pi-h1.efi`, no `BOARD` at all |
-| `tools/make-flash-image.sh` | `UKI`, `DTB_REL` (unused), `EFI/Linux/linux-qcm6490-idp.efi`, loader title, fstab `PARTLABEL`s, `yt6801` assertion, MAC service, grow-rootfs service, `start_sector=6/138758`, `prog_firehose_Qcm6490_ddr.elf`, `qdl -s ufs` |
-| `debian/<board>/make-uki.sh` | `DTB_ARG` default, `PIDNAME`, `CMDLINE` (`console=`, `rcu_nocbs=0-7`) |
-| `tools/build-vendor-debs.sh` | `BOARD`, `KVER`, `PKG` defaults; `firmware/*.bin` is global, not per board |
-| `tools/build-kmods.sh` | `KMOD_IMAGE`, `LV=-qcom-next-20260826` |
-| `tools/get-bootaa64.sh` | `DEST=debian/quectel-pi-h1/hw/` |
-| `fetch-upstream.sh` | tags, DTS path, `sed -i` on the kernel Makefile |
-| `skills/flash/SKILL.md §1` | partition table is this board's numbers |
-
-## 4. Checklist
-
-- [ ] SoC confirmed from the board itself, not from an SDK recipe
-- [ ] `board.conf` exists and every script reads it
-- [ ] `BOARD=quectel-pi-h1 ./build-firmware.sh` still produces the same image
-      (compare file lists and `dpkg -l`, not checksums)
-- [ ] `BOARD=<new> ./build-firmware.sh` produces an image with the new DTB,
-      UKI name, console and partition sectors
-- [ ] `rawprogram0.xml` sectors come from `board.conf`, not from the script
-- [ ] vendor package installed by apt, `dpkg -l` has it
-- [ ] flash efi only first; console shows the new `Machine model`
-- [ ] every acceptance item recorded in `log/`, unverified items marked as such
+Not verified: no second board has been brought up with this layout yet — the
+Quectel Pi H1 is the only board directory, and it is the one the pipeline was
+validated on.

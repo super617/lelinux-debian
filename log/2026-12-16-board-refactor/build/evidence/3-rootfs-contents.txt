@@ -1,0 +1,33 @@
+$ tar tf out/quectel-pi-h1/rootfs.tar | grep -E "local-kernel.pref|LT9611UXD.bin|lt9611uxc_fw.bin|yt6801|restore-mac|first-boot|grow-rootfs|linux-image|updates/|qcs6490-quectel-pi-h1"
+./etc/modules-load.d/yt6801.conf
+./etc/apt/preferences.d/local-kernel.pref
+./etc/systemd/system/quectel-pi-h1-restore-mac.service
+./etc/systemd/system/quectel-pi-h1-first-boot-finish.service
+./etc/systemd/system/quectel-pi-h1-grow-rootfs.service
+./etc/systemd/system/multi-user.target.wants/quectel-pi-h1-restore-mac.service
+./etc/systemd/system/multi-user.target.wants/quectel-pi-h1-first-boot-finish.service
+./etc/systemd/system/multi-user.target.wants/quectel-pi-h1-grow-rootfs.service
+./boot/
+./boot/System.map-7.2.0-qcom-next-20260826
+./boot/initrd.img-7.2.0-qcom-next-20260826
+./boot/vmlinuz-7.2.0-qcom-next-20260826
+./boot/config-7.2.0-qcom-next-20260826
+./usr/lib/linux-image-7.2.0-qcom-next-20260826/qcom/qcs6490-quectel-pi-h1.dtb
+./usr/lib/firmware/lt9611uxc_fw.bin
+./usr/lib/firmware/LT9611UXD.bin
+./usr/lib/quectel-pi-h1/first-boot-finish.sh
+./usr/lib/systemd/system/first-boot-complete.target
+./usr/lib/modules/7.2.0-qcom-next-20260826/updates/
+./usr/lib/modules/7.2.0-qcom-next-20260826/updates/yt6801.ko
+./var/lib/dpkg/info/quectel-pi-h1-kmod-yt6801.md5sums
+./var/lib/dpkg/info/quectel-pi-h1-kmod-yt6801.list
+./var/lib/dpkg/info/quectel-pi-h1-kmod-yt6801.postinst
+./var/lib/dpkg/updates/
+
+$ tar xOf rootfs.tar ./etc/apt/preferences.d/local-kernel.pref
+Package: linux-image-* linux-headers-* linux-libc-dev
+Pin: release o=Qualcomm
+Pin-Priority: -1
+
+$ tar xOf rootfs.tar ./etc/modules-load.d/yt6801.conf
+yt6801

@@ -155,7 +155,7 @@ like C:
 - after editing, confirm the block's indentation is unchanged relative to its
   siblings (`sed -n 'N,Mp' file | cat -A` shows both tabs and trailing space);
 - if the recipe is staged from another path (this SDK copies
-  `debian/quectel-pi-h1/*.yaml` into `debian/qcom-deb-images/debos-recipes/`),
+  `debian/recipes/*.yaml` into `debian/qcom-deb-images/debos-recipes/`),
   edit the source file. The staged copy is a build artefact; do not treat it as
   authoritative.
 

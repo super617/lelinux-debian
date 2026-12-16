@@ -8,12 +8,11 @@
 {{- $kernelpackages := or .kernelpackages .kernelpackage "linux-image-qcom-next,linux-headers-qcom-next" }}
 {{- $overlays := or .overlays "none" }}
 {{- $qliaptrepo := or .qliaptrepo "true" }}
-{{- $variantfile := or .variantfile "qualcomm-linux-debian-rootfs-variant.yaml" }}
+{{- $variantfile := or .variantfile "variant.yaml" }}
 {{- $buildid := or .buildid "" }}
-# QuecPi Alpha (QCS6490, 移远) 专用。派生自上游 qualcomm-linux-debian-rootfs.yaml，
-# 仅把 QLI apt 快照默认值 pin 到 LE 2.1 发布期；其余逻辑与上游一致，便于将来同步。
-# 回退：直接用上游同名 yaml（不带 snapshot 参数）即可。
-{{- $snapshot := or .snapshot "20261001T000000Z" }}
+# Derived from the upstream qualcomm-linux-debian-rootfs.yaml; on top of it this
+# recipe pins QLI out of the kernel and installs the board debs from the local repo.
+{{- $snapshot := or .snapshot "" }}
 {{- $suite := or .suite "trixie" }}
 {{- $extract_dbg_vmlinux := or .extract_dbg_vmlinux "false" }}
 
@@ -145,6 +144,13 @@ actions:
       URIs: file:///media/apt-local-repo
       Suites: /
       Trusted: true
+      EOF
+      # The kernel comes from this repo only: this pin keeps QLI from installing
+      # its prebuilt kernel or upgrading ours. The file stays in the image.
+      cat >/etc/apt/preferences.d/local-kernel.pref <<EOF
+      Package: linux-image-* linux-headers-* linux-libc-dev
+      Pin: release o=Qualcomm
+      Pin-Priority: -1
       EOF
 {{- end }}
 
@@ -446,13 +452,12 @@ actions:
     chroot: true
     command: |
       set -eux
-      # 镜像里不预置账号/密码：首个普通用户由首启的 GIS 向导创建。
-      # 原来的 useradd+chpasswd+`chage --lastday 0` 会让 pam_unix 把密码判为
-      # 已过期（GDM 直接拒登），这一块一并去掉。
+      # No account is pre-created: the first user comes from the boot wizard (GIS).
+      # Do not restore useradd+chpasswd: `chage --lastday 0` made GDM refuse the login.
       getent group sudo >/dev/null 2>&1 || groupadd --system sudo
       getent group kvm >/dev/null 2>&1 || groupadd --system kvm
 
-      # sudoers 改按组授权：用户名由用户在向导里自己填，没法写死。
+      # sudoers is granted per group: the user name is chosen in the wizard.
       mkdir -v --mode 755 --parents /etc/sudoers.d
       (
         umask 226
@@ -536,8 +541,7 @@ actions:
           systemd-sysusers /usr/lib/sysusers.d/fastrpc.conf
       fi
       if getent group fastrpc >/dev/null 2>&1; then
-          # 镜像里没有预制用户（首启由 GIS 建），该组会在
-          # first-boot-finish 里补给新用户；这里只在用户存在时才改
+          # No user exists yet; first-boot-finish adds the new one to this group.
           getent passwd debian >/dev/null 2>&1 && usermod -a -G fastrpc debian || true
       fi
 
@@ -599,7 +603,7 @@ actions:
     chroot: true
     command: |
       set -eux
-      # 无预制用户；新用户由 first-boot-finish 加入 docker 组
+      # No pre-created user; first-boot-finish adds the new one to the docker group.
       getent passwd debian >/dev/null 2>&1 && usermod -a -G docker debian || true
 
   - action: run
@@ -663,16 +667,6 @@ actions:
 {{- end }}
 {{- end }}
 
-{{- if ne $aptlocalrepo "none" }}
-  # 板级 vendor 资源（QLI 内核包不自带的 in-tree 驱动 + 芯片固件），
-  # 由 tools/build-vendor-debs.sh 打成 deb 放进本地 apt repo。
-  - action: apt
-    description: Install vendor drivers and chip firmware (local apt repo)
-    recommends: false
-    packages:
-      - quectel-pi-h1-vendor
-{{- end }}
-
 {{- range $overlay := split "," $overlays }}
 {{- if eq $overlay "dtb-loader" }}
   # The kernel-install hook installed by the dtb-loader overlay needs these at
@@ -712,11 +706,10 @@ actions:
     chroot: true
     command: |
       set -eux
-      # ---- 让 Debian 的 GIS 真能建号（Debian 打包只支持“已有用户”模式）----
-      # 1) GDM 只从 wayland-sessions/ 选会话，Debian 把 GIS 会话只放在
-      #    gnome-session/sessions/ 里，所以补一个 entry；并且必须用包装脚本
-      #    设 GNOME_SHELL_SESSION_MODE（Debian 没设，shell 会停在普通桌面模式，
-      #    向导就飘在带顶栏的桌面里）
+      # Debian's GIS packaging only supports the "existing user" mode; these
+      # fragments make it create the first account instead (measured on hardware).
+      # GDM picks sessions from wayland-sessions/ only, and the GIS session must set
+      # GNOME_SHELL_SESSION_MODE or the wizard floats in a normal desktop.
       install -d -m 755 /usr/lib/quectel-pi-h1
       cat > /usr/lib/quectel-pi-h1/gis-session.sh <<'EOF'
       #!/bin/sh
@@ -734,9 +727,8 @@ actions:
       DesktopNames=GNOME
       EOF
 
-      # 2) 用户单元被 Debian 硬编码成 --existing-user，且与 GIS 会话 target 冲突。
-      #    ConditionPathExists 不要清：它保证“已有普通用户”的会话不再跑向导，
-      #    清掉的话新用户首次登录会又弹一次（实测 p 用户登录后又起了一个 GIS）
+      # The user unit hardcodes --existing-user and conflicts with the GIS target.
+      # Keep ConditionPathExists: it stops the wizard from running again for a new user.
       mkdir -p /etc/systemd/user/gnome-initial-setup-first-login.service.d
       cat > /etc/systemd/user/gnome-initial-setup-first-login.service.d/override.conf <<'EOF'
       [Unit]
@@ -746,20 +738,21 @@ actions:
       ExecStart=/usr/libexec/gnome-initial-setup
       EOF
 
-      # 3) /run/gnome-initial-setup 的属主：Debian 没带 tmpfiles 片段，缺了
-      #    GIS 会 Permission denied 然后自我跳过
+      # Debian ships no tmpfiles fragment for /run/gnome-initial-setup; without it
+      # GIS hits Permission denied and skips itself.
       printf 'd /run/gnome-initial-setup 0700 gnome-initial-setup gnome-initial-setup -\n' \
         >/usr/lib/tmpfiles.d/gnome-initial-setup.conf
 
-      # Xwayland 需要 root:root 的 /tmp/.X11-unix，否则 gnome-shell 报归属错误后 SIGTRAP
+      # Xwayland needs a root:root /tmp/.X11-unix or gnome-shell SIGTRAPs on an owner check.
       printf 'd /tmp/.X11-unix 1777 root root -\n' >/usr/lib/tmpfiles.d/x11-unix.conf
 
-      # 本板桥是 LT9611UXD；c/uxc 也匹配同一 compatible，会抢 i2c0 0x41 导致 UXD 探不起来
+      # This board's bridge is the LT9611UXD; c/uxc match the same compatible and
+      # grab i2c0 0x41, so the UXD never probes.
       install -d /etc/modprobe.d
       printf 'blacklist lontium_lt9611c\nblacklist lontium_lt9611uxc\n' \
         >/etc/modprobe.d/lt9611-uxd-only.conf
 
-      # 4) GDM autologin 到 GIS 系统用户，并指定它用 GIS 会话
+      # GDM autologins the GIS system user and gives it the GIS session.
       mkdir -p /var/lib/AccountsService/users
       cat > /var/lib/AccountsService/users/gnome-initial-setup <<'EOF'
       [User]
@@ -769,18 +762,16 @@ actions:
       EOF
       chmod 600 /var/lib/AccountsService/users/gnome-initial-setup
       if [ -f /etc/gdm3/daemon.conf ]; then
-        # 先删后插，保证幂等（重复在 [daemon] 下累加会让 gdm 读到空的
-        # AutomaticLogin= 然后退回 greeter，实测踩过）
+        # Delete before inserting: repeated [daemon] blocks make gdm read an empty
+        # AutomaticLogin= and fall back to the greeter.
         sed -i '/^AutomaticLogin/d' /etc/gdm3/daemon.conf
         sed -i '/^\[daemon\]/a AutomaticLoginEnable=true\nAutomaticLogin=gnome-initial-setup' \
           /etc/gdm3/daemon.conf
       fi
 
-      # 4b) polkit 授权：Debian 自带的 20-gnome-initial-setup.rules 要求
-      #     subject.local，实测被判非本地 -> auth_admin，GIS 报
-      #     "Failed to create user: Authentication is required"。
-      #     本版 polkit(126) 又不能用 action.id（一碰规则就静默作废），
-      #     所以只按 subject.user 放行；该文件在第一个用户建好后被删掉。
+      # Debian's 20-gnome-initial-setup.rules needs subject.local and is judged
+      # non-local (auth_admin) here; polkit 126 silently drops action.id rules, so
+      # allow by subject.user only. first-boot-finish removes this file.
       cat > /etc/polkit-1/rules.d/49-qcom-first-user.rules <<'EOF'
       polkit.addRule(function(action, subject) {
           if (subject.user === "gnome-initial-setup")
@@ -789,7 +780,7 @@ actions:
       });
       EOF
 
-      # 5) 向导建完号后的收尾（关 autologin、补 done 标记、加组、回登录界面）
+      # Wizard cleanup: autologin off, done marker, groups, back to the login screen.
       install -d -m 755 /usr/lib/quectel-pi-h1
       cat > /usr/lib/quectel-pi-h1/first-boot-finish.sh <<'EOF'
       #!/bin/sh
@@ -811,7 +802,7 @@ actions:
           chown -R "$user:$user" "$home/.config"
           sed -i 's/^AutomaticLoginEnable=.*/AutomaticLoginEnable=false/' /etc/gdm3/daemon.conf
           sed -i '/^AutomaticLogin=/d' /etc/gdm3/daemon.conf
-          # 首启阶段的宽放行只留到这个时刻
+          # The wide polkit allow only lasts until this moment.
           rm -f /etc/polkit-1/rules.d/49-qcom-first-user.rules
           systemctl restart polkit || true
           log "user '$user' exists -> autologin off, restarting gdm3"
