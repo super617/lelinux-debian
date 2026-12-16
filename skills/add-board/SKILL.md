@@ -161,6 +161,25 @@ CONFIG_ONLY=1 tools/build-kernel-deb.sh <board>   # config merge + kernelrelease
 | DTB from `dtb_a` | 7.9 s SError panic | the vendor partition holds a 6.6 DTB; embed ours in the UKI |
 | `KERNEL_FILES` path typo | `missing KERNEL_FILES source …` | paths are `<repo file>:<path in tree>`, relative to the SDK root |
 
+## 4a. Nothing about Quectel Pi H1 is generic — read this before copying it
+
+The first board (Quectel Pi H1) made three choices that only make sense together
+with its display hardware. Copying them blindly onto a different board costs at
+least one hardware bring-up per item.
+
+| Copied thing | Why it is Pi-H1-specific | What to do on a new board |
+|---|---|---|
+| `debian/recipes/rootfs.yaml` writes `/etc/modprobe.d/lt9611-uxd-only.conf` and the GIS session wrapper | shared recipe carrying one board's display logic; it also blacklists a bridge driver | move such files into `boards/<board>/rootfs/` (vendor deb) and leave the shared recipe board-agnostic |
+| `boards/quectel-pi-h1/kernel/patches/0002-*` (UXC defers to the panel) | it reads the vendor `lcd_info` symbol, which only exists because the vendor UXD driver defines it | either carry the same vendor tree, or re-implement the arbitration without the symbol: `depends-on = <&panel_ws>` in the DTS plus each bridge deciding from its own I2C answer |
+| Display drivers built into the kernel deb (`CONFIG_DRM_LONTIUM_LT9611*`) | the msm core needs `patches/0001-dsi-bind-*`, which is Image code; a matching bridge module cannot be shipped independently of that kernel | keep drivers with the kernel deb, or ship them as kmods **with** `Depends: linux-image-$KVER (= $KDEBVER)` and accept the same lockstep |
+| `boards/<board>/rootfs/etc/modules-load.d/lt9611.conf` | loads two bridges that only exist on this board | nothing to copy: a board without these chips must not load them |
+| A single kernel build per board | each board pays a full ~30 min cold build for a few config fragments and patches | with several boards that differ only slightly, use one shared kernel plus `of_machine_is_compatible()`-guarded patches and per-board DTBs |
+
+The underlying rule: anything that names a chip, a GPIO or a service belongs in
+`boards/<board>/`; `debian/recipes/`, `tools/` and `build-firmware.sh` must stay
+board-agnostic. Check with `grep -rn quectel-pi-h1 tools/ build-firmware.sh
+debian/recipes/` before proposing a new board.
+
 ## 5. Acceptance criteria
 
 | Check | Command | Expected |

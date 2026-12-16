@@ -358,6 +358,36 @@ which), but all three can be described in DT. The old note that "panel and
 bridge are mutually exclusive in DTS" applied to unpatched 7.2, which could
 only ever look at `endpoint@0`.
 
+### 1f. A driver that probes, reads EDID and still shows nothing (2026-12-16)
+
+The vendor UXC port (`lontium-lt9611uxc-quectel.c`) passes every visible check on
+a UXC carrier:
+
+```
+lt9611uxc 0-002b: LT9611 revision: 0x17.04.93
+lt9611uxc 0-002b: LT9611 version: 0x50
+lt9611uxc 0-002b: probe HPD status: ... edid_read=0 connected=1
+/sys/class/drm/card0-HDMI-A-1: connected, enabled, 2560x1440
+```
+
+and the screen stays black, because its `mode_set` only writes the raw timing
+registers `0xd00d`..`0xd01b` and never enables the HDMI transmitter. The UXD
+port escapes this by driving the chip MCU with a `"WM3:"` timing command, which
+the UXC vendor code has no support for.
+
+Fix: use the **in-tree** `drivers/gpu/drm/bridge/lontium-lt9611uxc.c` (7.2, has
+`.hpd_notify` and the HDMI-audio ops). It lit the same monitor immediately.
+
+Two more things learned in the same session:
+
+| Symptom | Cause | Note |
+|---|---|---|
+| UXC never loaded at boot, `modprobe` by hand works | `/etc/modprobe.d/lt9611-uxd-only.conf` had `blacklist lontium_lt9611uxc`, a leftover from UXD-only carriers | a blacklist stops alias autoload, not an explicit `modprobe`, which is why it looked like an autoload bug |
+| vendor UXC probe oopsed at `drm_bridge_add+0x48` then at `pc : 0x0` | bridge allocated with `devm_kzalloc` (7.2 needs `devm_drm_bridge_alloc`), and `DRM_BRIDGE_OP_EDID` advertised without `funcs->edid_read` | both only become reachable once the driver actually probes |
+| DSI mux (`tlmm6`, `switch-gpio`) reported UNCLAIMED yet HDMI works | the panel probe sets it, then releases it on `-ENODEV`; the line rests on the LT9611 side in hardware | an explicit non-devm `gpiod_get(..., GPIOD_OUT_HIGH)` changed nothing and was removed |
+
+Details and register-level evidence: `le2.1/meta-quectel/recipes-quectel/gpu-drm/files/ADAPTATIONS.md` §5.
+
 ---
 
 ## 2. Rebuild initrd or you will not get a root filesystem

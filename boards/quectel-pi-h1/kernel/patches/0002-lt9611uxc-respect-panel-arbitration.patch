@@ -1,0 +1,31 @@
+diff --git a/drivers/gpu/drm/bridge/lontium-lt9611uxc.c b/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
+index 2f96f596c..3b7e4dd3f 100644
+--- a/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
++++ b/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
+@@ -27,6 +27,8 @@
+ 
+ #include <drm/display/drm_hdmi_audio_helper.h>
+ 
++#include "lcd_panel_info.h"
++
+ #define EDID_BLOCK_SIZE	128
+ #define EDID_NUM_BLOCKS	4
+ 
+@@ -812,6 +814,17 @@ static int lt9611uxc_probe(struct i2c_client *client)
+ 	int ret;
+ 	bool fw_updated = false;
+ 
++	/* Quectel Pi H1 shares one DSI controller between the MIPI panel and the
++	 * LT9611 bridges; the panel driver decides and publishes the result. */
++	if (of_machine_is_compatible("quectel,pi-h1")) {
++		if (lcd_info.detected == -1)
++			return -EPROBE_DEFER;
++		if (lcd_info.detected == 1) {
++			dev_info(dev, "MIPI panel owns the DSI, not probing\n");
++			return -ENODEV;
++		}
++	}
++
+ 	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C)) {
+ 		dev_err(dev, "device doesn't support I2C\n");
+ 		return -ENODEV;

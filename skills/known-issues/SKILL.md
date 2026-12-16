@@ -27,12 +27,18 @@ add any new pitfall to the skill that owns that area.**
 
 ## 2. Structure / board-agnostic debts
 
+Before porting this SDK to another board, read `skills/add-board/SKILL.md` §4a:
+several things here are correct only for the Quectel Pi H1 display hardware.
+
 | ID | Issue | Where | Fix direction |
 |---|---|---|---|
 | B1 | Board names in shared code | `debian/recipes/rootfs.yaml` (`/usr/lib/quectel-pi-h1/gis-session.sh`, first-boot unit), `tools/get-bootaa64.sh` (DEST path) | move board files into `boards/<board>/rootfs/` (vendor deb); give get-bootaa64.sh a `<board>` argument |
 | B2 | Board binaries in two places: `boards/<board>/` and `debian/<board>/hw/` (stub, bootaa64.efi) | tools/make-uki.sh, tools/make-flash-image.sh | single `boards/<board>/hw/` (git-ignored binaries) |
 | B3 | Container tags bumped by hand; `tools/run-debos.sh` defaults to `debos-trixie:2`, `tools/lib.sh` to `:3` | a Dockerfile fix without a tag bump is silently ignored (hit once) | tag = short hash of the Dockerfile; run-debos.sh sources lib.sh |
 | B4 | Legacy tools and outputs still present | `tools/integrate-lt9611.sh`, `tools/yocto-build-driver.sh`; `out/{kernel-build,kernel-deb,kmod,drmmod,drmmod2,offtest,local-repo,flash,rootfs.tar,rootfs-x,*.efi}` | delete or move to `legacy/` with a note; clean `out/` top level |
+| B5 | A board's display logic lives in the **shared** recipe: `debian/recipes/rootfs.yaml` writes `/etc/modprobe.d/lt9611-uxd-only.conf` (a driver blacklist) and the GIS session wrapper | found 2026-12-16 while fixing the UXC path; removing the blacklist entry there changed all boards at once | move every such file to `boards/<board>/rootfs/` and ship it in the vendor deb |
+| B6 | `patches/0002-lt9611uxc-respect-panel-arbitration.patch` reads `lcd_info`, a symbol that only exists because the vendor UXD driver defines it | any other board copying the patch needs the vendor tree too | re-implement without the symbol: `depends-on = <&panel_ws>` in the DTS, each bridge deciding from its own I2C answer |
+| B7 | One full kernel build (~30 min cold) per board, for a handful of fragments and patches | `tools/build-kernel-deb.sh <board>` builds per board by design | fine for one or two boards; with more, share one kernel + `of_machine_is_compatible()`-guarded patches + per-board DTBs |
 
 ## 3. Image correctness
 
@@ -60,8 +66,9 @@ add any new pitfall to the skill that owns that area.**
 |---|---|
 | `DEBIAN_MODE=pinned` build | never run |
 | add-board flow with a second board directory | never run |
-| Waveshare DSI panel board | flashed twice 2026-12-16; no UART output until the serial cable was reconnected, then boots to `login:`; display not testable (panel flex cable broken) |
-| LT9611UXC path | never worked end to end; only the UXD variant (board 44AFA12F) was ever proven |
+| Waveshare DSI panel board | flashed twice 2026-12-16; boots to `login:` once the serial cable is connected; **the panel itself is still untested** (flex cable broken), so the panel-present path — mux to the panel side, `lcd_info.detected = 1`, both bridges bowing out — has never run on hardware |
+| LT9611UXC path (HDMI) | verified 2026-12-16 with the in-tree `lt9611uxc` driver: `card0-HDMI-A-1` connected/enabled at 1920x1080. The vendor UXC port was abandoned (it never enables HDMI TX), and `patches/0002` (panel arbitration, reads `lcd_info`) has not been exercised either |
+| LT9611UXD path on a UXD carrier | proven 2026-12-16 with an earlier kernel revision (`1quecpih1`, vendor UXD driver); needs a re-run with the final image |
 | Board EBAF82C6 | flashed OK, never powered back after qdl reset (no UART at all) |
 
 ## 6. LT9611 adaptive detection (fixed 2026-12-16)
@@ -124,12 +131,14 @@ Open: this fix has not been booted on hardware yet (image rebuilt 2026-12-16).
 ## 7. Work order
 
 1. S1, S2, S3 (stale artifacts) — now the top priority, because the LT9611 work
-   needed three kernel-deb revisions in one afternoon (`1quecpih1` -> `3quecpih1`)
+   needed four kernel-deb revisions in one afternoon (`1quecpih1` -> `5quecpih1`)
    and S1/S2 are exactly the traps that makes dangerous.
-2. F1 (stage selection) — the user asked for a `buildall`-style flow;
+2. B5, B6 (board logic leaking into shared files) — cheap now, expensive with a
+   second board in the tree.
+3. F1 (stage selection) — the user asked for a `buildall`-style flow;
    `./build-firmware.sh <board>` already chains all stages.
-3. I1, I2, B1–B4.
-4. F2–F4, then I3/I4 investigations.
+4. I1, I2, B1–B4.
+5. F2–F4, then I3/I4 investigations.
 
 Done and verified on hardware 2026-12-16: I5 (LT9611UXC display) and I6 (adb needs
 nothing but a data cable; not a defect).

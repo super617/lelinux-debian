@@ -108,6 +108,9 @@
 	enable-gpios = <&tlmm 7 GPIO_ACTIVE_HIGH>;
 	vcc-supply = <&lt9611_3v3_vreg>;
 	vdd-supply = <&lt9611_1v2_vreg>;
+	/* The panel driver publishes lcd_info.detected first, so the bridge knows
+	 * whether it may claim the shared DSI controller. */
+	depends-on = <&panel_ws>;
 
 	/* Overrides the rb3gen2 port: UXC sits on DSI port 1 endpoint 1 */
 	ports {
