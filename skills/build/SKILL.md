@@ -170,6 +170,46 @@ SYSTEM_GIB=10               # system.img size (rootfs + headroom)
 
 ---
 
+## 5a. When you must change the kernel itself
+
+The QLI kernel is a prebuilt apt package — there is no source in the rootfs and
+`build-firmware.sh` never compiles it. That is fine for boards that only need
+out-of-tree `.ko` files, but some board features live in the core (the msm DSI
+bridge lookup is the canonical example). For those, rebuild `Image` and ship it
+as your own deb. Source is never kept in the tree; it is cloned at build time.
+
+```
+le2.1/meta-quectel/recipes-kernel/linux/files/*.patch     git-tracked patches
+out/kernel-build/                                        clone target (gitignored)
+```
+
+```bash
+# 1. clone @ the exact tag QLI built, apply every patch, build, pack deb
+./tools/build-kernel-deb.sh        # ~40-60 min on 32 threads
+
+# CLONE_ONLY=1 applies the patches and stops, for checking whether they still
+# apply against a newer tag without paying for a full build:
+CLONE_ONLY=1 ./tools/build-kernel-deb.sh
+
+# 2. build the image; apt picks the higher +quectel1 version from out/local-repo
+KVER_PKG="linux-image-7.2.0-qcom-next-20260826,linux-headers-7.2.0-qcom-next-20260826" \
+  ./build-firmware.sh
+```
+
+How the deb keeps QLI's `.ko` files usable: `build-kernel-deb.sh` copies
+`/boot/config-<ver>` out of the existing rootfs, so `CONFIG_LOCALVERSION` stays
+empty and `vermagic` remains `7.2.0-qcom-next-20260826 SMP preempt mod_unload
+aarch64` — identical to the QLI package. Only `vmlinuz` is rebuilt; the
+tree's `.ko`, DTB and headers are copied from the QLI package into the new deb.
+
+**Do not hand-edit the kernel tree with `sed`/`python`.** The clone is thrown
+away and re-fetched, so an edit that is not a patch file simply vanishes. A
+patch that no longer applies fails loudly (`CLONE_ONLY=1` is the cheap way to
+find out) instead of silently producing a kernel that does not contain your
+change.
+
+---
+
 ## 6. PITFALLS
 
 ### Pitfall 1 — debos overlay paths resolve relative to the recipe
@@ -229,8 +269,9 @@ the 7.2 kernel crashes at 7.9 s writing audio clock registers
 
 ⇒ Embed a 7.2-compatible DTB **inside the UKI** (`.dtb` section,
 `ukify --devicetree`). The kernel prefers it over `dtb_a`. Current baseline:
-`firmware/qcs6490-quectel-pi-h1.dtb`, built from
-`le2.1/kernel/arch/arm64/boot/dts/qcom/qcs6490-quectel-pi-h1.dts`.
+`boards/quectel-pi-h1/qcs6490-quectel-pi-h1.dts`, copied into
+`le2.1/kernel/arch/arm64/boot/dts/qcom/` by `fetch-upstream.sh` and compiled
+there by `make-uki.sh`.
 
 ### Pitfall 5 — `console=` ordering decides where the login prompt lives
 

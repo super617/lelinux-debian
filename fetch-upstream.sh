@@ -28,7 +28,7 @@ else
   say "qcom-deb-images already present"
 fi
 [ -d debian/qcom-deb-images/debos-recipes/overlays ] \
-  || die "qcom-deb-images 缺 debos-recipes/overlays（裁剪过的快照不行，必须完整 clone）"
+  || die "qcom-deb-images is missing debos-recipes/overlays (a trimmed snapshot will not do, needs a full clone)"
 
 # our recipe must live next to the upstream overlays (debos resolves
 # overlay paths relative to the recipe directory)
@@ -48,7 +48,7 @@ else
   say "meta-qcom already present"
 fi
 grep -q 'LINUX_VERSION ?= "7.2"' le2.1/meta-qcom/recipes-kernel/linux/linux-qcom-next_git.bb \
-  || die "meta-qcom 的 LINUX_VERSION 不是 7.2，说明 tag 不对"
+  || die "meta-qcom LINUX_VERSION is not 7.2, the tag is wrong"
 
 # ---- 3. Kernel source at the exact qcom-next tag (needed for DTS + modules) ----
 if [ ! -d le2.1/kernel/.git ]; then
@@ -63,7 +63,8 @@ HAVE=$(git -C le2.1/kernel rev-parse HEAD)
   || say "WARNING: kernel HEAD $HAVE != expected $KERNEL_SRCREV"
 
 # ---- 4. Board DTS (ours) + Makefile registration ----
-cp -f firmware/qcs6490-quectel-pi-h1.dts \
+# Board DTS belongs to the board: boards/<board>/, no separate firmware/ dir
+cp -f boards/quectel-pi-h1/qcs6490-quectel-pi-h1.dts \
       le2.1/kernel/arch/arm64/boot/dts/qcom/qcs6490-quectel-pi-h1.dts
 MK=le2.1/kernel/arch/arm64/boot/dts/qcom/Makefile
 grep -q "qcs6490-quectel-pi-h1.dtb" "$MK" || \

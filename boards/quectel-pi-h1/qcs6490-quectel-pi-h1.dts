@@ -1,0 +1,294 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Quectel QuecPi Alpha (QCS6490) - Debian/QLI 2.1 (7.2) board DTS
+ *
+ * Baseline is qcs6490-rb3gen2.dts (shipped with the 7.2 kernel and known to
+ * boot cleanly); board differences are replaced/disabled one by one against the
+ * Quectel H1 schematic.
+ *
+ * Known differences (checked against the schematic and the 6.6 Quectel
+ * qcs6490-idp-pi.dts):
+ *  - PCIe0 = on-board YT6801SH gigabit NIC (not PCIe1)
+ *  - PCIe1 = M.2 FPC (NVMe or 5G), nothing fitted right now
+ *  - WLAN (wpss): the 6.6 wpss firmware crash-loops on 7.2, so keep it off
+ */
+
+#include "qcs6490-rb3gen2.dts"
+
+/ {
+	model = "Quectel Pi H1";
+	/*
+	 * The trailing "qcom,qcm6490" is not optional: 7.2's
+	 * qcom_ubwc_config_get_data() looks the root compatible up in a table that
+	 * only has qcm6490 (no qcs6490). No match returns -EINVAL, msm-mdss probe
+	 * fails outright and /dev/dri never appears (measured).
+	 */
+	compatible = "quectel,pi-h1", "qcom,qcs6490-idp",
+		     "qcom,qcm6490", "qcom,qcs6490";
+};
+
+/*
+ * The wpss (WLAN) firmware does not match 7.2 and crash-loops endlessly
+ * (measured: 26 rounds at 10s each), holding up udev coldplug and making boot
+ * very slow. Re-enable once matching firmware exists.
+ */
+&remoteproc_wpss {
+	status = "disabled";
+};
+
+/* PCIe1 is an empty M.2 FPC slot; empty slot + 5G cold boot delays enumeration */
+&pcie1 {
+	status = "disabled";
+};
+
+&pcie1_phy {
+	status = "disabled";
+};
+
+/* YT6801 3V3 enable: Quectel H1 drives it from tlmm116; name kept for history */
+/ {
+	rtl8111h_3v3_vreg: regulator-yt6801-3v3 {
+		compatible = "regulator-fixed";
+		regulator-name = "rtl8111h_3v3_vreg";
+		gpios = <&tlmm 116 GPIO_ACTIVE_HIGH>;
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		enable-active-high;
+		regulator-enable-ramp-delay = <10000>;
+		status = "okay";
+	};
+};
+
+/* PCIe0 = YT6801SH gigabit NIC; PERST on tlmm87 */
+&pcie0 {
+	status = "okay";
+	vdda-supply = <&rtl8111h_3v3_vreg>;
+	perst-gpios = <&tlmm 87 GPIO_ACTIVE_LOW>;
+};
+
+&pcie0_phy {
+	status = "okay";
+	vdda-phy-supply = <&vreg_l10c_0p88>;
+	vdda-pll-supply = <&vreg_l6b_1p2>;
+};
+
+/*
+ * LT9611 HDMI bridge (Quectel H1 board difference)
+ * The rb3gen2 baseline hdmi-bridge@2b has no enable-gpios, so the chip's 5V is
+ * never applied and i2c 0x2b cannot be read (measured: lt9611uxc: failed to
+ * read revision -6). Quectel instead uses two fixed regulators on tlmm 46/121
+ * plus tlmm7 for the 5V enable.
+ */
+/ {
+	lt9611_3v3_vreg: lt9611-3v3-vreg {
+		compatible = "regulator-fixed";
+		regulator-name = "lt9611_3v3_vreg";
+		regulator-always-on;
+		gpios = <&tlmm 46 GPIO_ACTIVE_HIGH>;
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		enable-active-high;
+	};
+
+	lt9611_1v2_vreg: lt9611-1v2-vreg {
+		compatible = "regulator-fixed";
+		regulator-name = "lt9611_1v2_vreg";
+		regulator-always-on;
+		gpios = <&tlmm 121 GPIO_ACTIVE_HIGH>;
+		regulator-min-microvolt = <1200000>;
+		regulator-max-microvolt = <1200000>;
+		enable-active-high;
+		vin-supply = <&vreg_l17b_1p7>;
+	};
+};
+
+&lt9611_codec {
+	interrupts-extended = <&tlmm 44 IRQ_TYPE_EDGE_FALLING>;
+	reset-gpios = <&tlmm 158 GPIO_ACTIVE_HIGH>;
+	enable-gpios = <&tlmm 7 GPIO_ACTIVE_HIGH>;
+	vcc-supply = <&lt9611_3v3_vreg>;
+	vdd-supply = <&lt9611_1v2_vreg>;
+
+	/* Overrides the rb3gen2 port: UXC sits on DSI port 1 endpoint 1 */
+	ports {
+		port@0 {
+			lt9611_a: endpoint {
+				remote-endpoint = <&mdss_dsi1_out>;
+				data-lanes = <0 1 2 3>;
+			};
+		};
+	};
+};
+
+/*
+ * LT9611 HDMI bridge: adaptive UXC(0x2b) / UXD(0x41)
+ *
+ * Quectel H1 has no SoC-native HDMI; it uses an LT9611 DSI-to-HDMI bridge. Which
+ * variant is fitted is decided by the I2C address: 0x2b=UXC, 0x41=UXD. On this
+ * board 0x41 answers (UXD) and 0x2b does not. Both nodes stay in the DTS so both
+ * drivers probe and the one that gets no answer simply fails.
+ *
+ * UXC uses the in-kernel lontium-lt9611uxc driver (the rb3gen2 baseline already
+ * has the @2b node); UXD is absent from the kernel and comes from this layer's
+ * gpu-drm (see recipes-quectel/gpu-drm).
+ */
+/ {
+	hdmi-connector {
+		compatible = "hdmi-connector";
+		type = "a";
+
+		port {
+			hdmi_con: endpoint {
+				remote-endpoint = <&lt9611_uxd_out>;
+			};
+		};
+	};
+};
+
+&i2c0 {
+	lt9611_uxd_codec: hdmi-bridge@41 {
+		compatible = "lontium,lt9611uxd";
+		reg = <0x41>;
+		#sound-dai-cells = <1>;
+
+		/* The panel driver probes over I2C to decide whether a panel is
+		 * fitted and therefore where tlmm6 points the DSI. Force it to probe
+		 * first, otherwise the two race for DSI in an undefined order.
+		 */
+		depends-on = <&panel_ws>;
+
+		interrupts-extended = <&tlmm 44 IRQ_TYPE_EDGE_FALLING>;
+		reset-gpios = <&tlmm 158 GPIO_ACTIVE_HIGH>;
+		enable-gpios = <&tlmm 7 GPIO_ACTIVE_HIGH>;
+
+		vcc-supply = <&lt9611_3v3_vreg>;
+		vdd-supply = <&lt9611_1v2_vreg>;
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				lt9611_uxd_in: endpoint {
+					/* port 1 endpoint 2 (see &mdss_dsi port@1) */
+					remote-endpoint = <&mdss_dsi2_out>;
+					data-lanes = <0 1 2 3>;
+				};
+			};
+
+			port@2 {
+				reg = <2>;
+				lt9611_uxd_out: endpoint {
+					remote-endpoint = <&hdmi_con>;
+				};
+			};
+		};
+	};
+};
+
+/*
+ * DSI multiplexing (Quectel H1 hardware design)
+ *   endpoint 0 -> waveshare 8" MIPI panel (panel_in)
+ *   endpoint 1 -> LT9611UXC -> HDMI
+ *   endpoint 2 -> LT9611UXD -> HDMI
+ *
+ * tlmm6 is the DSI signal mux: low = LT9611, high = panel. Both drivers probe;
+ * the panel driver reads I2C first and records the result in lcd_info.detected:
+ *   panel present -> detected=1, the LT9611 drivers bow out
+ *   no panel      -> detected=2, the LT9611 drivers continue (the mux is already
+ *                    parked on the LT9611 side)
+ * All three share the single DSI controller, so only one can be lit at a time.
+ *
+ * 7.2's dsi_bind only looked at (port 1, endpoint 0), so a single DSI controller
+ * could carry one bridge only. The patch in
+ * le2.1/meta-quectel/recipes-kernel/linux/files/ restores the 6.6 behaviour
+ * (endpoints 0-4 fallback, keep going when nothing is found), which is what lets
+ * panel, UXC and UXD all be described here at once.
+ */
+&mdss_dsi {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@1 {
+			reg = <1>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			mdss_dsi1_out: endpoint@1 {
+				reg = <1>;
+				remote-endpoint = <&lt9611_a>;
+				data-lanes = <0 1 2 3>;
+			};
+			mdss_dsi2_out: endpoint@2 {
+				reg = <2>;
+				remote-endpoint = <&lt9611_uxd_in>;
+				data-lanes = <0 1 2 3>;
+			};
+		};
+	};
+};
+
+&mdss_dsi0_out {
+	remote-endpoint = <&panel_in>;
+	data-lanes = <0 1 2 3>;
+};
+
+&mdss_dsi_phy {
+	vdds-supply = <&vreg_l10c_0p88>;
+	status = "okay";
+};
+
+/* waveshare 8" MIPI panel: I2C control port on DSI0 */
+&i2c3 {
+	clock-frequency = <100000>;
+	status = "okay";
+
+	panel_ws: waveshare-panel@45 {
+		reg = <0x45>;
+		compatible = "waveshare,8.0inch-panel";
+		vddio_i2c-supply = <&vreg_l18b_1p8>;
+
+		switch-gpio = <&tlmm 6 GPIO_ACTIVE_HIGH>;
+		power-gpio = <&tlmm 54 GPIO_ACTIVE_HIGH>;
+		dsi-gpio = <&tlmm 15 GPIO_ACTIVE_HIGH>;
+
+		status = "okay";
+
+		/*
+		 * The port is mandatory: the panel driver uses of_graph to find the
+		 * DSI host, and sets lcd_info.detected to 1/2 so UXC/UXD can proceed.
+		 */
+		port {
+			panel_in: endpoint {
+				remote-endpoint = <&mdss_dsi0_out>;
+			};
+		};
+	};
+};
+
+
+/*
+ * USB host: all four USB-A ports hang off an external hub U1701(CH334F) whose
+ * upstream connects to the SoC's usb_2 (0x8c00000), not the Type-C usb_1. usb_2
+ * is status=disabled in kodiak.dtsi; enable it with the values used in the
+ * vendor dtb_a: host mode, USB2 only, plus the U1/U2/LPM-disable quirks (the hub
+ * handles LPM poorly and enumeration fails without them).
+ */
+&usb_2 {
+	dr_mode = "host";
+	maximum-speed = "high-speed";
+	snps,dis_u2_susphy_quirk;
+	snps,dis_enblslpm_quirk;
+	snps,dis-u2-entry-quirk;
+	snps,dis-u1-entry-quirk;
+	status = "okay";
+};
+
+&usb_2_hsphy {
+	vdda-pll-supply = <&vreg_l10c_0p88>;
+	vdda18-supply = <&vreg_l1c_1p8>;
+	vdda33-supply = <&vreg_l2b_3p072>;
+	status = "okay";
+};

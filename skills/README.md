@@ -9,12 +9,12 @@ They follow the Agent Skills layout, so an agent that discovers
 
 | Skill | Use it when |
 |---|---|
-| [build/SKILL.md](build/SKILL.md) | You need to (re)build the firmware: rootfs, UKI, flash assets. LE/QLI version pinning, container vs native hosts, and the build pitfalls. |
+| [build/SKILL.md](build/SKILL.md) | You need to (re)build the firmware: rootfs, UKI, flash assets. LE/QLI version pinning, container vs native hosts, and the build pitfalls. §5a covers changing the kernel itself (patch + deb). |
 | [flash/SKILL.md](flash/SKILL.md) | You need to put the image on a board: entering EDL, `qdl`, verification, iteration cost, rollback, and a symptom-to-cause table. |
 | [kmod-integrate/SKILL.md](kmod-integrate/SKILL.md) | You need to add or port a third-party kernel driver: vermagic matching, cross-toolchain, API adaptation, autoload, PCIe enablement. |
-| [display/SKILL.md](display/SKILL.md) | Screen stays black / no `/dev/dri`. The three independent failures (regulator `gpios`, UBWC machine compatible, `drm_bridge_alloc`), why out-of-tree DRM cannot work, and how to rebuild the kernel in-tree. |
+| [display/SKILL.md](display/SKILL.md) | Screen stays black / no `/dev/dri`. The three independent failures (regulator `gpios`, UBWC machine compatible, `drm_bridge_alloc`), why out-of-tree DRM cannot work, the `dsi_bind` endpoint fallback patch, and how a plain `drm_panel` becomes a bridge via `devm_drm_of_get_bridge()`. |
 | [skill-authoring/SKILL.md](skill-authoring/SKILL.md) | You are adding or editing a skill. Defines the required location, English-only rule, frontmatter contract and body structure. Read it first; it is the rule the other three follow. |
-| [surgical-edits/SKILL.md](surgical-edits/SKILL.md) | You are about to modify any tracked file. Mandates the `edit` tool with unique old-text matches, bans python/sed -i/perl bulk rewrites, and states the config-block rules; two shipped-broken incidents document why. |
+| [surgical-edits/SKILL.md](surgical-edits/SKILL.md) | You are about to modify any tracked file. Mandates the `edit` tool with unique old-text matches, bans python/sed -i/perl bulk rewrites, **fixes the two project-wide authoring rules (English-only code/scripts/skills, comments at most two lines)**, and states the config-block rules; two shipped-broken incidents document why. |
 | [vendor-packaging/SKILL.md](vendor-packaging/SKILL.md) | You need a driver or firmware file in the image. Defines the two supported channels (deb + local apt repo for in-tree modules and chip firmware; `out/kmod` for `build-kmods.sh` trees) and forbids copying files into the rootfs or inventing a debos overlay. |
 | [add-board/SKILL.md](add-board/SKILL.md) | You are bringing up a second board. Explains that `boards/<board>/` is documentation only and the pipeline is hardcoded to one board, lists every hardcoded fact to parameterise, and orders the work hardware-facts -> parameterise -> board artefacts -> flash efi first. |
 
@@ -23,6 +23,7 @@ Tools these skills refer to:
 ```
 ./build-firmware.sh              full build           (build/SKILL.md)
 ./build-firmware.sh USE_NATIVE=1 native host build    (build/SKILL.md §3)
+./tools/build-kernel-deb.sh      kernel patch + Image -> deb (build/SKILL.md §5a)
 ./tools/build-kmods.sh           out-of-tree driver build (kmod-integrate/SKILL.md)
 ./tools/build-vendor-debs.sh     in-tree driver + firmware -> deb + local repo (vendor-packaging/SKILL.md)
 ./tools/get-qdl.sh               build + install qdl  (flash/SKILL.md)

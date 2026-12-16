@@ -4,12 +4,15 @@ description: >-
   The rule for how source files in this SDK are modified: every change goes
   through the `edit` tool with an exact, unique old-text match, and bulk
   rewriting with python, sed -i, perl -pi or any stream script is forbidden.
-  Covers the two real incidents that produced silently broken images (a deleted
+  Also fixes the two project-wide authoring rules: all code, scripts and skill
+  documents are written in English (only conversation with the user follows
+  the user's language), and any comment added is at most two lines. Covers the
+  two real incidents that produced silently broken images (a deleted
   neighbouring statement, and a `mkdir ... cat > ...` pair collapsed onto one
-  line that truncated a config file to zero bytes), the correct read/modify/
-  review loop, and the config-block rules for YAML heredocs. Read this before
-  editing any recipe, script, driver source or DTS, and whenever a change "only
-  needs a quick sed".
+  line that truncated a config file to zero bytes), the correct
+  read/modify/review loop, and the config-block rules for YAML heredocs. Read
+  this before editing any recipe, script, driver source or DTS, and whenever a
+  change "only needs a quick sed".
 ---
 
 # surgical-edits: modify files with `edit`, never with a rewrite script
@@ -18,6 +21,28 @@ This SDK builds 8 GiB images, flashes them, and runs them on hardware. A defect
 that compiles cleanly still costs a build plus a flash plus a boot to find. So
 the edit method itself is part of the engineering discipline, not a style
 preference.
+
+---
+
+## 0. Language and comment rules
+
+Two authoring rules apply to **everything tracked**: source files, scripts,
+recipes, DTS, skill documents and commit messages.
+
+**0.1 English only.** Code, comments, scripts, recipes, skills, commit messages
+and log files are written in English. The one exception is conversation with the
+user: reply in whatever language the user writes in. A Chinese comment inside a
+driver or a Chinese `say` string in a build script is a defect, not a
+convenience — it is invisible to the next reader and it is what makes a module
+look locally patched.
+
+**0.2 Comments: two lines maximum.** A newly added comment explains *why* the
+change exists and how to revert it, in at most two lines. Anything longer — the
+investigation, the measurements, the dead ends — belongs in
+`log/<date>-<topic>/README.txt`, not inline. Two lines force you to decide what
+actually matters; a paragraph in the code is a paragraph nobody rereads.
+
+Existing long comments are not a licence to write more of them.
 
 ---
 
@@ -142,6 +167,19 @@ exception; the smallest change is exactly the one a bulk script ruins quietly.
 
 ---
 
+## 7. Adding rather than translating
+
+When a file is being brought in line with §0 (English), do not "translate" it
+with a script and do not leave the old comment next to a new one. Rewrite the
+file with `write` only if you are already replacing it wholesale for a structural
+reason; otherwise `edit` each comment site, keeping the original meaning.
+
+When a change needs more than two lines to explain (§0.2), the extra text goes
+into `log/<date>-<topic>/README.txt` and the inline comment gets a one-line
+pointer at most — never a copy of the log.
+
+---
+
 ## Verification checklist
 
 Before calling an edit done:
@@ -153,3 +191,5 @@ Before calling an edit done:
 - [ ] indentation and heredoc terminators checked in config blocks
 - [ ] if the file is staged into `debos-recipes/`, the source was the thing edited
 - [ ] change verified on hardware when it affects boot/runtime behaviour
+- [ ] everything written is English (§0.1), including comments and commit text
+- [ ] every added comment is at most two lines (§0.2)

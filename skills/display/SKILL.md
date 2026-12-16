@@ -189,43 +189,62 @@ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- \
 
 ---
 
-## 1a. Do not patch the Qualcomm DRM driver
+## 1a. The core does need a patch, but ship it as a deb
 
 `drivers/gpu/drm/msm/dsi/dsi.c` in 7.2 hardcodes the next bridge lookup:
 
 ```c
-ext_bridge = devm_drm_of_get_bridge(dev, of_node, 1, 0);   /* endpoint 0 */
+ext_bridge = devm_drm_of_get_bridge(dev, of_node, 1, 0);   /* endpoint 0 only */
+if (IS_ERR(ext_bridge))
+	return PTR_ERR(ext_bridge);                        /* dsi_bind aborts */
 ```
 
-6.6 (the vendor tree) does not look for a bridge at all in `dsi_bind`, which is
-why the vendor DTS can list several DSI endpoints. On 7.2 a single DSI
-controller therefore has exactly **one** next bridge, and it must be
-`endpoint@0`.
+6.6 (the vendor tree) loops endpoints 0-4 in `dsi_manager_ext_bridge_init()`
+and keeps going when none is found. That difference is why the vendor DTS can
+list a panel plus two LT9611 variants on the same DSI controller.
 
-Patching that line to pick the endpoint at runtime works, but it means carrying
-a modification to a Qualcomm driver, which this SDK avoids. The supported
-arrangement instead:
+**What `devm_drm_of_get_bridge()` actually accepts** (this is the part that is
+easy to get wrong):
 
-- `mdss_dsi0_out` (the default, `endpoint@0`) points at **LT9611UXD**;
-- the waveshare panel node keeps **no `port`** at all — it is used purely as an
-  I2C probe for "is a panel fitted?", then switches the DSI mux back;
-- `panel-waveshare-dsi.c` probe sets `lcd_info.detected` and returns `-ENODEV`
-  when no panel answers, which is what routes DSI to the bridge.
-
-Verified on hardware:
-
-```
-panel not connected (-6), routing DSI to LT9611
-bind failures: 0
-/dev/dri/card0                     present
-card0-HDMI-A-1   connected         2560x1440
+```c
+drivers/gpu/drm/bridge/panel.c:497
+devm_drm_of_get_bridge()
+  ret = drm_of_find_panel_or_bridge(np, port, endpoint, &panel, &bridge);
+  if (panel)
+      bridge = devm_drm_panel_bridge_add(dev, panel);   /* drm_panel -> bridge */
 ```
 
-To run a real MIPI panel instead, swap the two: point `mdss_dsi0_out` at
-`<&panel_in>`, and give the panel node its `port` back. The two are mutually
-exclusive in DTS on 7.2.
+So a plain `drm_panel` node connected on that endpoint is **auto-wrapped into a
+`panel_bridge`**. A panel driver does *not* have to implement `drm_bridge_funcs`
+itself; keep it as `drm_panel` + `devm_mipi_dsi_attach()` (which is what carries
+`lanes`/`format` into `dsi_host_attach()`).
 
----
+Patching `dsi_bind` to try endpoints 0-4 and to fall back to `NULL` when none is
+found is therefore the *correct* arrangement for a three-driver board. What this
+SDK forbids is carrying that patch as an ad-hoc `sed`/`python` edit of the
+kernel tree. Ship it as a real deb instead:
+
+```
+tools/build-kernel-deb.sh                     clone @ tag, apply patches, make Image, dpkg-deb
+le2.1/meta-quectel/recipes-kernel/linux/files/*.patch     the patches (git-tracked)
+```
+
+`build-kernel-deb.sh` clones `qualcomm-linux/kernel` at the exact tag QLI 2.1
+built (`qcom-next-7.2-20260826`), applies every patch in that directory, copies
+the QLI `.config` (so `vermagic` stays `7.2.0-qcom-next-20260826 SMP preempt
+mod_unload aarch64` and the QLI `.ko` files keep loading), builds `Image`, and
+packs a `linux-image-<ver>_<ver>+quectel1_arm64.deb` into `out/local-repo/`.
+Then build with:
+
+```bash
+KVER_PKG="linux-image-7.2.0-qcom-next-20260826,linux-headers-7.2.0-qcom-next-20260826" \
+  ./build-firmware.sh       # apt picks the higher +quectel1 from out/local-repo
+```
+
+Patches applied by that script (see the directory for the current list):
+
+- `0001-dsi-bind-allow-missing-ext-bridge.patch` — endpoint 0-4 fallback, and
+  `ext_bridge = NULL` instead of returning `PTR_ERR` when nothing is found.
 
 ## 1b. The DSI mux polarity may be inverted from intuition
 
@@ -283,6 +302,25 @@ requests it when the chip reports version `0`, otherwise it silently continues:
 lt9611uxd 0-0041: current version:0x0101    # non-zero -> firmware never loaded
 ```
 
+### 1c.1 LT9611UXC has its own firmware too
+
+The UXC variant is also MCU-based and loads `/lib/firmware/lt9611uxc_fw.bin`
+(17,932 B). Note the naming difference — UXC is **lower-case with `_fw`**, UXD is
+`LT9611UXD.bin`. The stock kernel ships neither.
+
+On Debian both live in `firmware/` and go through the same deb channel:
+
+```
+firmware/LT9611UXD.bin        (34,697 B)
+firmware/lt9611uxc_fw.bin     (17,932 B, taken from the 1.7 linux-firmware tree:
+                              tmp-glibc/work/all-qcom-linux/linux-firmware/*/
+                              linux-firmware-*/lt9611uxc_fw.bin)
+```
+
+Miss it and only UXC-based boards fail: the UXD path still works because it
+loads a different file, which makes the failure look board-specific when it is
+just a missing blob.
+
 To install it manually on a running board:
 
 ```bash
@@ -306,12 +344,22 @@ adb shell 'echo 1 | sudo tee /sys/bus/i2c/devices/0-0041/lt9611uxd_firmware'
 `hdmi-bridge@41` carries `depends-on = <&panel_ws>` so the panel probe always
 runs first; without it the two fight over DSI in a nondeterministic order.
 
-## 1e. Only one bridge per DSI controller
+## 1e. One DSI controller, up to three sinks
 
-See section 1a. Combined with the detection order above, the working
-arrangement is: `mdss_dsi0_out` (endpoint@0) points at LT9611UXD, the panel node
-declares **no `port` at all**, and the panel driver is used purely as an I2C
-presence probe plus DSI-mux flipper.
+With the `dsi_bind` patch from 1a, `port@1` can carry all three:
+
+```
+&mdss_dsi { ports { port@1 {
+    mdss_dsi0_out: endpoint { remote-endpoint = <&panel_in>; };    /* no reg = endpoint 0 */
+    mdss_dsi1_out: endpoint@1 { remote-endpoint = <&lt9611_a>; };  /* UXC */
+    mdss_dsi2_out: endpoint@2 { remote-endpoint = <&lt9611_uxd_in>; }; /* UXD */
+}; }; };
+```
+
+Only one of them binds at a time (the DSI mux plus `lcd_info.detected` decide
+which), but all three can be described in DT. The old note that "panel and
+bridge are mutually exclusive in DTS" applied to unpatched 7.2, which could
+only ever look at `endpoint@0`.
 
 ---
 
@@ -406,8 +454,8 @@ le2.1/meta-quectel/recipes-quectel/gpu-drm/
     lontium-lt9611uxc-quectel.c       staged, not built (needs get_edid/ELD work)
     ADAPTATIONS.md                    every change and why
 boards/quectel-pi-h1/README.md        board facts: GPIO map, I2C, mux polarity
-firmware/qcs6490-quectel-pi-h1.dts    the board DTS source
-firmware/qcs6490-quectel-pi-h1.dtb    built from it by make-uki.sh at build time
-                                      (gitignored; not a committed artefact)
+boards/quectel-pi-h1/qcs6490-quectel-pi-h1.dts   the board DTS source
+                                      (the DTB is built from it at image build time;
+                                      not committed)
 tools/integrate-lt9611.sh             install the driver into the kernel tree
 ```

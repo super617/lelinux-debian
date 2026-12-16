@@ -1,0 +1,29 @@
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.c b/drivers/gpu/drm/msm/dsi/dsi.c
+index 3c9f01ed6..b95202075 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.c
++++ b/drivers/gpu/drm/msm/dsi/dsi.c
+@@ -128,10 +128,21 @@ static int dsi_bind(struct device *dev, struct device *master, void *data)
+ 	    msm_dsi_is_master_dsi(msm_dsi)) {
+ 		struct drm_bridge *ext_bridge;
+ 
+-		ext_bridge = devm_drm_of_get_bridge(&msm_dsi->pdev->dev,
+-						    msm_dsi->pdev->dev.of_node, 1, 0);
++		int i;
++
++		/* 6.6 behaviour: fall back across endpoints 0-4 and use whichever
++		 * of panel/UXC/UXD is present. */
++		for (i = 0; i < 5; i++) {
++			ext_bridge = devm_drm_of_get_bridge(&msm_dsi->pdev->dev,
++							    msm_dsi->pdev->dev.of_node, 1, i);
++			if (!IS_ERR(ext_bridge))
++				break;
++		}
++		/* Panel case: UXC/UXD on port 1 both back out (-ENODEV/-ENXIO), so
++		 * next_bridge is NULL and drm_panel on endpoint 0 takes over. Do not
++		 * let dsi_bind fail just because no ext_bridge was found. */
+ 		if (IS_ERR(ext_bridge))
+-			return PTR_ERR(ext_bridge);
++			ext_bridge = NULL;
+ 
+ 		msm_dsi->next_bridge = ext_bridge;
+ 	}

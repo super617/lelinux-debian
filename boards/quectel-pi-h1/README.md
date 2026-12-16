@@ -12,8 +12,8 @@ wins for this board.
 | SoC | Qualcomm QCS6490 |
 | `model` | `Quectel Pi H1` |
 | `compatible` | `quectel,pi-h1`, `qcom,qcs6490-idp`, `qcom,qcm6490`, `qcom,qcs6490` |
-| DTS source | `firmware/qcs6490-quectel-pi-h1.dts` (copied into the kernel tree by `fetch-upstream.sh`) |
-| DTB | `firmware/qcs6490-quectel-pi-h1.dtb` (generated, not committed) |
+| DTS source | `boards/quectel-pi-h1/qcs6490-quectel-pi-h1.dts` (copied into the kernel tree by `fetch-upstream.sh`) |
+| DTB | built from that DTS at image build time (not committed) |
 | UKI | `linux-quectel-pi-h1.efi` |
 | Schematic | `boards/quectel-pi-h1/docs/Quectel-Pi-H1_SCH_V1.3_20251128.pdf` (v1.3, 2025-11-28, 25 sheets) |
 
@@ -118,7 +118,7 @@ phy supplies: vdda-pll = vreg_l10c_0p88, vdda18 = vreg_l1c_1p8,
               vdda33 = vreg_l2b_3p072
 ```
 
-That block is now in `firmware/qcs6490-quectel-pi-h1.dts`. Expected boot log
+That block is now in `boards/quectel-pi-h1/qcs6490-quectel-pi-h1.dts`. Expected boot log
 once it is applied (`usb_2` was disabled before, so none of this appeared):
 
 ```

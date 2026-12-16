@@ -39,18 +39,26 @@ tracking, and leave no record of what the image should contain.
 
 ```
 boards/<board>/kmods.conf     one .ko file per line, path relative to le2.1/kernel
-firmware/*.bin                chip firmware, filename must match request_firmware() exactly
+le2.1/meta-quectel/recipes-quectel/gpu-drm/files/<chip>-firmware/*.bin
+                              chip firmware, filename must match request_firmware()
 ```
 
 `kmods.conf` lines are **paths to `.ko` files**, not module names and not `.c`
 sources — `tools/build-vendor-debs.sh` reads the first column as a path and
 obtains the module name with `modinfo -F name`. A module name or a `.c` path
-there dies with "缺 <path>（先在 le2.1/kernel 里编译）".
+there dies with "missing <path> (build it in le2.1/kernel first)".
 
-`firmware/*.bin` is packed **in full** — every `.bin` in that directory ends up
-in `/lib/firmware/`. Keep debug or unrelated `.bin` files out of it. The DTS and
-the factory `efi-working-*.img` also live in `firmware/` but are not `.bin`, so
-they are ignored.
+**Chip firmware lives next to its driver**, in that chip's own subdirectory
+(`files/lt9611uxd-firmware/LT9611UXD.bin`, `files/lt9611uxc-firmware/lt9611uxc_fw.bin`).
+The same file backs both channels: the Yocto recipe's `SRC_URI` and
+`build-vendor-debs.sh`'s `FW_GLOB`, so there is exactly one copy per blob and it
+cannot drift between build systems. The script packs every `*-firmware/*.bin`
+it finds into `/lib/firmware/`; keep debug or unrelated `.bin` files out of
+those directories.
+
+There is no top-level `firmware/` directory. Board DTS files belong to the board
+(`boards/<board>/`), firmware belongs to the chip — putting either in a shared
+`firmware/` bucket is what made the layout ambiguous before.
 
 ### 2.2 Build the package
 
@@ -116,8 +124,9 @@ kernel does not build; do not use it for modules that already build inside
 
 ## 4. Checklist
 
-- [ ] resource is either in `boards/<board>/kmods.conf` + `firmware/*.bin`
-      (deb) or produced by `build-kmods.sh` (`out/kmod`)
+- [ ] resource is either in `boards/<board>/kmods.conf` + a
+      `gpu-drm/files/<chip>-firmware/*.bin` (deb) or produced by
+      `build-kmods.sh` (`out/kmod`)
 - [ ] `./tools/build-vendor-debs.sh` produces the package, `dpkg-deb -c` shows
       files owned by `root/root`
 - [ ] recipe installs it only when `aptlocalrepo` is set, after the kernel

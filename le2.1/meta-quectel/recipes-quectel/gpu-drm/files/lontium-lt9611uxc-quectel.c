@@ -19,6 +19,8 @@
 
 #include <sound/hdmi-codec.h>
 
+#include "lcd_panel_info.h"
+
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_bridge.h>
 #include <drm/drm_edid.h>
@@ -353,19 +355,23 @@ static int lt9611uxc_add_default_mode(struct drm_connector *connector);
 static int lt9611uxc_connector_get_modes(struct drm_connector *connector)
 {
 	struct lt9611uxc *lt9611uxc = connector_to_lt9611uxc(connector);
-	unsigned int count;
-	struct edid *edid;
+	const struct drm_edid *drm_edid;
 	struct drm_display_mode *mode;
 	struct drm_display_mode *m;
 	bool has_4k = false;
 	bool has_valid_4k = false;
+	int count;
 
-	edid = lt9611uxc->bridge.funcs->get_edid(&lt9611uxc->bridge, connector);
-	drm_connector_update_edid_property(connector, edid);
-	count = drm_add_edid_modes(connector, edid);
-	if (!count && lt9611uxc->hdmi_connected) {
-		if (!lt9611uxc_add_default_mode(connector))
-			count = 1;
+	drm_edid = drm_bridge_edid_read(&lt9611uxc->bridge, connector);
+	drm_edid_connector_update(connector, drm_edid);
+	count = drm_edid_connector_add_modes(connector);
+	drm_edid_free(drm_edid);
+
+	/* If no modes from EDID but HDMI is connected, fall back to default */
+	if (count == 0 && lt9611uxc->hdmi_connected && connector->dev) {
+		dev_info(lt9611uxc->dev, "no EDID modes, adding default 1920x1080@60\n");
+		lt9611uxc_add_default_mode(connector);
+		count = 1;
 	}
 
 	/* Check if EDID advertises any 4K (3840x2160) mode */
@@ -396,8 +402,6 @@ static int lt9611uxc_connector_get_modes(struct drm_connector *connector)
 		}
 	}
 
-	kfree(edid);
-
 	return count;
 }
 
@@ -406,11 +410,12 @@ static enum drm_connector_status lt9611uxc_connector_detect(struct drm_connector
 {
 	struct lt9611uxc *lt9611uxc = connector_to_lt9611uxc(connector);
 
-	return lt9611uxc->bridge.funcs->detect(&lt9611uxc->bridge);
+	/* 7.2: bridge->detect takes an extra connector argument */
+	return lt9611uxc->bridge.funcs->detect(&lt9611uxc->bridge, connector);
 }
 
 static enum drm_mode_status lt9611uxc_connector_mode_valid(struct drm_connector *connector,
-							   struct drm_display_mode *mode)
+							   const struct drm_display_mode *mode)
 {
 	struct lt9611uxc_mode *lt9611uxc_mode = lt9611uxc_find_mode(mode);
 
@@ -456,6 +461,7 @@ static int lt9611uxc_connector_init(struct drm_bridge *bridge, struct lt9611uxc 
 }
 
 static int lt9611uxc_bridge_attach(struct drm_bridge *bridge,
+				   struct drm_encoder *encoder,
 				   enum drm_bridge_attach_flags flags)
 {
 	struct lt9611uxc *lt9611uxc = bridge_to_lt9611uxc(bridge);
@@ -534,7 +540,8 @@ static void lt9611uxc_bridge_mode_set(struct drm_bridge *bridge,
 	lt9611uxc_unlock(lt9611uxc);
 }
 
-static enum drm_connector_status lt9611uxc_bridge_detect(struct drm_bridge *bridge)
+static enum drm_connector_status lt9611uxc_bridge_detect(struct drm_bridge *bridge,
+							 struct drm_connector *connector)
 {
 	struct lt9611uxc *lt9611uxc = bridge_to_lt9611uxc(bridge);
 	unsigned int reg_val = 0;
@@ -649,44 +656,48 @@ unlock:
 	return ret;
 };
 
-static int lt9611uxc_get_two_block_edid(void *data, u8 *buf,
-					unsigned int block, size_t len)
+/* 7.2 no longer exports drm_do_get_edid, so there is no block-level callback;
+ * follow what UXD does and fix the HF-EEODB count mismatch from the full EDID. */
+static const struct drm_edid *lt9611uxc_recover_two_block_edid(
+						const struct drm_edid *drm_edid)
 {
+	const struct edid *raw = drm_edid_raw(drm_edid);
+	const struct drm_edid *recovered;
+	u8 edid[2 * EDID_LENGTH];
 	u8 checksum = 0;
 	size_t i;
-	int ret;
 
-	ret = lt9611uxc_get_edid_block(data, buf, block, len);
-	if (ret || len != EDID_BLOCK_SIZE)
-		return ret ? ret : -EINVAL;
+	if (!raw || raw->extensions != 1)
+		return NULL;
 
-	if (block == 0)
-		return buf[126] == 1 ? 0 : -EINVAL;
+	memcpy(edid, raw, sizeof(edid));
+	if (edid[EDID_LENGTH] != 0x02 || edid[EDID_LENGTH + 1] < 3 ||
+	    edid[EDID_LENGTH + 4] != 0xe2 ||
+	    edid[EDID_LENGTH + 5] != 0x78 ||
+	    edid[EDID_LENGTH + 6] != 2)
+		return NULL;
 
-	/* Recover only the CTA extension with the observed HF-EEODB count. */
-	if (block != 1 || buf[0] != CEA_EXT || buf[1] < 3 ||
-	    buf[4] != 0xe2 || buf[5] != 0x78 || buf[6] != 2)
-		return -EINVAL;
+	edid[EDID_LENGTH + 6] = 1;
+	for (i = EDID_LENGTH; i < sizeof(edid) - 1; i++)
+		checksum += edid[i];
+	edid[sizeof(edid) - 1] = -checksum;
 
-	for (i = 0; i < EDID_BLOCK_SIZE; i++)
-		checksum += buf[i];
-	if (checksum)
-		return -EINVAL;
+	recovered = drm_edid_alloc(edid, sizeof(edid));
+	if (!drm_edid_valid(recovered)) {
+		drm_edid_free(recovered);
+		return NULL;
+	}
 
-	buf[6] = 1;
-	checksum = 0;
-	for (i = 0; i < EDID_BLOCK_SIZE - 1; i++)
-		checksum += buf[i];
-	buf[EDID_BLOCK_SIZE - 1] = -checksum;
-
-	return 0;
+	return recovered;
 }
 
-static struct edid *lt9611uxc_bridge_get_edid(struct drm_bridge *bridge,
-					      struct drm_connector *connector)
+static const struct drm_edid *lt9611uxc_bridge_edid_read(
+						struct drm_bridge *bridge,
+						struct drm_connector *connector)
 {
 	struct lt9611uxc *lt9611uxc = bridge_to_lt9611uxc(bridge);
-	struct edid *edid;
+	const struct drm_edid *drm_edid;
+	const struct drm_edid *fallback = NULL;
 	int ret;
 	int retry;
 
@@ -699,74 +710,33 @@ static struct edid *lt9611uxc_bridge_get_edid(struct drm_bridge *bridge,
 		return NULL;
 	}
 
-	if (!connector) {
-		dev_err(lt9611uxc->dev, "connector is NULL\n");
-		return NULL;
-	}
-
-	/*
-	 * HPD is ready, but the on-chip MCU may still be loading EDID data.
-	 * Retry the actual EDID read to handle transient failures at boot.
-	 */
+	/* 7.2 handles ELD in drm_bridge_connector; only EDID is handled here */
 	for (retry = 0; retry < EDID_READ_RETRIES; retry++) {
-		edid = drm_do_get_edid(connector, lt9611uxc_get_edid_block, lt9611uxc);
-		if (edid)
-			break;
+		drm_edid = drm_edid_read_custom(connector, lt9611uxc_get_edid_block,
+						lt9611uxc);
+		if (drm_edid_valid(drm_edid)) {
+			drm_edid_free(fallback);
+			return drm_edid;
+		}
+		if (drm_edid) {
+			if (!fallback)
+				fallback = lt9611uxc_recover_two_block_edid(drm_edid);
+			drm_edid_free(drm_edid);
+		}
 		dev_dbg(lt9611uxc->dev, "EDID read retry %d/%d\n",
 			retry + 1, EDID_READ_RETRIES);
 		msleep(100);
 	}
 
-	if (!edid) {
-		/* The MCU exposes only two blocks; this sink advertises a third. */
-		edid = drm_do_get_edid(connector,
-					lt9611uxc_get_two_block_edid, lt9611uxc);
-		if (edid)
-			dev_warn(lt9611uxc->dev,
-				 "third EDID block unavailable; using first two blocks\n");
+	if (fallback) {
+		dev_warn(lt9611uxc->dev,
+			 "third EDID block unavailable; using first two blocks\n");
+		return fallback;
 	}
 
-	if (!edid) {
-		dev_err(lt9611uxc->dev, "EDID read failed after %d retries\n",
-			EDID_READ_RETRIES);
-		return NULL;
-	}
-
-	drm_connector_update_edid_property(connector, edid);
-	mutex_lock(&lt9611uxc->ocm_lock);
-	memcpy(lt9611uxc->connector.eld, connector->eld,
-		sizeof(lt9611uxc->connector.eld));
-	/*
-	 * Some sinks (notably monitors with simplified EDIDs) declare basic
-	 * audio in the CEA block but provide no SAD descriptors.  In that
-	 * case drm_edid_to_eld() produces an ELD with zero SAD count, which
-	 * makes the audio stack (PAL/DisplayPort) reject 48kHz playback.
-	 * Fall back to the default LPCM 2ch 48kHz SAD so HDMI audio keeps
-	 * working on such monitors.
-	 */
-	if (((lt9611uxc->connector.eld[DRM_ELD_SAD_COUNT_CONN_TYPE] &
-	      DRM_ELD_SAD_COUNT_MASK) >> DRM_ELD_SAD_COUNT_SHIFT) == 0) {
-		int mnl = (lt9611uxc->connector.eld[DRM_ELD_CEA_EDID_VER_MNL] &
-			   DRM_ELD_MNL_MASK) >> DRM_ELD_MNL_SHIFT;
-		int sad_off = DRM_ELD_CEA_SAD(mnl, 0);
-		/* default_eld SAD: LPCM 2ch 32/44.1/48kHz 16/20bit */
-		lt9611uxc->connector.eld[sad_off] = 0x09;
-		lt9611uxc->connector.eld[sad_off + 1] = 0x00;
-		lt9611uxc->connector.eld[sad_off + 2] = 0x7f;
-		lt9611uxc->connector.eld[DRM_ELD_SAD_COUNT_CONN_TYPE] =
-			(lt9611uxc->connector.eld[DRM_ELD_SAD_COUNT_CONN_TYPE] &
-			 ~DRM_ELD_SAD_COUNT_MASK) |
-			(1 << DRM_ELD_SAD_COUNT_SHIFT);
-		/* keep baseline length consistent (in dwords, rounded up) */
-		lt9611uxc->connector.eld[DRM_ELD_BASELINE_ELD_LEN] =
-			(DRM_ELD_MONITOR_NAME_STRING - DRM_ELD_HEADER_BLOCK_SIZE +
-			 mnl + 3 + 3) / 4;
-		dev_info(lt9611uxc->dev,
-			 "EDID has no SAD; injected default LPCM 2ch 48kHz ELD SAD\n");
-	}
-	mutex_unlock(&lt9611uxc->ocm_lock);
-
-	return edid;
+	dev_err(lt9611uxc->dev, "EDID read failed after %d retries\n",
+		EDID_READ_RETRIES);
+	return NULL;
 }
 
 static const struct drm_bridge_funcs lt9611uxc_bridge_funcs = {
@@ -774,7 +744,6 @@ static const struct drm_bridge_funcs lt9611uxc_bridge_funcs = {
 	.mode_valid = lt9611uxc_bridge_mode_valid,
 	.mode_set = lt9611uxc_bridge_mode_set,
 	.detect = lt9611uxc_bridge_detect,
-	.get_edid = lt9611uxc_bridge_get_edid,
 };
 
 static int lt9611uxc_parse_dt(struct device *dev,
@@ -864,7 +833,8 @@ static void lt9611uxc_audio_shutdown(struct device *dev, void *data)
 }
 
 static int lt9611uxc_hdmi_i2s_get_dai_id(struct snd_soc_component *component,
-					 struct device_node *endpoint)
+					 struct device_node *endpoint,
+					 void *data)
 {
 	struct of_endpoint of_ep;
 	int ret;
@@ -1221,20 +1191,24 @@ static int lt9611uxc_probe(struct i2c_client *client)
 	int ret;
 	bool fw_updated = false;
 
-	if (lcd_info.detected == -1){
-		dev_err(dev, "waiting for LCD panel detect\n");
-		return -EPROBE_DEFER;
-	 }
+	/* This three-driver handshake (panel/UXD/UXC) is for Quectel Pi H1 only;
+	 * other boards have no panel driver and a pm -1 would defer forever. */
+	if (of_machine_is_compatible("quectel,pi-h1")) {
+		if (lcd_info.detected == -1) {
+			dev_err(dev, "waiting for LCD panel detect\n");
+			return -EPROBE_DEFER;
+		}
 
-	 if (lcd_info.detected == 1){
-		dev_err(dev, "LCD panel detect quit probe\n");
-		return -ENODEV;
-	 }
+		if (lcd_info.detected == 1) {
+			dev_err(dev, "LCD panel detect quit probe\n");
+			return -ENODEV;
+		}
 
-	 if (lcd_info.detected != 3){
-		dev_err(dev, "Waiting for LT9611UXD probe\n");
-		return -EPROBE_DEFER;
-	 }
+		if (lcd_info.detected != 3) {
+			dev_err(dev, "Waiting for LT9611UXD probe\n");
+			return -EPROBE_DEFER;
+		}
+	}
 
 	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C)) {
 		dev_err(dev, "device doesn't support I2C\n");
