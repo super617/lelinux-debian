@@ -13,6 +13,7 @@ renaming one.
 
 | You need to… | Skill |
 |---|---|
+| know what is still broken or left to do before changing anything (`已知问题`, `继续改造`) | [known-issues](known-issues/SKILL.md) |
 | build the whole image (`./build-firmware.sh <board>`), or understand the six stages | [build](build/SKILL.md) |
 | build or patch the kernel (`编内核`, "my patch is not in `msm.ko`") | [kernel-build](kernel-build/SKILL.md) |
 | add an out-of-tree driver, or fix a module that will not load (`加驱动`) | [kmod-integrate](kmod-integrate/SKILL.md) |
