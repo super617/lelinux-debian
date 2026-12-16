@@ -27,6 +27,28 @@ renaming one.
 | modify a tracked file without breaking it | [surgical-edits](surgical-edits/SKILL.md) |
 | add or edit a skill | [skill-authoring](skill-authoring/SKILL.md) |
 
+### Upstream skills (owned by `qcom-deb-images`, not copied here)
+
+The pinned clone `debian/qcom-deb-images/` (fetched by `./fetch-upstream.sh`)
+ships its own skills for work inside that tree. Use them as they are; this SDK's
+skills only point at them, so they never drift from upstream.
+
+| You need to… | Upstream skill |
+|---|---|
+| add a board to upstream's flash recipe board list | `debian/qcom-deb-images/skills/qcom-deb-add-board/SKILL.md` |
+| bump a board's boot binaries in that recipe | `debian/qcom-deb-images/skills/qcom-deb-update-boot-binaries/SKILL.md` |
+| bump the pinned `qcom-ptool` / `qcom-dtb-metadata` | `debian/qcom-deb-images/skills/qcom-deb-update-deps/SKILL.md` |
+
+Not the same as [add-board](add-board/SKILL.md): ours adds a `boards/<board>/`
+directory to this SDK; upstream's edits a recipe this SDK does not flash with.
+
+### Discovery
+
+`.agents/skills` and `.claude/skills` both link to this directory. Agents load
+the skill list at session start, so open a new session after adding a skill.
+`tools/check-skills.sh` verifies frontmatter, this index, `AGENTS.md`, links and
+the symlinks; run it before committing any skill change.
+
 ## Entry commands
 
 ```
@@ -48,6 +70,7 @@ tools/get-bootaa64.sh               extract the vendor-signed ESP loader
 tools/integrate-lt9611.sh           idempotent display-driver integration (display/SKILL.md)
 tools/yocto-build-driver.sh         Yocto/QLI driver build (kmod-integrate)
 tools/bench-ethernet.sh             iperf3 NIC benchmark (kmod-integrate)
+tools/check-skills.sh               skill discovery lint (skill-authoring)
 qdl -s ufs -i . <firehose> rawprogram0.xml     flashing (flash/SKILL.md)
 ```
 

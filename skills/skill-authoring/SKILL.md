@@ -179,7 +179,15 @@ suggestion.
 [ ] unverified parts are marked unverified
 [ ] find -L .agents/skills -name SKILL.md lists the new skill
 [ ] README.md and skills/README.md tables mention the new skill
+[ ] AGENTS.md task table mentions the new skill
+[ ] the name does not collide with an upstream skill (qcom-deb-*, qcom-*)
+[ ] work inside debian/qcom-deb-images/ is routed to its own skills, not copied
+[ ] tools/check-skills.sh reports 0 errors
 ```
+
+Upstream (`qcom-deb-images`, `qcom-linux-skills`) uses the same format: a
+skill describes a process on files its repository owns, and repo-wide rules
+stay in `AGENTS.md`. Follow that, so one owner keeps each instruction current.
 
 Do not commit binary artifacts, build output, or generated `.dtb`/`.img`/`.efi`
 files alongside a skill.

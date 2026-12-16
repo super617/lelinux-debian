@@ -26,6 +26,11 @@ also read `skills/known-issues/SKILL.md`: open defects, unverified paths, work o
 | display / LT9611 / no `/dev/dri` | `skills/display/SKILL.md` |
 | editing any tracked file | `skills/surgical-edits/SKILL.md` |
 | writing a new skill | `skills/skill-authoring/SKILL.md` |
+| inside `debian/qcom-deb-images/` (its flash board list, boot binaries, ptool/metadata pins) | upstream `debian/qcom-deb-images/skills/qcom-deb-*/SKILL.md` and its `AGENTS.md`; do not copy them here |
+
+Skills are discovered through `.agents/skills` and `.claude/skills` (both link to
+`skills/`). Agents read the list at session start, so a new skill needs a new
+session. Run `tools/check-skills.sh` after adding or renaming one.
 
 ## Iron rules
 
