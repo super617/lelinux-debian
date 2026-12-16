@@ -73,7 +73,7 @@ several things here are correct only for the Quectel Pi H1 display hardware.
 | add-board flow with a second board directory | never run |
 | Waveshare DSI panel board | flashed twice 2026-12-16; boots to `login:` once the serial cable is connected; **the panel itself is still untested** (flex cable broken), so the panel-present path — mux to the panel side, `lcd_info.detected = 1`, both bridges bowing out — has never run on hardware |
 | LT9611UXC path (HDMI) | verified 2026-12-16 with the in-tree `lt9611uxc` driver: `card0-HDMI-A-1` connected/enabled at 1920x1080. The vendor UXC port was abandoned (it never enables HDMI TX), and `patches/0002` (panel arbitration, reads `lcd_info`) has not been exercised either |
-| LT9611UXD path on a UXD carrier | proven 2026-12-16 with an earlier kernel revision (`1quecpih1`, vendor UXD driver); needs a re-run with the final image |
+| LT9611UXD path on a UXD carrier | PASS 2026-12-16 19:50 on board 44AFA12F with the final image (`5quecpih1`, Debian-only layout): `lt9611uxd 0-0041: HDMI connected`, 2560x1440, GDM active, `eth0` up; UXC fails harmlessly (`0-002b: failed to read revision: -6`) |
 | Board EBAF82C6 | flashed OK, never powered back after qdl reset (no UART at all) |
 
 ## 6. LT9611 adaptive detection (fixed 2026-12-16)
