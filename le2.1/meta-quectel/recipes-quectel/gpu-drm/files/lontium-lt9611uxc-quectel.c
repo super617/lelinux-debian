@@ -744,6 +744,9 @@ static const struct drm_bridge_funcs lt9611uxc_bridge_funcs = {
 	.mode_valid = lt9611uxc_bridge_mode_valid,
 	.mode_set = lt9611uxc_bridge_mode_set,
 	.detect = lt9611uxc_bridge_detect,
+	/* DRM_BRIDGE_OP_EDID is advertised, so this op must exist: 7.2 calls
+	 * funcs->edid_read unconditionally and a NULL here aborts at pc=0. */
+	.edid_read = lt9611uxc_bridge_edid_read,
 };
 
 static int lt9611uxc_parse_dt(struct device *dev,
@@ -1203,11 +1206,6 @@ static int lt9611uxc_probe(struct i2c_client *client)
 			dev_err(dev, "LCD panel detect quit probe\n");
 			return -ENODEV;
 		}
-
-		if (lcd_info.detected != 3) {
-			dev_err(dev, "Waiting for LT9611UXD probe\n");
-			return -EPROBE_DEFER;
-		}
 	}
 
 	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C)) {
@@ -1215,9 +1213,12 @@ static int lt9611uxc_probe(struct i2c_client *client)
 		return -ENODEV;
 	}
 
-	lt9611uxc = devm_kzalloc(dev, sizeof(*lt9611uxc), GFP_KERNEL);
-	if (!lt9611uxc)
-		return -ENOMEM;
+	/* drm_bridge_add() touches bridge->container, so the bridge must come from
+	 * devm_drm_bridge_alloc(); a devm_kzalloc() here oopses at drm_bridge_add. */
+	lt9611uxc = devm_drm_bridge_alloc(dev, struct lt9611uxc, bridge,
+					  &lt9611uxc_bridge_funcs);
+	if (IS_ERR(lt9611uxc))
+		return PTR_ERR(lt9611uxc);
 
 	lt9611uxc->dev = dev;
 	lt9611uxc->client = client;
@@ -1334,7 +1335,6 @@ retry:
 
 	i2c_set_clientdata(client, lt9611uxc);
 
-	lt9611uxc->bridge.funcs = &lt9611uxc_bridge_funcs;
 	lt9611uxc->bridge.of_node = client->dev.of_node;
 	lt9611uxc->bridge.ops = DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID;
 	if (lt9611uxc->hpd_supported)

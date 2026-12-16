@@ -42,8 +42,8 @@ add any new pitfall to the skill that owns that area.**
 | I2 | No default `FW_SRC` for the firehose programmer since outputs moved to `out/<board>/` | builder had to copy `prog_firehose_Qcm6490_ddr.elf` by hand | default FW_SRC from `board.env` (e.g. `boards/<board>/hw/`), clear error otherwise |
 | I3 | `tee-supplicant.service` failed on boot | `systemctl --failed` on board 44AFA12F | not investigated |
 | I4 | `WARNING kernel/sched/idle.c:269 do_idle` once on CPU5 at ~3.5 s, non-fatal | serial log of board 44AFA12F | compare with the QLI prebuilt kernel; try `cpuidle.off=1` as A/B |
-| I5 | LT9611UXC boards got no display: the image **blacklisted** `lontium_lt9611uxc` (`/etc/modprobe.d/lt9611-uxd-only.conf`), and once loaded the driver also refused to probe unless `lcd_info.detected == 3` | UXC board log 2026-12-16 17:15: `lsmod` has no `lontium_lt9611uxc`, dmesg 0 UXC lines; `modprobe` by hand loads it and defers; `tar xOf rootfs.tar ./etc/modprobe.d/lt9611-uxd-only.conf` shows the blacklist | fixed 2026-12-16: blacklist entry removed, `detected == 3` gate removed, `boards/quectel-pi-h1/rootfs/etc/modules-load.d/lt9611.conf` loads both bridges; needs a board re-test |
-| I6 | adbd starts but no adb device appears on the host | `adb devices` empty while `lsusb` shows no 18d1 gadget (board 44AFA12F booted fine). Host-side evidence: `/usr/lib/android-sdk/platform-tools/adbd-usb-gadget` starts with `UDC="${ADBD_GADGET_UDC}"` then `[ "${UDC}" ] || exit 0`, so with an empty `/sys/class/udc` it silently skips the whole gadget setup and adbd runs with nothing to talk to. The board DTS has `usb@8c00000` (usb_2) `dr_mode = "host"` for the USB-A hub and `usb@a600000` (usb_1, the Type-C port) `dr_mode = "otg"`, and the boot log shows the Type-C plumbing is incomplete (`pmic-glink: Failed to create device link ... connector@0`, `qcom_eud: failed to get controller node for port 1`) | on the board: `ls /sys/class/udc`, `cat /sys/class/udc/*/state`, `cat /sys/class/usb_role/*/role`, `dmesg | grep -i dwc3`; if a role switch exists, force `device`; otherwise decide whether the Type-C port is wired as device at all and set `dr_mode` accordingly |
+| I5 | LT9611UXC boards got no display: the image **blacklisted** `lontium_lt9611uxc`, the driver then refused to probe unless `lcd_info.detected == 3`, and once those were fixed it oopsed twice (`drm_bridge_add+0x48`, then `pc : 0x0` in `drm_bridge_edid_read`) | UXC board 2026-12-16: boot log has 0 UXC lines, `tar xOf rootfs.tar ./etc/modprobe.d/lt9611-uxd-only.conf` shows the blacklist, manual `modprobe` prints `Waiting for LT9611UXD probe`, and both oops traces are in `log/2026-12-16-board-refactor/build/` | **fixed and verified on hardware**: blacklist removed, gate removed, bridge from `devm_drm_bridge_alloc`, `.edid_read` wired into `lt9611uxc_bridge_funcs`; UXC now logs `revision 0x17.04.93`, `HDMI-A-1 connected`, `2560x1440`. Details in `gpu-drm/files/ADAPTATIONS.md` §5 |
+| I6 | adbd started but no adb device appeared on the host | cause was the Type-C port having no USB **data** cable to a host: `/sys/class/udc` is empty then, and `adbd-usb-gadget` does `[ "${UDC}" ] || exit 0`, so the gadget is never created; the board DTS has `usb@a600000` `dr_mode = "otg"` for that port | resolved, not a defect: with a data cable attached the UDC appears as `a600000.usb`, the host sees `18d1:0100`, and `adb shell` works as root. The gadget script's silent exit is still worth knowing when adb "does not work" |
 
 ## 4. Missing features
 
@@ -64,7 +64,7 @@ add any new pitfall to the skill that owns that area.**
 | LT9611UXC path | never worked end to end; only the UXD variant (board 44AFA12F) was ever proven |
 | Board EBAF82C6 | flashed OK, never powered back after qdl reset (no UART at all) |
 
-## 6. LT9611 adaptive detection is broken on UXC boards
+## 6. LT9611 adaptive detection (fixed 2026-12-16)
 
 The design (`le2.1/meta-quectel/recipes-quectel/gpu-drm/files/ADAPTATIONS.md`,
 sources in the same directory) is one DTB declaring all three display clients and
@@ -123,13 +123,16 @@ Open: this fix has not been booted on hardware yet (image rebuilt 2026-12-16).
 
 ## 7. Work order
 
-1. S1, S2, S3 (stale artifacts).
-2. I5 (LT9611 adaptive detection) — it is the only known case where a shipped
-   board cannot drive its own display.
-3. F1 (stage selection) — the user asked for a `buildall`-style flow;
+1. S1, S2, S3 (stale artifacts) — now the top priority, because the LT9611 work
+   needed three kernel-deb revisions in one afternoon (`1quecpih1` -> `3quecpih1`)
+   and S1/S2 are exactly the traps that makes dangerous.
+2. F1 (stage selection) — the user asked for a `buildall`-style flow;
    `./build-firmware.sh <board>` already chains all stages.
-4. I1, I2, B1–B4.
-5. F2–F4, then I3/I4/I6 investigations.
+3. I1, I2, B1–B4.
+4. F2–F4, then I3/I4 investigations.
+
+Done and verified on hardware 2026-12-16: I5 (LT9611UXC display) and I6 (adb needs
+nothing but a data cable; not a defect).
 
 Each item is one commit, verified with the cheapest real check (`bash -n`,
 `CONFIG_ONLY=1`, deb listing, `tar tf`); anything touching the recipe needs a

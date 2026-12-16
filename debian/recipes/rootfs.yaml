@@ -746,10 +746,10 @@ actions:
       # Xwayland needs a root:root /tmp/.X11-unix or gnome-shell SIGTRAPs on an owner check.
       printf 'd /tmp/.X11-unix 1777 root root -\n' >/usr/lib/tmpfiles.d/x11-unix.conf
 
-      # This board's bridge is the LT9611UXD; c/uxc match the same compatible and
-      # grab i2c0 0x41, so the UXD never probes.
+      # The in-tree lt9611c claims "lontium,lt9611uxd" too and would take i2c0 0x41.
+      # uxc is not blacklisted: at a silent 0x2b it now fails in its own probe.
       install -d /etc/modprobe.d
-      printf 'blacklist lontium_lt9611c\nblacklist lontium_lt9611uxc\n' \
+      printf 'blacklist lontium_lt9611c\n' \
         >/etc/modprobe.d/lt9611-uxd-only.conf
 
       # GDM autologins the GIS system user and gives it the GIS session.

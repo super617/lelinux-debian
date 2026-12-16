@@ -13,9 +13,9 @@ only the in-tree UXC driver reported `failed to read revision: -6`.
 
 | File | Origin | Notes |
 |---|---|---|
-| `lontium-lt9611uxd.c` | vendor 6.6 tree | ported, see below |
-| `lontium-lt9611uxc-quectel.c` | vendor 6.6 tree | **not built yet** - see "UXC" |
-| `panel-waveshare-dsi.c` | vendor 6.6 tree | **not built yet** - see "panel" |
+| `lontium-lt9611uxd.c` | vendor 6.6 tree | ported and built, see below |
+| `lontium-lt9611uxc-quectel.c` | vendor 6.6 tree | ported and built, see 5 |
+| `panel-waveshare-dsi.c` | vendor 6.6 tree | ported and built, see 5 |
 | `lcd_panel_info.h` | extracted from vendor `drm_mipi_dsi.h` | the vendor patches that header; we keep it out-of-tree |
 
 ## 1. DRM API changes (6.6 -> 7.2)
@@ -53,9 +53,13 @@ MIPI panel owns the DSI, and the UXD error path sets `3` so UXC gets a turn.
 Upstream `drm_mipi_dsi.h` has no such struct; the vendor patched that header. We
 put it in `lcd_panel_info.h` instead so kernel headers stay pristine.
 
-The definition lives in `lontium-lt9611uxd.c` with `.detected = 0` ("undecided,
-may probe") because the panel driver is not built. **If `panel-waveshare-dsi.c`
-is ever enabled, move the definition there** or there will be a duplicate symbol.
+The definition lives in `lontium-lt9611uxd.c` with `.detected = 2` ("no panel,
+pass") so the bridge can probe first; `-1` would deadlock, because the bridge
+driver is itself the symbol provider. The panel driver, which loads later, sets
+`1` when it finds a panel and `2` when it does not.
+
+Since 2026-12-16 the value no longer decides which bridge variant is fitted; see
+5 for the presence-based arbitration and the measured failure it fixes.
 
 ## 3. Board DTS (in boards/quectel-pi-h1/qcs6490-quectel-pi-h1.dts)
 
@@ -90,19 +94,80 @@ Fix: `gpios` (plural) plus `regulator-always-on`. After that the board answers o
 lt9611uxd 0-0041: current version:0x0101
 ```
 
-## 5. Not built yet
+## 5. All three drivers are built; variant decided by each driver's own probe
 
-**UXC** (`lontium-lt9611uxc-quectel.c`) fails to compile against 7.2 in ways that
-need real work, not mechanical fixes: `.get_edid` no longer exists on
-`drm_bridge_funcs`, `.detect` needs the new signature, `drm_do_get_edid()` is no
-longer exported, and `DRM_ELD_SAD_COUNT_CONN_TYPE` / `DRM_ELD_SAD_COUNT_MASK`
-were renamed. Since the board has UXD, the in-tree mainline UXC driver already
-covers the 0x2b case (it simply fails to probe here), so this file is staged for
-carriers that populate UXC.
+`boards/quectel-pi-h1/kernel/board.config` enables them as modules:
 
-**waveshare panel** (`panel-waveshare-dsi.c`) also needs porting. It matters only
-if a MIPI panel is fitted; HDMI and the panel are mutually exclusive anyway
-because they share the single DSI controller.
+| Source | Module | Matches | DTS node |
+|---|---|---|---|
+| `lt9611uxd/lontium-lt9611uxd.c` | `lontium_lt9611uxd` | `lontium,lt9611uxd` | `hdmi-bridge@41` |
+| `lontium-lt9611uxc-quectel.c` | `lontium_lt9611uxc` | `lontium,lt9611uxc` | `hdmi-bridge@2b` |
+| `panel-waveshare/panel-waveshare-dsi.c` | `panel-waveshare-dsi` | MIPI panel | panel node |
+
+The UXC port needed the same class of work as UXD: `.get_edid` is gone from
+`drm_bridge_funcs`, `.detect` has the new signature, `drm_do_get_edid()` is no
+longer exported (a local `drm_edid` copy is used), and
+`DRM_ELD_SAD_COUNT_CONN_TYPE` / `DRM_ELD_SAD_COUNT_MASK` were renamed. All of it
+is done and compiles; the module is produced by the kernel deb.
+
+### Measured failure on a UXC carrier (2026-12-16)
+
+On a board fitted with the LT9611UXC the UXC driver never probed. Root causes,
+in the order they were found (each one masked the next):
+
+1. **The image blacklisted it.** `debian/recipes/rootfs.yaml` wrote
+   `/etc/modprobe.d/lt9611-uxd-only.conf` with `blacklist lontium_lt9611uxc`, a
+   leftover from when only UXD carriers existed. A blacklist only blocks alias
+   autoload, so a manual `modprobe` worked and hid the cause at first.
+2. **It deferred forever when loaded.** Probe required `lcd_info.detected == 3`;
+   the UXD failure path set 3 at 11.34 s, the panel driver overwrote it with 2 at
+   11.36 s, and UXD returns `-ENODEV` so nothing set 3 again. It printed
+   `Waiting for LT9611UXD probe` and never probed.
+3. **`drm_bridge_add()` oopsed** (`pc : drm_bridge_add+0x48`, NULL deref at
+   offset 8) because the bridge came from `devm_kzalloc()`; 7.2 touches
+   `bridge->container`. Converted to `devm_drm_bridge_alloc()`, same fix UXD
+   already had.
+4. **`drm_bridge_edid_read()` jumped to 0** (`pc : 0x0`,
+   `lr : drm_bridge_edid_read+0x28`). The bridge sets `DRM_BRIDGE_OP_EDID`, so
+   7.2 calls `funcs->edid_read` unconditionally, and the op was missing from
+   `lt9611uxc_bridge_funcs` (the function existed for the connector path only).
+   Added `.edid_read = lt9611uxc_bridge_edid_read`.
+
+Fixes 1 and 2 make the driver run at all; 3 and 4 were unreachable until it did.
+
+Fixes: `boards/quectel-pi-h1/rootfs/etc/modules-load.d/lt9611.conf` loads both
+bridges explicitly, and the UXC probe no longer requires `lcd_info.detected == 3`,
+so it runs whenever the panel does not own the DSI.
+
+### Arbitration rule
+
+A driver's own probe result decides. UXC probes as soon as the panel is not using
+the DSI; on a UXD carrier it then fails on its own at the revision read
+(`failed to read chip rev`, measured earlier as `-6` = `-ENXIO`), which is
+harmless and no longer defers; on a UXC carrier it succeeds. UXD keeps its
+existing handshake: its error path still sets `lcd_info.detected = 3`.
+
+The `lcd_info` value keeps only its panel meaning: `-1` defers until the panel
+driver has decided, `1` means the panel owns the single DSI controller.
+
+An earlier idea, an explicit `i2c_smbus_read_byte()` presence check before the
+driver's own reset sequence, was rejected: a pre-reset read can NACK on a chip
+that is actually fitted, which would break the board where UXD works today.
+
+Verified on hardware 2026-12-16 (UXC carrier, adb, module hot-swapped and rebooted):
+
+```
+lt9611uxc 0-002b: LT9611 revision: 0x17.04.93
+lt9611uxc 0-002b: LT9611 version: 0x50
+panel not connected (-6), DSI stays on LT9611
+lt9611uxc 0-002b: probe HPD status: irq=0x00 hpd=0x02 edid_read=0 connected=1
+lt9611uxc 0-002b: audio_init: exit ret=0
+```
+
+and `/sys/class/drm/card0-HDMI-A-1` reports `connected`, `enabled`, first mode
+`2560x1440`, with no oops in the boot log. The UXD counterpart on the same boot
+still logs `0-0041: failed to read chip id`, which is the expected answer from a
+carrier that has no chip at that address.
 
 ## 6. Blocked upstream of this driver
 
