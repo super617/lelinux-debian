@@ -1,0 +1,61 @@
+From: Igni.Li <igni.li@quectel.com>
+Subject: [PATCH] drm/bridge: lt9611uxc: make sure EDID is read before DRM binds
+
+The LT9611UXC MCU sometimes raises HPD without reading the sink's EDID and
+never retries, and an HPD edge that arrives before request_threaded_irq() is
+lost. Either way EDID turns up late or never; msm then fails to reserve
+mixers for the late modeset and GNOME keeps flipping a CRTC that is off, so
+the screen stays black until reboot (14 of 34 boots).
+
+Before adding the bridge, service any latched status once and wait for
+EDID; if HPD is up without it, reset the MCU, up to three times.
+Measured: 15 of 15 boots lit, 5 of them needed the reset.
+---
+--- a/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
++++ b/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
+@@ -147,6 +147,8 @@
+ 
+ 	regmap_read(lt9611uxc->regmap, 0xb022, &irq_status);
+ 	regmap_read(lt9611uxc->regmap, 0xb023, &hpd_status);
++	dev_dbg(lt9611uxc->dev, "irq: b022=0x%02x b023=0x%02x\n",
++		 irq_status, hpd_status);
+ 	if (irq_status)
+ 		regmap_write(lt9611uxc->regmap, 0xb022, 0);
+ 
+@@ -395,6 +397,24 @@
+ 			msecs_to_jiffies(1000));
+ }
+ 
++static void lt9611uxc_settle_edid(struct lt9611uxc *lt9611uxc)
++{
++	int i;
++
++	for (i = 0; i < 3; i++) {
++		/* service a status latched before the IRQ was armed (edge lost) */
++		lt9611uxc_irq_thread_handler(0, lt9611uxc);
++		wait_event_timeout(lt9611uxc->wq, lt9611uxc->edid_read,
++				   msecs_to_jiffies(1500));
++		if (lt9611uxc->edid_read || !lt9611uxc->hdmi_connected)
++			return;
++		dev_info(lt9611uxc->dev, "HPD without EDID, resetting MCU (%d)\n", i);
++		mutex_lock(&lt9611uxc->ocm_lock);
++		lt9611uxc_reset(lt9611uxc);
++		mutex_unlock(&lt9611uxc->ocm_lock);
++	}
++}
++
+ static int lt9611uxc_read_edid_block(struct lt9611uxc *lt9611uxc, unsigned int block,
+ 				     u8 *buf,  size_t len)
+ {
+@@ -909,6 +929,11 @@
+ 		goto err_disable_regulators;
+ 	}
+ 
++	/* The MCU sometimes reports HPD without reading EDID and never retries;
++	 * reset it before DRM sees the bridge (revert: drop this block). */
++	if (lt9611uxc->hpd_supported)
++		lt9611uxc_settle_edid(lt9611uxc);
++
+ 	i2c_set_clientdata(client, lt9611uxc);
+ 
+ 	lt9611uxc->bridge.of_node = client->dev.of_node;

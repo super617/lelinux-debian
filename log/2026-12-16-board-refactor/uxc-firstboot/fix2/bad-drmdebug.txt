@@ -1,0 +1,1066 @@
+1920x1080
+1920x1080
+1920x1080
+[  112.279267] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000944bc70d to [CRTC:72:crtc-0]
+[  112.279534] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000a8cee0fe
+[  112.279800] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  112.280059] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  112.280319] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000a8cee0fe
+[  112.280606] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  112.281129] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000a8cee0fe
+[  112.288899] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  112.289405] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000a8cee0fe
+[  112.289742] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  112.290240] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 00000000944bc70d state to 00000000a8cee0fe
+[  112.290618] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 00000000944bc70d
+[  112.290990] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000008d885f37 state to 00000000a8cee0fe
+[  112.291349] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 00000000944bc70d to [CRTC:72:crtc-0]
+[  112.291581] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  112.291759] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 0000000031a8c35e state to 00000000a8cee0fe
+[  112.291898] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 0000000031a8c35e
+[  112.292035] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 0000000031a8c35e to [CRTC:72:crtc-0]
+[  112.292175] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000a8cee0fe
+[  112.292312] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  112.292441] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  112.292577] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000a8cee0fe
+[  112.292706] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  112.292933] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000a8cee0fe
+[  112.305750] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  112.306215] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000a8cee0fe
+[  112.306408] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  112.306679] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 0000000031a8c35e state to 00000000a8cee0fe
+[  112.306853] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 0000000031a8c35e
+[  112.307025] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000008d885f37 state to 00000000a8cee0fe
+[  112.307190] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 0000000031a8c35e to [CRTC:72:crtc-0]
+[  112.307363] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  112.307579] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000944bc70d state to 00000000a8cee0fe
+[  112.307749] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 00000000944bc70d
+[  112.307916] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000944bc70d to [CRTC:72:crtc-0]
+[  112.308082] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000a8cee0fe
+[  112.308249] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  112.308411] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  112.308575] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000a8cee0fe
+[  112.308737] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  112.309003] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000a8cee0fe
+[  112.322243] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  112.322475] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000b9b3cf79
+[  112.322535] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  112.322665] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 00000000811bc6c2 state to 00000000b9b3cf79
+[  112.322707] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 00000000811bc6c2
+[  112.322743] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000b1aceec0 state to 00000000b9b3cf79
+[  112.322770] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 00000000811bc6c2 to [CRTC:72:crtc-0]
+[  112.322802] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  112.322876] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000045dfc3b state to 00000000b9b3cf79
+[  112.322935] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 00000000045dfc3b
+[  112.322968] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000045dfc3b to [CRTC:72:crtc-0]
+[  112.322998] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000b9b3cf79
+[  112.323029] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  112.323057] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  112.323084] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000b9b3cf79
+[  112.323110] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  112.323177] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000b9b3cf79
+[  112.339982] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  112.340408] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000a8cee0fe
+[  112.340578] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  112.340832] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 00000000944bc70d state to 00000000a8cee0fe
+[  112.341092] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 00000000944bc70d
+[  112.341269] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000008d885f37 state to 00000000a8cee0fe
+[  112.341434] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 00000000944bc70d to [CRTC:72:crtc-0]
+[  112.341610] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  112.341830] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 0000000031a8c35e state to 00000000a8cee0fe
+[  112.342003] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 0000000031a8c35e
+[  112.342155] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 0000000031a8c35e to [CRTC:72:crtc-0]
+[  112.342287] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000a8cee0fe
+[  112.342419] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  112.342547] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  112.342676] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000a8cee0fe
+[  112.342801] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  112.342977] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000a8cee0fe
+[  112.355818] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  112.356506] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000a8cee0fe
+[  112.356766] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  112.357131] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 0000000031a8c35e state to 00000000a8cee0fe
+[  112.357321] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 0000000031a8c35e
+[  112.357499] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000008d885f37 state to 00000000a8cee0fe
+[  112.357666] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 0000000031a8c35e to [CRTC:72:crtc-0]
+[  112.357844] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  112.358064] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000944bc70d state to 00000000a8cee0fe
+[  112.358238] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 00000000944bc70d
+[  112.358407] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000944bc70d to [CRTC:72:crtc-0]
+[  112.358577] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000a8cee0fe
+[  112.358746] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  112.358907] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  112.359072] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000a8cee0fe
+[  112.359235] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  112.359465] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000a8cee0fe
+[  112.372515] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  112.373187] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000a8cee0fe
+[  112.373395] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  112.373666] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 00000000944bc70d state to 00000000a8cee0fe
+[  112.373842] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 00000000944bc70d
+[  112.374014] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000008d885f37 state to 00000000a8cee0fe
+[  112.374178] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 00000000944bc70d to [CRTC:72:crtc-0]
+[  112.374350] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  112.374561] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 0000000031a8c35e state to 00000000a8cee0fe
+[  112.374733] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 0000000031a8c35e
+[  112.374901] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 0000000031a8c35e to [CRTC:72:crtc-0]
+[  112.375068] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000a8cee0fe
+[  112.375233] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  112.375394] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  112.375558] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000a8cee0fe
+[  112.375720] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  112.375936] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000a8cee0fe
+[  112.388668] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  112.389115] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000a8cee0fe
+[  112.389317] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  112.389597] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 0000000031a8c35e state to 00000000a8cee0fe
+[  112.389777] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 0000000031a8c35e
+[  112.389956] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000008d885f37 state to 00000000a8cee0fe
+[  112.390122] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 0000000031a8c35e to [CRTC:72:crtc-0]
+[  112.390295] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  112.390515] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000944bc70d state to 00000000a8cee0fe
+[  112.390693] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 00000000944bc70d
+[  112.390866] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000944bc70d to [CRTC:72:crtc-0]
+[  112.391033] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000a8cee0fe
+[  112.391201] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  112.391363] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  112.391529] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000a8cee0fe
+[  112.391691] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  112.391922] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000a8cee0fe
+[  112.406095] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  112.406517] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000a8cee0fe
+[  112.406735] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  112.407021] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 00000000944bc70d state to 00000000a8cee0fe
+[  112.407221] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 00000000944bc70d
+[  112.407419] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000008d885f37 state to 00000000a8cee0fe
+[  112.407608] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 00000000944bc70d to [CRTC:72:crtc-0]
+[  112.407800] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  112.408041] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 0000000031a8c35e state to 00000000a8cee0fe
+[  112.408234] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 0000000031a8c35e
+[  112.408426] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 0000000031a8c35e to [CRTC:72:crtc-0]
+[  112.408617] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000a8cee0fe
+[  112.408809] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  112.409059] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  112.409229] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000a8cee0fe
+[  112.409392] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  112.409637] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000a8cee0fe
+[  112.422540] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  112.422816] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000a8cee0fe
+[  112.423088] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  112.423446] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 0000000031a8c35e state to 00000000a8cee0fe
+[  112.423622] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 0000000031a8c35e
+[  112.423797] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000008d885f37 state to 00000000a8cee0fe
+[  112.423967] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 0000000031a8c35e to [CRTC:72:crtc-0]
+[  112.424139] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  112.424354] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000944bc70d state to 00000000a8cee0fe
+[  112.424526] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 00000000944bc70d
+[  112.424688] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000944bc70d to [CRTC:72:crtc-0]
+[  112.424948] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000a8cee0fe
+[  112.425112] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  112.425263] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  112.425416] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000a8cee0fe
+[  112.425566] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  112.425793] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000a8cee0fe
+[  112.439240] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  112.439548] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000a8cee0fe
+[  112.439700] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  112.439874] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 00000000944bc70d state to 00000000a8cee0fe
+[  112.440011] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 00000000944bc70d
+[  112.440147] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000008d885f37 state to 00000000a8cee0fe
+[  112.440276] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 00000000944bc70d to [CRTC:72:crtc-0]
+[  112.440412] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  112.440577] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 0000000031a8c35e state to 00000000a8cee0fe
+[  112.440708] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 0000000031a8c35e
+[  112.440891] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 0000000031a8c35e to [CRTC:72:crtc-0]
+[  112.441031] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000a8cee0fe
+[  112.441162] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  112.441288] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  112.441417] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000a8cee0fe
+[  112.441546] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  112.441723] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000a8cee0fe
+[  112.456949] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  112.457575] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000a8cee0fe
+[  112.457820] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  112.458114] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 0000000031a8c35e state to 00000000a8cee0fe
+[  112.458295] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 0000000031a8c35e
+[  112.458483] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000008d885f37 state to 00000000a8cee0fe
+[  112.458650] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 0000000031a8c35e to [CRTC:72:crtc-0]
+[  112.458827] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  112.459042] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000944bc70d state to 00000000a8cee0fe
+[  112.459217] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 00000000944bc70d
+[  112.459390] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000944bc70d to [CRTC:72:crtc-0]
+[  112.459612] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000a8cee0fe
+[  112.459832] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  112.460045] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  112.460262] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000a8cee0fe
+[  112.460476] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  112.460780] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000a8cee0fe
+[  112.905885] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  112.906068] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000a8cee0fe
+[  112.906206] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  112.906400] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000944bc70d state to 00000000a8cee0fe
+[  112.906573] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000944bc70d
+[  112.906745] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000008d885f37 state to 00000000a8cee0fe
+[  112.906909] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000944bc70d to [CRTC:72:crtc-0]
+[  112.907075] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000a8cee0fe
+[  112.907239] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  112.907400] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  112.907563] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000a8cee0fe
+[  112.907725] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  112.907941] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000a8cee0fe
+[  112.923140] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  112.923355] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000b20b40b4
+[  112.923497] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  112.923927] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 000000007a96baa4 state to 00000000b20b40b4
+[  112.924157] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 000000007a96baa4
+[  112.924381] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000006e4aac70 state to 00000000b20b40b4
+[  112.924595] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 000000007a96baa4 to [CRTC:72:crtc-0]
+[  112.924811] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000b20b40b4
+[  112.925230] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  112.925445] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  112.925660] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000b20b40b4
+[  112.925872] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  112.926155] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000b20b40b4
+[  112.944011] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  112.944394] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000b20b40b4
+[  112.944714] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  112.945218] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 000000007a96baa4 state to 00000000b20b40b4
+[  112.945540] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 000000007a96baa4
+[  112.945857] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000006e4aac70 state to 00000000b20b40b4
+[  112.946163] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 000000007a96baa4 to [CRTC:72:crtc-0]
+[  112.946472] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000b20b40b4
+[  112.946777] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  112.947078] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  112.947380] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000b20b40b4
+[  112.947679] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  112.948077] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000b20b40b4
+[  112.966967] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  112.967407] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000b20b40b4
+[  112.967775] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  112.968245] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 000000007a96baa4 state to 00000000b20b40b4
+[  112.968613] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 000000007a96baa4
+[  112.969099] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000006e4aac70 state to 00000000b20b40b4
+[  112.969461] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 000000007a96baa4 to [CRTC:72:crtc-0]
+[  112.969851] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000b20b40b4
+[  112.970208] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  112.970558] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  112.970910] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000b20b40b4
+[  112.971258] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  112.971720] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000b20b40b4
+[  112.988979] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  112.989577] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000b20b40b4
+[  112.990006] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  112.990595] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 000000007a96baa4 state to 00000000b20b40b4
+[  112.990966] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 000000007a96baa4
+[  112.991331] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000006e4aac70 state to 00000000b20b40b4
+[  112.991688] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 000000007a96baa4 to [CRTC:72:crtc-0]
+[  112.992046] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000b20b40b4
+[  112.992398] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  112.992747] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  112.993174] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000b20b40b4
+[  112.993525] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  112.993986] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000b20b40b4
+[  113.010858] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.011293] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000b20b40b4
+[  113.011664] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.012143] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 000000007a96baa4 state to 00000000b20b40b4
+[  113.012521] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 000000007a96baa4
+[  113.013046] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000006e4aac70 state to 00000000b20b40b4
+[  113.013421] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 000000007a96baa4 to [CRTC:72:crtc-0]
+[  113.013781] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000b20b40b4
+[  113.014137] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.014485] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.014838] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000b20b40b4
+[  113.015187] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.015651] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000b20b40b4
+[  113.031531] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.031965] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 00000000b20b40b4
+[  113.032333] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.032798] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000208f3268 state to 00000000b20b40b4
+[  113.033330] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000208f3268
+[  113.033700] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000006e4aac70 state to 00000000b20b40b4
+[  113.034065] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000208f3268 to [CRTC:72:crtc-0]
+[  113.034423] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 00000000b20b40b4
+[  113.034777] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.035127] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.035481] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 00000000b20b40b4
+[  113.035830] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.036296] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 00000000b20b40b4
+[  113.054533] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.054973] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 0000000076a1ae64
+[  113.055340] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.055809] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000045dd3e3 state to 0000000076a1ae64
+[  113.056174] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000045dd3e3
+[  113.056540] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000006e4aac70 state to 0000000076a1ae64
+[  113.057004] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000045dd3e3 to [CRTC:72:crtc-0]
+[  113.057350] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 0000000076a1ae64
+[  113.057656] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.057957] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.058320] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 0000000076a1ae64
+[  113.058669] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.059141] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 0000000076a1ae64
+[  113.090961] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.091871] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:78]
+[  113.092236] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.092553] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  113.093023] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 000000000feb2ec9 state to 000000009a5e2352
+[  113.093343] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 000000000feb2ec9
+[  113.093657] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000005d01337b state to 000000009a5e2352
+[  113.093960] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 000000000feb2ec9 to [CRTC:72:crtc-0]
+[  113.094286] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.094680] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000d690133d state to 000000009a5e2352
+[  113.094991] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 00000000d690133d
+[  113.095300] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000d690133d to [CRTC:72:crtc-0]
+[  113.095608] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.095914] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.096214] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.096516] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.096814] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.097230] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.103348] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.104128] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.104412] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.104639] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  113.104980] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 00000000d690133d state to 000000009a5e2352
+[  113.105209] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 00000000d690133d
+[  113.105433] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000005d01337b state to 000000009a5e2352
+[  113.105649] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 00000000d690133d to [CRTC:72:crtc-0]
+[  113.105872] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.106148] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 000000000feb2ec9 state to 000000009a5e2352
+[  113.106367] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 000000000feb2ec9
+[  113.106583] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 000000000feb2ec9 to [CRTC:72:crtc-0]
+[  113.106798] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.107041] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.107298] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.107558] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.107815] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.108156] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.127591] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.128367] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:78]
+[  113.128813] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.129208] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  113.129609] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 00000000ee483ced state to 000000009a5e2352
+[  113.129923] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 00000000ee483ced
+[  113.130235] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000005d01337b state to 000000009a5e2352
+[  113.130540] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 00000000ee483ced to [CRTC:72:crtc-0]
+[  113.130855] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.131248] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.131557] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.131863] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.132177] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.132482] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.132782] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.133172] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.133475] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.133873] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.136673] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.137444] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.137763] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  113.138162] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 00000000296c52f3 state to 000000009a5e2352
+[  113.138474] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 00000000296c52f3
+[  113.138788] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000005d01337b state to 000000009a5e2352
+[  113.139093] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.139408] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.139800] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000ee483ced state to 000000009a5e2352
+[  113.140112] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 00000000ee483ced
+[  113.140418] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000ee483ced to [CRTC:72:crtc-0]
+[  113.140726] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.141158] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.141462] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.141766] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.142066] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.142460] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.155140] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.155751] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.156035] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.156263] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  113.156545] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 00000000ee483ced state to 000000009a5e2352
+[  113.156768] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 00000000ee483ced
+[  113.157020] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000005d01337b state to 000000009a5e2352
+[  113.157209] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 00000000ee483ced to [CRTC:72:crtc-0]
+[  113.157406] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.157646] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.157838] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.158027] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.158217] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.158405] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.158589] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.158776] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.158959] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.159201] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.170217] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.170888] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:78]
+[  113.171250] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.171566] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  113.171953] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 00000000296c52f3 state to 000000009a5e2352
+[  113.172225] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 00000000296c52f3
+[  113.172496] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000005d01337b state to 000000009a5e2352
+[  113.172757] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.173047] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.173213] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000ee483ced state to 000000009a5e2352
+[  113.173345] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 00000000ee483ced
+[  113.173474] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000ee483ced to [CRTC:72:crtc-0]
+[  113.173603] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.173734] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.173860] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.173989] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.174115] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.174281] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.186806] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.187492] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.187827] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.188103] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  113.188457] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 00000000ee483ced state to 000000009a5e2352
+[  113.188730] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 00000000ee483ced
+[  113.189063] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000005d01337b state to 000000009a5e2352
+[  113.189277] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 00000000ee483ced to [CRTC:72:crtc-0]
+[  113.189475] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.189716] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.189907] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.190096] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.190285] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.190476] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.190660] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.190848] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.191033] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.191277] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.203413] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.204468] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:78]
+[  113.204750] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.205026] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  113.205375] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 00000000296c52f3 state to 000000009a5e2352
+[  113.205646] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 00000000296c52f3
+[  113.205918] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000005d01337b state to 000000009a5e2352
+[  113.206170] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.206395] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.206671] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000ee483ced state to 000000009a5e2352
+[  113.206890] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 00000000ee483ced
+[  113.207105] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000ee483ced to [CRTC:72:crtc-0]
+[  113.207322] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.207537] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.207748] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.207964] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.208176] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.208454] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.223621] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.224270] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.224611] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.224961] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  113.225248] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 00000000ee483ced state to 000000009a5e2352
+[  113.225471] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 00000000ee483ced
+[  113.225694] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000005d01337b state to 000000009a5e2352
+[  113.225909] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 00000000ee483ced to [CRTC:72:crtc-0]
+[  113.226134] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.226411] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.226630] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.226847] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.227064] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.227281] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.227493] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.227707] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.227918] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.228197] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.236296] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.236907] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.237180] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  113.237527] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 00000000296c52f3 state to 000000009a5e2352
+[  113.237797] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 00000000296c52f3
+[  113.238067] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000005d01337b state to 000000009a5e2352
+[  113.238282] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.238503] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.238778] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000ee483ced state to 000000009a5e2352
+[  113.238998] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000ee483ced
+[  113.239214] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000ee483ced to [CRTC:72:crtc-0]
+[  113.239430] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.239646] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.239858] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.240072] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.240283] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.240561] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.255218] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.255868] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:78]
+[  113.256201] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.256476] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  113.256823] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 00000000ee483ced state to 000000009a5e2352
+[  113.257166] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 00000000ee483ced
+[  113.257363] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000005d01337b state to 000000009a5e2352
+[  113.257550] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 00000000ee483ced to [CRTC:72:crtc-0]
+[  113.257744] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.257985] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.258176] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.258365] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.258555] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.258743] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.258927] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.259114] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.259297] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.259541] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.268770] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.269095] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.269320] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.269603] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.269828] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.270049] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.270264] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.270482] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.270695] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.270907] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.271122] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.271334] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.271619] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.285504] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.285829] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.286104] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.286457] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.286730] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.287001] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.287262] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.287531] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.287792] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.288011] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.288199] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.288384] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.288627] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.302125] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.302453] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.302726] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.303072] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.303345] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.303617] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.303879] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.304144] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.304405] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.304663] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.304993] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.305238] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.305515] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.322057] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.322435] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.322757] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.323157] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.323473] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.323786] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.324093] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.324402] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.324706] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.325108] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.325341] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.325553] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.325831] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.343371] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.343751] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.344070] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.344469] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.344786] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.345192] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.345420] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.345637] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.345851] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.346063] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.346276] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.346490] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.346769] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.364689] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.365112] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.365432] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.365834] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.366150] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.366463] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.366768] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.367078] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.367382] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.367682] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.367986] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.368286] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.368681] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.386791] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.387227] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.387596] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.388061] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.388429] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.388794] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.389249] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.389550] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.389810] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.390068] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.390329] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.390587] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.390926] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.409022] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.409460] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.409828] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.410301] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.410669] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.411034] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.411391] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.411751] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.412105] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.412454] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.412808] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.413240] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.413609] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.430539] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.430973] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.431343] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.431812] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.432179] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.432542] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.432993] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.433273] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.433537] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.433794] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.434054] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.434312] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.434650] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.452658] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.453162] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.453533] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.454001] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.454367] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.454731] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.455086] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.455444] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.455798] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.456148] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.456503] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.456942] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.457379] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.474223] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.474658] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.475027] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.475494] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.475860] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.476226] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.476581] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.477020] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.477366] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.477666] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.477968] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.478269] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.478662] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.495813] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.496248] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.496618] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.497184] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.497537] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.497853] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.498157] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.498467] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.498768] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.499070] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.499373] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.499673] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.500068] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.518038] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.518476] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.518844] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.519309] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.519675] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.520041] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.520398] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.520758] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.521211] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.521532] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.521836] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.522137] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.522532] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.539612] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.540043] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.540413] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.540966] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.541292] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.541606] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.541914] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.542220] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.542524] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.542825] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.543130] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.543430] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.543824] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.561232] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.561667] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.562034] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.562502] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.562868] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.563235] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.563590] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.564010] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.564365] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.564615] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.564829] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.565092] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.565372] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.582861] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.583299] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.583668] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.584140] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.584505] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.584966] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.585275] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.585581] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.585891] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.586192] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.586496] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.586796] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.587203] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.602837] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.603084] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.603284] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.603541] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.603738] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.603933] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.604120] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.604310] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.604498] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.604682] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.604937] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.605155] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.605432] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.624479] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.624805] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.625214] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.625560] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.625831] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.626102] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.626363] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.626628] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.626890] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.627147] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.627408] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.627666] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.628005] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.646810] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.647239] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.647608] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.648084] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.648450] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.648816] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.649277] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.649587] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.649890] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.650190] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.650492] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.650795] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.651191] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.668812] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.669287] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.669656] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.670120] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.670487] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.670849] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.671204] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.671563] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.671918] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.672267] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.672620] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.673121] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.673547] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.691120] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.691548] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.691916] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.692384] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.692751] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.693228] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.693540] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.693849] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.694152] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.694452] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.694755] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.695054] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.695448] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.713239] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.713669] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.714036] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.714500] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.714868] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.715234] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.715589] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.715946] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.716298] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.716648] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.717107] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.717459] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.717918] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.735623] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.736050] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.736417] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.736960] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.737332] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.737697] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.738054] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.738412] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.738766] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.739116] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.739469] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.739820] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.740280] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.757772] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.758202] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.758570] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.759035] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.759402] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.759767] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.760123] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.760483] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.760933] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.761291] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.761645] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.761994] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.762453] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.778148] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.778571] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.778939] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.779402] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.779768] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.780133] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.780487] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.780922] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.781281] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.781631] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.781984] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.782332] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.782791] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.799961] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.800386] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.800755] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.801313] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.801683] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.802049] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.802404] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.802761] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.803114] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.803463] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.803817] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.804164] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.804623] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.821928] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.822355] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.822722] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.823192] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.823559] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.823923] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.824278] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.824636] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.825079] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.825432] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.825786] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.826137] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.826596] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.844288] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.844713] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.845169] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.845637] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.846005] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.846369] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.846724] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.847082] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.847436] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.847784] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.848138] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.848488] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.849048] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.866173] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.866600] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.866965] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.867433] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.867800] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.868163] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.868516] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.868957] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.869366] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.869816] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.870175] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.870525] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.870986] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.888546] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.889019] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.889394] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.889860] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.890227] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.890590] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.890946] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.891304] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.891657] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.892007] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.892360] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.892709] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.893316] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.910840] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.911263] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.911631] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.912095] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.912463] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.912829] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.913273] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.913635] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.913989] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.914338] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.914689] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.915040] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.915498] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.932735] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:77]
+[  113.933251] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.933618] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.934083] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.934450] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:77] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.934814] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.935170] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.935527] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.935882] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.936231] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.936587] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.937048] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.937515] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.955269] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  113.955695] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000009a5e2352
+[  113.956062] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  113.956530] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 00000000296c52f3 state to 000000009a5e2352
+[  113.956972] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:60:plane-2] state 00000000296c52f3
+[  113.957342] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000aac36fce state to 000000009a5e2352
+[  113.957697] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  113.958057] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 000000009a5e2352
+[  113.958408] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  113.958757] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  113.959110] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000009a5e2352
+[  113.959459] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  113.959915] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000009a5e2352
+[  113.976625] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:36:HDMI-A-1]
+[  114.410168] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HDMI: DVI dual 0, max TMDS clock 340000 kHz
+[  114.410553] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HDMI sink does deep color 30.
+[  114.410908] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HDMI sink does deep color 36.
+[  114.411259] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] Assigning HDMI sink color depth as 12 bpc.
+[  114.411616] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HDMI sink does YCRCB444 in deep color.
+[  114.411970] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HF-VSDB: max TMDS clock: 600000 KHz, HDMI 2.1 support: no, DSC 1.2 support: no
+[  114.412327] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] CEA VCDB 0xea
+[  114.412687] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] ELD monitor T27UD-40
+[  114.413115] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HDMI: latency present 0 0, video latency 0 0, audio latency 0 0
+[  114.413477] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] ELD size 28, SAD count 0
+[  114.838016] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HDMI: DVI dual 0, max TMDS clock 340000 kHz
+[  114.838401] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HDMI sink does deep color 30.
+[  114.838753] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HDMI sink does deep color 36.
+[  114.839104] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] Assigning HDMI sink color depth as 12 bpc.
+[  114.839457] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HDMI sink does YCRCB444 in deep color.
+[  114.839811] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HF-VSDB: max TMDS clock: 600000 KHz, HDMI 2.1 support: no, DSC 1.2 support: no
+[  114.840167] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] CEA VCDB 0xea
+[  114.840528] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] ELD monitor T27UD-40
+[  114.840957] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HDMI: latency present 0 0, video latency 0 0, audio latency 0 0
+[  114.841318] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] ELD size 28, SAD count 0
+[  115.205444] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HDMI: DVI dual 0, max TMDS clock 340000 kHz
+[  115.205832] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HDMI sink does deep color 30.
+[  115.206185] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HDMI sink does deep color 36.
+[  115.206538] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] Assigning HDMI sink color depth as 12 bpc.
+[  115.206889] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HDMI sink does YCRCB444 in deep color.
+[  115.207243] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HF-VSDB: max TMDS clock: 600000 KHz, HDMI 2.1 support: no, DSC 1.2 support: no
+[  115.207598] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] CEA VCDB 0xea
+[  115.207957] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] ELD monitor T27UD-40
+[  115.208314] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] HDMI: latency present 0 0, video latency 0 0, audio latency 0 0
+[  115.208673] msm_dpu ae01000.display-controller: [drm:update_display_info.part.0 [drm]] [CONNECTOR:36:HDMI-A-1] ELD size 28, SAD count 0
+[  115.210674] msm_dpu ae01000.display-controller: [drm:drm_mode_prune_invalid [drm]] Rejected mode: "3840x2160": 60 533250 3840 3888 3920 4000 2160 2163 2168 2222 0x48 0x9 (CLOCK_RANGE)
+[  115.211043] msm_dpu ae01000.display-controller: [drm:drm_mode_prune_invalid [drm]] Rejected mode: "3840x2160": 48 424000 3840 3888 3920 4000 2160 2163 2168 2209 0x40 0x9 (BAD)
+[  115.211408] msm_dpu ae01000.display-controller: [drm:drm_mode_prune_invalid [drm]] Rejected mode: "2560x1440": 60 241500 2560 2608 2640 2720 1440 1443 1448 1481 0x40 0x9 (BAD)
+[  115.211771] msm_dpu ae01000.display-controller: [drm:drm_mode_prune_invalid [drm]] Rejected mode: "1600x900": 60 108000 1600 1624 1704 1800 900 901 904 1000 0x40 0x5 (BAD)
+[  115.212133] msm_dpu ae01000.display-controller: [drm:drm_mode_prune_invalid [drm]] Rejected mode: "1920x1200": 60 154000 1920 1968 2000 2080 1200 1203 1209 1235 0x40 0x9 (BAD)
+[  115.212496] msm_dpu ae01000.display-controller: [drm:drm_mode_prune_invalid [drm]] Rejected mode: "1680x1050": 60 119000 1680 1728 1760 1840 1050 1053 1059 1080 0x40 0x9 (BAD)
+[  115.212902] msm_dpu ae01000.display-controller: [drm:drm_mode_prune_invalid [drm]] Rejected mode: "1440x900": 60 88750 1440 1488 1520 1600 900 903 909 926 0x40 0x9 (BAD)
+[  115.213265] msm_dpu ae01000.display-controller: [drm:drm_mode_prune_invalid [drm]] Rejected mode: "1280x800": 60 71000 1280 1328 1360 1440 800 803 809 823 0x40 0x9 (BAD)
+[  115.213627] msm_dpu ae01000.display-controller: [drm:drm_mode_prune_invalid [drm]] Rejected mode: "3840x2160": 60 594000 3840 4016 4104 4400 2160 2168 2178 2250 0x40 0x5 (CLOCK_RANGE)
+[  115.213989] msm_dpu ae01000.display-controller: [drm:drm_mode_prune_invalid [drm]] Rejected mode: "3840x2160": 50 594000 3840 4896 4984 5280 2160 2168 2178 2250 0x40 0x5 (CLOCK_RANGE)
+[  115.214351] msm_dpu ae01000.display-controller: [drm:drm_mode_prune_invalid [drm]] Rejected mode: "1920x1080": 50 148500 1920 2448 2492 2640 1080 1084 1089 1125 0x40 0x5 (BAD)
+[  115.214713] msm_dpu ae01000.display-controller: [drm:drm_mode_prune_invalid [drm]] Rejected mode: "3840x2160": 60 593407 3840 4016 4104 4400 2160 2168 2178 2250 0x40 0x5 (CLOCK_RANGE)
+[  115.215085] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:36:HDMI-A-1] probed modes:
+[  115.215233] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "1920x1080": 60 148500 1920 2008 2052 2200 1080 1084 1089 1125 0x40 0xa
+[  115.215373] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "1920x1080": 60 148500 1920 2008 2052 2200 1080 1084 1089 1125 0x40 0x5
+[  115.215511] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "1920x1080": 60 148352 1920 2008 2052 2200 1080 1084 1089 1125 0x40 0x5
+[  115.215649] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "1280x1024": 60 108000 1280 1328 1440 1688 1024 1025 1028 1066 0x40 0x5
+[  115.215788] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "1280x720": 60 74250 1280 1390 1430 1650 720 725 730 750 0x40 0x5
+[  115.215927] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "1280x720": 60 74250 1280 1390 1430 1650 720 725 730 750 0x40 0x5
+[  115.216066] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "1280x720": 60 74176 1280 1390 1430 1650 720 725 730 750 0x40 0x5
+[  115.216205] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "1280x720": 50 74250 1280 1720 1760 1980 720 725 730 750 0x40 0x5
+[  115.216344] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "1024x768": 60 65000 1024 1048 1184 1344 768 771 777 806 0x40 0xa
+[  115.216482] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "800x600": 60 40000 800 840 968 1056 600 601 605 628 0x40 0x5
+[  115.216622] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "720x576": 50 27000 720 732 796 864 576 581 586 625 0x40 0xa
+[  115.216761] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "720x576": 50 27000 720 732 796 864 576 581 586 625 0x40 0xa
+[  115.216945] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "720x480": 60 27027 720 736 798 858 480 489 495 525 0x40 0xa
+[  115.217092] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "720x480": 60 27027 720 736 798 858 480 489 495 525 0x40 0xa
+[  115.217234] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "720x480": 60 27000 720 736 798 858 480 489 495 525 0x40 0xa
+[  115.217373] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "720x480": 60 27000 720 736 798 858 480 489 495 525 0x40 0xa
+[  115.217512] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "640x480": 60 25200 640 656 752 800 480 490 492 525 0x40 0xa
+[  115.217651] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "640x480": 60 25175 640 656 752 800 480 490 492 525 0x40 0xa
+[  115.217790] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] Probed mode: "640x480": 60 25175 640 656 752 800 480 490 492 525 0x40 0xa
+[  115.218205] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:38:DP-1]
+[  115.218388] [drm:mdss_runtime_resume [msm]] 
+[  115.226677] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:38:DP-1] disconnected
+[  115.226858] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:41:DP-2]
+[  115.226887] [drm:mdss_runtime_suspend [msm]] 
+[  115.227665] [drm:mdss_runtime_resume [msm]] 
+[  115.282990] [drm:mdss_runtime_suspend [msm]] 
+[  115.283564] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:41:DP-2] disconnected
+[  115.402050] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:74]
+[  115.402673] msm_dpu ae01000.display-controller: [drm:drm_mode_addfb2_ioctl [drm]] [FB:78]
+[  115.402954] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 0000000075c725ec
+[  115.403131] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_connector_state [drm]] Added [CONNECTOR:36:HDMI-A-1] 00000000296c52f3 state to 0000000075c725ec
+[  115.403290] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000009789b1f4 state to 0000000075c725ec
+[  115.403495] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_connector [drm]] Link [CONNECTOR:36:HDMI-A-1] state 00000000296c52f3 to [CRTC:72:crtc-0]
+[  115.403716] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_connector_state [drm]] Added [CONNECTOR:38:DP-1] 00000000ee483ced state to 0000000075c725ec
+[  115.403935] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_connector_state [drm]] Added [CONNECTOR:41:DP-2] 000000009533e2a9 state to 0000000075c725ec
+[  115.404153] [drm:dpu_plane_duplicate_state [msm]] plane48 
+[  115.404445] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:48:plane-0] 0000000049e12139 state to 0000000075c725ec
+[  115.404666] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:74] for [PLANE:48:plane-0] state 0000000049e12139
+[  115.405025] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:48:plane-0] state 0000000049e12139 to [CRTC:72:crtc-0]
+[  115.405295] [drm:dpu_plane_duplicate_state [msm]] plane54 
+[  115.405633] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:54:plane-1] 000000004c8ad793 state to 0000000075c725ec
+[  115.405895] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [NOFB] for [PLANE:54:plane-1] state 000000004c8ad793
+[  115.406160] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  115.406498] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 0000000012c04021 state to 0000000075c725ec
+[  115.406765] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 0000000012c04021
+[  115.407028] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 0000000012c04021 to [CRTC:72:crtc-0]
+[  115.407293] [drm:dpu_plane_duplicate_state [msm]] plane66 
+[  115.407629] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:66:plane-3] 0000000074181517 state to 0000000075c725ec
+[  115.407892] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [NOFB] for [PLANE:66:plane-3] state 0000000074181517
+[  115.408160] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_mode_prop_for_crtc [drm]] Set [MODE:1920x1080] for [CRTC:72:crtc-0] state 000000009789b1f4
+[  115.408429] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 0000000075c725ec
+[  115.408695] [drm:dpu_crtc_check_mode_changed [msm]] 72
+[  115.409124] msm_dpu ae01000.display-controller: [drm:drm_atomic_helper_check_modeset [drm_kms_helper]] [CRTC:72:crtc-0] mode changed
+[  115.409229] msm_dpu ae01000.display-controller: [drm:drm_atomic_helper_check_modeset [drm_kms_helper]] [CRTC:72:crtc-0] enable changed
+[  115.409324] msm_dpu ae01000.display-controller: [drm:drm_atomic_helper_check_modeset [drm_kms_helper]] [CRTC:72:crtc-0] active changed
+[  115.409425] msm_dpu ae01000.display-controller: [drm:drm_atomic_helper_check_modeset [drm_kms_helper]] Updating routing for [CONNECTOR:36:HDMI-A-1]
+[  115.409524] msm_dpu ae01000.display-controller: [drm:drm_atomic_helper_check_modeset [drm_kms_helper]] [CONNECTOR:36:HDMI-A-1] using [ENCODER:35:DSI-35] on [CRTC:72:crtc-0]
+[  115.409624] msm_dpu ae01000.display-controller: [drm:drm_atomic_helper_check_modeset [drm_kms_helper]] Updating routing for [CONNECTOR:38:DP-1]
+[  115.409718] msm_dpu ae01000.display-controller: [drm:drm_atomic_helper_check_modeset [drm_kms_helper]] Disabling [CONNECTOR:38:DP-1]
+[  115.409812] msm_dpu ae01000.display-controller: [drm:drm_atomic_helper_check_modeset [drm_kms_helper]] Updating routing for [CONNECTOR:41:DP-2]
+[  115.409908] msm_dpu ae01000.display-controller: [drm:drm_atomic_helper_check_modeset [drm_kms_helper]] Disabling [CONNECTOR:41:DP-2]
+[  115.410003] msm_dpu ae01000.display-controller: [drm:drm_atomic_helper_check_modeset [drm_kms_helper]] [CRTC:72:crtc-0] needs all connectors, enable: y, active: y
+[  115.410102] msm_dpu ae01000.display-controller: [drm:drm_atomic_add_affected_connectors [drm]] Adding all current connectors for [CRTC:72:crtc-0] to 0000000075c725ec
+[  115.410363] msm_dpu ae01000.display-controller: [drm:drm_atomic_add_affected_planes [drm]] Adding all current planes for [CRTC:72:crtc-0] to 0000000075c725ec
+[  115.410624] msm_dpu ae01000.display-controller: [drm:drm_atomic_add_encoder_bridges [drm]] Adding all bridges for [encoder:35:DSI-35] to 0000000075c725ec
+[  115.410893] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_private_obj_state [drm]] Added new private object 000000003018fb18 state 000000000dbd0387 to 0000000075c725ec
+[  115.411174] msm_dpu ae01000.display-controller: [drm:drm_atomic_normalize_zpos [drm]] [CRTC:72:crtc-0] calculating normalized zpos values
+[  115.411436] msm_dpu ae01000.display-controller: [drm:drm_atomic_normalize_zpos [drm]] [PLANE:48:plane-0] processing zpos value 0
+[  115.411660] msm_dpu ae01000.display-controller: [drm:drm_atomic_normalize_zpos [drm]] [PLANE:60:plane-2] processing zpos value 0
+[  115.411846] msm_dpu ae01000.display-controller: [drm:drm_atomic_normalize_zpos [drm]] [PLANE:48:plane-0] normalized zpos value 0
+[  115.412031] msm_dpu ae01000.display-controller: [drm:drm_atomic_normalize_zpos [drm]] [PLANE:60:plane-2] normalized zpos value 1
+[  115.412228] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_private_obj_state [drm]] Added new private object 00000000c5ef827a state 000000001e40c2f1 to 0000000075c725ec
+[  115.412417] [drm:dpu_rm_reserve [msm]] reserving hw for crtc 72
+[  115.412658] [drm:dpu_rm_reserve [msm]] num_lm: 2 num_dsc: 0 num_intf: 1
+[  115.412924] [drm:_dpu_rm_check_lm_and_get_connected_blks] [dpu error]LM_2, invalid DSPP_-1
+[  115.421551] [drm:_dpu_rm_check_lm_and_get_connected_blks] [dpu error]LM_3, invalid DSPP_-1
+[  115.430105] [drm:_dpu_rm_reserve_lms [msm]] unable to find appropriate mixers
+[  115.430473] [drm:_dpu_rm_make_reservation] [dpu error]unable to find appropriate mixers
+[  115.438749] [drm:dpu_rm_reserve] [dpu error]failed to reserve hw resources: -119
+[  115.446396] msm_dpu ae01000.display-controller: [drm:drm_atomic_helper_check_planes [drm_kms_helper]] [CRTC:72:crtc-0] atomic driver check failed
+[  115.446488] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] atomic driver check for 0000000075c725ec failed: -119
+[  115.446696] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 0000000075c725ec
+[  115.446885] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  115.447130] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 0000000075c725ec
+[  115.457898] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 0000000075c725ec
+[  115.458130] [drm:dpu_plane_duplicate_state [msm]] plane60 
+[  115.458347] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_plane_state [drm]] Added [PLANE:60:plane-2] 000000001e40c2f1 state to 0000000075c725ec
+[  115.458519] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_fb_for_plane [drm]] Set [FB:78] for [PLANE:60:plane-2] state 000000001e40c2f1
+[  115.458689] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 000000009789b1f4 state to 0000000075c725ec
+[  115.458852] msm_dpu ae01000.display-controller: [drm:drm_atomic_set_crtc_for_plane [drm]] Link [PLANE:60:plane-2] state 000000001e40c2f1 to [CRTC:72:crtc-0]
+[  115.459017] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] checking 0000000075c725ec
+[  115.459181] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] requesting event but off
+[  115.459342] msm_dpu ae01000.display-controller: [drm:drm_atomic_check_only [drm]] [CRTC:72:crtc-0] atomic core check failed
+[  115.459504] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 0000000075c725ec
+[  115.459666] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[  115.459878] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 0000000075c725ec

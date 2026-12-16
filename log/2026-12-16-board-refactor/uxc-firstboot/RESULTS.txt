@@ -1,0 +1,27 @@
+Measured results per round, UXC board ebaf82c6, one sysrq reboot per row.
+en = /sys/class/drm/card0-HDMI-A-1/enabled, flip = "Page flip failed" count
+(1 is normal), to = "wait for EDID timeout" count (must be 0).
+
+readme      round                                  boot1..N (en/flip/to)
+----------------------------------------------------------------------------
+none        5quecpih1 image, no fix                D/10/1  D/-/1  E/1/0  E/1/0   (4 boots, 2 black)
+diag        prints only                            probe b023=0x00 every boot;
+                                                   failing boots: first IRQ b022=0x02 (HPD, no EDID),
+                                                   BIT0 (EDID done) never set
+level-low   IRQF_TRIGGER_LOW                       D/?     ... 4/10 black, reverted
+fix         poll IRQ handler from wait_for_edid    4/10 black, poll=0, reverted
+fix2        reset MCU in get_edid after timeout    to=0 all boots, reset in 3,5,9,10;
+                                                   boot3 D/flip=11, boot10 D/flip=8 -> still black
+fix3        detect() returns cached HPD            E/1/0 D/16/6 D/13/6 E/1/0 D/16/6 E/1/0 D/15/6 E/1/0
+                                                   E/0/6 E/1/0 E/1/0 D/14/6 E/1/0   -> 5/12 black
+fix4        settle EDID in probe (IRQ only)        E/1/0 D/18/5 D/16/5 D/14/5 D/7/5 E/1/0 D/14/5
+                                                   E/1/0 E/1/0 E/1/0 E/0/0 D/14/5   -> 6/12 black
+                                                   failing boots: probe b023=0x19, no IRQ ever
+fix5        fix4 + service latched status first    E/1/0 E/1/0 E/1/0 E/1/0 E/1/0 E/1/0 E/1/0 E/1/0
+                                                   E/1/0 E/1/0 E/1/0 E/1/0 E/1/0 E/1/0 E/1/0
+                                                   -> 15/15 lit, reset used in boots 3,8,10,11,12
+
+fix4 is the measured failure that produced patch 0003's extra step: the HPD edge
+can be latched by the chip before request_threaded_irq(), and as the DTS declares
+IRQ_TYPE_EDGE_FALLING that edge is then lost forever. Servicing the latched
+status once inside probe both consumes it and re-arms the interrupt.

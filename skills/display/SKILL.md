@@ -388,6 +388,36 @@ Two more things learned in the same session:
 
 Details and register-level evidence: `boards/quectel-pi-h1/kernel/drivers/ADAPTATIONS.md` §5.
 
+### 1g. UXC: black screen on about 40% of boots (fixed by `patches/0003`)
+
+Symptom: `wait for EDID timeout` in dmesg, then gnome-shell loops on
+`Page flip failed: drmModeAtomicCommit: Invalid argument`, and
+`card0-HDMI-A-1/enabled` reads `disabled` until the next reboot. `drm.debug=0x16`
+shows the real failure: `dpu_rm_reserve ... unable to find appropriate mixers`
+on the late modeset, after which every flip hits `requesting event but off`.
+
+Cause: the EDID arrives late or never. There are two triggers:
+- the MCU sometimes raises HPD without reading EDID (`0xb022=0x02`,
+  `0xb023=0x02`, BIT0 never set) and never retries;
+- an HPD edge that fires before `request_threaded_irq()` is lost (probe reads
+  `0xb023=0x19` and no IRQ ever comes).
+
+The usual suspects did not help, and each change was measured and reverted:
+- level-low IRQ trigger;
+- polling the IRQ handler from the EDID wait;
+- caching HPD in `detect()`;
+- resetting the MCU from `get_edid`, which is too late because DRM is already
+  broken.
+
+Fix (`0003`): in probe, before `drm_bridge_add()`, service the latched status
+once, wait 1.5 s for EDID, and reset the MCU if HPD is up without it (at most 3
+times). Measured: 15/15 boots lit, 5 needed the reset, against 14/34 black
+boots before. Logs: `log/2026-12-16-board-refactor/uxc-firstboot/`.
+
+Cost: probe waits 1.5 s when no monitor is plugged in. Do not test a
+hot `modprobe -r`, because re-attaching DSI fails with -28. Replace the `.ko`
+and reboot instead.
+
 ---
 
 ## 2. Rebuild initrd or you will not get a root filesystem
