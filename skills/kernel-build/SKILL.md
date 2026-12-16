@@ -169,16 +169,24 @@ board cannot move the kernel either — see `rootfs-update`.
 | Check | Command | Expected |
 |---|---|---|
 | release | `cat out/<board>/kernel/kernelrelease.txt` | `7.2.0-qcom-next-20260826` |
-| fragments | `wc -l out/<board>/kernel/dropped-fragments.txt` | `0` (investigate every line otherwise) |
+| fragments | `cat out/<board>/kernel/dropped-fragments.txt` | only `=y` lines a later fragment set to `=m` (qcom.config vs kernel-configs); anything else is a real loss |
 | repo | `grep -A2 '^Package: linux-image-' out/<board>/local-repo/Packages` | image + headers at `$KDEBVER` |
 | no libc-dev | `ls out/<board>/local-repo/linux-libc-dev*` | no such file |
 | after flashing | `uname -r` on the board | equals `$KVER` |
 
-## 9. Not verified on hardware
+## 9. Verified on hardware (2026-12-16)
 
-The refactor that produced this script (2026-12-16) was validated by
-`CLONE_ONLY=1`, `CONFIG_ONLY=1` and the metadata checks above. A **full**
-`bindeb-pkg` build, a rootfs built from it, and the resulting boot on a
-Quectel Pi H1 have **not** been run yet. Timing: the previous plain
-`make Image modules dtbs` took ~2-2.5 h on 32 threads; `bindeb-pkg` adds
-packaging time and was not re-measured.
+Full build, rootfs and boot on a Quectel Pi H1 passed; evidence and open
+items in `log/2026-12-16-board-refactor/README.txt`. Measured: cold build
+~30 min, incremental + packaging ~7 min (most of it the `-dbg` deb).
+
+## 10. Pitfalls hit in the first full build
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `dpkg-checkbuilddeps: unmet build dependencies: libssl-dev` | cross bindeb-pkg needs the target-arch lib | `libssl-dev:arm64` in `tools/Dockerfile.kmod` |
+| headers deb: `scripts/sorttable.c: sys/types.h: No such file` | headers package rebuilds `scripts/` for arm64 | `libc6-dev:arm64` |
+| Dockerfile fix has no effect | `kmod_image` only builds a missing tag | bump the tag in `tools/lib.sh` (now `qcs6490-kmod:4`) |
+| debs vanish after the build | bindeb-pkg writes to `$OBJ/..`; a container-only mount loses them | mount `$OUT/kernel` at its real path |
+| `lcd_panel_info.h: No such file` in a panel driver | header only copied next to the bridge driver | one `KERNEL_FILES` entry per directory that includes it |
+| `WARNING kernel/sched/idle.c:269 do_idle` once on CPU5 | not investigated; non-fatal | open item |
