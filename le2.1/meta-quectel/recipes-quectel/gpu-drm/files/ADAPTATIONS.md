@@ -169,6 +169,30 @@ and `/sys/class/drm/card0-HDMI-A-1` reports `connected`, `enabled`, first mode
 still logs `0-0041: failed to read chip id`, which is the expected answer from a
 carrier that has no chip at that address.
 
+### The vendor UXC port is not used: it probes but never lights the screen
+
+All of the above still produced a black screen. The vendored driver's
+`mode_set` only writes the raw timing registers (`0xd00d`..`0xd01b`) and it has
+no HDMI-TX enable path; the UXD port escapes this because it drives the chip's
+MCU with a `"WM3:"` timing command instead.
+
+Switching `drivers/gpu/drm/bridge/lontium-lt9611uxc.c` back to the in-tree 7.2
+driver (`.hpd_notify` plus the HDMI-audio ops) gives a picture immediately
+(1920x1080 on the same monitor). It needs no `lcd_info`: it binds by compatible
+and fails on its own when 0x2b does not answer, which is the arbitration we
+want. The vendor file stays here as the Yocto reference and for its extra
+logic, but it is no longer in `KERNEL_FILES`.
+
+Measured A/B on the DSI mux: `pin 6 (GPIO_6)` is UNCLAIMED — the panel probe sets
+it and releases it on `-ENODEV` — and the display still works, so the mux rests
+on the LT9611 side in hardware. An explicit non-devm
+`gpiod_get(..., GPIOD_OUT_HIGH)` was tried and then removed: it changed nothing.
+
+Cosmetic wart: the in-tree driver logs `failed to parse device tree` twice before
+probing, because `parse_dt()` resolves port 2 via
+`of_drm_get_bridge_by_endpoint()`, which returns `-EPROBE_DEFER` until the
+connector bridge exists.
+
 ## 6. Blocked upstream of this driver
 
 The bridge now identifies correctly, but display does not come up because the
