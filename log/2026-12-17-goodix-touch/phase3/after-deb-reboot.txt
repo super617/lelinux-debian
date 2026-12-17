@@ -1,0 +1,33 @@
+[    8.694637] Goodix-TS 3-0014: supply AVDD28 not found, using dummy regulator
+[    8.714661] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    8.738461] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    8.842298] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    8.882113] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    8.970535] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.010288] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.110413] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.145886] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.242584] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.282055] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.381798] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.417857] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.521531] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.558217] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.650754] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.681610] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.772741] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.801532] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.889605] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.921531] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   10.013495] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   10.049497] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   10.133617] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   10.169570] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   10.265518] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   10.295454] Goodix-TS 3-0014: ID 9271, version: 1070
+[   10.346138] input: Goodix Capacitive TouchScreen as /devices/platform/soc@0/9c0000.geniqup/98c000.i2c/i2c-3/3-0014/input/input4
+goodix_ts              28672  0
+N: Name="Goodix Capacitive TouchScreen"
+P: Phys=input/ts
+S: Sysfs=/devices/platform/soc@0/9c0000.geniqup/98c000.i2c/i2c-3/3-0014/input/input4
+U: Uniq=

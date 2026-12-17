@@ -132,7 +132,9 @@ done
 
     for ko in $kos; do
         mod=$(modinfo -F name "$ko" 2>/dev/null || basename "$ko" .ko)
-        pkg="$BOARD-kmod-$mod"
+        # A kernel module name may contain '_', a Debian package name may not.
+        pkgmod=$(printf '%s' "$mod" | tr '_' '-')
+        pkg="$BOARD-kmod-$pkgmod"
         stage="$OUT/kmod-deb/$pkg"
         rm -rf "$stage"
         mkdir -p "$stage/DEBIAN" "$stage/lib/modules/$KVER/updates"

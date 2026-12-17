@@ -1,0 +1,51 @@
+# Phase 1 — read-only proof that the GT911 answers at 0x14 on i2c-3
+# date: 2026-12-17T15:42:15+08:00
+
+$ adb devices
+List of devices attached
+44afa12f	device
+
+
+$ adb shell uname -r; id
+7.2.0-qcom-next-20260826
+uid=0(root) gid=0(root) groups=0(root)
+
+$ adb shell "ls -l /sys/bus/i2c/devices/ | grep i2c-"
+lrwxrwxrwx 1 root root 0 Jan  1  1970 0-002b -> ../../../devices/platform/soc@0/9c0000.geniqup/980000.i2c/i2c-0/0-002b
+lrwxrwxrwx 1 root root 0 Jan  1  1970 0-0041 -> ../../../devices/platform/soc@0/9c0000.geniqup/980000.i2c/i2c-0/0-0041
+lrwxrwxrwx 1 root root 0 Jan  1  1970 1-001c -> ../../../devices/platform/soc@0/9c0000.geniqup/984000.i2c/i2c-1/1-001c
+lrwxrwxrwx 1 root root 0 Jan  1  1970 3-0045 -> ../../../devices/platform/soc@0/9c0000.geniqup/98c000.i2c/i2c-3/3-0045
+lrwxrwxrwx 1 root root 0 Jan  1  1970 i2c-0 -> ../../../devices/platform/soc@0/9c0000.geniqup/980000.i2c/i2c-0
+lrwxrwxrwx 1 root root 0 Jan  1  1970 i2c-1 -> ../../../devices/platform/soc@0/9c0000.geniqup/984000.i2c/i2c-1
+lrwxrwxrwx 1 root root 0 Dec 17 07:42 i2c-16 -> ../../../devices/platform/soc@0/ae00000.display-subsystem/aea0000.edp/i2c-16
+lrwxrwxrwx 1 root root 0 Dec 17 07:42 i2c-17 -> ../../../devices/platform/soc@0/ae00000.display-subsystem/ae90000.displayport-controller/i2c-17
+lrwxrwxrwx 1 root root 0 Jan  1  1970 i2c-3 -> ../../../devices/platform/soc@0/9c0000.geniqup/98c000.i2c/i2c-3
+
+$ adb shell "cat /sys/bus/i2c/devices/i2c-3/name"
+Geni-I2C
+
+$ adb shell "i2cdetect -y 3"   (quick-write probe unsupported by Geni-I2C: rows empty)
+Warning: Can't use SMBus Quick Write command, will skip some addresses
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:                                                 
+10:                                                 
+20:                                                 
+30: -- -- -- -- -- -- -- --                         
+40:                                                 
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+60:                                                 
+70:                                                 
+
+$ adb shell "i2ctransfer -y 3 w2@0x14 0x81 0x40 r16"   # 0x8140 product id, fw, res
+0x39 0x32 0x37 0x31 0x70 0x10 0x20 0x03 0x00 0x05 0x00 0x00 0x00 0x00 0x80 0x00
+
+$ adb shell "i2ctransfer -y 3 w2@0x14 0x80 0x47 r4"     # 0x8047 config version/checksum?
+0x82 0x20 0x03 0x00
+
+# decoding of the 16 bytes at 0x8140:
+#  0x8140: 39 32 37 31  -> ASCII "9271"  (GT9271, gt911 family, gt911_chip_data in goodix.c)
+#  0x8144: 70 10        -> firmware version 0x1070 (LE16)
+#  0x8146: 20 03        -> X resolution 800
+#  0x8148: 00 05        -> Y resolution 1280
+
+$ adb shell "dmesg | grep -iE goodix|gt911" (nothing: no driver bound, CONFIG_TOUCHSCREEN_GOODIX is not set)

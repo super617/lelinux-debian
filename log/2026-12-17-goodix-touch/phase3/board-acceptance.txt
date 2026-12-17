@@ -1,0 +1,59 @@
+# Board acceptance after a clean reboot with the fixed module in /lib/modules (no manual steps)
+# date: 2026-12-17T16:01:23+08:00
+
+$ adb shell uname -r
+7.2.0-qcom-next-20260826
+
+$ adb shell "lsmod | grep goodix"
+goodix_ts              28672  0
+
+$ adb shell "cat /sys/bus/i2c/devices/3-0014/name; ls -l /sys/bus/i2c/devices/3-0014/driver"
+gt911
+lrwxrwxrwx 1 root root 0 Dec 17 07:58 /sys/bus/i2c/devices/3-0014/driver -> ../../../../../../../bus/i2c/drivers/Goodix-TS
+
+$ adb shell "grep -A6 -i goodix /proc/bus/input/devices"
+N: Name="Goodix Capacitive TouchScreen"
+P: Phys=input/ts
+S: Sysfs=/devices/platform/soc@0/9c0000.geniqup/98c000.i2c/i2c-3/3-0014/input/input4
+U: Uniq=
+H: Handlers=kbd event4 
+B: PROP=2
+B: EV=b
+
+$ adb shell "dmesg | grep -iE goodix"
+[    8.750866] goodix_ts: loading out-of-tree module taints kernel.
+[    8.782743] Goodix-TS 3-0014: supply AVDD28 not found, using dummy regulator
+[    8.792728] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    8.833957] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    8.926385] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    8.954350] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.042088] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.082275] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.174595] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.225808] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.321919] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.362022] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.453864] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.494277] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.593971] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.629672] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.721643] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.753604] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.849742] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.881598] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[    9.977599] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   10.009611] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   10.101584] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   10.141593] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   10.235316] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   10.269547] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   10.357567] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   10.425570] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   10.524222] Goodix-TS 3-0014: ID 9271, version: 1070
+[   10.551904] input: Goodix Capacitive TouchScreen as /devices/platform/soc@0/9c0000.geniqup/98c000.i2c/i2c-3/3-0014/input/input4
+
+$ adb shell "cat /sys/class/input/input4/capabilities/abs"
+265800000000003
+
+$ adb shell "cat /sys/class/input/input4/properties"
+2

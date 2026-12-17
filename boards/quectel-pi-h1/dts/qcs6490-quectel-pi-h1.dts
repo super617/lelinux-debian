@@ -269,6 +269,22 @@
 			};
 		};
 	};
+
+	/* Goodix GT9271 on the panel's I2C bus. No IRQ line on this panel, so the
+	 * driver polls; axes match the vendor node (invert-x + swap-x-y).
+	 */
+	touch_gt: goodix-ts@14 {
+		compatible = "goodix,gt911";
+		reg = <0x14>;
+		VDDIO-supply = <&vreg_l18b_1p8>;
+
+		touchscreen-size-x = <800>;
+		touchscreen-size-y = <1280>;
+		touchscreen-inverted-x;
+		touchscreen-swapped-x-y;
+
+		status = "okay";
+	};
 };
 
 

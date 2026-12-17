@@ -1,0 +1,10 @@
+## phase 2: ftrace proof that the 17 ms poll work actually runs (1 s window)
+timer calls in 1 s: 42
+work calls in 1 s:  42
+          <idle>-0       [004] ..s1.   145.577371: goodix_ts_irq_poll_timer <-call_timer_fn
+     kworker/4:1-99      [004] .....   145.577389: goodix_ts_work_i2c_poll <-process_one_work
+          <idle>-0       [004] ..s1.   145.597370: goodix_ts_irq_poll_timer <-call_timer_fn
+     kworker/4:1-99      [004] .....   145.597384: goodix_ts_work_i2c_poll <-process_one_work
+          <idle>-0       [004] ..s1.   145.621371: goodix_ts_irq_poll_timer <-call_timer_fn
+     kworker/4:1-99      [004] .....   145.621395: goodix_ts_work_i2c_poll <-process_one_work
+/bin/sh: 14: echo: echo: I/O error
