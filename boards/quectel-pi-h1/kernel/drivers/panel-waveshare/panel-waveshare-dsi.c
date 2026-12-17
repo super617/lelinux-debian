@@ -50,7 +50,10 @@
      int height_mm;  /* physical height in mm, 0 = use default */
  };
 
- /* lcd_info 的实体定义在 lontium-lt9611uxd.c（见那里的说明），这里用头文件里的 extern */
+ /* Defined here, not in a bridge driver: the panel decides, so it provides the
+ * symbol and modprobe loads it before both LT9611 modules. */
+struct lcd_panel_info lcd_info = { .detected = -1 };
+EXPORT_SYMBOL_GPL(lcd_info);
 
  /* Panel ID definitions */
  enum ws_panel_id {
@@ -508,7 +511,15 @@
                            &ws_panel_bl_ops, &props);
  }
  
- static int ws_panel_probe(struct i2c_client *i2c)
+ /* Publish "no panel" so the bridges stop waiting; a deferral keeps the state undecided. */
+static int ws_panel_no_panel(int ret)
+{
+    if (ret != -EPROBE_DEFER)
+        lcd_info.detected = 2;
+    return ret;
+}
+
+static int ws_panel_probe(struct i2c_client *i2c)
  {
      struct device *dev = &i2c->dev;
      struct ws_panel *ts;
@@ -523,58 +534,52 @@
      int ret;
      int data;
 
-     /*
-      * 先预设为 2（未接屏，放行 LT9611）。本函数后续有十几处早退路径
-      * （regulator/GPIO/DSI 失败等），只要有一处停在默认的 -1，
-      * LT9611UXD 驱动就会一直 -EPROBE_DEFER，HDMI 反而彻底出不来。
-      * 确认屏真的存在后才改回 1。
-      */
-     lcd_info.detected = 2;
- 
-     ts = devm_kzalloc(dev, sizeof(*ts), GFP_KERNEL);
-     if (!ts)
-         return -ENOMEM;
- 
+     /* 7.2's drm_panel_init() is static; this allocator also inits followers/lock. */
+     ts = devm_drm_panel_alloc(dev, struct ws_panel, base, &ws_panel_funcs,
+                               DRM_MODE_CONNECTOR_DSI);
+     if (IS_ERR(ts))
+         return ws_panel_no_panel(PTR_ERR(ts));
+
      _ws_panel_data = of_device_get_match_data(dev);
      if (!_ws_panel_data)
-         return -EINVAL;
- 
+         return ws_panel_no_panel(-EINVAL);
+
      ts->mode = _ws_panel_data->mode;
      if (!ts->mode)
-         return -EINVAL;
+         return ws_panel_no_panel(-EINVAL);
      ts->data = _ws_panel_data;
 
      /* enable vddio_i2c regulator */
      ts->vddio_i2c = regulator_get(dev, "vddio_i2c");
      if (IS_ERR(ts->vddio_i2c)) {
          pr_err("%s: Failed to get vddio_i2c regulator\n", __func__);
-         return PTR_ERR(ts->vddio_i2c);
+         return ws_panel_no_panel(PTR_ERR(ts->vddio_i2c));
      }
  
      ret = regulator_enable(ts->vddio_i2c);
      if (ret) {
          pr_err("%s: Failed to enable vddio_i2c regulator, ret=%d\n", __func__, ret);
          regulator_put(ts->vddio_i2c);
-         return ret;
+         return ws_panel_no_panel(ret);
      }
 
      /* enable gpio switch */
      ts->switch_gpio = devm_gpiod_get_optional(dev, "switch", GPIOD_OUT_LOW);
      if (IS_ERR(ts->switch_gpio)) {
         pr_err("failed to acquire switch gpio\n");
-        return PTR_ERR(ts->switch_gpio);
+        return ws_panel_no_panel(PTR_ERR(ts->switch_gpio));
      }
      
      ts->power_gpio = devm_gpiod_get_optional(dev, "power", GPIOD_OUT_HIGH);
      if (IS_ERR(ts->power_gpio)) {
          pr_err("failed to acquire switch gpio\n");
-         return PTR_ERR(ts->power_gpio);
+         return ws_panel_no_panel(PTR_ERR(ts->power_gpio));
      }
      
      ts->dsi_gpio = devm_gpiod_get_optional(dev, "dsi", GPIOD_OUT_HIGH);
      if (IS_ERR(ts->dsi_gpio)) {
          pr_err("failed to acquire switch gpio\n");
-         return PTR_ERR(ts->dsi_gpio);
+         return ws_panel_no_panel(PTR_ERR(ts->dsi_gpio));
      }
 
      /* 先切到 LT9611（HDMI）侧读 ID；switch 高=HDMI，低=panel */
@@ -589,16 +594,13 @@
      ts->i2c = i2c;
      data = ws_panel_i2c_read(ts, 0x01);
      if (data < 0) {
-        /*
-         * 没接 MIPI 屏：什么都不用动。switch 已经停在 1（HDMI 侧），
-         * LT9611 能收到 DSI。detected=2 让 LT9611 的 probe 放行。
-         * 注意极性：switch 高=HDMI，低=panel，跟直觉相反。
-         */
+        /* No MIPI panel: the mux stays on the HDMI side (switch high = HDMI)
+         * and detected = 2 releases both LT9611 bridges. */
         pr_info("panel not connected (%d), DSI stays on LT9611\n", data);
         lcd_info.detected = 2;
         return -ENODEV;
      }
-     /* 屏在：占住 DSI，LT9611 驱动看到 detected==1 会退出 */
+     /* Panel present: own the DSI, both LT9611 drivers back out on detected = 1. */
      lcd_info.detected = 1;
      pr_info( "panel detected number:%d\n",data);
  
@@ -641,11 +643,6 @@
          return PTR_ERR(ts->dsi);
      }
  
-     /* 7.2 删除了 drm_panel_init()，改为直接赋值 funcs/dev/type 再 add */
-     ts->base.funcs = &ws_panel_funcs;
-     ts->base.dev = dev;
-     ts->base.connector_type = DRM_MODE_CONNECTOR_DSI;
-
      ts->base.backlight = ws_panel_create_backlight(ts);
      if (IS_ERR(ts->base.backlight)) {
          ret = PTR_ERR(ts->base.backlight);
@@ -809,7 +806,40 @@
      .remove = ws_panel_remove,
      .shutdown = ws_panel_shutdown,
  };
- module_i2c_driver(ws_panel_driver);
+/* A disabled or absent panel node must still release the bridges. */
+static bool ws_panel_dt_available(void)
+{
+    const struct of_device_id *m;
+    struct device_node *np;
+    bool avail = false;
+
+    for (m = ws_panel_of_ids; m->compatible[0]; m++) {
+        np = of_find_compatible_node(NULL, NULL, m->compatible);
+        if (!np)
+            continue;
+        avail = of_device_is_available(np);
+        of_node_put(np);
+        if (avail)
+            break;
+    }
+    return avail;
+}
+
+static int __init ws_panel_init(void)
+{
+    /* Decide "no panel" here when no enabled node exists, else both LT9611
+     * modules defer forever waiting for a probe that can never happen. */
+    if (!ws_panel_dt_available())
+        lcd_info.detected = 2;
+    return i2c_add_driver(&ws_panel_driver);
+}
+module_init(ws_panel_init);
+
+static void __exit ws_panel_exit(void)
+{
+    i2c_del_driver(&ws_panel_driver);
+}
+module_exit(ws_panel_exit);
  
  MODULE_AUTHOR("Dave Stevenson <dave.stevenson@raspberrypi.com>");
  MODULE_DESCRIPTION("Waveshare DSI panel driver");

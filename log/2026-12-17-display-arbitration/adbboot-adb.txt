@@ -1,0 +1,171 @@
+=== adbboot adb collection 2026-12-17T15:02:07+08:00 ===
+--- id ---
+uid=0(root) gid=0(root) groups=0(root)
+--- uname -a ---
+Linux debian 7.2.0-qcom-next-20260826 #7quecpih1 SMP PREEMPT Thu Dec 17 05:28:56 UTC 2026 aarch64 GNU/Linux
+--- /proc/cmdline ---
+root=/dev/disk/by-partlabel/system rw rootwait console=tty0 console=ttyMSM0,115200n8 earlycon qcom_geni_serial.con_enabled=1 pcie_pme=nomsi rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off kasan=off kasan.stacktrace=off no-steal-acc nokaslr swiotlb=128 mitigations=auto net.ifnames=0 video=DSI-1:d systemd.unit=multi-user.target drm.debug=0x16
+--- drm connectors (status enabled) ---
+/sys/class/drm/card0-DP-1 disconnected disabled
+/sys/class/drm/card0-DP-2 disconnected disabled
+/sys/class/drm/card0-DSI-1 disconnected disabled
+/sys/class/drm/card0-Writeback-1 unknown disabled
+--- gpio 6/15/54/81 ---
+ gpio6 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio6 : in   high normal  vin-1 pull-up 30uA                push-pull  low     atest-1 dtest-0
+ gpio6 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio6   : out low  func0 2mA pull down
+ gpio15  : out high func0 2mA pull down
+ gpio54  : out high func0 2mA pull down
+ gpio81  : in  high func0 2mA pull down
+ gpio6   : in  1 8mA no pull
+--- udc / usb_role ---
+a600000.usb
+device
+--- dmesg panel/dsi/lt9611/drm (tail 60) ---
+[   10.755485] msm_dpu ae01000.display-controller: [drm:drm_sysfs_hotplug_event [drm]] generating hotplug event
+[   10.755548] msm_dpu ae01000.display-controller: [drm:drm_client_modeset_probe [drm]] 
+[   10.755588] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:36:DSI-1]
+[   10.755601] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:36:DSI-1] disconnected
+[   10.755612] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:38:DP-1]
+[   10.755639] [drm:mdss_runtime_resume [msm]] 
+[   10.762713] [drm:mdss_runtime_suspend [msm]] 
+[   10.762850] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:38:DP-1] disconnected
+[   10.762879] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:41:DP-2]
+[   10.766786] [drm:mdss_runtime_resume [msm]] 
+[   10.826172] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:41:DP-2] disconnected
+[   10.826543] [drm:mdss_runtime_suspend [msm]] 
+[   10.829957] msm_dpu ae01000.display-controller: [drm:drm_client_modeset_probe [drm]] No connectors reported connected with modes
+[   10.830013] msm_dpu ae01000.display-controller: [drm:drm_client_modeset_probe [drm]] [CONNECTOR:36:DSI-1] enabled? no
+[   10.830038] msm_dpu ae01000.display-controller: [drm:drm_client_modeset_probe [drm]] [CONNECTOR:38:DP-1] enabled? no
+[   10.830061] msm_dpu ae01000.display-controller: [drm:drm_client_modeset_probe [drm]] [CONNECTOR:41:DP-2] enabled? no
+[   10.830088] msm_dpu ae01000.display-controller: [drm:drm_client_modeset_probe [drm]] Not using firmware configuration
+[   10.830112] msm_dpu ae01000.display-controller: [drm:drm_client_modeset_probe [drm]] picking CRTCs for 16383x16383 config
+[   10.830145] msm_dpu ae01000.display-controller: [drm:__drm_fb_helper_initial_config_and_unlock [drm_kms_helper]] test CRTC 0 primary plane
+[   10.830164] msm_dpu ae01000.display-controller: [drm] Cannot find any crtc or sizes
+[   10.839410] msm_dpu ae01000.display-controller: [drm:drm_client_hotplug [drm]] fbdev: ret=0
+[   10.889931] [drm:mdss_runtime_resume [msm]] 
+[   10.894015] [drm:mdss_runtime_suspend [msm]] 
+[   10.926406] [drm:mdss_runtime_resume [msm]] 
+[   10.932683] msm_dpu ae01000.display-controller: [drm:drm_sysfs_connector_hotplug_event [drm]] [CONNECTOR:38:DP-1] generating connector hotplug event
+[   10.932702] [drm:mdss_runtime_suspend [msm]] 
+[   10.932882] msm_dpu ae01000.display-controller: [drm:drm_client_modeset_probe [drm]] 
+[   10.933107] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:36:DSI-1]
+[   10.933166] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:36:DSI-1] disconnected
+[   10.933221] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:38:DP-1]
+[   10.933294] [drm:mdss_runtime_resume [msm]] 
+[   10.938335] [drm:mdss_runtime_suspend [msm]] 
+[   10.944594] [drm:mdss_runtime_resume [msm]] 
+[   10.950252] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:38:DP-1] disconnected
+[   10.950247] [drm:mdss_runtime_suspend [msm]] 
+[   10.950356] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:41:DP-2]
+[   10.951100] [drm:mdss_runtime_resume [msm]] 
+[   11.003264] [drm:mdss_runtime_suspend [msm]] 
+[   11.008459] [drm:mdss_runtime_resume [msm]] 
+[   11.011070] msm_dpu ae01000.display-controller: [drm:drm_helper_probe_single_connector_modes [drm_kms_helper]] [CONNECTOR:41:DP-2] disconnected
+[   11.011075] [drm:mdss_runtime_suspend [msm]] 
+[   11.011135] msm_dpu ae01000.display-controller: [drm:drm_client_modeset_probe [drm]] No connectors reported connected with modes
+[   11.011277] msm_dpu ae01000.display-controller: [drm:drm_client_modeset_probe [drm]] [CONNECTOR:36:DSI-1] enabled? no
+[   11.011421] msm_dpu ae01000.display-controller: [drm:drm_client_modeset_probe [drm]] [CONNECTOR:38:DP-1] enabled? no
+[   11.011560] msm_dpu ae01000.display-controller: [drm:drm_client_modeset_probe [drm]] [CONNECTOR:41:DP-2] enabled? no
+[   11.011697] msm_dpu ae01000.display-controller: [drm:drm_client_modeset_probe [drm]] Not using firmware configuration
+[   11.011824] msm_dpu ae01000.display-controller: [drm:drm_client_modeset_probe [drm]] picking CRTCs for 16383x16383 config
+[   11.011957] msm_dpu ae01000.display-controller: [drm:__drm_fb_helper_initial_config_and_unlock [drm_kms_helper]] test CRTC 0 primary plane
+[   11.012010] msm_dpu ae01000.display-controller: [drm] Cannot find any crtc or sizes
+[   11.012016] msm_dpu ae01000.display-controller: [drm:drm_client_hotplug [drm]] fbdev: ret=0
+[   11.493242] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000006a934224
+[   11.493619] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:73:crtc-1] 00000000c6ae62b5 state to 000000006a934224
+[   11.493981] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000006a934224
+[   11.494333] [drm:dpu_crtc_destroy_state [msm]] crtc73
+[   11.494800] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000006a934224
+[   11.495163] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_init [drm]] Allocated atomic state 000000006a934224
+[   11.495519] msm_dpu ae01000.display-controller: [drm:drm_atomic_get_crtc_state [drm]] Added [CRTC:72:crtc-0] 00000000c6ae62b5 state to 000000006a934224
+[   11.495875] msm_dpu ae01000.display-controller: [drm:drm_atomic_commit_default_clear [drm]] Clearing atomic state 000000006a934224
+[   11.496226] [drm:dpu_crtc_destroy_state [msm]] crtc72
+[   11.496680] msm_dpu ae01000.display-controller: [drm:__drm_atomic_commit_free [drm]] Freeing atomic state 000000006a934224
+--- dmesg panel/lt9611/DSI early lines (first 40) ---
+[    0.000000] Kernel command line: root=/dev/disk/by-partlabel/system rw rootwait console=tty0 console=ttyMSM0,115200n8 earlycon qcom_geni_serial.con_enabled=1 pcie_pme=nomsi rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off kasan=off kasan.stacktrace=off no-steal-acc nokaslr swiotlb=128 mitigations=auto net.ifnames=0 video=DSI-1:d systemd.unit=multi-user.target drm.debug=0x16
+[    0.533111] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    0.546067] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    0.569277] /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    1.147935] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    1.186769] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41
+[    1.199374] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b
+[    1.211977] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45
+[    1.225130] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    1.238844] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae94400
+[    1.251226] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    1.262430] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    1.387638] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    1.400593] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    1.423779] /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    2.267785] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    2.306641] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41
+[    2.319249] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b
+[    2.331851] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45
+[    2.345104] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    2.358883] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae94400
+[    2.371272] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    2.382469] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    3.855928] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    3.879462] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    3.894387] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b
+[    3.917795] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    3.940998] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41
+[    3.963986] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    4.047477] /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    4.064039] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45
+[    4.077315] /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    5.120820] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    6.295814] [drm:msm_dsi_register [msm]] 
+[    6.364424] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    6.388408] /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    6.402717] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    6.416321] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    6.429946] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41
+[    6.443601] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b
+--- systemd state ---
+degraded
+graphical.target
+Note: found "systemd.unit" on the kernel command line, which overrides the default unit.
+static
+--- uptime / load ---
+ 19:38:36 up 0 min,  0 users,  load average: 3.18, 0.94, 0.32
+--- vkms/msm modules ---
+lontium_lt9611uxc      20480  0
+lontium_lt9611uxd      28672  0
+panel_waveshare_dsi    20480  2 lontium_lt9611uxd,lontium_lt9611uxc
+msm                  1863680  0
+ubwc_config            24576  2 qcom_iris,msm
+drm_client_lib         12288  1 msm
+mdt_loader             12288  3 qcom_iris,msm,qcom_q6v5_pas
+ocmem                  16384  1 msm
+drm_gpuvm              45056  1 msm
+drm_exec               12288  2 msm,drm_gpuvm
+gpu_sched              69632  1 msm
+drm_display_helper    233472  2 msm,lontium_lt9611uxc
+cec                    53248  1 drm_display_helper
+drm_dp_aux_bus         16384  1 msm
+drm_kms_helper        221184  6 msm,display_connector,lontium_lt9611uxd,aux_bridge,drm_display_helper,drm_client_lib
+llcc_qcom              53248  1 msm
+drm                   729088  14 gpu_sched,panel_waveshare_dsi,drm_kms_helper,msm,drm_exec,display_connector,drm_gpuvm,lontium_lt9611uxd,aux_bridge,drm_display_helper,drm_client_lib,aux_hpd_bridge,lontium_lt9611uxc
+backlight              24576  3 panel_waveshare_dsi,drm_display_helper,drm
+--- arbitration lines (panel detected / not probing / lt9611ux) ---
+[    8.406685] panel detected number:1
+[    8.416760] LCD panel: 1280x800, touch: invert_x=1 invert_y=0 swap_xy=1
+[    8.444042] lt9611uxd 0-0041: MIPI panel owns the DSI, not probing
+[    8.465654] lt9611uxc 0-002b: MIPI panel owns the DSI, not probing
+--- dsi/msm init timing ---
+[   10.217393] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops [msm])
+[   10.380401] [drm:dpu_kms_hw_init:1196] dpu hardware revision:0x70020000
+[   10.536006] [drm] Initialized msm 1.13.0 for ae01000.display-controller on minor 0
+[   10.568738] [drm] Loaded GMU firmware v3.1.10
+[   10.600065] qcom_q6v5_pas 3700000.remoteproc: Handover signaled, but it already happened
+[   10.608732] qcom_q6v5_pas 3700000.remoteproc: Handover signaled, but it already happened
+[   10.616457] qcom_q6v5_pas a300000.remoteproc: Handover signaled, but it already happened
+[   10.625436] qcom_q6v5_pas a300000.remoteproc: Handover signaled, but it already happened
+[   10.648057] qcom_q6v5_pas 3700000.remoteproc: Handover signaled, but it already happened
+--- adbd / udc ---
+active
+a600000.usb
+device

@@ -1,0 +1,130 @@
+=== tools/make-uki.sh quectel-pi-h1 ===
+2026-12-17T14:24:33+08:00
+[1;32m[+][0m kernel = 7.2.0-qcom-next-20260826
+[1;32m[+][0m dtb    = qcom/qcs6490-quectel-pi-h1.dtb (152K)
+Kernel version not specified, starting autodetection 😖.
+Real-Mode Kernel Header magic not found
+Tool readelf not installed!
+Found uname version: 7.2.0-qcom-next-20260826
+Wrote unsigned /out/linux-quectel-pi-h1.efi
+[1;32m[+][0m PE machine = 0xaa64
+[*] sections: .text,.rodata,.data,.sbat,.sdmagic,.reloc,.osrel,.cmdline,.dtb,.uname,.linux,.initrd
+-rw-r--r-- 1 root root 32M Dec 17 14:24 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/linux-quectel-pi-h1.efi
+UKI_RC=0
+
+=== tools/make-flash-image.sh quectel-pi-h1 ===
+2026-12-17T14:24:37+08:00
+[*] unpacking the rootfs (inside fakeroot, keeps root:root and setuid)
+[*] writing /etc/fstab (debos leaves it UNCONFIGURED)
+[*] unlocking root and debian (password: debian) for serial/adb debugging
+[*] building system.img (8GiB, ext4, mke2fs -d writes the tree in)
+__populate_fs: No such file or directory while lstat "uz@cyrillic"
+mke2fs: No such file or directory while populating file system
+FLASH_RC=1
+
+################################################################
+# ATTEMPT 2 -- attempt 1 (below) failed at mke2fs with
+#   __populate_fs: No such file or directory while lstat "uz@cyrillic"
+# Cause: a CONCURRENT build in this tree rewrote out/quectel-pi-h1/rootfs.tar
+# (14:24:52) and rm -rf'd out/quectel-pi-h1/flash/rootfs while our mke2fs
+# was walking it. Nothing was running when this attempt started
+# (verified: out/ mtimes unchanged over 20 s).
+################################################################
+
+=== tools/make-uki.sh quectel-pi-h1 (attempt 2) ===
+2026-12-17T14:26:29+08:00
+[1;32m[+][0m kernel = 7.2.0-qcom-next-20260826
+[1;32m[+][0m dtb    = qcom/qcs6490-quectel-pi-h1.dtb (152K)
+Kernel version not specified, starting autodetection 😖.
+Real-Mode Kernel Header magic not found
+Tool readelf not installed!
+Found uname version: 7.2.0-qcom-next-20260826
+Wrote unsigned /out/linux-quectel-pi-h1.efi
+[1;32m[+][0m PE machine = 0xaa64
+[*] sections: .text,.rodata,.data,.sbat,.sdmagic,.reloc,.osrel,.cmdline,.dtb,.uname,.linux,.initrd
+-rw-r--r-- 1 root root 32M Dec 17 14:26 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/linux-quectel-pi-h1.efi
+UKI_RC=0
+
+=== tools/make-flash-image.sh quectel-pi-h1 (attempt 2) ===
+2026-12-17T14:26:33+08:00
+[*] unpacking the rootfs (inside fakeroot, keeps root:root and setuid)
+[*] writing /etc/fstab (debos leaves it UNCONFIGURED)
+[*] unlocking root and debian (password: debian) for serial/adb debugging
+[*] building system.img (8GiB, ext4, mke2fs -d writes the tree in)
+[*] checking file owners inside the image (must be root:root, not 1000)
+User:     0   Group:     0   Project:     0   Size: 1991
+Inode: 2726   Type: regular    Mode:  04755   Flags: 0x80000
+User:     0   Group:     0   Project:     0   Size: 335168
+[1;32m[+][0m rootfs part done
+[1;32m[+][0m building efi.img (512MiB FAT32 with the DTB-carrying UKI)
+[1;32m[+][0m copying boards/quectel-pi-h1/flash/rawprogram0.xml (no patch*.xml, it would rewrite the vendor GPT)
+[1;32m[+][0m done
+-rw-rw-r-- 1 igni igni 512M Dec 17 14:27 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash/efi.img
+-rw-rw-r-- 1 igni igni  613 Dec 17 14:27 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash/rawprogram0.xml
+-rw-rw-r-- 1 igni igni 8.0G Dec 17 14:27 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash/system-small.img
+
+flash (after the board is in 9008):
+  cd /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash && sudo qdl -s ufs -i . prog_firehose_Qcm6490_ddr.elf rawprogram0.xml
+FLASH_RC=0
+
+=== UKI cmdline verification ===
+Host objcopy (binutils 2.38, Ubuntu) has no aarch64/PE-AArch64 BFD target:
+  objcopy -O binary --only-section=.cmdline <uki> /dev/stdout
+  -> objcopy: <file>: file format not recognized
+Same command with the cross binutils (input format must be named):
+  aarch64-linux-gnu-objcopy -I efi-app-aarch64 -O binary --only-section=.cmdline <uki>
+
+UKI file: -rw-r--r-- 1 root root 32971776 Dec 17 14:26 out/quectel-pi-h1/linux-quectel-pi-h1.efi
+
+--- .cmdline section, verbatim ---
+root=/dev/disk/by-partlabel/system rw rootwait console=tty0 console=ttyMSM0,115200n8 earlycon qcom_geni_serial.con_enabled=1 pcie_pme=nomsi rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off kasan=off kasan.stacktrace=off no-steal-acc nokaslr swiotlb=128 mitigations=auto net.ifnames=0 ignore_loglevel initcall_debug drm.debug=0x16 printk.time=1 loglevel=8
+--- checks ---
+ignore_loglevel      PRESENT
+initcall_debug       PRESENT
+drm.debug=0x16       PRESENT
+printk.time=1        PRESENT
+loglevel=8           PRESENT
+
+--- efi.img ---
+-rw-rw-r-- 1 igni igni 536870912 Dec 17 14:27 out/quectel-pi-h1/flash/efi.img
+24cfc4bc2b5c4e89d04d21666cc4a364  out/quectel-pi-h1/flash/efi.img
+(efi.img is 512 MiB; not copied into log/)
+--- system-small.img ---
+-rw-rw-r-- 1 igni igni 8589934592 Dec 17 14:27 out/quectel-pi-h1/flash/system-small.img
+
+=== efi.img content check (the image that would be flashed) ===
+ Volume in drive : is efi        
+ Volume Serial Number is 0B40-68C9
+Directory for ::/EFI/Linux
+
+.            <DIR>     2026-12-17  14:27 
+..           <DIR>     2026-12-17  14:27 
+LINUX-~1 EFI  32971776 2026-12-17  14:27  linux-qcm6490-idp.efi
+        3 files          32 971 776 bytes
+                        502 685 696 bytes free
+
+md5 of the UKI extracted back out of efi.img vs out/<board>/<UKI_NAME>:
+e48019bd15badbc5f0cc21585261f61c  /tmp/tmp.3U7gLcL6er/esp-uki.efi
+e48019bd15badbc5f0cc21585261f61c  out/quectel-pi-h1/linux-quectel-pi-h1.efi
+(identical -> efi.img carries the debug UKI)
+ESP .cmdline md5: 700f64a8c6c6269722dfbbcef746a4c3
+out/ .cmdline md5: 700f64a8c6c6269722dfbbcef746a4c3
+
+=== summary ===
+make-uki.sh quectel-pi-h1        rc=0 (attempt 2)
+make-flash-image.sh quectel-pi-h1 rc=0 (attempt 2)
+efi.img md5 = 24cfc4bc2b5c4e89d04d21666cc4a364   (512 MiB, not copied into log/)
+system-small.img = 8.0 GiB, rebuilt 14:27
+
+=== restore of boards/quectel-pi-h1/board.env ===
+cp /tmp/board.env.orig boards/quectel-pi-h1/board.env
+git diff boards/quectel-pi-h1/board.env | diff - /tmp/board.env.diff.before
+  -> empty (rc=0), file byte-identical to the backup:
+     md5 5f3e27215c787e03acee3ce4d1d340ed  (before and after)
+  The only remaining hunk in board.env is the PRE-EXISTING one
+  (BOARD_KERNEL_REV 6 -> 7quecpih1), exactly as it was before this task.
+grep drm.debug boards/quectel-pi-h1/board.env -> 0 matches.
+
+CAUTION FOR WHOEVER FLASHES: out/<board>/ images are rebuilt by any
+build in this tree; only the artifacts stamped 14:26-14:27 are the debug
+ones. After a later build, re-check with the objcopy line above.

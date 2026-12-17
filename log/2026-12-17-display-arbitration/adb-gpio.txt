@@ -1,0 +1,61 @@
+# Task #7 probe: adb / GPIO / DRM capture after power-cycle
+# Date: 2026-12-17
+# Result: adb NEVER appeared. Polled 24 x 10 s = 240 s (4 min).
+#   `adb devices`  -> always "List of devices attached" with no entry
+#   `lsusb | grep -E '18d1|05c6'` -> always empty
+# No board-side command was run; board was not written to.
+
+## Raw poll log
+=== t=10s ===    adb: none   usb: none
+=== t=20s ===    adb: none   usb: none
+... identical for every 10 s tick up to t=240s ...
+=== t=240s ===   adb: none   usb: none
+
+## journalctl -k --since '-5min' | grep -E 'usb [34]-2'  (raw)
+Dec 17 14:10:44 hf-d-l-001857b kernel: usb 3-2: USB disconnect, device number 2
+Dec 17 14:10:44 hf-d-l-001857b kernel: usb 3-2.4: USB disconnect, device number 3
+Dec 17 14:10:44 hf-d-l-001857b kernel: usb 3-2.4.4: USB disconnect, device number 31
+Dec 17 14:10:46 hf-d-l-001857b kernel: usb 4-2: USB disconnect, device number 2
+Dec 17 14:10:46 hf-d-l-001857b kernel: usb 4-2.4: USB disconnect, device number 3
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 3-2: new high-speed USB device number 36 using xhci_hcd
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 3-2: New USB device found, idVendor=0bda, idProduct=5411, bcdDevice= 0.01
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 3-2: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 3-2: Product: USB2.1 Hub
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 3-2: Manufacturer: Generic
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 4-2: new SuperSpeed USB device number 60 using xhci_hcd
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 4-2: New USB device found, idVendor=0bda, idProduct=0411, bcdDevice= 0.01
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 4-2: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 4-2: Product: USB3.2 Hub
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 4-2: Manufacturer: Generic
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 3-2.4: new high-speed USB device number 37 using xhci_hcd
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 3-2.4: New USB device found, idVendor=0bda, idProduct=5411, bcdDevice= 1.01
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 3-2.4: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 3-2.4: Product: USB2.1 Hub
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 3-2.4: Manufacturer: Generic
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 4-2.4: new SuperSpeed USB device number 61 using xhci_hcd
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 4-2.4: New USB device found, idVendor=0bda, idProduct=0411, bcdDevice= 1.01
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 4-2.4: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 4-2.4: Product: USB3.2 Hub
+Dec 17 14:10:48 hf-d-l-001857b kernel: usb 4-2.4: Manufacturer: Generic
+Dec 17 14:10:49 hf-d-l-001857b kernel: usb 3-2.4.4: new full-speed USB device number 38 using xhci_hcd
+Dec 17 14:10:49 hf-d-l-001857b kernel: usb 3-2.4.4: New USB device found, idVendor=0403, idProduct=6001, bcdDevice= 6.00
+Dec 17 14:10:49 hf-d-l-001857b kernel: usb 3-2.4.4: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+Dec 17 14:10:49 hf-d-l-001857b kernel: usb 3-2.4.4: Product: FT232R USB UART
+Dec 17 14:10:49 hf-d-l-001857b kernel: usb 3-2.4.4: Manufacturer: FTDI
+Dec 17 14:10:49 hf-d-l-001857b kernel: usb 3-2.4.4: SerialNumber: A50285BI
+Dec 17 14:10:49 hf-d-l-001857b kernel: usb 3-2.4.4: Detected FT232R
+Dec 17 14:10:49 hf-d-l-001857b kernel: usb 3-2.4.4: FTDI USB Serial Device converter now attached to ttyUSB0
+
+## Interpretation (measured facts only)
+- USB topology re-enumerated at 14:10:44-14:10:49: hubs came back, but only
+  the FTDI UART (0403:6001 -> /dev/ttyUSB0) is present underneath.
+- No Qualcomm (05c6) or Google (18d1) USB device was ever seen after the
+  power-cycle, and no adbd interface appeared -> board did not bring up its
+  USB gadget / adb interface within 4 minutes.
+- /dev/ttyUSB0 exists and is currently held open by `cat` (pid 3209341, user
+  igni), i.e. the board's serial console is being captured on the host.
+  Serial console is therefore the available channel for this board.
+
+## Not verified
+- Board boot state (whether it reached userspace) was NOT checked - out of
+  scope for this task and serial was owned by another reader.

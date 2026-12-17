@@ -7,11 +7,13 @@
  * vendor patches drm_mipi_dsi.h for this; we keep it out-of-tree instead so the
  * stock kernel headers stay untouched.
  *
- * detected values (vendor convention, kept as-is):
- *   -1  panel detection not finished yet  -> probe defers
- *    1  MIPI panel is present             -> LT9611 must not claim DSI
- *    3  UXD probe failed                  -> let UXC try
- *  0/2  undecided, may probe
+ * Arbitration state, shared by the panel and both bridges:
+ *   -1  panel not decided yet  -> both LT9611 probes return -EPROBE_DEFER
+ *    1  MIPI panel is present  -> panel owns DSI, both LT9611s back out
+ *    2  no panel               -> UXD may probe, UXC defers
+ *    3  UXD failed or absent   -> UXC may probe
+ *    4  UXD bound              -> UXC backs out
+ * The transition table is the contract in log/2026-12-17-display-arbitration.
  */
 #ifndef __QUECTEL_LCD_PANEL_INFO_H
 #define __QUECTEL_LCD_PANEL_INFO_H
@@ -28,10 +30,8 @@ struct lcd_panel_info {
 	bool swap_xy;
 };
 
-/* Defined once in lontium-lt9611uxd.c with detected=2. It must live in the
- * bridge driver, not here: if the panel module owned the symbol, the UXD module
- * would fail to load whenever the panel module is absent, and a -1 default
- * would make UXD defer forever on its own provider.
+/* Defined in panel-waveshare-dsi.c with detected = -1: the panel is the decider,
+ * so it provides the symbol and modprobe loads it before both bridges.
  */
 extern struct lcd_panel_info lcd_info;
 

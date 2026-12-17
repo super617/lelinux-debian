@@ -1,0 +1,88 @@
+[1;32m[+][0m Quectel Pi H1 (quectel-pi-h1)
+    kernel   = 7.2.0-qcom-next-20260826 (deb version 7.2.0-qcom-next-20260826-7quecpih1)
+    mode     = rolling
+    variant  = gnome
+    out      = /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1
+[1;32m[+][0m 1/6 kernel deb (7.2.0-qcom-next-20260826-7quecpih1)
+[1;32m[+][0m      kernel unchanged, skipped
+[1;32m[+][0m 2/6 out-of-tree driver debs
+[1;32m[+][0m      yt6801 unchanged, skipped
+[1;32m[+][0m 3/6 vendor deb (quectel-pi-h1-vendor 2)
+[1;32m[+][0m      vendor unchanged, skipped
+[1;32m[+][0m 4/6 indexing /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/local-repo
+[1;32m[+][0m      packages = linux-image-7.2.0-qcom-next-20260826,linux-headers-7.2.0-qcom-next-20260826,quectel-pi-h1-kmod-yt6801,quectel-pi-h1-vendor
+[1;32m[+][0m 5/6 Debian rootfs (gnome)
+    stamp    = 5d683b2f5c5c
+[1;32m[+][0m      rootfs packages unchanged, skipped (reusing /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/rootfs.tar)
+[1;32m[+][0m 6/6 UKI and flash images
+[1;32m[+][0m      images unchanged, skipped
+[1;32m[+][0m all done
+-rw-rw-r-- 1 igni igni 512M Dec 17 14:57 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash/efi.img
+-rw-rw-r-- 1 igni igni 8.0G Dec 17 14:57 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash/system-small.img
+-rw-r--r-- 1 root root  32M Dec 17 14:56 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/linux-quectel-pi-h1.efi
+-rw-r--r-- 1 root root 5.1G Dec 17 14:56 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/rootfs.tar
+
+flash (hold USB_BOOT while powering on to enter 9008, lsusb | grep 05c6:9008):
+  cd /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash
+  qdl -s ufs -i . prog_firehose_Qcm6490_ddr.elf rawprogram0.xml
+
+  first boot: the desktop wizard creates the first account (the image ships none)
+  serial: before an account exists the serial port only shows boot logs
+REAL 0:00.35
+RC=0
+=== adbboot DTB verification 2026-12-17T14:59:25+08:00 ===
+-- source DTS lanes --
+120:				data-lanes = <0 1 2 3>;
+179:					data-lanes = <0 1 2 3>;
+225:				data-lanes = <0 1 2 3>;
+230:				data-lanes = <0 1 2 3>;
+238:	data-lanes = <0 1 2 3>;
+-- git diff dts 2-lane count (must be 0): 0
+-- rootfs.tar dtb md5: c72615d89ef1e55dd766d52daab22c84  /tmp/adbboot-rootfs.dtb
+-- uki .dtb section (PE ptr 0x18000, vsize 0x258c6) lanes:
+1221:								data-lanes = <0x00 0x01 0x02 0x03>;
+1256:								data-lanes = <0x00 0x01 0x02 0x03>;
+1351:								data-lanes = <0x00 0x01 0x02 0x03>;
+5106:							data-lanes = <0x00 0x01 0x02 0x03>;
+5113:							data-lanes = <0x00 0x01 0x02 0x03>;
+5120:							data-lanes = <0x00 0x01 0x02 0x03>;
+5194:							data-lanes = <0x00 0x01 0x02 0x03>;
+5274:							data-lanes = <0x00 0x01 0x02 0x03>;
+-- panel endpoint in UKI dtb:
+5106: 							data-lanes = <0x00 0x01 0x02 0x03>;
+5113: 							data-lanes = <0x00 0x01 0x02 0x03>;
+5120: 							data-lanes = <0x00 0x01 0x02 0x03>;
+5194: 							data-lanes = <0x00 0x01 0x02 0x03>;
+5274: 							data-lanes = <0x00 0x01 0x02 0x03>;
+-- 2-lane occurrences in UKI dtb (must be 0): 0
+=== adbboot make-uki + make-flash 2026-12-17T14:59:40+08:00 ===
+[1;32m[+][0m kernel = 7.2.0-qcom-next-20260826
+[1;32m[+][0m dtb    = qcom/qcs6490-quectel-pi-h1.dtb (152K)
+Kernel version not specified, starting autodetection 😖.
+Real-Mode Kernel Header magic not found
+Tool readelf not installed!
+Found uname version: 7.2.0-qcom-next-20260826
+Wrote unsigned /out/linux-quectel-pi-h1.efi
+[1;32m[+][0m PE machine = 0xaa64
+[*] sections: .text,.rodata,.data,.sbat,.sdmagic,.reloc,.osrel,.cmdline,.dtb,.uname,.linux,.initrd
+-rw-r--r-- 1 root root 32M Dec 17 14:59 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/linux-quectel-pi-h1.efi
+RC_UKI=0
+[*] unpacking the rootfs (inside fakeroot, keeps root:root and setuid)
+[*] writing /etc/fstab (debos leaves it UNCONFIGURED)
+[*] unlocking root and debian (password: debian) for serial/adb debugging
+[*] building system.img (8GiB, ext4, mke2fs -d writes the tree in)
+[*] checking file owners inside the image (must be root:root, not 1000)
+User:     0   Group:     0   Project:     0   Size: 1991
+Inode: 2726   Type: regular    Mode:  04755   Flags: 0x80000
+User:     0   Group:     0   Project:     0   Size: 335168
+[1;32m[+][0m rootfs part done
+[1;32m[+][0m building efi.img (512MiB FAT32 with the DTB-carrying UKI)
+[1;32m[+][0m copying boards/quectel-pi-h1/flash/rawprogram0.xml (no patch*.xml, it would rewrite the vendor GPT)
+[1;32m[+][0m done
+-rw-rw-r-- 1 igni igni 512M Dec 17 15:00 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash/efi.img
+-rw-rw-r-- 1 igni igni  613 Dec 17 15:00 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash/rawprogram0.xml
+-rw-rw-r-- 1 igni igni 8.0G Dec 17 15:00 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash/system-small.img
+
+flash (after the board is in 9008):
+  cd /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash && sudo qdl -s ufs -i . prog_firehose_Qcm6490_ddr.elf rawprogram0.xml
+RC_FLASH=0

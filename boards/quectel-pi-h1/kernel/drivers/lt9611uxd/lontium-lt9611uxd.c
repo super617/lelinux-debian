@@ -30,20 +30,7 @@
  #define LT_PAGE_SIZE 256
  #define FW_FILE  "LT9611UXD.bin"
  
- extern struct lcd_panel_info lcd_info;    
-
 #include "lcd_panel_info.h"
-
-/*
- * lcd_info 的实体定义放在这里（而非 panel 驱动）：
- *  - panel 和 LT9611UXD 都是模块，若由 panel 提供符号，panel 未加载时
- *    LT9611UXD 会因 undefined symbol 直接加载失败，HDMI 连尝试的机会都没有。
- *  - 初始值必须是 2（“未接屏，放行”）。若为 -1，LT9611UXD 会无限 -EPROBE_DEFER，
- *    而它自己就是 lcd_info 的提供者，形成死锁。
- * panel 驱动（后加载）检测到屏时会把该值改为 1，UXD 看到 1 则退出。
- */
-struct lcd_panel_info lcd_info = { .detected = 2 };
-EXPORT_SYMBOL_GPL(lcd_info);
 
  struct lt9611uxd {
 	 struct device *dev;
@@ -1498,13 +1485,19 @@ static const struct drm_edid *lt9611uxd_recover_two_block_edid(
 	 int ret;
 	 bool fw_updated = false;
 
-	 if (lcd_info.detected == -1){
-		dev_err(dev, "waiting for LCD panel detect\n");
+	 /* Arbitration: decided before any I2C, regulator, GPIO or firmware access. */
+	 switch (lcd_info.detected) {
+	 case -1:
+		dev_info(dev, "waiting for panel detection, deferring\n");
 		return -EPROBE_DEFER;
-	 }
-
-	 if (lcd_info.detected == 1){
-		dev_err(dev, "LCD panel detect quit probe\n");
+	 case 1:
+		dev_info(dev, "MIPI panel owns the DSI, not probing\n");
+		return -ENODEV;
+	 case 2:
+		break;
+	 default:	/* 3: UXD failed, UXC owns the bridge; 4: UXD already bound */
+		dev_info(dev, "arbitration done (%d), not probing\n",
+			 lcd_info.detected);
 		return -ENODEV;
 	 }
 
@@ -1677,6 +1670,7 @@ static const struct drm_edid *lt9611uxd_recover_two_block_edid(
 
 	 /* Give the on-chip MCU time to boot and detect HDMI before DRM calls detect/edid */
 	 msleep(500);
+	 lcd_info.detected = 4;
 	 return 0;
  
  err_remove_bridge:
@@ -1696,7 +1690,7 @@ static const struct drm_edid *lt9611uxd_recover_two_block_edid(
 		 lt9611uxd->fw = NULL;
 	 }
  err_out:
-	 lcd_info.detected = 3; //try to probe uxc
+	 lcd_info.detected = 3; /* UXD failed, let UXC probe */
 	 return ret;
  }
  

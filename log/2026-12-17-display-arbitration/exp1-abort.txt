@@ -1,0 +1,63 @@
+EXPERIMENT 1 (DSI data-lanes 4 -> 2), aborted by the lead at 14:52
+=================================================================
+
+Premise rejected: vendor 1.7 DTS already uses data-lanes = <0 1 2 3> for the
+panel, so 2 lanes was never a candidate. Nothing was flashed.
+
+1. The one-line experiment (done 14:34, reverted 14:48)
+   boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts
+     &mdss_dsi0_out { data-lanes = <0 1 2 3>; }  ->  <0 1>;
+   Only that line changed; the pre-existing wakeup-source hunk was untouched.
+   Reverted with `cp /tmp/dts.step1.orig ...`, md5 identical to the saved copy,
+   `git diff --stat` back to "13 insertions(+)" (wakeup-source hunks only).
+
+2. The DTB really did carry 2 lanes (the experiment itself was valid)
+   ar x out/quectel-pi-h1/local-repo/linux-image-7.2.0-qcom-next-20260826_*-7quecpih1_arm64.deb
+   dtc -I dtb -O dts ./usr/lib/linux-image-7.2.0-qcom-next-20260826/qcom/qcs6490-quectel-pi-h1.dtb
+   dsi@ae94000 (mdss_dsi0) port@1 endpoint@0 (panel):
+     data-lanes = <0x00 0x01>;          <- the experiment
+   endpoint@1 (LT9611UXC) and endpoint@2 (LT9611UXD):
+     data-lanes = <0x00 0x01 0x02 0x03>;  <- untouched, as intended
+
+3. ./build-firmware.sh quectel-pi-h1 exited rc=1, no image from this run
+   log/2026-12-17-display-arbitration/exp1-build.txt (starts 14:33:10, dies
+   14:37:49, ~4m39s: incremental kernel stage, then kmods, then rootfs).
+   Stages 1 (kernel deb), 4 (kmods), 5 (incremental rootfs) ran; stage 6
+   (UKI + flash images) never ran.
+
+   Failure line:
+     [x] .../out/quectel-pi-h1/rootfs.tar is missing ./boot/vmlinuz-7.2.0-qcom-next-20260826
+
+   That assertion is a false negative: the tar written 2 s earlier does contain
+   the file.
+     tar tf out/quectel-pi-h1/rootfs.tar | grep boot/vmlinuz
+       ./boot/vmlinuz-7.2.0-qcom-next-20260826
+   The run also left no out/quectel-pi-h1/rootfs.tar.id, so the copy that
+   executed was older than the one now on disk. Reproduced the old pattern:
+     set -o pipefail
+     printf '%s\n' "$listing" | grep -qxF "$f"   ->  rc=141 (SIGPIPE on printf)
+   i.e. `grep -q` exits on the first match, printf dies of SIGPIPE, pipefail
+   turns a present entry into "missing". The current tools/update-rootfs.sh
+   (owner: incremental-rootfs worker) already uses herestrings and writes
+   rootfs.tar.id; no edit was made to that file by this worker.
+
+4. Cross-contamination warning for the lead
+   While the DTS was 2-lane, another build ran (PID 3343860,
+   `/usr/bin/time ./build-firmware.sh quectel-pi-h1`, started 14:45, owner:
+   incremental-rootfs worker, log 2026-12-17-incremental-rootfs/polish-4a-*).
+   Its artifacts therefore carry the 2-lane panel DTB:
+     out/quectel-pi-h1/dtbs.tar.gz   (14:48:18) -> qcom/qcs6490-quectel-pi-h1.dtb
+       dsi@ae94000 port@1 endpoint@0: data-lanes = <0x00 0x01>;   <-- experiment leak
+     out/quectel-pi-h1/rootfs.tar     (14:48:29) and everything built from it
+       (efi.img / system-small.img) carry the same DTB in
+       /usr/lib/linux-image-7.2.0-qcom-next-20260826/qcom/.
+   Its UKI is clean: llvm-objcopy -O binary --only-section=.dtb
+   out/quectel-pi-h1/linux-quectel-pi-h1.efi (14:51:30) has no
+   data-lanes = <0 1> (built after the DTS was restored).
+   Action for the lead: that rootfs/flash image set must be refreshed (or the
+   kernel deb rebuilt) before it is flashed, otherwise the panel runs 2-lane.
+   Verified with: tar xzOf out/quectel-pi-h1/dtbs.tar.gz qcom/qcs6490-quectel-pi-h1.dtb | dtc -I dtb -O dts
+
+5. Board state
+   No qdl was run; the board is still in EDL (lsusb 05c6:9008). No serial
+   capture was taken.

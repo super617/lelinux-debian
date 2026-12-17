@@ -329,14 +329,26 @@ adb shell 'echo 1 | sudo tee /sys/bus/i2c/devices/0-0041/lt9611uxd_firmware'
 
 ## 1d. Detection order is panel -> UXD -> UXC
 
-`lcd_info.detected` is the state machine shared by all three drivers:
+`lcd_info.detected` is the state machine shared by all three drivers. The
+**panel driver defines and exports it**, with `.detected = -1`, so depmod makes
+modprobe load the panel module before either bridge (the decider is the symbol
+provider, so no deferred-probe deadlock). Each probe reads the state as its
+first statement, before any I2C, regulator or GPIO access.
 
-| value | meaning | who acts |
-|---|---|---|
-| `-1` | panel detection not finished | LT9611 defers |
-| `1` | MIPI panel present | both LT9611s bow out |
-| `2` | no panel | UXD may probe |
-| `3` | UXD failed | UXC may probe |
+| value | meaning | panel | UXD | UXC |
+|---|---|---|---|---|
+| `-1` | panel not decided (initial) | decides | `-EPROBE_DEFER` | `-EPROBE_DEFER` |
+| `1` | panel present | owns DSI | `-ENODEV`, no I2C | `-ENODEV`, no I2C |
+| `2` | no panel | - | probes | `-EPROBE_DEFER` |
+| `3` | UXD failed or absent | - | `-ENODEV` | probes |
+| `4` | UXD bound | - | `-ENODEV` | `-ENODEV`, no I2C |
+
+Panel driver rules: every probe exit before the decision that is not
+`-EPROBE_DEFER` sets `2`, including an I2C read failure; `1` is set only once the
+panel answers. When the panel DT node is absent or `status = "disabled"`, module
+init sets `2` so HDMI never waits for a panel that cannot probe. UXD sets `3` on
+any probe failure and `4` on success; the contract table is
+`log/2026-12-17-display-arbitration/PLAN.md`.
 
 `hdmi-bridge@41` carries `depends-on = <&panel_ws>` so the panel probe always
 runs first; without it the two fight over DSI in a nondeterministic order.
@@ -478,6 +490,18 @@ DRM atomic commits and never updates the fbdev compat layer. Judge by
 
 ## 4. Other traps seen here
 
+- **Out-of-tree `drm_panel` drivers on 7.x must use `devm_drm_panel_alloc()`.**
+  `drm_panel_init()` is `static` in 7.x, so a port that replaces it with three
+  hand assignments (`funcs`/`dev`/`connector_type`) leaves `panel->followers`
+  and `panel->follower_lock` zeroed on the `devm_kzalloc`'d struct.
+  `drm_panel_prepare()` then walks that zeroed list under `follower_lock` and
+  dereferences `0xfffffffffffffff8` on the first modeset. Observed symptom:
+  console goes silent ~150 ms after `[drm] Initialized msm`, last line
+  `msm_fbdev ... allocated 1280x800 fb`, no Oops, no BUG, no adb -- the fault
+  dies holding `encoder->bridge_chain_mutex`, so every later bridge operation
+  blocks. Fix: allocate with `devm_drm_panel_alloc(dev, struct ws_panel, base,
+  &funcs, DRM_MODE_CONNECTOR_DSI)`; it also sets `container`/`refcount`.
+  Root cause: `log/2026-12-17-display-arbitration/README.txt` section 3.
 - **`Cannot find any crtc or sizes`** during probe is normal: it is printed
   before EDID is read. `fb0: msmdrmfb` appearing later is the success marker.
 - **`failed to read HPD status`** followed by `MCU HPD ready (retry 0)` is a

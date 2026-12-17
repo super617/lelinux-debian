@@ -1,0 +1,6 @@
+Waiting for EDL device
+Flashing device (PID 0x9008, serial: 44AFA12F)
+Sahara: sending prog_firehose_Qcm6490_ddr.elf (1040384 bytes)
+waiting for Firehose programmer...
+flashed "efi" successfully at 174762kB/s
+flashed "system" successfully at 167772kB/s

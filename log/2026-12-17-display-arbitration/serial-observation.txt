@@ -1,0 +1,54 @@
+DEBUG image flash + serial observation (teammate flasher, task #13)
+===================================================================
+Image verified before flashing (both 14:27:00):
+  536870912 14:27:00 efi.img
+  8589934592 14:27:00 system-small.img
+
+Flash: qdl -s ufs -i . prog_firehose_Qcm6490_ddr.elf rawprogram0.xml
+  Waiting for EDL device
+  Flashing device (PID 0x9008, serial: 44AFA12F)
+  Sahara: sending prog_firehose_Qcm6490_ddr.elf (1040384 bytes)
+  waiting for Firehose programmer...
+  flashed "efi" successfully at 174762kB/s
+  flashed "system" successfully at 167772kB/s
+  rc=0   (qdl-debug.txt)
+
+Serial (read-only, 115200 raw, started immediately after qdl rc=0):
+  boot-debug.log  330136 bytes, 14:29:35 -> 14:30:23, kernel time 0.000000 -> 31.427885
+
+  Last lines (31.4 s):
+    [drm:msm_fbdev_driver_fbdev_probe [msm]] create fbdev: 1280x800@32 (1280x800)
+    [drm:msm_alloc_stolen_fb [msm]] allocating 4096000 bytes for fb 0
+    [drm:msm_fbdev_driver_fbdev_probe [msm]] fbi=..., dev=...
+    [drm:msm_fbdev_driver_fbdev_probe [msm]] par=..., 1280x800
+    [drm:msm_fbdev_driver_fbdev_probe [msm]] allocated 1280x800 fb
+
+  Display arbitration lines in this (DEBUG) image:
+    panel detected number:1
+    LCD panel: 1280x800, touch: invert_x=1 invert_y=0 swap_xy=1
+    probe of 3-0045 returned 0 after 57016 usecs
+    lt9611uxd 0-0041: MIPI panel owns the DSI, not probing   <- arbitration: panel won
+    probe of 0-0041 returned 19 after 13675 usecs
+    lt9611uxc 0-002b: MIPI panel owns the DSI, not probing
+    lontium_lt9611uxc returned 0 after 14361 usecs
+    [CONNECTOR:36:DSI-1] status updated from unknown to connected
+    Probed mode: "1280x800": 60 83333 1280 1436 1456 1496 800 840 888
+    [drm] Initialized msm 1.13.0 for ae01000.display-controller on minor 0
+    [drm] Loaded GMU firmware v3.1.10
+
+  No "login:" prompt in the capture.
+
+Post-capture state (checked ~2 min after flash, then again over 60 s):
+  - serial completely silent, `lsusb` shows 05c6:9008 (QDL/EDL) present the whole time
+  - boot-debug2.log = 0 bytes over a 60 s read window, EDL device present at every 10 s sample
+  Interpretation: the board stopped emitting after 31.4 s and is parked in EDL,
+  i.e. it reset and the boot chain fell back to EDL (crashdump path). It is NOT
+  fast-boot-looping (no repeated 0.000000 boot banner in the 60 s window).
+
+Not measured / open: the actual reset reason (no pstore or crashdump read; the
+board never reached userspace, so nothing could be collected from inside).
+Silence begins right after the DSI-1 fbdev is created, i.e. at the first
+modeset commit -- plausible but UNVERIFIED cause.
+
+Reproduce: re-run qdl (same command) and the serial read window; note that the
+console needs no write access, only `stty ... raw -echo` plus `cat`.

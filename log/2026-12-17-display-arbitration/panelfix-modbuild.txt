@@ -1,0 +1,54 @@
+# panel-waveshare-dsi.ko module-only build (task #18, 2026-12-17)
+# tree: out/quectel-pi-h1/kernel/src + obj, KVER=7.2.0-qcom-next-20260826
+# command:
+#   docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -e LOCALVERSION=-qcom-next-20260826 \
+#     -v $PWD:$PWD:ro -v $PWD/out/quectel-pi-h1/kernel:$PWD/out/quectel-pi-h1/kernel \
+#     -w $PWD/out/quectel-pi-h1/kernel/obj qcs6490-kmod:4 bash -c 'make -j8 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- modules'
+
+RC=0 (48 s full relink; panel .c touched, CC + LD + BTF of the module)
+
+--- output lines matching panel-waveshare|warning|error ---
+  CC [M]  drivers/gpu/drm/panel/panel-waveshare-dsi.o
+/home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/kernel/src/drivers/gpu/drm/panel/panel-waveshare-dsi.c:81:4: warning: 'ws_panel_touch_configs' defined but not used [-Wunused-const-variable=]
+WARNING: modpost: missing MODULE_DESCRIPTION() in drivers/gpu/drm/bridge/lontium-lt9611uxd.o
+  LD [M]  drivers/gpu/drm/panel/panel-waveshare-dsi.ko
+  BTF [M] drivers/gpu/drm/panel/panel-waveshare-dsi.ko
+
+--- vermagic ---
+7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+
+Pre-existing, unrelated to this change:
+  * ws_panel_touch_configs unused (src line 81, untouched)
+  * missing MODULE_DESCRIPTION in lontium-lt9611uxd.o (other driver)
+No new warning from the devm_drm_panel_alloc change.
+
+--- exact change vs the pre-edit file (/tmp/panel-waveshare-dsi.c.orig) ---
+--- /tmp/panel-waveshare-dsi.c.orig	2026-12-17 15:02:12.829979014 +0800
++++ boards/quectel-pi-h1/kernel/drivers/panel-waveshare/panel-waveshare-dsi.c	2026-12-17 15:02:16.481947977 +0800
+@@ -534,9 +534,11 @@
+      int ret;
+      int data;
+ 
+-     ts = devm_kzalloc(dev, sizeof(*ts), GFP_KERNEL);
+-     if (!ts)
+-         return ws_panel_no_panel(-ENOMEM);
++     /* 7.2's drm_panel_init() is static; this allocator also inits followers/lock. */
++     ts = devm_drm_panel_alloc(dev, struct ws_panel, base, &ws_panel_funcs,
++                               DRM_MODE_CONNECTOR_DSI);
++     if (IS_ERR(ts))
++         return ws_panel_no_panel(PTR_ERR(ts));
+ 
+      _ws_panel_data = of_device_get_match_data(dev);
+      if (!_ws_panel_data)
+@@ -641,11 +643,6 @@
+          return PTR_ERR(ts->dsi);
+      }
+  
+-     /* 7.2 删除了 drm_panel_init()，改为直接赋值 funcs/dev/type 再 add */
+-     ts->base.funcs = &ws_panel_funcs;
+-     ts->base.dev = dev;
+-     ts->base.connector_type = DRM_MODE_CONNECTOR_DSI;
+-
+      ts->base.backlight = ws_panel_create_backlight(ts);
+      if (IS_ERR(ts->base.backlight)) {
+          ret = PTR_ERR(ts->base.backlight);
