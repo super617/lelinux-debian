@@ -1,0 +1,71 @@
+===SESSION_P===
+4 1000 p seat0 2746 user    tty2 no -
+5 1000 p -     2756 manager -    no -
+-- session 4
+User=1000
+Name=p
+Seat=seat0
+Remote=no
+Service=gdm-password
+Desktop=
+Leader=2746
+Type=wayland
+Class=user
+Active=yes
+State=active
+-- session 5
+User=1000
+Name=p
+Seat=
+Remote=no
+Service=systemd-user
+Desktop=
+Leader=2756
+Type=unspecified
+Class=manager
+Active=yes
+State=active
+===DUP_SUDO===
+warn: The user `p' is already a member of `sudo'.
+duplicate_sudo_rc=0
+===GROUPS===
+uid=1000(p) gid=1000(p) groups=1000(p),4(adm),27(sudo),29(audio),44(video),100(users),992(kvm),991(render),989(fastrpc),107(docker)
+adm:4:p
+sudo:27:p
+audio:29:p
+video:44:p
+users:100:p
+kvm:992:p
+render:991:p
+fastrpc:989:p
+docker:107:p
+===DAEMON_CONF===
+5:[daemon]
+===HANDOFF===
+-rw-r--r-- 1 p    p       3 Dec 17 19:51 /home/p/.config/gnome-initial-setup-done
+-rw-r--r-- 1 root root    1 Dec 17 19:51 /run/gdm3/gdm.ran-initial-setup
+
+/home/p/.local/share/keyrings/:
+total 16
+drwxrwxr-x  2 p p 4096 Dec 17 19:51 .
+drwxrwxr-x 11 p p 4096 Dec 17 19:51 ..
+-rw-------  1 p p  105 Dec 17 19:51 login.keyring
+-rw-------  1 p p  207 Dec 17 19:51 user.keystore
+
+/run/gnome-initial-setup:
+total 4
+drwx------  5 p    p    120 Dec 17 19:51 .
+drwxr-xr-x 31 root root 800 Dec 17 19:51 ..
+drwx------  5 p    p    100 Dec 17 18:06 .cache
+drwx------  6 p    p    160 Dec 17 19:51 .config
+-rw-r--r--  1 p    p      4 Dec 17 19:51 gnome-initial-setup-uid
+drwx------  4 p    p     80 Dec 17 18:06 .local
+GIS procs:
+none
+===ACCOUNTS_P===
+[User]
+Languages=en_US.UTF-8;
+Session=
+PasswordHint=
+Icon=/var/lib/AccountsService/icons/p
+SystemAccount=false

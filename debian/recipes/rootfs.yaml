@@ -541,7 +541,7 @@ actions:
           systemd-sysusers /usr/lib/sysusers.d/fastrpc.conf
       fi
       if getent group fastrpc >/dev/null 2>&1; then
-          # No user exists yet; first-boot-finish adds the new one to this group.
+          # No user exists yet; adduser.conf adds the new one to this group.
           getent passwd debian >/dev/null 2>&1 && usermod -a -G fastrpc debian || true
       fi
 
@@ -603,7 +603,7 @@ actions:
     chroot: true
     command: |
       set -eux
-      # No pre-created user; first-boot-finish adds the new one to the docker group.
+      # No pre-created user; adduser.conf adds the new one to the docker group.
       getent passwd debian >/dev/null 2>&1 && usermod -a -G docker debian || true
 
   - action: run
@@ -706,37 +706,8 @@ actions:
     chroot: true
     command: |
       set -eux
-      # Debian's GIS packaging only supports the "existing user" mode; these
-      # fragments make it create the first account instead (measured on hardware).
-      # GDM picks sessions from wayland-sessions/ only, and the GIS session must set
-      # GNOME_SHELL_SESSION_MODE or the wizard floats in a normal desktop.
-      install -d -m 755 /usr/lib/quectel-pi-h1
-      cat > /usr/lib/quectel-pi-h1/gis-session.sh <<'EOF'
-      #!/bin/sh
-      export GNOME_SHELL_SESSION_MODE=initial-setup
-      exec gnome-session --session=gnome-initial-setup
-      EOF
-      chmod 755 /usr/lib/quectel-pi-h1/gis-session.sh
-      mkdir -p /usr/share/wayland-sessions
-      cat > /usr/share/wayland-sessions/gnome-initial-setup.desktop <<'EOF'
-      [Desktop Entry]
-      Name=GNOME Initial Setup
-      Comment=Create the first user account
-      Exec=/usr/lib/quectel-pi-h1/gis-session.sh
-      Type=Application
-      DesktopNames=GNOME
-      EOF
-
-      # The user unit hardcodes --existing-user and conflicts with the GIS target.
-      # Keep ConditionPathExists: it stops the wizard from running again for a new user.
-      mkdir -p /etc/systemd/user/gnome-initial-setup-first-login.service.d
-      cat > /etc/systemd/user/gnome-initial-setup-first-login.service.d/override.conf <<'EOF'
-      [Unit]
-      Conflicts=
-      [Service]
-      ExecStart=
-      ExecStart=/usr/libexec/gnome-initial-setup
-      EOF
+      # GDM's built-in initial-setup mode runs gnome-initial-setup as the
+      # gnome-initial-setup user and hands the session over to the new user.
 
       # Debian ships no tmpfiles fragment for /run/gnome-initial-setup; without it
       # GIS hits Permission denied and skips itself.
@@ -752,82 +723,10 @@ actions:
       printf 'blacklist lontium_lt9611c\n' \
         >/etc/modprobe.d/lt9611-uxd-only.conf
 
-      # GDM autologins the GIS system user and gives it the GIS session.
-      mkdir -p /var/lib/AccountsService/users
-      cat > /var/lib/AccountsService/users/gnome-initial-setup <<'EOF'
-      [User]
-      Session=gnome-initial-setup
-      XSession=gnome-initial-setup
-      SystemAccount=true
-      EOF
-      chmod 600 /var/lib/AccountsService/users/gnome-initial-setup
-      if [ -f /etc/gdm3/daemon.conf ]; then
-        # Delete before inserting: repeated [daemon] blocks make gdm read an empty
-        # AutomaticLogin= and fall back to the greeter.
-        sed -i '/^AutomaticLogin/d' /etc/gdm3/daemon.conf
-        sed -i '/^\[daemon\]/a AutomaticLoginEnable=true\nAutomaticLogin=gnome-initial-setup' \
-          /etc/gdm3/daemon.conf
-      fi
-
-      # Debian's 20-gnome-initial-setup.rules needs subject.local and is judged
-      # non-local (auth_admin) here; polkit 126 silently drops action.id rules, so
-      # allow by subject.user only. first-boot-finish removes this file.
-      cat > /etc/polkit-1/rules.d/49-qcom-first-user.rules <<'EOF'
-      polkit.addRule(function(action, subject) {
-          if (subject.user === "gnome-initial-setup")
-              return polkit.Result.YES;
-          return undefined;
-      });
-      EOF
-
-      # Wizard cleanup: autologin off, done marker, groups, back to the login screen.
-      install -d -m 755 /usr/lib/quectel-pi-h1
-      cat > /usr/lib/quectel-pi-h1/first-boot-finish.sh <<'EOF'
-      #!/bin/sh
-      set -e
-      MAX_WAIT="${MAX_WAIT:-3600}"
-      GROUPS="adm audio kvm render sudo users video fastrpc docker"
-      deadline=$(( $(date +%s) + MAX_WAIT ))
-      log() { echo "first-boot-finish: $*"; }
-      while [ "$(date +%s)" -lt "$deadline" ]; do
-        user="$(getent passwd | awk -F: '$3>=1000 && $3<60000 {print $1; exit}')"
-        if [ -n "$user" ]; then
-          home="$(getent passwd "$user" | cut -d: -f6)"
-          [ -n "$home" ] || home="/home/$user"
-          for g in $GROUPS; do
-            getent group "$g" >/dev/null 2>&1 && usermod -a -G "$g" "$user"
-          done
-          mkdir -p "$home/.config"
-          : > "$home/.config/gnome-initial-setup-done"
-          chown -R "$user:$user" "$home/.config"
-          sed -i 's/^AutomaticLoginEnable=.*/AutomaticLoginEnable=false/' /etc/gdm3/daemon.conf
-          sed -i '/^AutomaticLogin=/d' /etc/gdm3/daemon.conf
-          # The wide polkit allow only lasts until this moment.
-          rm -f /etc/polkit-1/rules.d/49-qcom-first-user.rules
-          systemctl restart polkit || true
-          log "user '$user' exists -> autologin off, restarting gdm3"
-          systemctl restart gdm3
-          exit 0
-        fi
-        sleep 3
-      done
-      log "timeout without a normal user; leaving the wizard alone"
-      EOF
-      chmod 755 /usr/lib/quectel-pi-h1/first-boot-finish.sh
-      cat > /etc/systemd/system/quectel-pi-h1-first-boot-finish.service <<'EOF'
-      [Unit]
-      Description=Quectel Pi H1: finish first-boot setup once a normal user exists
-      After=gdm3.service
-      [Service]
-      Type=simple
-      ExecStart=/usr/lib/quectel-pi-h1/first-boot-finish.sh
-      Restart=no
-      [Install]
-      WantedBy=multi-user.target
-      EOF
-      mkdir -p /etc/systemd/system/multi-user.target.wants
-      ln -sf ../quectel-pi-h1-first-boot-finish.service \
-        /etc/systemd/system/multi-user.target.wants/quectel-pi-h1-first-boot-finish.service
+      # accounts-daemon creates the first user with adduser; add the hardware
+      # and admin groups there instead of polling for the new account.
+      printf '\nEXTRA_GROUPS="adm audio kvm render sudo video fastrpc docker"\nADD_EXTRA_GROUPS=1\n' \
+        >>/etc/adduser.conf
 {{- if ne $localdebs "none" }}
   - action: overlay
     description: Overlay local debs directory {{ $localdebs }} to /root/

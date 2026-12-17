@@ -1,0 +1,11 @@
+        panel name='Overview' 0,0 1280x800
+                    button name='Files' 402,688 76x112
+                    button name='Software' 482,688 76x112
+                    button name='Text Editor' 562,688 76x112
+                    button name='Calculator' 642,688 76x112
+                    button name='Help' 722,688 76x112
+              toggle button name='Activities' 0,0 72x32
+              menu name='' 554,0 173x32
+                  label name='Dec 17\u2002\u20077:52 PM' 566,0 149x32
+              menu name='System' 1204,0 76x32
+      panel name='Feedback group' 0,0 0x0

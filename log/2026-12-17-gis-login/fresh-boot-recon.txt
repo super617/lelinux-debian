@@ -1,0 +1,74 @@
+===BOOT===
+Mon Apr 13 07:38:39 PM UTC 2026
+f444ef33-60fb-4e5a-8cac-28a00cd0fa1c
+ 19:38:39 up 0 min,  0 users,  load average: 2.10, 0.65, 0.22
+7.2.0-qcom-next-20260826
+===SESSIONS===
+ 1 107 gnome-initial-setup -     833 manager-early -    no -
+c1 107 gnome-initial-setup seat0 821 greeter       tty1 no -
+-- 1
+User=107
+Name=gnome-initial-setup
+Seat=
+Remote=no
+Service=systemd-user
+Type=unspecified
+Class=manager-early
+State=active
+-- c1
+User=107
+Name=gnome-initial-setup
+Seat=seat0
+Remote=no
+Service=gdm-launch-environment
+Type=wayland
+Class=greeter
+State=active
+===PS===
+root         811       1  0 19:38 ?        00:00:00 /usr/sbin/gdm3
+root         821     811  0 19:38 ?        00:00:00 gdm-session-worker [pam/gdm-launch-environment]
+gnome-i+     878     821  0 19:38 tty1     00:00:00 /usr/libexec/gdm-wayland-session dbus-run-session -- gnome-session --autostart /usr/share/gdm/greeter/autostart  --session gnome-initial-setup
+gnome-i+     883     878  0 19:38 tty1     00:00:00 dbus-run-session -- gnome-session --autostart /usr/share/gdm/greeter/autostart --session gnome-initial-setup
+gnome-i+     886     883  0 19:38 tty1     00:00:00 /usr/libexec/gnome-session-binary --autostart /usr/share/gdm/greeter/autostart --session gnome-initial-setup
+gnome-i+     915     886 11 19:38 tty1     00:00:02 /usr/bin/gnome-shell
+gnome-i+     984     915  0 19:38 tty1     00:00:00 /usr/bin/Xwayland :1024 -rootless -noreset -accessx -core -auth /run/user/107/.mutter-Xwaylandauth.5D4MN3 -listenfd 4 -listenfd 5 -displayfd 6 -initfd 7 -byteswappedclients
+gnome-i+     986       1  0 19:38 tty1     00:00:00 /usr/libexec/at-spi2-registryd --use-gnome-session
+gnome-i+    1037       1  0 19:38 tty1     00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+gnome-i+    1172       1  0 19:38 tty1     00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver
+gnome-i+    1306     886  8 19:38 tty1     00:00:01 /usr/libexec/gnome-initial-setup
+===SHELLENV===
+pid 915 uid 107 cgroup=0::/user.slice/user-107.slice/session-c1.scope
+HOME=/run/gnome-initial-setup/
+GNOME_SHELL_SESSION_MODE=initial-setup
+XDG_SESSION_CLASS=greeter
+XDG_CURRENT_DESKTOP=GNOME-Greeter:GNOME
+===GIS===
+1306 /usr/libexec/gnome-initial-setup
+GIS pid 1306 cgroup=0::/user.slice/user-107.slice/session-c1.scope
+===ALLOWLIST===
+-rw-r--r-- 1 root root 40 Dec 17  2026 /etc/urm/classifier/allow-list.txt
+gst-launch-1.0
+cyclictest
+nativehaltest
+===NM_CONF===
+-rw-r--r-- 1 root root 153 Dec 17  2026 /etc/NetworkManager/conf.d/10-qcom-p2p0-unmanaged.conf
+# qcacld creates p2p0 as a station-capable P2P interface; keep it unmanaged.
+[keyfile]
+unmanaged-devices=interface-name:p2p0;interface-name:p2p-dev-p2p0
+===OLD_HACKS===
+absent /etc/systemd/system/quectel-pi-h1-first-boot-finish.service
+absent /usr/lib/quectel-pi-h1
+absent /usr/share/wayland-sessions/gnome-initial-setup.desktop
+absent /etc/polkit-1/rules.d/49-qcom-first-user.rules
+absent /var/lib/AccountsService/users/gnome-initial-setup
+absent /etc/systemd/user/gnome-initial-setup-first-login.service.d
+===USERS===
+accounts:
+total 8
+drwx------ 2 root root 4096 Aug  8  2024 .
+drwxrwxr-x 4 root root 4096 Dec 17  2026 ..
+===DAEMON===
+5:[daemon]
+===ADDUSER===
+118:EXTRA_GROUPS="adm audio kvm render sudo video fastrpc docker"
+119:ADD_EXTRA_GROUPS=1

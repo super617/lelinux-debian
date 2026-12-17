@@ -1,0 +1,44 @@
+===DATE===
+Thu Dec 17 07:51:59 PM +06 2026
+ 19:51:59 up  1:46,  1 user,  load average: 1.38, 1.16, 1.06
+1  107 gnome-initial-setup -     853  manager-early -    no -
+4 1000 p                   seat0 2746 user          tty2 no -
+5 1000 p                   -     2756 manager       -    no -
+===USERS===
+p:x:1000:1000:p:/home/p:/bin/bash
+uid=1000(p) gid=1000(p) groups=1000(p),4(adm),27(sudo),29(audio),44(video),100(users),992(kvm),991(render),989(fastrpc),107(docker)
+===PS===
+root         832       1  0 18:06 ?        00:00:00 /usr/sbin/gdm3
+root        2746     832  0 19:51 ?        00:00:00 gdm-session-worker [pam/gdm-password]
+p           2800    2746  0 19:51 tty2     00:00:00 /usr/libexec/gdm-wayland-session /usr/bin/gnome-session
+p           2805    2800  0 19:51 tty2     00:00:00 /usr/libexec/gnome-session-binary
+p           2857    2756  0 19:51 ?        00:00:00 /usr/libexec/gnome-session-ctl --monitor
+p           2874    2756  2 19:51 ?        00:00:00 /usr/libexec/gnome-session-binary --systemd-service --session=gnome
+p           2907    2756 31 19:51 ?        00:00:02 /usr/bin/gnome-shell
+p           2953    2756  0 19:51 ?        00:00:00 /usr/libexec/at-spi2-registryd --use-gnome-session
+p           2973    2756  1 19:51 ?        00:00:00 /usr/libexec/gnome-shell-calendar-server
+p           2996    2756  2 19:51 ?        00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+p           3169    2756  1 19:51 ?        00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver
+===SHELLENV===
+pid 2907 uid 1000 cgroup=0::/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.Shell@wayland.service
+HOME=/home/p
+XDG_RUNTIME_DIR=/run/user/1000
+DESKTOP_SESSION=gnome
+XDG_CURRENT_DESKTOP=GNOME
+XDG_SESSION_CLASS=user
+===MARKER===
+-rw-r--r-- 1 root root 1 Dec 17 19:51 /run/gdm3/gdm.ran-initial-setup
+-rw-r--r-- 1 p p    3 Dec 17 19:51 /home/p/.config/gnome-initial-setup-done
+
+/home/p/.local/share/keyrings/:
+total 16
+drwxrwxr-x  2 p p 4096 Dec 17 19:51 .
+drwxrwxr-x 11 p p 4096 Dec 17 19:51 ..
+-rw-------  1 p p  105 Dec 17 19:51 login.keyring
+-rw-------  1 p p  207 Dec 17 19:51 user.keystore
+===DAEMON===
+10:#  AutomaticLoginEnable = true
+11:#  AutomaticLogin = user1
+===CGROUP_FOCUS===
+focused:
+focused_count: 0

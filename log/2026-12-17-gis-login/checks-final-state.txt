@@ -1,0 +1,24 @@
+timezone now: Asia/Vladivostok
+===SHELL_ENV_NOW===
+pid=2907 uid=1000 cgroup=0::/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.Shell@wayland.service
+HOME=/home/p
+DESKTOP_SESSION=gnome
+XDG_CURRENT_DESKTOP=GNOME
+XDG_SESSION_CLASS=user
+GNOME_SHELL_SESSION_MODE_set=0
+===SESSION4===
+Name=p
+Remote=no
+Service=gdm-password
+Type=wayland
+Class=user
+Active=yes
+State=active
+===NM_FINAL===
+wlan0:wifi:connected:gis-wlan0-test
+lo:loopback:connected (externally):lo
+docker0:bridge:connected (externally):docker0
+p2p-dev-wlan0:wifi-p2p:disconnected:
+eth0:ethernet:unavailable:
+p2p0:wifi:unmanaged:
+p2p-dev-p2p0:wifi-p2p:unmanaged:

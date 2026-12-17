@@ -1,0 +1,25 @@
+clicked 780 472
+timezone=Asia/Omsk
+button name='Previous' actions=['click']
+button name='Next' actions=['click']
+clicking button 'Next'
+button name='Change Avatar'
+toggle button name='Change Avatar' actions=['click']
+label name='About You' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='We need a few details to complete setup.' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='Full Name' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+text name='Full Name' actions=['activate']
+label name='Username' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+combo box name='Username'
+text name='' actions=['activate']
+toggle button name='' actions=['click']
+label name='This will be used to name your home folder and can’t be changed.' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+check box name='Set up _parental controls for this user'
+label name='Set up parental controls for this user' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='For use by a parent or supervisor, who must set up their own password.' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+button name='Previous' actions=['click']
+label name='Previous' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='About You' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+button name='Next' actions=['click']
+label name='Next'

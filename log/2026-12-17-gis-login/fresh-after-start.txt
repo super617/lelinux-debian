@@ -1,0 +1,60 @@
+===DATE===
+Tue Apr 14 01:40:19 AM +06 2026
+ 01:40:19 up 2 min,  1 user,  load average: 2.13, 1.00, 0.39
+1  107 gnome-initial-setup -     833  manager-early -    no -
+2 1000 p                   seat0 1894 user          tty2 no -
+3 1000 p                   -     1904 manager       -    no -
+===USERS===
+p:x:1000:1000:p:/home/p:/bin/bash
+uid=1000(p) gid=1000(p) groups=1000(p),4(adm),27(sudo),29(audio),44(video),100(users),992(kvm),991(render),989(fastrpc),107(docker)
+===PS===
+root         811       1  0 01:38 ?        00:00:00 /usr/sbin/gdm3
+root        1894     811  0 01:40 ?        00:00:00 gdm-session-worker [pam/gdm-password]
+p           1960    1894  0 01:40 tty2     00:00:00 /usr/libexec/gdm-wayland-session /usr/bin/gnome-session
+p           1967    1960  0 01:40 tty2     00:00:00 /usr/libexec/gnome-session-binary
+p           2004    1904  0 01:40 ?        00:00:00 /usr/libexec/gnome-session-ctl --monitor
+p           2021    1904  1 01:40 ?        00:00:00 /usr/libexec/gnome-session-binary --systemd-service --session=gnome
+p           2054    1904 31 01:40 ?        00:00:02 /usr/bin/gnome-shell
+p           2100    1904  0 01:40 ?        00:00:00 /usr/libexec/at-spi2-registryd --use-gnome-session
+p           2120    1904  1 01:40 ?        00:00:00 /usr/libexec/gnome-shell-calendar-server
+p           2141    1904  1 01:40 ?        00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+p           2297    1904  1 01:40 ?        00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver
+===SHELLENV===
+pid 2054 uid 1000 cgroup=0::/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.Shell@wayland.service
+HOME=/home/p
+XDG_RUNTIME_DIR=/run/user/1000
+DESKTOP_SESSION=gnome
+XDG_CURRENT_DESKTOP=GNOME
+XDG_SESSION_CLASS=user
+mode_set=0
+===HANDOFF===
+-rw-r--r-- 1 p    p       3 Apr 14 01:40 /home/p/.config/gnome-initial-setup-done
+-rw-r--r-- 1 root root    1 Apr 14 01:40 /run/gdm3/gdm.ran-initial-setup
+
+/home/p/.local/share/keyrings/:
+total 16
+drwxrwxr-x  2 p p 4096 Apr 14 01:40 .
+drwxrwxr-x 11 p p 4096 Apr 14 01:40 ..
+-rw-------  1 p p  105 Apr 14 01:40 login.keyring
+-rw-------  1 p p  207 Apr 14 01:40 user.keystore
+
+/run/gnome-initial-setup:
+total 4
+drwx------  5 p    p    120 Apr 14 01:40 .
+drwxr-xr-x 30 root root 780 Apr 14 01:40 ..
+drwx------  5 p    p    100 Apr 14 01:38 .cache
+drwx------  6 p    p    160 Apr 14 01:40 .config
+-rw-r--r--  1 p    p      4 Apr 14 01:40 gnome-initial-setup-uid
+drwx------  4 p    p     80 Apr 14 01:38 .local
+no_gis
+===DAEMON===
+5:[daemon]
+===FOCUSED===
+focused count=0
+===NM===
+lo:loopback:connected (externally):lo
+docker0:bridge:connected (externally):docker0
+wlan0:wifi:disconnected:
+p2p-dev-wlan0:wifi-p2p:disconnected:
+eth0:ethernet:unavailable:
+p2p0:wifi:unmanaged:

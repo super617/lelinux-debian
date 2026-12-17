@@ -1,0 +1,27 @@
+                      text '' 255,258 513x34 text=''
+            button 'Next' 944,0 67x34
+clicking button 'Next'
+/tmp/gis_atspi.py:47: DeprecationWarning: Atspi.Action.get_action_name is deprecated
+  return [node.get_action_name(i) for i in range(node.get_n_actions())]
+/tmp/gis_atspi.py:38: DeprecationWarning: Atspi.Accessible.get_text is deprecated
+  return node.get_text(0, min(node.get_character_count(), 200))
+button name='Change Avatar'
+toggle button name='Change Avatar' actions=['click']
+label name='About You' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='We need a few details to complete setup.' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='Full Name' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+text name='Full Name' actions=['activate']
+label name='Username' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+combo box name='Username'
+text name='' actions=['activate']
+toggle button name='' actions=['click']
+label name='This will be used to name your home folder and can’t be changed.' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+check box name='Set up _parental controls for this user'
+label name='Set up parental controls for this user' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='For use by a parent or supervisor, who must set up their own password.' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+button name='Previous' actions=['click']
+label name='Previous' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='About You' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+button name='Next' actions=['click']
+label name='Next'

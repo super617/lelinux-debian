@@ -1,0 +1,35 @@
+total 4
+-rw-rw-rw- 1 root root 153 Dec 17 18:12 10-qcom-p2p0-unmanaged.conf
+===PRINTCONF===
+# NetworkManager configuration: /etc/NetworkManager/NetworkManager.conf, /usr/lib/NetworkManager/conf.d/no-mac-addr-change.conf, /etc/NetworkManager/conf.d/10-qcom-p2p0-unmanaged.conf
+
+[main]
+# rc-manager=auto
+# migrate-ifcfg-rh=false
+--
+
+[keyfile]
+unmanaged-devices=interface-name:p2p0;interface-name:p2p-dev-p2p0
+
+[logging]
+# backend=journal
+# audit=true
+===RELOAD===
+reload_rc=0
+lo:loopback:connected (externally):lo
+docker0:bridge:connected (externally):docker0
+wlan0:wifi:disconnected:
+p2p-dev-wlan0:wifi-p2p:disconnected:
+eth0:ethernet:unavailable:
+p2p0:wifi:unmanaged:
+p2p-dev-p2p0:wifi-p2p:unmanaged:
+===SHOW_P2P===
+GENERAL.DEVICE:                         p2p0
+GENERAL.TYPE:                           wifi
+GENERAL.STATE:                          10 (unmanaged)
+GENERAL.CONNECTION:                     --
+===SHOW_WLAN===
+GENERAL.DEVICE:                         wlan0
+GENERAL.TYPE:                           wifi
+GENERAL.STATE:                          30 (disconnected)
+GENERAL.CONNECTION:                     --

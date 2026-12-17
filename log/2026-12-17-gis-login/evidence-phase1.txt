@@ -1,0 +1,106 @@
+=== Phase 1 evidence (host + read-only board checks, 2026-12-17) ===
+
+Board (adb 44afa12f):
+gdm3 48.0-2
+gnome-initial-setup 48.1-1
+accountsservice 23.13.9-7
+gnome-session 48.0-1+deb13u1
+polkit 126-2
+
+GDM 48 initial-setup support (binary + schema):
+$ strings /usr/sbin/gdm3 | grep -i initial
+InitialSetupEnable
+gnome-initial-setup
+/usr/share/gnome-session/sessions/%s.session
+GdmDisplay: Forcing gnome-initial-setup
+GdmDisplay: forcing no gnome-initial-setup
+gdm-launch-environment
+gnome-initial-setup-uid
+GdmManager: closing down initial setup display in background
+
+$ grep -A3 InitialSetupEnable /usr/share/gdm/gdm.schemas
+<key>daemon/InitialSetupEnable</key>
+<signature>b</signature>
+<default>true</default>
+
+$ systemctl --version | head -1
+systemd 257 (257.13-1~deb13u1)
+
+Journal b0 evidence (current image, old autologin hack):
+- 13.901 Gdm: Unable to read /run/gnome-initial-setup/gnome-initial-setup-uid
+  -> GDM computed doing-initial-setup=true (chown_initial_setup_home_dir called
+     from on_session_credentials_established when "doing-initial-setup" is set)
+- 13.975 gdm-autologin PAM session opened for gnome-initial-setup (uid=107)
+- 15.046 gnome-session: Unit gnome-initial-setup.service not found
+- 19.016 gnome-initial-setup started (new-user mode, PID 1358) and another
+  instance (PID 1369, --existing-user from XDG autostart) skipped itself
+- 19.154 gnome-initial-setup: Failed to open connection to GDM:
+  GDBus.Error:org.freedesktop.DBus.Error.AccessDenied: Can only be called before
+  user is logged in
+  -> GIS hand-off API (libgdm greeter/user-verifier) is rejected in the
+     autologin user-session path: the display already has a running user session
+     (journal-gis grep of gdm-manager.c:895). Design B cannot use GIS's native
+     log-in-user path; it needs an AutomaticLogin=<user> hack.
+- 188.958 first-boot-finish: user 'p' exists -> autologin off, restarting gdm3
+  -> kills GIS session 189.055 -> greeter asks for password again (the bug).
+
+Upstream source checked (downloaded tarballs, not kept in repo):
+gdm3 48.0 daemon/gdm-display.c: wants_initial_setup():
+  - skip if /run/gdm3/gdm.ran-initial-setup exists
+  - skip if kernel cmdline gnome.initial-setup=0
+  - skip if remote display
+  - skip if accountsservice ListCachedUsers non-empty
+  - skip if /usr/share/gnome-session/sessions/gnome-initial-setup.session missing
+  - else daemon/InitialSetupEnable (schema default true)
+gdm-launch-environment.c: gdm_create_initial_setup_launch_environment() runs
+  user gnome-initial-setup (uid=107, home /run/gnome-initial-setup), session_id
+  gnome-initial-setup, GNOME_SHELL_SESSION_MODE=initial-setup, PAM
+  gdm-launch-environment.
+gdm-manager.c: on_session_credentials_established() calls
+  chown_initial_setup_home_dir() before the new user's PAM session; it reads
+  /run/gnome-initial-setup/gnome-initial-setup-uid and chowns /run/gnome-initial-setup
+  recursively to the new user so gis copy-worker can copy:
+  .config/gnome-initial-setup-done, .config/dconf/user, .config/monitors.xml,
+  .local/share/keyrings/login.keyring.
+gdm-manager.c: when the new user session starts from initial setup, GDM stops
+  the initial-setup display in background and writes /run/gdm3/gdm.ran-initial-setup.
+gnome-initial-setup 48.1 gis-summary-page.c: on "Start Using" in NEW_USER mode:
+  writes $HOME/gnome-initial-setup-uid, calls
+  gdm_user_verifier_call_begin_verification_for_user_sync("gdm-password", user),
+  then on greeter session-opened calls
+  gdm_greeter_call_start_session_when_ready_sync("gdm-password", TRUE).
+  Service name is "gdm-password", no password prompt.
+gnome-initial-setup 48.1 gnome-initial-setup.c: default mode is NEW_USER;
+  --existing-user is only for first-login service; existing-user mode skips and
+  stamps ~/.config/gnome-initial-setup-done.
+
+Group creation path:
+accountsservice 23.13.9-7 src/daemon.c (Debian patch 0002):
+  spawns "/usr/sbin/adduser --quiet --disabled-password --gecos <real> <user>"
+  then, for ACCOUNT_TYPE_ADMINISTRATOR, adduser <user> sudo.
+Board journal 187.7-188.7 shows adduser[2314] creating p, automatically adding
+  users group (adduser's users_gid=100 rule), then GIS/accounts-daemon adding
+  sudo, then first-boot-finish adding adm audio kvm render video fastrpc docker.
+adduser reads /etc/adduser.conf; its extra-group hook is:
+  $add_extra_groups || $config{"add_extra_groups"} and $config{"extra_groups"}
+  (usr/sbin/adduser lines 1000-1002). /etc/adduser.conf currently leaves both
+  commented; appending EXTRA_GROUPS="..." + ADD_EXTRA_GROUPS=1 is the event-driven
+  hook.
+Caveat measured on board next: duplicate adduser <user> sudo (when sudo already
+in EXTRA_GROUPS and accountsservice also adds admin group) must return 0; adduser
+script log_warn+nexts on already-member, likely exit 0 (verify on board).
+
+Proposed rootfs.yaml change already staged (not committed, not board-tested):
+- remove /usr/lib/quectel-pi-h1/gis-session.sh and
+  /usr/share/wayland-sessions/gnome-initial-setup.desktop
+- remove gnome-initial-setup-first-login.service.d/override.conf
+- remove /var/lib/AccountsService/users/gnome-initial-setup
+- remove AutomaticLoginEnable/AutomaticLogin edits in /etc/gdm3/daemon.conf
+- remove /etc/polkit-1/rules.d/49-qcom-first-user.rules
+- remove /usr/lib/quectel-pi-h1/first-boot-finish.sh, the systemd unit and its
+  multi-user.target.wants symlink
+- keep tmpfiles /run/gnome-initial-setup, /tmp/.X11-unix, lt9611 blacklist
+- append EXTRA_GROUPS + ADD_EXTRA_GROUPS=1 to /etc/adduser.conf
+- update two stale comments that mentioned first-boot-finish
+
+Status: untested on board; requires lead approval + board GO.

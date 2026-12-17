@@ -1,0 +1,57 @@
+===DUP_SUDO===
+warn: The user `p' is already a member of `sudo'.
+duplicate_sudo_rc=0
+===ACCOUNTS_P===
+[User]
+Languages=en_US.UTF-8;
+Session=
+PasswordHint=
+Icon=/var/lib/AccountsService/icons/p
+SystemAccount=false
+===DAEMON_GREP===
+10:#  AutomaticLoginEnable = true
+11:#  AutomaticLogin = user1
+===POLKIT_RULES===
+-rw-r--r-- 1 root root    1176 Apr 17  2025 /usr/share/polkit-1/rules.d/20-gnome-initial-setup.rules
+
+/etc/polkit-1/rules.d/:
+total 0
+Apr 14 01:38:10 debian polkitd[620]: Started polkitd version 126
+Apr 14 01:38:10 debian polkitd[620]: Finished loading, compiling and executing 12 rules
+Apr 14 01:38:10 debian polkitd[620]: Acquired the name org.freedesktop.PolicyKit1 on the system bus
+===ALLOW_FOCUS===
+gst-launch-1.0
+cyclictest
+nativehaltest
+focused_count=0
+total 0
+drwxr-xr-x 2 root root 0 Apr 14 01:40 .
+drwxr-xr-x 4 root root 0 Apr 14 01:38 ..
+-r--r--r-- 1 root root 0 Apr 14 01:40 cgroup.controllers
+-r--r--r-- 1 root root 0 Apr 14 01:40 cgroup.events
+===NM_STATUS===
+lo:loopback:connected (externally):lo
+docker0:bridge:connected (externally):docker0
+wlan0:wifi:disconnected:
+p2p-dev-wlan0:wifi-p2p:disconnected:
+eth0:ethernet:unavailable:
+p2p0:wifi:unmanaged:
+GENERAL.DEVICE:                         p2p0
+GENERAL.STATE:                          10 (unmanaged)
+GENERAL.DEVICE:                         wlan0
+GENERAL.STATE:                          30 (disconnected)
+===MACS===
+wlan0=dc:2e:97:af:4d:75
+eth0=dc:2e:97:af:4e:a2
+hciconfig:
+hci0:	Type: Primary  Bus: UART
+	BD Address: DC:2E:97:AF:4C:48  ACL MTU: 1024:7  SCO MTU: 60:8
+	UP RUNNING 
+	RX bytes:2136 acl:0 sco:0 events:182 errors:0
+	TX bytes:83234 acl:0 sco:0 commands:433 errors:0
+	Features: 0xff 0xfe 0x8f 0xfe 0xd8 0x3f 0x5b 0x87
+	Packet type: DM1 DM3 DM5 DH1 DH3 DH5 HV1 HV2 HV3 
+	Link policy: RSWITCH HOLD SNIFF 
+hci0_sys=cat: /sys/class/bluetooth/hci0/address: No such file or directory
+devices:
+hci0

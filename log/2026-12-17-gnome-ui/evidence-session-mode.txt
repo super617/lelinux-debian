@@ -1,0 +1,66 @@
+=== GNOME Shell session modes (source: gnome-shell 48.7-0+deb13u2 js/ui/sessionMode.js) ===
+'gdm' mode:
+  isGreeter: true, panel.left: [], panel.center: ['dateMenu'],
+  panel.right: ['dwellClick','a11y','keyboard','quickSettings']
+  (no allowSettings, no hasOverview)
+'user' mode:
+  hasOverview: true, allowSettings: true, panel.left: ['activities'],
+  panel.center: ['dateMenu'], panel.right: [...]
+/usr/share/gnome-shell/modes/initial-setup.json (gnome-initial-setup 48.1-1):
+  {"hasWindows": true, "components": ["networkAgent"],
+   "panel": {"left": [], "center": [], "right": ["a11y","keyboard","quickSettings"]}}
+=> neither greeter (gdm) nor initial-setup mode has the Activities button
+   (panel.left=[]) or allowSettings (Settings entry); only user mode does.
+
+=== Board current boot (adb 44afa12f, 2026-12-17 21:29-21:30) ===
+loginctl list-sessions --no-legend:
+ 1 108 Debian-gdm -     888 manager-early -    no -
+c2 108 Debian-gdm seat0 952 greeter       tty1 no -
+ps: root /usr/sbin/gdm3; Debian-gdm gnome-shell (pid 1017); gdm-wayland-session;
+    gdm-session-worker [pam/gdm-launch-environment]; Xwayland; no user session.
+gnome-shell env (pid 1017 uid 108):
+  HOME=/var/lib/gdm3
+  GNOME_SHELL_SESSION_MODE=gdm
+  XDG_SESSION_CLASS=greeter
+  XDG_CURRENT_DESKTOP=GNOME-Greeter:GNOME
+/etc/gdm3/daemon.conf:
+  AutomaticLoginEnable=false  (no AutomaticLogin= line)
+/var/lib/AccountsService/users:
+  gnome-initial-setup: Session=gnome-initial-setup SystemAccount=true
+  p: SystemAccount=false Session=  (empty; GDM fallback session is "gnome",
+     get_fallback_session_name() in gdm-session.c tries name "gnome" first)
+Journal this boot:
+  21:29:51 Started gdm.service
+  21:29:51 Started quectel-pi-h1-first-boot-finish.service
+  21:29:52 first-boot-finish.sh[838]: first-boot-finish: user 'p' exists
+           -> autologin off, restarting gdm3
+  21:29:52 Stopping gdm.service / 21:29:52 Started gdm.service
+  => old service runs on every boot once any uid>=1000 exists, restarts gdm.
+
+=== Packages: installed vs build.log (incremental rootfs 16:48) ===
+build.log (25759-25845): incremental rootfs reused rootfs.tar, installed:
+  NEW quectel-pi-h1-kmod-wlan
+  upgraded linux-headers, linux-image, kmod-goodix-ts, kmod-yt6801, vendor
+  5 upgraded, 1 newly installed, 0 to remove and 0 not upgraded.
+dpkg -l current board:
+  gnome-shell 48.7-0+deb13u2
+  gnome-shell-common 48.7-0+deb13u2
+  gnome-control-center 1:48.4-1~deb13u1
+  gnome-control-center-data 1:48.4-1~deb13u1
+  gnome-initial-setup 48.1-1
+  gnome-session 48.0-1+deb13u1, gnome-session-bin 48.0-1+deb13u1
+  gnome-settings-daemon 48.1-1, gnome-menus 3.36.0-3
+  mutter-common 48.7-0+deb13u1, libmutter-16-0 48.7-0+deb13u1
+  adwaita-icon-theme 48.1-1
+Desktop file: /usr/share/applications/org.gnome.Settings.desktop exists,
+  Name=Settings, Exec=gnome-control-center, OnlyShowIn=GNOME;, no NoDisplay/Hidden.
+Screenshot tools: `command -v grim gnome-screenshot` -> empty on board.
+
+=== Normal user session p (prior boots, same flashed image) ===
+Journal boot 21:02:47: pam_unix(gdm-password:session) session opened for user p;
+  gnome-shell[3230] Running GNOME Shell / GNOME Shell started 21:02:49.
+Journal boot 21:14:42: gdm-password session opened for user p;
+  gnome-shell[1862] started 21:14:45; no gnome-initial-setup process for p.
+Task 29 AT-SPI tree of p user shell: panel 0,0 1280x32 with left box 72x32
+  (Activities), clock, status area; gnome-control-center frame "Settings" present.
+=> once logged in as p in the normal 'gnome' session, Activities and Settings exist.

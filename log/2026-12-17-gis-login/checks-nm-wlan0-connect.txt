@@ -1,0 +1,38 @@
+===SCAN===
+SSID                       SIGNAL  SECURITY          DEVICE 
+Quectel_Pi                 100     WPA2              wlan0  
+--                         100     WPA2              wlan0  
+--                         100     --                wlan0  
+ASUS                       100     WPA1 WPA2         wlan0  
+xiupax                     100     WPA1 WPA2         wlan0  
+xiupax_5g                  100     WPA1 WPA2         wlan0  
+--                         97      WPA2              wlan0  
+Quectel-Guest              84      --                wlan0  
+sta111-2.4g                82      WPA1 WPA2         wlan0  
+Quectel_Pi                 82      WPA2              wlan0  
+--                         82      WPA2              wlan0  
+sta111-2.4g                80      WPA1 WPA2         wlan0  
+Quectel                    80      WPA1 WPA2 802.1X  wlan0  
+Quectel                    79      WPA1 WPA2 802.1X  wlan0  
+Quectel-Internal           79      --                wlan0  
+Quectel-Guest              79      --                wlan0  
+DIRECT-K2HF-N-005436AmsbF  79      WPA2              wlan0  
+Netcore                    75      --                wlan0  
+w2_5G                      74      WPA2              wlan0  
+===CONNECT===
+[2KDevice 'wlan0' successfully activated with '4839d165-d658-44c6-abd5-496fa92440b7'.
+rc=0
+===STATUS===
+wlan0:wifi:connected:gis-wlan0-test
+lo:loopback:connected (externally):lo
+docker0:bridge:connected (externally):docker0
+p2p-dev-wlan0:wifi-p2p:disconnected:
+eth0:ethernet:unavailable:
+p2p0:wifi:unmanaged:
+p2p-dev-p2p0:wifi-p2p:unmanaged:
+===LINK===
+up
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+
+IP4.ADDRESS[1]:192.168.3.112/24
+IP4.GATEWAY:192.168.3.1

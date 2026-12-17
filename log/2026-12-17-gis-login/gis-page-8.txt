@@ -1,0 +1,11 @@
+clicking button 'Next'
+/tmp/gis_atspi.py:38: DeprecationWarning: Atspi.Accessible.get_text is deprecated
+  return node.get_text(0, min(node.get_character_count(), 200))
+/tmp/gis_atspi.py:47: DeprecationWarning: Atspi.Action.get_action_name is deprecated
+  return [node.get_action_name(i) for i in range(node.get_n_actions())]
+label name='All done!' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='Debian GNU/Linux is ready to be used.' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+button name='Start Using Debian GNU/Linux' actions=['click']
+label name='Start Using Debian GNU/Linux' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='Setup Complete' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']

@@ -1,0 +1,15 @@
+clicking button 'Next'
+/tmp/gis_atspi.py:38: DeprecationWarning: Atspi.Accessible.get_text is deprecated
+  return node.get_text(0, min(node.get_character_count(), 200))
+/tmp/gis_atspi.py:47: DeprecationWarning: Atspi.Action.get_action_name is deprecated
+  return [node.get_action_name(i) for i in range(node.get_n_actions())]
+label name='Time Zone' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='The time zone will be set automatically if your location can be found. You can also search for a city to set it yourself.' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+text name='' actions=['activate']
+label name='Please search for a nearby city' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+button name='Previous' actions=['click']
+label name='Previous' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='Time Zone' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+button name='Next' actions=['click']
+label name='Next'

@@ -1,0 +1,25 @@
+clicking button 'Next'
+/tmp/gis_atspi.py:38: DeprecationWarning: Atspi.Accessible.get_text is deprecated
+  return node.get_text(0, min(node.get_character_count(), 200))
+/tmp/gis_atspi.py:47: DeprecationWarning: Atspi.Action.get_action_name is deprecated
+  return [node.get_action_name(i) for i in range(node.get_n_actions())]
+label name='Set a Password for p' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='Be careful not to lose your password.' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+list item name='Password Password'
+label name='Password' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='Password' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+text name='Password' actions=['text.undo', 'menu.popup', 'text.redo', 'misc.insert-emoji', 'misc.toggle-visibility', 'misc.toggle-direction']
+button name='Show Password' actions=['click']
+label name='Mix uppercase and lowercase and try to use a number or two.' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+list item name='Confirm Password Confirm Password'
+label name='Confirm Password' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='Confirm Password' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+text name='Confirm Password' actions=['text.undo', 'menu.popup', 'text.redo', 'misc.insert-emoji', 'misc.toggle-visibility', 'misc.toggle-direction']
+button name='Show Password' actions=['click']
+label name='' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+button name='Previous' actions=['click']
+label name='Previous' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+label name='Password' actions=['clipboard.copy', 'selection.delete', 'clipboard.paste', 'link.open', 'clipboard.cut', 'link.copy', 'menu.popup', 'selection.select-all']
+button name='Next' actions=['click']
+label name='Next'
