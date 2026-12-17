@@ -1,0 +1,2 @@
+### beforeEach: sdk-stamp-test occurrences in rootfs.tar
+count=0

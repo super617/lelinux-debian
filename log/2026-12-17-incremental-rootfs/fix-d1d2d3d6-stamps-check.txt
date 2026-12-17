@@ -1,0 +1,92 @@
+# D1/D2/D3/D6 fixes — STAMPS_ONLY check only, no build. Thu Dec 17 02:30:15 PM CST 2026
+
+## baseline
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de fresh
+    kmod-yt6801        e44a5d853a4c9ea85b8e1268834a89409f9f87b15af479f61c8ecbe2d94c1ffe fresh
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        22730796d84b6a280bd0eb9b7fc21a0730032405b79a658724e7b5e18f351ad7 fresh
+    images             39ee0a44c950fa47205651b03e86c2adb6e3bcff736f59e922451f22bba59f49 stale
+
+    rootfs stamp: computed=5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0 recorded=5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0
+    stage 5: rootfs packages unchanged, skipped
+
+## + trailing comment in debian/recipes/variant.yaml
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de fresh
+    kmod-yt6801        e44a5d853a4c9ea85b8e1268834a89409f9f87b15af479f61c8ecbe2d94c1ffe fresh
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        ba9647bdd88908e3b1974cf987499969ab83b06449af8a38ec6b9bc87d9ec72e stale
+    images             39ee0a44c950fa47205651b03e86c2adb6e3bcff736f59e922451f22bba59f49 stale
+
+    rootfs stamp: computed=b481701ff209c2bd7cf8935322d449cdb2c1618ea4fb5d4131744b5f96a9954a recorded=5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0
+    stage 5: full debos run (recipe/variant/apt mode changed since the last full build)
+
+## VARIANT=console (env only)
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de fresh
+    kmod-yt6801        e44a5d853a4c9ea85b8e1268834a89409f9f87b15af479f61c8ecbe2d94c1ffe fresh
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        d2aef2544e6fc957bb0a3968494a6a612aa7eec038c66265589a936366516deb stale
+    images             39ee0a44c950fa47205651b03e86c2adb6e3bcff736f59e922451f22bba59f49 stale
+
+    rootfs stamp: computed=0897c0c163ad60fc1af83c4e8c3ac12d4d90d8f7c052b6d30499143d88e46f51 recorded=5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0
+    stage 5: full debos run (recipe/variant/apt mode changed since the last full build)
+
+## FORCE_ROOTFS=1
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de fresh
+    kmod-yt6801        e44a5d853a4c9ea85b8e1268834a89409f9f87b15af479f61c8ecbe2d94c1ffe fresh
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        22730796d84b6a280bd0eb9b7fc21a0730032405b79a658724e7b5e18f351ad7 fresh
+    images             39ee0a44c950fa47205651b03e86c2adb6e3bcff736f59e922451f22bba59f49 stale
+
+    rootfs stamp: computed=5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0 recorded=5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0
+    stage 5: full debos run (FORCE_ROOTFS=1)
+
+## restored baseline
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de fresh
+    kmod-yt6801        e44a5d853a4c9ea85b8e1268834a89409f9f87b15af479f61c8ecbe2d94c1ffe fresh
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        22730796d84b6a280bd0eb9b7fc21a0730032405b79a658724e7b5e18f351ad7 fresh
+    images             39ee0a44c950fa47205651b03e86c2adb6e3bcff736f59e922451f22bba59f49 stale
+
+    rootfs stamp: computed=5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0 recorded=5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0
+    stage 5: rootfs packages unchanged, skipped
+
+## D6 micro-tests (no tree access, bash -e -o pipefail semantics)
+1) dpkg-query guard keeps the die reachable: installed=[] survived set -e
+2) left-hand failure now aborts the script: aborted rc=1 (correct)
+3) intentional grep check still fails only its own test: die branch taken (correct)
+4) rootfs_full_reason() returning empty does not trip set -e: v=[] rc ok
+
+## D2/D3 code lines
+83:    rm -f "$TAR.new"    # a failed pack must not leave 5 GiB behind
+#                                        state, then exit before stage 1
+#        FORCE_ALL=1                     ignore every stamp; stage 5 still refreshes
+
+## bash -n / shellcheck
+bash -n build-firmware.sh rc=0
+bash -n tools/update-rootfs.sh rc=0
+shellcheck build-firmware.sh rc=0
+shellcheck tools/update-rootfs.sh rc=0
+
+## Final STAMPS_ONLY run (read-only) and tree state
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de fresh
+    kmod-yt6801        e44a5d853a4c9ea85b8e1268834a89409f9f87b15af479f61c8ecbe2d94c1ffe fresh
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        22730796d84b6a280bd0eb9b7fc21a0730032405b79a658724e7b5e18f351ad7 fresh
+    images             39ee0a44c950fa47205651b03e86c2adb6e3bcff736f59e922451f22bba59f49 stale
+
+    rootfs stamp: computed=5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0 recorded=5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0
+    stage 5: rootfs packages unchanged, skipped
+
+Files changed by this task: build-firmware.sh (D1/D3), tools/update-rootfs.sh (D2/D6), skills/build/SKILL.md (D3 wording).
+No build was run: every check above is STAMPS_ONLY (it exits before stage 1) or a bash-only micro-test.
+Note: images=stale above is NOT from this task: another worker edited boards/quectel-pi-h1/board.env
+at 14:27:35, and board.env is an images_hash input.
+ build-firmware.sh     | 296 +++++++++++++++++++++++++++++++++++++++++++-------
+ skills/build/SKILL.md |  44 ++++++--
+ 2 files changed, 291 insertions(+), 49 deletions(-)

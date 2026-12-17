@@ -43,7 +43,7 @@ relative to the SDK root.
 |---|---|---|
 | `BOARD_NAME` | `Quectel Pi H1` | package descriptions, UKI title, build banner |
 | `SOC` | `qcs6490` | documentation, firehose programmer name |
-| `BOARD_KERNEL_REV` | `5quecpih1` | `KDEBVER = $KVER-$BOARD_KERNEL_REV`; **bump on every patch/fragment/DTS change** |
+| `BOARD_KERNEL_REV` | `5quecpih1` | `KDEBVER = $KVER-$BOARD_KERNEL_REV`; bump **only in the commit that lands** a patch/fragment/DTS change (a stamp detects the edit, see `build` §5b) |
 | `KERNEL_PATCH_DIRS` | `boards/quectel-pi-h1/kernel/patches` | `build-kernel-deb.sh`, applied in order |
 | `KERNEL_FILES` | `src:dst-in-tree` lines | driver sources (`boards/<board>/kernel/drivers/`) copied into the kernel tree before patching |
 | `KERNEL_DTS` | `boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts` | copied to `arch/arm64/boot/dts/qcom/` + registered in its Makefile |
@@ -157,7 +157,7 @@ CONFIG_ONLY=1 tools/build-kernel-deb.sh <board>   # config merge + kernelrelease
 | Board name in a shared script | new board builds the old board's image | parameterise via `board.env`; `grep -rn quectel-pi-h1 tools/ build-firmware.sh` must be empty |
 | `ESP_UKI_NAME` = `UKI_NAME` assumed | board ignores the ESP and boots the vendor kernel | the vendor UEFI loads one hardcoded file name |
 | `console=` order | serial shows logs, typing does nothing | Linux takes the **last** `console=` as `/dev/console` |
-| `BOARD_KERNEL_REV` unchanged | new kernel deb installs but `uname -r` stays old | apt only upgrades on a version increase |
+| same version, new content | new kernel deb installed on the board changes nothing | apt will not replace an equal version: use `dpkg -i` or reflash. Local rebuilds need no bump — stamps rebuild by content and stage 5 reinstalls the repo version |
 | DTB from `dtb_a` | 7.9 s SError panic | the vendor partition holds a 6.6 DTB; embed ours in the UKI |
 | `KERNEL_FILES` path typo | `missing KERNEL_FILES source …` | paths are `<repo file>:<path in tree>`, relative to the SDK root |
 

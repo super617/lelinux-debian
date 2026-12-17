@@ -1,0 +1,35 @@
+== polish-5d-final-noop (2026-12-17T15:34:41+08:00)
+[1;32m[+][0m Quectel Pi H1 (quectel-pi-h1)
+    kernel   = 7.2.0-qcom-next-20260826 (deb version 7.2.0-qcom-next-20260826-7quecpih1)
+    mode     = rolling
+    variant  = gnome
+    out      = /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1
+[1;32m[+][0m 1/6 kernel deb (7.2.0-qcom-next-20260826-7quecpih1)
+[1;32m[+][0m      kernel unchanged, skipped
+[1;32m[+][0m 2/6 out-of-tree driver debs
+[1;32m[+][0m      yt6801 unchanged, skipped
+[1;32m[+][0m 3/6 vendor deb (quectel-pi-h1-vendor 2)
+[1;32m[+][0m      vendor unchanged, skipped
+[1;32m[+][0m 4/6 indexing /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/local-repo
+[1;32m[+][0m      packages = linux-image-7.2.0-qcom-next-20260826,linux-headers-7.2.0-qcom-next-20260826,quectel-pi-h1-kmod-yt6801,quectel-pi-h1-vendor
+[1;32m[+][0m 5/6 Debian rootfs (gnome)
+    stamp    = 5d683b2f5c5c
+[1;32m[+][0m      rootfs packages unchanged, skipped (reusing /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/rootfs.tar)
+[1;32m[+][0m 6/6 UKI and flash images
+[1;32m[+][0m      images unchanged, skipped
+[1;32m[+][0m all done
+-rw-rw-r-- 1 igni igni 512M Dec 17 15:34 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash/efi.img
+-rw-rw-r-- 1 igni igni 8.0G Dec 17 15:34 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash/system-small.img
+-rw-r--r-- 1 root root  32M Dec 17 15:34 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/linux-quectel-pi-h1.efi
+-rw-r--r-- 1 root root 5.1G Dec 17 15:34 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/rootfs.tar
+
+flash (hold USB_BOOT while powering on to enter 9008, lsusb | grep 05c6:9008):
+  cd /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash
+  qdl -s ufs -i . prog_firehose_Qcm6490_ddr.elf rawprogram0.xml
+
+  first boot: the desktop wizard creates the first account (the image ships none)
+  serial: before an account exists the serial port only shows boot logs
+real 0:00.35
+RC=0
+tar apt-local-repo count: 0
+marker present: ls: cannot access 'boards/quectel-pi-h1/rootfs/etc/sdk-stamp-test': No such file or directory

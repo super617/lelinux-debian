@@ -1,0 +1,139 @@
+Static analysis of the flashed rootfs: incremental (NEW) vs full debos (BASE)
+2026-12-17  timeout-free, read-only; everything below is measured, not inferred.
+
+Inputs
+  NEW  = out/quectel-pi-h1/rootfs.tar   mtime 2026-12-17 14:11  5441034240 bytes
+         (produced by tools/update-rootfs.sh, the incremental path)
+  BASE = /tmp/rootfs.tar.bak            mtime 2026-12-17 11:00  5440993280 bytes
+         (full debos output of 10:54, the known-good baseline)
+  Listings were captured before anything else (new.tv.raw / base.tv.raw,
+  tar --numeric-owner -tvf), so a concurrent rewrite by teammate `verify`
+  cannot change the evidence used here.
+
+Files in this directory
+  static-1-tar-lists.txt        path/mode/owner/size diff of both tars
+  static-2-kernel-modules.txt   /boot, modules, depmod, initrd, kernel, dtb
+  static-3-systemd.txt          adbd / gadget units, /etc/systemd/system
+  static-4-dpkg.txt             package status diff, diversions, full md5 verify
+  static-5-apt.txt              apt sources, local-repo leftovers, lists
+  static-6-etc-identity.txt     machine-id / hostname / fstab / resolv.conf / run
+  static-7-ownership.txt        numeric ownership, setuid set
+  static-8-tar-format-xattrs.txt tar header format, security.capability
+  static-9-full-content-diff.txt md5 of all 93k files in both unpacked trees
+
+VERDICT
+  The incrementally repacked rootfs.tar is structurally sound and internally
+  consistent. There is no missing file, no mode change, no ownership change,
+  no lost setuid bit, no lost xattr, no dangling module, no leftover apt source,
+  nothing from the old kernel. Every content difference traces to a new local
+  deb (kernel/headers rev 7, vendor rev 2, kmod yt6801 rev 7).
+  Nothing in the rootfs explains "adb never appears" or "backlight on, no image":
+  adbd.service, adbd-usb-gadget, adbd.conf, usb-gadget.target, libcomposite.ko,
+  usb_f_fs.ko, dwc3-qcom.ko and both LT9611 firmwares are byte-identical to the
+  baseline and correctly installed. The visible behaviour change must come from
+  the rebuilt kernel modules (display arbitration), not from the packaging.
+
+Findings, worst first
+
+F1 (medium, packaging hygiene) vendor package version went DOWN while its
+   payload grew.
+     BASE: quectel-pi-h1-vendor 3+7.2.0-qcom-next-20260826-6quecpih1
+     NEW : quectel-pi-h1-vendor 2+7.2.0-qcom-next-20260826-7quecpih1
+   The payload gained /usr/lib/systemd/system-sleep/50-adbd-usb-resume
+   (vendor .list 662 -> 758 bytes, .md5sums 372 -> 454 bytes), i.e. content
+   changed and the content-revision prefix went 3 -> 2. The incremental path
+   only accepts it because it passes `--allow-downgrades`
+   (var/log/apt/history.log: "Downgrade: quectel-pi-h1-vendor ... (3+...-6, 2+...-7)").
+   Consequence: on a board that installs this deb from a repo by plain
+   `apt install ./x.deb` dpkg will refuse the downgrade, and a future vendor
+   change with the same kernel revision produces the same version string, so
+   ordinary `apt upgrade` will not pick it up. The version scheme needs a look
+   (VENDOR_REV belongs in the deb version and must only increase).
+
+F2 (low, environment divergence) NEW contains /var/lib/apt/listchanges
+   (502 B, a listchanges sqlite db) and /var/lib/apt/listchanges-old (0 B);
+   BASE has neither. So the incremental chroot ran apt with the
+   apt-listchanges hook active, whereas the debos recipe run did not. Harmless
+   today (no prompt, -y and quiet options), but it is evidence that the
+   incremental apt environment is not identical to the recipe's, and a hook
+   that ever prompts would hang an unattended build.
+
+F3 (informational, verified consistent) the DTB inside the rootfs changed:
+     NEW  153798 B  md5 c72615d89ef1e55dd766d52daab22c84
+     BASE 153786 B  md5 7202e3f43883ba7cc30baef2feb6b7b3
+   dtc diff of the two decompiled trees is exactly one property:
+     pmic@0 / pon@1300 / pwrkey: + wakeup-source;
+   (strings of both DTBs are identical). Not display, not USB.
+   Consistency of the three copies was checked:
+     rootfs dtb == out/quectel-pi-h1/dtbs.tar.gz/qcom/qcs6490-quectel-pi-h1.dtb
+     the UKI out/quectel-pi-h1/linux-quectel-pi-h1.efi contains the NEW dtb
+     (16-byte window from the changed region: new dtb 1 hit, base dtb 0 hits,
+      efi 1 hit)
+   and out/flash/rootfs is in sync with rootfs.tar (vmlinuz b50d4f01..., panel
+   module cec444d6..., 50-adbd-usb-resume present).
+
+F4 (informational) the kernel image differs but the code does not:
+     config-* and System.map-* md5 identical, vmlinuz md5 differs, decompressed
+     banner #7quecpih1 vs #6quecpih1 -> BOARD_KERNEL_REV bump, same layout.
+     Module vermagic identical in both: 7.2.0-qcom-next-20260826 SMP preempt
+     mod_unload aarch64, so NEW modules load on either kernel.
+
+F5 (informational) depmod output in NEW is correct for the new design:
+     BASE modules.dep: panel-waveshare-dsi.ko depends on lontium-lt9611uxd.ko
+     NEW  modules.dep: lontium-lt9611uxd.ko and lontium-lt9611uxc.ko depend on
+                       panel-waveshare-dsi.ko
+     confirmed at symbol level: NEW panel module DEFINES lcd_info (D) and both
+     lt9611 modules reference it (U); BASE was the reverse. 1297 modules.dep
+     entries, 0 of them missing from the tar.
+
+What was measured, check by check
+  (1) entry counts NEW 114772 / BASE 114768; types: -93256/93253, d8293/8292,
+      l13203/13203, h12/12, c8/8. Path-set diff = 4 paths, all extra in NEW:
+      usr/lib/systemd/system-sleep/ (dir), .../50-adbd-usb-resume,
+      var/lib/apt/listchanges, var/lib/apt/listchanges-old. Mode diff and
+      generic-owner diff are exactly those 4 paths; no existing path changed
+      mode or owner. Full attr diff is 62 lines, all size changes of files that
+      are rebuilt (see static-9).
+  (2) /boot has exactly one kernel (7.2.0-qcom-next-20260826) with config,
+      System.map, vmlinuz, initrd.img in both; /usr/lib/modules has exactly one
+      version dir; initrd unpacked: 729 files in both, tree identical, per-file
+      md5 identical (only cpio mtimes differ, hence 16636975 vs 16637013);
+      all requested modules present (lontium-lt9611uxd/uxc, panel-waveshare-dsi,
+      dwc3-qcom, dwc3-qcom-legacy, usb_f_fs, libcomposite, u_serial, usb_f_acm,
+      extcon-ptn5150, qcom USB PHYs); modules.dep newer than the .ko set and
+      self-consistent.
+  (3) adbd.service enabled symlink in multi-user.target.wants identical in both
+      (dsh-also + deb-systemd-helper-enabled present in both); default.target ->
+      graphical.target identical; /etc/systemd/system has 71 entries in each and
+      no diff (attr.diff has no /etc/systemd line); usb-gadget.target identical.
+      The only systemd-related addition is the vendor system-sleep hook.
+  (4) 1240 packages each; only 4 differ, all version 6quecpih1 -> 7quecpih1
+      (linux-image, linux-sysctl-defaults, quectel-pi-h1-vendor,
+      read-edid). No package is in a non-"install ok installed" state.
+      No update-initramfs diversion in either (diversions files identical,
+      0 matches); /usr/sbin/update-initramfs is a real script, same md5.
+      Whole-tree md5 verification against /var/lib/dpkg/info/*.md5sums:
+      NEW 80839 OK / 6 FAILED / 3 unreadable (paths with spaces),
+      BASE 80838 OK / 6 FAILED / 3 unreadable -- the same six, namely
+      modules.alias(.bin), modules.dep(.bin) (regenerated by depmod) and
+      vim help.txt/tags (diverted files). No unexplained mismatch.
+  (5) /etc/apt/sources.list.d identical (debian-backports.sources,
+      debian.sources, qli.sources); no source file mentions apt-local-repo;
+      ./media/apt-local-repo absent in both; lists 52 entries, cache 6 entries
+      in both; 31 trusted keys in both; preferences.d/local-kernel.pref md5
+      identical.
+  (6) /etc/machine-id, /etc/hostname, /etc/fstab md5 identical; /etc/resolv.conf
+      absent from both tars (recipe behaviour); /run has only ./run/ and
+      ./run/lock/ in both (the earlier run1 leak stays fixed).
+  (7) non-0/0 entries identical sets and identical modes; setuid/setgid set
+      identical (28 entries, same mode+owner+size+path). /var/lib/tpm2-tss/
+      system/keystore/ is still 100/102 in both (pre-existing recipe artefact,
+      not a regression).
+  (8) tar header format unchanged (GNU tar, numeric 0/0, same first blocks);
+      "security.capability" occurs 21 times in both tars, so xattrs were
+      written and preserved by the repack; usr/bin/ping 0755 213448 B in both
+      with the same packaging.
+
+Not verified here (needs hardware): whether the arbitration decision order is
+correct at runtime, and whether the board's symptoms disappear with the fix.
+This analysis says only that the rootfs is not what broke them.

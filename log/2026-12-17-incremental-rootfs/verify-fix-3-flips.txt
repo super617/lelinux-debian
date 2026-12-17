@@ -1,0 +1,66 @@
+--- baseline
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de fresh
+    kmod-yt6801        e44a5d853a4c9ea85b8e1268834a89409f9f87b15af479f61c8ecbe2d94c1ffe fresh
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        f1d2bd5482421395d3d7183aee32888ba9af9cf18d30bee0a61a49a54c0be043 fresh
+    images             b64d16a6f3d95c89c236e948689dfc8de1fdc07f8c13fd255cee0cc6d664675f fresh
+--- A: +comment in boards/quectel-pi-h1/kernel/board.config
+    component          hash                                                             stamp
+    kernel             e050e998e96ad8358be0e7d02fcd38c6c44a54a024bceaf1984a03bdbf6d74ba stale
+    kmod-yt6801        e44a5d853a4c9ea85b8e1268834a89409f9f87b15af479f61c8ecbe2d94c1ffe fresh
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        f1d2bd5482421395d3d7183aee32888ba9af9cf18d30bee0a61a49a54c0be043 fresh
+    images             b64d16a6f3d95c89c236e948689dfc8de1fdc07f8c13fd255cee0cc6d664675f fresh
+--- B: +comment in boards/quectel-pi-h1/kmods/yt6801.conf
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de fresh
+    kmod-yt6801        278f17b8de5b630ae383fab5df928b6f113af7601ab4b3a795c1c597bc9dc7db stale
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        f1d2bd5482421395d3d7183aee32888ba9af9cf18d30bee0a61a49a54c0be043 fresh
+    images             b64d16a6f3d95c89c236e948689dfc8de1fdc07f8c13fd255cee0cc6d664675f fresh
+--- C: new temp file boards/quectel-pi-h1/rootfs/etc/sdk-flip-test-probe
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de fresh
+    kmod-yt6801        e44a5d853a4c9ea85b8e1268834a89409f9f87b15af479f61c8ecbe2d94c1ffe fresh
+    vendor             3a9cbf18b622a39dd08b2db013aad08c5f35dbc02db5450d6a3e326ae5156375 stale
+    rootfs-pkgs        f1d2bd5482421395d3d7183aee32888ba9af9cf18d30bee0a61a49a54c0be043 fresh
+    images             b64d16a6f3d95c89c236e948689dfc8de1fdc07f8c13fd255cee0cc6d664675f fresh
+--- D: +comment in tools/make-uki.sh
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de fresh
+    kmod-yt6801        e44a5d853a4c9ea85b8e1268834a89409f9f87b15af479f61c8ecbe2d94c1ffe fresh
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        f1d2bd5482421395d3d7183aee32888ba9af9cf18d30bee0a61a49a54c0be043 fresh
+    images             8a725c62a8b3ba528b450592da94df0f4898b6a33a55f911c6644b2db772b9e6 stale
+--- E: +comment in debian/recipes/variant.yaml (STAMPS_ONLY view)
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de fresh
+    kmod-yt6801        e44a5d853a4c9ea85b8e1268834a89409f9f87b15af479f61c8ecbe2d94c1ffe fresh
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        f1d2bd5482421395d3d7183aee32888ba9af9cf18d30bee0a61a49a54c0be043 fresh
+    images             b64d16a6f3d95c89c236e948689dfc8de1fdc07f8c13fd255cee0cc6d664675f fresh
+    computed rootfs.stamp = b481701ff209c2bd7cf8935322d449cdb2c1618ea4fb5d4131744b5f96a9954a
+    stored   rootfs.stamp = 5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0
+    => stage 5 takes the FULL debos path: yes
+--- F: simulated kernel rebuild (kernel stamp replaced)
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de stale
+    kmod-yt6801        2a8f7c01b2364dd75f9f53688cd73ee63c8476b62bf9f69fbbfa6b417b925531 stale
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        9bba10ba322fa86b98adbb0bd932c1d29120622eb13927562b0c97452b3d6c4f stale
+    images             b64d16a6f3d95c89c236e948689dfc8de1fdc07f8c13fd255cee0cc6d664675f fresh
+--- G: FORCE_ALL=1 (baseline inputs)
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de stale
+    kmod-yt6801        e44a5d853a4c9ea85b8e1268834a89409f9f87b15af479f61c8ecbe2d94c1ffe stale
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a stale
+    rootfs-pkgs        f1d2bd5482421395d3d7183aee32888ba9af9cf18d30bee0a61a49a54c0be043 stale
+    images             b64d16a6f3d95c89c236e948689dfc8de1fdc07f8c13fd255cee0cc6d664675f stale
+--- final (all restored)
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de fresh
+    kmod-yt6801        e44a5d853a4c9ea85b8e1268834a89409f9f87b15af479f61c8ecbe2d94c1ffe fresh
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        f1d2bd5482421395d3d7183aee32888ba9af9cf18d30bee0a61a49a54c0be043 fresh
+    images             b64d16a6f3d95c89c236e948689dfc8de1fdc07f8c13fd255cee0cc6d664675f fresh

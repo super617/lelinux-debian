@@ -1,0 +1,113 @@
+== /boot ==
+-- new
+drwxr-xr-x | 0/0 | 0 | ./boot/
+-rw-r--r-- | 0/0 | 270922 | ./boot/config-7.2.0-qcom-next-20260826
+-rw-r--r-- | 0/0 | 16636975 | ./boot/initrd.img-7.2.0-qcom-next-20260826
+-rw-r--r-- | 0/0 | 8400545 | ./boot/System.map-7.2.0-qcom-next-20260826
+-rwxr-xr-x | 0/0 | 16081408 | ./boot/vmlinuz-7.2.0-qcom-next-20260826
+-- base
+drwxr-xr-x | 0/0 | 0 | ./boot/
+-rw-r--r-- | 0/0 | 270922 | ./boot/config-7.2.0-qcom-next-20260826
+-rw-r--r-- | 0/0 | 16637013 | ./boot/initrd.img-7.2.0-qcom-next-20260826
+-rw-r--r-- | 0/0 | 8400545 | ./boot/System.map-7.2.0-qcom-next-20260826
+-rwxr-xr-x | 0/0 | 16081408 | ./boot/vmlinuz-7.2.0-qcom-next-20260826
+
+== /usr/lib/modules/<ver> top level ==
+-- new
+drwxr-xr-x | 0/0 | 0 | ./usr/lib/modules/7.2.0-qcom-next-20260826/
+-rw-r--r-- | 0/0 | 460662 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.alias
+-rw-r--r-- | 0/0 | 444344 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.alias.bin
+-rw-r--r-- | 0/0 | 24912 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.builtin
+-rw-r--r-- | 0/0 | 233479 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.builtin.alias.bin
+-rw-r--r-- | 0/0 | 23677 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.builtin.bin
+-rw-r--r-- | 0/0 | 374193 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.builtin.modinfo
+-rw-r--r-- | 0/0 | 135099 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.dep
+-rw-r--r-- | 0/0 | 188508 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.dep.bin
+-rw-r--r-- | 0/0 | 319 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.devname
+-rw-r--r-- | 0/0 | 52528 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.order
+-rw-r--r-- | 0/0 | 294 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.softdep
+-rw-r--r-- | 0/0 | 283585 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.symbols
+-rw-r--r-- | 0/0 | 329700 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.symbols.bin
+-rw-r--r-- | 0/0 | 55 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.weakdep
+-- base
+drwxr-xr-x | 0/0 | 0 | ./usr/lib/modules/7.2.0-qcom-next-20260826/
+-rw-r--r-- | 0/0 | 460662 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.alias
+-rw-r--r-- | 0/0 | 444344 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.alias.bin
+-rw-r--r-- | 0/0 | 24912 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.builtin
+-rw-r--r-- | 0/0 | 233479 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.builtin.alias.bin
+-rw-r--r-- | 0/0 | 23677 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.builtin.bin
+-rw-r--r-- | 0/0 | 374193 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.builtin.modinfo
+-rw-r--r-- | 0/0 | 135138 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.dep
+-rw-r--r-- | 0/0 | 188547 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.dep.bin
+-rw-r--r-- | 0/0 | 319 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.devname
+-rw-r--r-- | 0/0 | 52528 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.order
+-rw-r--r-- | 0/0 | 294 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.softdep
+-rw-r--r-- | 0/0 | 283583 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.symbols
+-rw-r--r-- | 0/0 | 329698 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.symbols.bin
+-rw-r--r-- | 0/0 | 55 | ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.weakdep
+
+== module (.ko) file sets ==
+NEW: 1298  BASE: 1298  diff: 0 lines
+
+== target modules ==
+-rw-r--r-- | 0/0 | 65752 | ./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/bridge/lontium-lt9611uxc.ko
+-rw-r--r-- | 0/0 | 109216 | ./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/bridge/lontium-lt9611uxd.ko
+-rw-r--r-- | 0/0 | 53376 | ./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/panel/panel-waveshare-dsi.ko
+-rw-r--r-- | 0/0 | 37872 | ./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/usb/dwc3/dwc3-qcom.ko
+-rw-r--r-- | 0/0 | 38296 | ./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/usb/dwc3/dwc3-qcom-legacy.ko
+-rw-r--r-- | 0/0 | 79792 | ./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/usb/gadget/function/usb_f_fs.ko
+-rw-r--r-- | 0/0 | 115272 | ./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/usb/gadget/libcomposite.ko
+
+== vermagic (identical in both) ==
+-- new
+lontium-lt9611uxd        7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+lontium-lt9611uxc        7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+panel-waveshare-dsi      7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+libcomposite             7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+usb_f_fs                 7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+dwc3-qcom                7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+-- base
+lontium-lt9611uxd        7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+lontium-lt9611uxc        7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+panel-waveshare-dsi      7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+libcomposite             7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+usb_f_fs                 7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+dwc3-qcom                7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+
+== depmod output: dependency direction changed (this is the display-arbitration rewrite, expected) ==
+-- BASE (panel depends on uxd):
+drivers/gpu/drm/panel/panel-waveshare-dsi.ko: kernel/drivers/gpu/drm/bridge/lontium-lt9611uxd.ko kernel/drivers/gpu/drm/drm_kms_helper.ko kernel/drivers/gpu/drm/drm.ko kernel/drivers/video/backlight/backlight.ko
+drivers/gpu/drm/bridge/lontium-lt9611uxc.ko: kernel/drivers/gpu/drm/bridge/lontium-lt9611uxd.ko kernel/drivers/gpu/drm/display/drm_display_helper.ko kernel/drivers/media/cec/core/cec.ko kernel/drivers/gpu/drm/drm_kms_helper.ko kernel/drivers/gpu/drm/drm.ko kernel/drivers/video/backlight/backlight.ko
+-- NEW (uxd/uxc depend on panel):
+drivers/gpu/drm/panel/panel-waveshare-dsi.ko: kernel/drivers/gpu/drm/drm.ko kernel/drivers/video/backlight/backlight.ko
+drivers/gpu/drm/bridge/lontium-lt9611uxd.ko: kernel/drivers/gpu/drm/panel/panel-waveshare-dsi.ko kernel/drivers/gpu/drm/drm_kms_helper.ko kernel/drivers/gpu/drm/drm.ko kernel/drivers/video/backlight/backlight.ko
+drivers/gpu/drm/bridge/lontium-lt9611uxc.ko: kernel/drivers/gpu/drm/panel/panel-waveshare-dsi.ko kernel/drivers/gpu/drm/display/drm_display_helper.ko kernel/drivers/media/cec/core/cec.ko kernel/drivers/gpu/drm/drm_kms_helper.ko kernel/drivers/gpu/drm/drm.ko kernel/drivers/video/backlight/backlight.ko
+
+== modules.dep self-consistency (every listed .ko present in tar) ==
+entries: 1297, missing from tar: 0
+
+== initrd ==
+x-new/boot/initrd.img-7.2.0-qcom-next-20260826:  Zstandard compressed data (v0.8+), Dictionary ID: None
+x-base/boot/initrd.img-7.2.0-qcom-next-20260826: Zstandard compressed data (v0.8+), Dictionary ID: None
+unpacked NEW: 729 files, BASE: 729 files; tree diff: 0 lines; content md5 diff: 0 lines
+initrd contains: 1 display/gadget modules (only dwc3-qcom is present)
+./etc/modprobe.d/lt9611-uxd-only.conf
+./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/usb/dwc3
+./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/usb/dwc3/dwc3-qcom.ko
+./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/usb/dwc3/dwc3-qcom-legacy.ko
+
+== kernel image ==
+config md5: bc6e48ad35d36e2ced89847cb56db5b9  - vs bc6e48ad35d36e2ced89847cb56db5b9  -
+System.map md5: fe61d378b0917977b39b68defe1c35a0  - vs fe61d378b0917977b39b68defe1c35a0  -
+vmlinuz md5: b50d4f01c35c489aa69782e6896f578b  - vs d3441fa271163f64b95d20033d0f11c7  -
+decompressed payload banner:
+Linux version 7.2.0-qcom-next-20260826 (build@sdk) (aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #7quecpih1 SMP PREEMPT 
+Linux version 7.2.0-qcom-next-20260826 (build@sdk) (aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #6quecpih1 SMP PREEMPT 
+
+== DTB in rootfs vs dtbs.tar.gz (stage 5 output) ==
+c72615d89ef1e55dd766d52daab22c84  dtbs/qcom/qcs6490-quectel-pi-h1.dtb
+c72615d89ef1e55dd766d52daab22c84  full-new/usr/lib/linux-image-7.2.0-qcom-next-20260826/qcom/qcs6490-quectel-pi-h1.dtb
+7202e3f43883ba7cc30baef2feb6b7b3  full-base/usr/lib/linux-image-7.2.0-qcom-next-20260826/qcom/qcs6490-quectel-pi-h1.dtb
+dts diff NEW vs BASE (only difference):
+5725a5726
+> 						wakeup-source;

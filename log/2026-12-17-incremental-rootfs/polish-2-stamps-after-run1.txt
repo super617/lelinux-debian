@@ -1,0 +1,13 @@
+== polish-2-stamps-after-run1 (2026-12-17T14:45:11+08:00)
+    variant  = gnome
+    out      = /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1
+
+    component          hash                                                             stamp
+    kernel             337b5798db231d6ca2cbbb11c69fb1d73366a3eafc33eb2cc5abf108e45b0efd fresh
+    kmod-yt6801        86a29a2857d6b43724ff9117c446fcbb02878cb0c8b5c2485a9b386ddd843c47 fresh
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        f10ffb87c8f3b1330d78073f417b48fb61a7fcde57dd33e19028bd947f3092af fresh
+    images             7e21603b3f99be08efa7f81b72b0e874128b9a2a4c342511f05ce35c956884d8 fresh
+
+    rootfs stamp: computed=5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0 recorded=5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0
+    stage 5: rootfs packages unchanged, skipped

@@ -1,0 +1,74 @@
+== first 20 lines, tar --numeric-owner -tvf NEW ==
+drwxr-xr-x 0/0               0 2026-12-17 10:08 ./
+drwxr-xr-x 0/0               0 2026-12-17 10:08 ./srv/
+drwxr-xr-x 0/0               0 2026-11-09 04:20 ./home/
+drwxr-xr-x 0/0               0 2026-12-17 10:08 ./mnt/
+lrwxrwxrwx 0/0               0 2026-11-09 04:20 ./bin -> usr/bin
+drwxr-xr-x 0/0               0 2026-12-17 14:10 ./media/
+drwxrwxrwt 0/0               0 2026-12-17 14:10 ./tmp/
+drwxr-xr-x 0/0               0 2026-12-17 14:10 ./etc/
+drwxr-xr-x 0/0               0 2026-12-17 10:25 ./etc/vim/
+-rw-r--r-- 0/0            2667 2026-11-05 06:12 ./etc/vim/vimrc
+-rw-r--r-- 0/0             662 2026-11-05 06:12 ./etc/vim/vimrc.tiny
+-rw-r--r-- 0/0            1875 2024-12-13 21:31 ./etc/inputrc
+drwxr-xr-x 0/0               0 2026-12-17 14:09 ./etc/modules-load.d/
+lrwxrwxrwx 0/0               0 2026-04-14 03:38 ./etc/modules-load.d/modules.conf -> ../modules
+-rw-r--r-- 0/0               7 2026-12-17 13:37 ./etc/modules-load.d/yt6801.conf
+-rw-r--r-- 0/0             198 2026-12-16 17:28 ./etc/modules-load.d/lt9611.conf
+drwxr-xr-x 0/0               0 2026-12-17 10:34 ./etc/bash_completion.d/
+-rw-r--r-- 0/0             439 2025-07-31 02:10 ./etc/bash_completion.d/git-prompt
+-rw-r--r-- 0/0           17877 2025-01-27 03:49 ./etc/bash_completion.d/000_bash_completion_compat.bash
+-rw-r--r-- 0/0             681 2025-02-21 18:29 ./etc/xattr.conf
+
+== first 20 lines, tar --numeric-owner -tvf BASE ==
+drwxr-xr-x 0/0               0 2026-12-17 10:08 ./
+drwxr-xr-x 0/0               0 2026-12-17 10:08 ./srv/
+drwxr-xr-x 0/0               0 2026-11-09 04:20 ./home/
+drwxr-xr-x 0/0               0 2026-12-17 10:08 ./mnt/
+lrwxrwxrwx 0/0               0 2026-11-09 04:20 ./bin -> usr/bin
+drwxr-xr-x 0/0               0 2026-12-17 10:53 ./media/
+drwxrwxrwt 0/0               0 2026-12-17 10:09 ./tmp/
+drwxr-xr-x 0/0               0 2026-12-17 10:54 ./etc/
+drwxr-xr-x 0/0               0 2026-12-17 10:25 ./etc/vim/
+-rw-r--r-- 0/0            2667 2026-11-05 06:12 ./etc/vim/vimrc
+-rw-r--r-- 0/0             662 2026-11-05 06:12 ./etc/vim/vimrc.tiny
+-rw-r--r-- 0/0            1875 2024-12-13 21:31 ./etc/inputrc
+drwxr-xr-x 0/0               0 2026-12-17 10:38 ./etc/modules-load.d/
+lrwxrwxrwx 0/0               0 2026-04-14 03:38 ./etc/modules-load.d/modules.conf -> ../modules
+-rw-r--r-- 0/0               7 2026-12-17 10:07 ./etc/modules-load.d/yt6801.conf
+-rw-r--r-- 0/0             198 2026-12-16 17:28 ./etc/modules-load.d/lt9611.conf
+drwxr-xr-x 0/0               0 2026-12-17 10:34 ./etc/bash_completion.d/
+-rw-r--r-- 0/0             439 2025-07-31 02:10 ./etc/bash_completion.d/git-prompt
+-rw-r--r-- 0/0           17877 2025-01-27 03:49 ./etc/bash_completion.d/000_bash_completion_compat.bash
+-rw-r--r-- 0/0             681 2025-02-21 18:29 ./etc/xattr.conf
+
+== header format: same ustar/GNU magic, no PAX conversion ==
+*
+0000400  \0   u   s   t   a   r  \0   0   0  \0  \0  \0  \0  \0  \0  \0
+0000420  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0
+*
+0001000
+-- BASE
+*
+0000400  \0   u   s   t   a   r  \0   0   0  \0  \0  \0  \0  \0  \0  \0
+0000420  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0  \0
+*
+0001000
+
+== xattrs (security.capability) preserved identically ==
+occurrences of 'security.capability' in NEW tar: 21
+occurrences of 'security.capability' in BASE tar: 21
+
+== usr/bin/ping extracted with --xattrs ==
+listing: -rwxr-xr-x	0/0	213448	./usr/bin/ping / -rwxr-xr-x	0/0	213448	./usr/bin/ping
+
+== hardlinks / device nodes ==
+hardlink entries: NEW 12, BASE 12
+crw-rw-rw- | 0/0 | 5,1 | ./dev/console
+crw-rw-rw- | 0/0 | 1,7 | ./dev/full
+crw-rw-rw- | 0/0 | 1,3 | ./dev/null
+crw-rw-rw- | 0/0 | 5,2 | ./dev/ptmx
+crw-rw-rw- | 0/0 | 1,8 | ./dev/random
+crw-rw-rw- | 0/0 | 5,0 | ./dev/tty
+crw-rw-rw- | 0/0 | 1,9 | ./dev/urandom
+crw-rw-rw- | 0/0 | 1,5 | ./dev/zero

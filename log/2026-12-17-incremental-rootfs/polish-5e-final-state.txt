@@ -1,0 +1,20 @@
+== polish-5e-final-state (2026-12-17T15:35:07+08:00)
+bash -n build-firmware.sh: rc=0
+shellcheck build-firmware.sh rc=0
+shellcheck tools/update-rootfs.sh rc=0
+marker: ls: cannot access 'boards/quectel-pi-h1/rootfs/etc/sdk-stamp-test': No such file or directory
+git status (in-scope):
+ M build-firmware.sh
+ M tools/lib.sh
+?? tools/update-rootfs.sh
+tar apt-local-repo count: 0
+stamps:
+    component          hash                                                             stamp
+    kernel             f5b21ef10fdf41a72af4cf3dfc19acf85cd50c44a364d7e65a03d3bec35fc564 fresh
+    kmod-yt6801        a8b6002e3a5b497445c4688215dcd10ef15a10d0204172d32775a22b21048647 fresh
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        89e4fd99e9f03aca27dc58ae993754bd1ec41b3686007dc011dde18667f0682b fresh
+    images             b3e38e8034c0694ea4879237568ba841d0470776c1bd897142d53ff1388a8d96 fresh
+
+    rootfs stamp: computed=5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0 recorded=5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0
+    stage 5: rootfs packages unchanged, skipped

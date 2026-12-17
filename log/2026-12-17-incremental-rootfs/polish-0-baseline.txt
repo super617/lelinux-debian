@@ -1,0 +1,23 @@
+== polish-0-baseline: bash -n + shellcheck
+bash -n build-firmware.sh rc=0
+bash -n tools/lib.sh rc=0
+bash -n tools/update-rootfs.sh rc=0
+shellcheck build-firmware.sh rc=0 (0 findings: )
+shellcheck tools/lib.sh rc=1 (4 findings: SC1091 SC2010 SC2148 )
+shellcheck tools/update-rootfs.sh rc=0 (0 findings: )
+
+== STAMPS_ONLY before first run (no rootfs.tar.id yet)
+    kernel   = 7.2.0-qcom-next-20260826 (deb version 7.2.0-qcom-next-20260826-7quecpih1)
+    mode     = rolling
+    variant  = gnome
+    out      = /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1
+
+    component          hash                                                             stamp
+    kernel             337b5798db231d6ca2cbbb11c69fb1d73366a3eafc33eb2cc5abf108e45b0efd stale
+    kmod-yt6801        e8b4b1445e0ffaa275820514c6af300ac58a7bfcb6eec28eac205442af9d7b4d fresh
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        7cafad0a8d72545e8040426b2ed0205a1c4d5468ac2406bf2dc801cfc008d28f stale
+    images             3af192059087a65ce9186df841b739490461a292b9fe5b4cdceb5408d66fb712 stale
+
+    rootfs stamp: computed=5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0 recorded=5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0
+    stage 5: incremental local-repo update of rootfs.tar

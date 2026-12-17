@@ -1,0 +1,121 @@
+== full content md5 of both unpacked trees (93k files each) ==
+NEW files: 93268, BASE files: 93265
+diff (all files whose content differs):
+2c2
+< a80253b5114b65dd31fabf464b8b74e3  ./boot/initrd.img-7.2.0-qcom-next-20260826
+---
+> 9a121f65b301c39df96d7e3843385b77  ./boot/initrd.img-7.2.0-qcom-next-20260826
+4c4
+< b50d4f01c35c489aa69782e6896f578b  ./boot/vmlinuz-7.2.0-qcom-next-20260826
+---
+> d3441fa271163f64b95d20033d0f11c7  ./boot/vmlinuz-7.2.0-qcom-next-20260826
+6716c6716
+< c72615d89ef1e55dd766d52daab22c84  ./usr/lib/linux-image-7.2.0-qcom-next-20260826/qcom/qcs6490-quectel-pi-h1.dtb
+---
+> 7202e3f43883ba7cc30baef2feb6b7b3  ./usr/lib/linux-image-7.2.0-qcom-next-20260826/qcom/qcs6490-quectel-pi-h1.dtb
+7549,7550c7549,7550
+< 4849c9d727e44f9f7343cb361f9c7f7f  ./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/bridge/lontium-lt9611uxc.ko
+< 843877e21df5ddb7946acca7d7e0fafd  ./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/bridge/lontium-lt9611uxd.ko
+---
+> 928f89eadee07c7246baaac5ea37c0d7  ./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/bridge/lontium-lt9611uxc.ko
+> 738c6c7036266d3db9d51e9ef16efc0c  ./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/bridge/lontium-lt9611uxd.ko
+7584c7584
+< cec444d6997946603ad764aac46e54f9  ./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/panel/panel-waveshare-dsi.ko
+---
+> 1a5be27fa7e8f29d2bdcfa0879044adb  ./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/panel/panel-waveshare-dsi.ko
+8663,8664c8663,8664
+< 71bb6b7adec87f337c13752edad89646  ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.dep
+< 70e8f0989ef962d80b57199715b66f6b  ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.dep.bin
+---
+> 7827624600d3858c0a2d769367eddc13  ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.dep
+> b45d512c96ba194396529abc1ce4edc7  ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.dep.bin
+8668,8669c8668,8669
+< 07f34960551faab5069ec904151d3a78  ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.symbols
+< b3731b21bd65046f33edde92d8a157ab  ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.symbols.bin
+---
+> 7843ccaa9cd7ab69057ee54b77972b40  ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.symbols
+> fed1065147cd1a0bae5fbcf4cd676fe9  ./usr/lib/modules/7.2.0-qcom-next-20260826/modules.symbols.bin
+11837d11836
+< de0bf012867c3d50364f75f738facacb  ./usr/lib/systemd/system-sleep/50-adbd-usb-resume
+20580c20579
+< a4856c3c2df72eb409bfafe584959900  ./usr/share/doc/linux-headers-7.2.0-qcom-next-20260826/changelog.Debian.gz
+---
+> 23d6111103c1fbbf7103f4ffa7fb14b3  ./usr/share/doc/linux-headers-7.2.0-qcom-next-20260826/changelog.Debian.gz
+20582c20581
+< a4856c3c2df72eb409bfafe584959900  ./usr/share/doc/linux-image-7.2.0-qcom-next-20260826/changelog.Debian.gz
+---
+> 23d6111103c1fbbf7103f4ffa7fb14b3  ./usr/share/doc/linux-image-7.2.0-qcom-next-20260826/changelog.Debian.gz
+78559c78558
+< 39fa58be3c3875e36635d09bb9d67336  ./usr/src/linux-headers-7.2.0-qcom-next-20260826/include/generated/utsversion.h
+---
+> d9e1b2a36c504137907c8fccb7d9ef8a  ./usr/src/linux-headers-7.2.0-qcom-next-20260826/include/generated/utsversion.h
+83630c83629
+< 57bfd9368b91884b723cc5b80c30121b  ./usr/src/linux-headers-7.2.0-qcom-next-20260826/Module.symvers
+---
+> 7ae308dfa8b20cde58d05fa89a8f16e7  ./usr/src/linux-headers-7.2.0-qcom-next-20260826/Module.symvers
+84035,84036c84034,84035
+< 7571cd02a4079a7507e8e98bcca32836  ./var/cache/apt/pkgcache.bin
+< d4aa906a811e20487dc0ea8b82ccb604  ./var/cache/apt/srcpkgcache.bin
+---
+> a45fdac78776e5012386c67220c4d9a3  ./var/cache/apt/pkgcache.bin
+> 7e1525e63b124aa239083b0a65dc1071  ./var/cache/apt/srcpkgcache.bin
+84130c84129
+< da37fe01741c55909afc79ac8c3f45d8  ./var/cache/swcatalog/cache/C-os-catalog.xb
+---
+> eb9f26cf3d09dfba3c251bb3c2b6ce6a  ./var/cache/swcatalog/cache/C-os-catalog.xb
+84133,84134d84131
+< 0697d769adc0f0f8c7ea96f20370641f  ./var/lib/apt/listchanges
+< d41d8cd98f00b204e9800998ecf8427e  ./var/lib/apt/listchanges-old
+84170c84167
+< 97413ac83cd5b1338f4f3eb2768fc512  ./var/lib/apt/lists/deb.debian.org_debian-security_dists_trixie-security_InRelease
+---
+> 2a7c5289d80d6d32e59acc2dc578e3a7  ./var/lib/apt/lists/deb.debian.org_debian-security_dists_trixie-security_InRelease
+88545c88542
+< 57fe7d12d9fc7384173d60f5af402bc9  ./var/lib/dpkg/info/linux-headers-7.2.0-qcom-next-20260826.md5sums
+---
+> 207c3bb8b6d7947694a518b726e00ec4  ./var/lib/dpkg/info/linux-headers-7.2.0-qcom-next-20260826.md5sums
+88547c88544
+< 2ec9520271fb26ca77bea0f3487ff269  ./var/lib/dpkg/info/linux-image-7.2.0-qcom-next-20260826.md5sums
+---
+> c069b4bee3382e028b698aecb5ae5814  ./var/lib/dpkg/info/linux-image-7.2.0-qcom-next-20260826.md5sums
+88942,88943c88939,88940
+< e176b874971d218091aed3fc90810398  ./var/lib/dpkg/info/quectel-pi-h1-vendor.list
+< 4ccd3f9b5f3a4b003f8c7f4bcb0049df  ./var/lib/dpkg/info/quectel-pi-h1-vendor.md5sums
+---
+> 6d4ce86c5f6335f6a13978cecc056997  ./var/lib/dpkg/info/quectel-pi-h1-vendor.list
+> 545a8033cf55bdac3e475ae7983a981c  ./var/lib/dpkg/info/quectel-pi-h1-vendor.md5sums
+89314,89315c89311,89312
+< 015c05150b3e6993b694fd70d1064933  ./var/lib/dpkg/status
+< a18e944620bea826ef02f86a313cb508  ./var/lib/dpkg/status-old
+---
+> 6ecb7207f0e46e343189e22061a57778  ./var/lib/dpkg/status
+> d51c4f522b71f16348b388ee54f1e4b7  ./var/lib/dpkg/status-old
+93261,93263c93258,93260
+< f7fed504d780e86314255caea67f1c83  ./var/log/apt/eipp.log.xz
+< df3d583f66b9cb64933e060142dc27cd  ./var/log/apt/history.log
+< 2fb4bf73512b2c443946e0cede47038b  ./var/log/apt/term.log
+---
+> 8b5ed2b4b163c4e3ab24665a0da8a1db  ./var/log/apt/eipp.log.xz
+> 8d7eb49b98d2ddc749d69dce5215c725  ./var/log/apt/history.log
+> 9040d786481da634a4b6db5796d6e4e5  ./var/log/apt/term.log
+93265c93262
+< 985e750e71b2b6769ecf52656ea4e96f  ./var/log/dpkg.log
+---
+> cfee6aa2351f1c6e7c0c5ea96e5f4dfb  ./var/log/dpkg.log
+
+== every difference explained ==
+boot/initrd.img-*            regenerated by update-initramfs; unpacked cpio trees are IDENTICAL (same file list, same per-file md5)
+boot/vmlinuz-*               kernel rebuilt for BOARD_KERNEL_REV 7 (banner #7quecpih1 vs #6quecpih1); config + System.map byte-identical
+usr/lib/linux-image-*/qcom/qcs6490-quectel-pi-h1.dtb  +12 bytes; dtc diff = one property "wakeup-source" on pmk8350 pwrkey
+usr/lib/modules/*/.../lontium-lt9611ux[dc].ko          display-arbitration rewrite (intended)
+usr/lib/modules/*/.../panel-waveshare-dsi.ko           display-arbitration rewrite (intended)
+usr/lib/modules/*/modules.dep(.bin)/modules.symbols(.bin)  depmod re-run; dependency direction flipped to "uxd/uxc depend on panel" (intended)
+usr/lib/systemd/system-sleep/50-adbd-usb-resume        new file from vendor deb 2+...-7quecpih1
+usr/share/doc/linux-{image,headers}-*/changelog.Debian.gz  package revision 6 -> 7
+usr/src/linux-headers-*/include/generated/utsversion.h / Module.symvers  #6 -> #7
+var/cache/apt/{pkgcache,srcpkgcache}.bin               apt-get update ran in the chroot
+var/cache/swcatalog/cache/C-os-catalog.xb              appstream cache refreshed by the apt run
+var/lib/apt/listchanges, listchanges-old               EXTRA in NEW: apt-listchanges db (see finding F2)
+var/lib/apt/lists/*security*_InRelease                 re-downloaded (signature timestamp)
+var/lib/dpkg/{status,status-old,info/*}                dpkg database reflects the new local debs
+var/log/{apt,dpkg}.log                                 the install/update run itself

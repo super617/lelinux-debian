@@ -1,0 +1,108 @@
+# NEW = /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/rootfs.tar (listing captured 2026-12-17 14:13:49, tar mtime 2026-12-17 14:11:01, 5441034240 bytes)
+# BASE= /tmp/rootfs.tar.bak (tar mtime 2026-12-17 11:00:14, 5440993280 bytes)
+# command: tar --numeric-owner -tvf <tar>  (normalised to mode/owner/size/path, sorted by path)
+
+== entry counts ==
+NEW : 114772 entries; BASE: 114768 entries
+
+== entry types (char of mode) ==
+-- new
+  93256 -
+      8 c
+   8293 d
+     12 h
+  13203 l
+-- base
+  93253 -
+      8 c
+   8292 d
+     12 h
+  13203 l
+
+== path-set diff (full attr diff, so size-only changes too) ==
+5c5
+< -rw-r--r--	0/0	16636975	./boot/initrd.img-7.2.0-qcom-next-20260826
+---
+> -rw-r--r--	0/0	16637013	./boot/initrd.img-7.2.0-qcom-next-20260826
+10234c10234
+< -rw-r--r--	0/0	153798	./usr/lib/linux-image-7.2.0-qcom-next-20260826/qcom/qcs6490-quectel-pi-h1.dtb
+---
+> -rw-r--r--	0/0	153786	./usr/lib/linux-image-7.2.0-qcom-next-20260826/qcom/qcs6490-quectel-pi-h1.dtb
+11150,11151c11150,11151
+< -rw-r--r--	0/0	65752	./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/bridge/lontium-lt9611uxc.ko
+< -rw-r--r--	0/0	109216	./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/bridge/lontium-lt9611uxd.ko
+---
+> -rw-r--r--	0/0	65488	./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/bridge/lontium-lt9611uxc.ko
+> -rw-r--r--	0/0	109624	./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/bridge/lontium-lt9611uxd.ko
+11191c11191
+< -rw-r--r--	0/0	53376	./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/panel/panel-waveshare-dsi.ko
+---
+> -rw-r--r--	0/0	52144	./usr/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/panel/panel-waveshare-dsi.ko
+12526,12527c12526,12527
+< -rw-r--r--	0/0	135099	./usr/lib/modules/7.2.0-qcom-next-20260826/modules.dep
+< -rw-r--r--	0/0	188508	./usr/lib/modules/7.2.0-qcom-next-20260826/modules.dep.bin
+---
+> -rw-r--r--	0/0	135138	./usr/lib/modules/7.2.0-qcom-next-20260826/modules.dep
+> -rw-r--r--	0/0	188547	./usr/lib/modules/7.2.0-qcom-next-20260826/modules.dep.bin
+12531,12532c12531,12532
+< -rw-r--r--	0/0	283585	./usr/lib/modules/7.2.0-qcom-next-20260826/modules.symbols
+< -rw-r--r--	0/0	329700	./usr/lib/modules/7.2.0-qcom-next-20260826/modules.symbols.bin
+---
+> -rw-r--r--	0/0	283583	./usr/lib/modules/7.2.0-qcom-next-20260826/modules.symbols
+> -rw-r--r--	0/0	329698	./usr/lib/modules/7.2.0-qcom-next-20260826/modules.symbols.bin
+16108,16109d16107
+< drwxr-xr-x	0/0	0	./usr/lib/systemd/system-sleep/
+< -rwxr-xr-x	0/0	228	./usr/lib/systemd/system-sleep/50-adbd-usb-resume
+104596c104594
+< -rw-r--r--	0/0	1281234	./usr/src/linux-headers-7.2.0-qcom-next-20260826/Module.symvers
+---
+> -rw-r--r--	0/0	1281233	./usr/src/linux-headers-7.2.0-qcom-next-20260826/Module.symvers
+105287,105288d105284
+< -rw-r--r--	0/0	502	./var/lib/apt/listchanges
+< -rw-r--r--	0/0	0	./var/lib/apt/listchanges-old
+110114,110115c110110,110111
+< -rw-r--r--	0/0	758	./var/lib/dpkg/info/quectel-pi-h1-vendor.list
+< -rw-r--r--	0/0	454	./var/lib/dpkg/info/quectel-pi-h1-vendor.md5sums
+---
+> -rw-r--r--	0/0	662	./var/lib/dpkg/info/quectel-pi-h1-vendor.list
+> -rw-r--r--	0/0	372	./var/lib/dpkg/info/quectel-pi-h1-vendor.md5sums
+110488c110484
+< -rw-r--r--	0/0	1198683	./var/lib/dpkg/status-old
+---
+> -rw-r--r--	0/0	1198503	./var/lib/dpkg/status-old
+114750,114752c114746,114748
+< -rw-r--r--	0/0	45468	./var/log/apt/eipp.log.xz
+< -rw-r--r--	0/0	61209	./var/log/apt/history.log
+< -rw-r-----	0/4	321888	./var/log/apt/term.log
+---
+> -rw-r--r--	0/0	45640	./var/log/apt/eipp.log.xz
+> -rw-r--r--	0/0	57886	./var/log/apt/history.log
+> -rw-r-----	0/4	312325	./var/log/apt/term.log
+114755c114751
+< -rw-r--r--	0/0	621737	./var/log/dpkg.log
+---
+> -rw-r--r--	0/0	601758	./var/log/dpkg.log
+
+== path-set diff only (paths added/removed, ignoring size) ==
+16108,16109d16107
+< ./usr/lib/systemd/system-sleep/
+< ./usr/lib/systemd/system-sleep/50-adbd-usb-resume
+105287,105288d105284
+< ./var/lib/apt/listchanges
+< ./var/lib/apt/listchanges-old
+
+== mode diffs ==
+16108,16109d16107
+< drwxr-xr-x	./usr/lib/systemd/system-sleep/
+< -rwxr-xr-x	./usr/lib/systemd/system-sleep/50-adbd-usb-resume
+105287,105288d105284
+< -rw-r--r--	./var/lib/apt/listchanges
+< -rw-r--r--	./var/lib/apt/listchanges-old
+
+== owner diffs ==
+16108,16109d16107
+< 0/0	./usr/lib/systemd/system-sleep/
+< 0/0	./usr/lib/systemd/system-sleep/50-adbd-usb-resume
+105287,105288d105284
+< 0/0	./var/lib/apt/listchanges
+< 0/0	./var/lib/apt/listchanges-old

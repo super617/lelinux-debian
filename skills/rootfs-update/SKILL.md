@@ -77,9 +77,11 @@ tools/build-kernel-deb.sh <board>          # -> out/<board>/local-repo/linux-ima
 ./build-firmware.sh <board>                # rootfs + UKI + flash assets
 ```
 
-`BOARD_KERNEL_REV` must be bumped first, or the deb version does not change and
-the local repo just replaces the file with a same-version package — see
-`kernel-build §3`.
+No bump needed: stage 1 sees the changed kernel input by hash, and stage 5
+reinstalls the local repo's exact versions into the rootfs, so the same deb
+version still reaches the image. `BOARD_KERNEL_REV` moves only in the commit
+that lands the change — see `kernel-build §3`. On a booted board an equal
+version is only replaced by `dpkg -i` or a reflash, which is the debug path below.
 
 For a **kernel-only** experiment (no rootfs rebuild) you may copy the deb to a
 booted board and install it by hand, then reflash efi + system when the result

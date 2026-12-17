@@ -105,8 +105,8 @@ upgrade and a two-week one; decide before starting.
 ## 4. Rebuild in dependency order
 
 ```bash
-# 4a. package revision: a patch, fragment or DTS change needs a new version,
-#     otherwise apt keeps the installed kernel and uname -r does not move
+# 4a. package revision: bump it once in this commit; the kernel version moves
+#     with the pin, and a local rebuild needs no bump (see build §5b)
 $EDITOR boards/<board>/board.env        # BOARD_KERNEL_REV=...
 
 # 4b. kernel: Image + all modules + DTBs + headers  (hours)

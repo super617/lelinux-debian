@@ -88,3 +88,38 @@ repo_packages() {
     [ -f "$REPO/Packages" ] || return 0
     sed -n 's/^Package: //p' "$REPO/Packages" | sort -u | paste -sd, -
 }
+
+# inputs_hash <arg>...: one sha256 over files, directories (recursive) and literal strings.
+# Paths are hashed relative to $SDK so the hash survives a moved checkout.
+inputs_hash() {
+    local a f
+    for a in "$@"; do
+        if [ -d "$a" ]; then
+            # Editor junk (*.swp *~ *.orig *.rej .#*) is not a build input.
+            find "$a" -type f ! -path '*/.git/*' ! -name '*.swp' ! -name '*~' \
+                ! -name '*.orig' ! -name '*.rej' ! -name '.#*' -print0 | LC_ALL=C sort -z \
+                | while IFS= read -r -d '' f; do
+                    printf 'F %s %s\n' "${f#"$SDK"/}" "$(sha256sum <"$f" | cut -d' ' -f1)"
+                done
+        elif [ -f "$a" ]; then
+            printf 'F %s %s\n' "${a#"$SDK"/}" "$(sha256sum <"$a" | cut -d' ' -f1)"
+        else
+            printf 'L %s\n' "$a"
+        fi
+    done | sha256sum | cut -d' ' -f1
+}
+
+# stamp_fresh <name> <hash>: true when out/<board>/stamps/<name> holds <hash> and
+# FORCE_ALL!=1. stamp_write <name> <hash>: record it, only after a successful build.
+stamp_fresh() {
+    [ "${FORCE_ALL:-0}" != "1" ] || return 1
+    [ -f "$OUT/stamps/$1" ] && [ "$(cat "$OUT/stamps/$1")" = "$2" ]
+}
+stamp_write() {
+    mkdir -p "$OUT/stamps"
+    printf '%s\n' "$2" >"$OUT/stamps/$1"
+}
+# stamp_get <name>: the recorded hash, empty if none (for chaining kernel -> kmods)
+stamp_get() {
+    cat "$OUT/stamps/$1" 2>/dev/null || true
+}

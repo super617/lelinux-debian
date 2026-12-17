@@ -276,10 +276,11 @@ run. **A fix that lives only in `src/` disappears on the next build.**
    (Check `grep <file> boards/<board>/board.env` for the exact mapping; a file
    edited in `src/` that is *not* a `KERNEL_FILES` entry is a patch candidate
    under `boards/<board>/kernel/patches/` instead.)
-2. **Bump `BOARD_KERNEL_REV`** in `boards/<board>/board.env`, e.g.
-   `4quecpih1` -> `5quecpih1`. Same version with different content is a silent
-   overwrite (`repo_put` cannot tell them apart) and apt will not replace the
-   installed kernel — known-issues **S1/S2**.
+2. **No version bump for a local iteration.** `build-firmware.sh` stage 1 hashes
+   the `KERNEL_FILES` sources and rebuilds when one changed, and stage 5
+   reinstalls the repo's package with `--reinstall`, so the fix reaches the
+   image at the same version. Bump `BOARD_KERNEL_REV` only in the commit that
+   lands the fix (known-issues **S1/S2**).
 3. `tools/build-kernel-deb.sh <board>`, then reflash or install the deb.
 4. Re-read `out/<board>/kernel/dropped-fragments.txt` if config changed, and
    `kernelrelease.txt` — it must still equal `$KVER`.
@@ -305,7 +306,7 @@ diff out/<board>/kernel/src/drivers/gpu/drm/bridge/<file>.c \
 | module loaded, no probe line | `-EPROBE_DEFER`, or no device matched | check `/sys/bus/.../driver` and dmesg for `deferred` |
 | `src/` is suddenly clean / patches re-applied | `build-kernel-deb.sh` resets the tree every run | copy the fix to the repo path first |
 | `Permission denied` writing in `obj/` after a build | a container ran as root and left root-owned files (same failure `kmod-integrate` hit) | run with `-u $(id -u):$(id -g)`; `chown -R $USER out/<board>/kernel` once |
-| board still boots the old kernel after a deb rebuild | `BOARD_KERNEL_REV` not bumped | known-issues S1/S2, bump it |
+| board still boots the old kernel after a deb rebuild | the board already has that exact version and apt keeps it | `dpkg -i` the new deb or reflash; no local bump needed, the stamps rebuilt the deb (known-issues S2) |
 
 ---
 

@@ -1,0 +1,85 @@
+[1;32m[+][0m incremental rootfs: /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/rootfs.tar
+    kernel   = 7.2.0-qcom-next-20260826 (deb version 7.2.0-qcom-next-20260826-6quecpih1)
+    variant  = unset
+    packages = linux-image-7.2.0-qcom-next-20260826 linux-headers-7.2.0-qcom-next-20260826 quectel-pi-h1-kmod-yt6801 quectel-pi-h1-vendor
+[1;32m[+][0m extracting /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/rootfs.tar (5.1G)
+Adding 'local diversion of /usr/sbin/update-initramfs to /usr/sbin/update-initramfs.distrib'
+[1;32m[+][0m apt-get update + install (reinstall: a rebuilt deb can keep its version)
+Ign:1 file:/media/apt-local-repo  InRelease
+Ign:2 file:/media/apt-local-repo  Release
+Get:3 file:/media/apt-local-repo  Packages
+Err:4 file:/media/apt-local-repo  Translation-en
+  File not found - /media/apt-local-repo/en.xz (2: No such file or directory)
+Err:4 file:/media/apt-local-repo  Translation-en
+  File not found - /media/apt-local-repo/en.bz2 (2: No such file or directory)
+Err:4 file:/media/apt-local-repo  Translation-en
+  File not found - /media/apt-local-repo/en.lzma (2: No such file or directory)
+Err:4 file:/media/apt-local-repo  Translation-en
+  File not found - /media/apt-local-repo/en.gz (2: No such file or directory)
+Err:4 file:/media/apt-local-repo  Translation-en
+  File not found - /media/apt-local-repo/en.lz4 (2: No such file or directory)
+Err:4 file:/media/apt-local-repo  Translation-en
+  File not found - /media/apt-local-repo/en.zst (2: No such file or directory)
+Ign:4 file:/media/apt-local-repo  Translation-en
+Hit:5 http://deb.debian.org/debian trixie-backports InRelease
+Hit:6 http://deb.debian.org/debian trixie InRelease
+Hit:7 http://deb.debian.org/debian trixie-updates InRelease
+Get:8 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Hit:9 https://deb.debusine.qualcomm.com/qualcomm/qli trixie InRelease
+Fetched 43.4 kB in 4s (10.2 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+0 upgraded, 0 newly installed, 4 reinstalled, 0 to remove and 0 not upgraded.
+Need to get 0 B/44.1 MB of archives.
+After this operation, 0 B of additional disk space will be used.
+Get:1 file:/media/apt-local-repo  linux-headers-7.2.0-qcom-next-20260826 7.2.0-qcom-next-20260826-6quecpih1 [10.1 MB]
+Get:2 file:/media/apt-local-repo  linux-image-7.2.0-qcom-next-20260826 7.2.0-qcom-next-20260826-6quecpih1 [32.7 MB]
+Get:3 file:/media/apt-local-repo  quectel-pi-h1-kmod-yt6801 7.2.0-qcom-next-20260826-6quecpih1 [1303 kB]
+Get:4 file:/media/apt-local-repo  quectel-pi-h1-vendor 3+7.2.0-qcom-next-20260826-6quecpih1 [27.0 kB]
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 102046 files and directories currently installed.)
+Preparing to unpack .../linux-headers-7.2.0-qcom-next-20260826_7.2.0-qcom-next-20260826-6quecpih1_arm64.deb ...
+Unpacking linux-headers-7.2.0-qcom-next-20260826 (7.2.0-qcom-next-20260826-6quecpih1) over (7.2.0-qcom-next-20260826-6quecpih1) ...
+Preparing to unpack .../linux-image-7.2.0-qcom-next-20260826_7.2.0-qcom-next-20260826-6quecpih1_arm64.deb ...
+Unpacking linux-image-7.2.0-qcom-next-20260826 (7.2.0-qcom-next-20260826-6quecpih1) over (7.2.0-qcom-next-20260826-6quecpih1) ...
+Preparing to unpack .../quectel-pi-h1-kmod-yt6801_7.2.0-qcom-next-20260826-6quecpih1_arm64.deb ...
+Unpacking quectel-pi-h1-kmod-yt6801 (7.2.0-qcom-next-20260826-6quecpih1) over (7.2.0-qcom-next-20260826-6quecpih1) ...
+Preparing to unpack .../quectel-pi-h1-vendor_3+7.2.0-qcom-next-20260826-6quecpih1_arm64.deb ...
+Unpacking quectel-pi-h1-vendor (3+7.2.0-qcom-next-20260826-6quecpih1) over (3+7.2.0-qcom-next-20260826-6quecpih1) ...
+Setting up linux-image-7.2.0-qcom-next-20260826 (7.2.0-qcom-next-20260826-6quecpih1) ...
+Setting up linux-headers-7.2.0-qcom-next-20260826 (7.2.0-qcom-next-20260826-6quecpih1) ...
+Setting up quectel-pi-h1-kmod-yt6801 (7.2.0-qcom-next-20260826-6quecpih1) ...
+Setting up quectel-pi-h1-vendor (3+7.2.0-qcom-next-20260826-6quecpih1) ...
+
+Pending kernel upgrade!
+
+Running kernel version:
+  6.8.0-149-generic
+
+Diagnostics:
+  The currently running kernel version is not the expected kernel version 7.2.0-qcom-next-20260826.
+
+Restarting the system to load the new kernel will not be handled automatically, so you should consider rebooting. [Return]
+
+Failed to check for processor microcode upgrades.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Removing 'local diversion of /usr/sbin/update-initramfs to /usr/sbin/update-initramfs.distrib'
+update-initramfs: Generating /boot/initrd.img-7.2.0-qcom-next-20260826
+Hit:1 http://deb.debian.org/debian trixie-backports InRelease
+Hit:2 http://deb.debian.org/debian trixie InRelease
+Hit:3 http://deb.debian.org/debian trixie-updates InRelease
+Hit:4 http://deb.debian.org/debian-security trixie-security InRelease
+Hit:5 https://deb.debusine.qualcomm.com/qualcomm/qli trixie InRelease
+Reading package lists...
+[1;32m[+][0m refreshed dtbs.tar.gz from linux-image-7.2.0-qcom-next-20260826
+[1;32m[+][0m packing rootfs.tar.new
+[1;32m[+][0m done: /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/rootfs.tar (5.1G), kernel 7.2.0-qcom-next-20260826-6quecpih1
+rc=0 secs=206

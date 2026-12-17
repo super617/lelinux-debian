@@ -1,0 +1,35 @@
+== /etc/apt/sources.list.d ==
+-- new
+drwxr-xr-x | 0/0 | 0 | ./etc/apt/sources.list.d/
+-rw-r--r-- | 0/0 | 213 | ./etc/apt/sources.list.d/debian-backports.sources
+-rw-r--r-- | 0/0 | 650 | ./etc/apt/sources.list.d/debian.sources
+-rw-r--r-- | 0/0 | 593 | ./etc/apt/sources.list.d/qli.sources
+-- base
+drwxr-xr-x | 0/0 | 0 | ./etc/apt/sources.list.d/
+-rw-r--r-- | 0/0 | 213 | ./etc/apt/sources.list.d/debian-backports.sources
+-rw-r--r-- | 0/0 | 650 | ./etc/apt/sources.list.d/debian.sources
+-rw-r--r-- | 0/0 | 593 | ./etc/apt/sources.list.d/qli.sources
+diff:
+identical
+
+== no apt-local-repo leftovers ==
+sources files mentioning local repo: 0
+new: media/apt-local-repo entries: 0
+base: media/apt-local-repo entries: 0
+new.norm:drwxr-xr-x | 0/0 | 0 | ./media/
+base.norm:drwxr-xr-x | 0/0 | 0 | ./media/
+
+== apt lists / cache counts ==
+new: lists 52, cache 6
+base: lists 52, cache 6
+
+== keys ==
+trusted.gpg.d keys: NEW 9, BASE 9
+
+== preferences.d ==
+drwxr-xr-x | 0/0 | 0 | ./etc/apt/preferences.d/
+-rw-r--r-- | 0/0 | 593 | ./etc/apt/preferences.d/debian-backports.pref
+-rw-r--r-- | 0/0 | 95 | ./etc/apt/preferences.d/local-kernel.pref
+-rw-r--r-- | 0/0 | 235 | ./etc/apt/preferences.d/qli.pref
+d8626f947c33494a24fc5d12502e68e7  x-new/etc/apt/preferences.d/local-kernel.pref
+d8626f947c33494a24fc5d12502e68e7  x-base/etc/apt/preferences.d/local-kernel.pref

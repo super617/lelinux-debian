@@ -1,0 +1,41 @@
+### kernel-stamp chaining proof: overwrite out/<board>/stamps/kernel with a fake hash (simulates 'kernel was rebuilt'), then restore
+[1;32m[+][0m Quectel Pi H1 (quectel-pi-h1)
+    kernel   = 7.2.0-qcom-next-20260826 (deb version 7.2.0-qcom-next-20260826-7quecpih1)
+    mode     = rolling
+    variant  = gnome
+    out      = /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1
+
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de stale
+    kmod-yt6801        efa02a80f78dae176e2eb192e493d45c11235f2310caf3712bd64e82b68e7882 stale
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        1c0931214949a832e85a6874690025f3533719e627bf45e20f813cfc083581cb stale
+    images             b64d16a6f3d95c89c236e948689dfc8de1fdc07f8c13fd255cee0cc6d664675f fresh
+
+--- after restoring the stamp ---
+[1;32m[+][0m Quectel Pi H1 (quectel-pi-h1)
+    kernel   = 7.2.0-qcom-next-20260826 (deb version 7.2.0-qcom-next-20260826-7quecpih1)
+    mode     = rolling
+    variant  = gnome
+    out      = /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1
+
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de fresh
+    kmod-yt6801        e44a5d853a4c9ea85b8e1268834a89409f9f87b15af479f61c8ecbe2d94c1ffe fresh
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        f1d2bd5482421395d3d7183aee32888ba9af9cf18d30bee0a61a49a54c0be043 fresh
+    images             b64d16a6f3d95c89c236e948689dfc8de1fdc07f8c13fd255cee0cc6d664675f fresh
+
+--- FORCE_ALL=1 STAMPS_ONLY=1 ---
+[1;32m[+][0m Quectel Pi H1 (quectel-pi-h1)
+    kernel   = 7.2.0-qcom-next-20260826 (deb version 7.2.0-qcom-next-20260826-7quecpih1)
+    mode     = rolling
+    variant  = gnome
+    out      = /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1
+
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de stale
+    kmod-yt6801        e44a5d853a4c9ea85b8e1268834a89409f9f87b15af479f61c8ecbe2d94c1ffe stale
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a stale
+    rootfs-pkgs        f1d2bd5482421395d3d7183aee32888ba9af9cf18d30bee0a61a49a54c0be043 stale
+    images             b64d16a6f3d95c89c236e948689dfc8de1fdc07f8c13fd255cee0cc6d664675f stale

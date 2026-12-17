@@ -1,0 +1,1 @@
+removed 'boards/quectel-pi-h1/rootfs/etc/sdk-stamp-test'

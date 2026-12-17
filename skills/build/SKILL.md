@@ -152,22 +152,26 @@ Six stages, all in `build-firmware.sh`:
 
 | Stage | Action | Output |
 |---|---|---|
-| 1/6 | kernel deb, skipped when `$REPO` already holds it at `$KDEBVER` | `out/<board>/local-repo/linux-image-*`, `linux-headers-*` |
+| 1/6 | kernel deb, skipped when its input hash matches the `kernel` stamp | `out/<board>/local-repo/linux-image-*`, `linux-headers-*` |
 | 2/6 | one deb per `boards/<board>/kmods/*.conf` | `out/<board>/local-repo/<board>-kmod-*.deb` |
 | 3/6 | chip firmware + `boards/<board>/rootfs/` | `out/<board>/local-repo/<vendor>_*.deb` |
 | 4/6 | `repo_index`, then assert `Packages` lists `linux-image-$KVER` at `$KDEBVER` | `out/<board>/local-repo/Packages` |
-| 5/6 | debos builds the rootfs (Debian 13 + the local repo + QLI userspace) | `out/<board>/rootfs.tar` |
+| 5/6 | full: debos builds the rootfs and writes `rootfs.stamp` (hash of recipes, variant, apt mode). Incremental, when the stamp matches: `tools/update-rootfs.sh` reinstalls only the local-repo debs into the existing tar (~3.5 min instead of a full debos run; verified 2026-12-17, `log/2026-12-17-incremental-rootfs/`) | `out/<board>/rootfs.tar` |
 | 6/6 | `ukify` wraps kernel + initrd + board DTB, then FAT/ext4 images | `out/<board>/<UKI_NAME>`, `out/<board>/flash/*` |
 
 Available knobs:
 
 ```bash
-FORCE_KERNEL=1              # rebuild the kernel deb even if it is in $REPO
+FORCE_KERNEL=1              # rebuild the kernel deb even when its input hash matches
+FORCE_ROOTFS=1              # full debos rootfs even if rootfs.stamp matches
+FORCE_ALL=1                 # ignore every stamp (stage 5 still updates the tar)
+STAMPS_ONLY=1               # print each component's input hash + fresh/stale, then exit
 VARIANT=gnome|console|minimal|xfce|weston|weston-multimedia
 DEBIAN_MODE=rolling|pinned  # live mirrors vs snapshot.debian.org (rootfs-update)
 SNAPSHOT=20261001T000000Z   # read only when pinned
 OUT=out/<board>             # artifact dir (per board, not shared)
 USE_NATIVE=1                # host debos/ukify/cross-gcc instead of containers
+DEBOS_IMAGE=debos-trixie:3   # rootfs/UKI container, from tools/lib.sh
 SYSTEM_GIB=10               # system.img size (rootfs + headroom)
 JOBS=32                     # kernel build parallelism
 ```
@@ -181,7 +185,7 @@ JOBS=32                     # kernel build parallelism
 The kernel is always ours: stage 1 builds it from the `meta-qcom` pin + local
 patches and publishes `linux-image` / `linux-headers` debs (`kernel-build`).
 There is no QLI kernel in the image, so "patch the kernel" is a normal build —
-what you must not forget is the Debian revision.
+the Debian revision is bumped once, in the commit that lands it (§5b).
 
 ```
 boards/<board>/kernel/patches/*.patch          git-tracked diffs against the tag
@@ -192,10 +196,8 @@ out/<board>/kernel/{src,obj}                    clone + objects (gitignored)
 ```
 
 ```bash
-# a patch/fragment/DTS change needs a new package version, or the board keeps
-# the kernel it already has (apt only upgrades on a version increase)
-$EDITOR boards/<board>/board.env          # BOARD_KERNEL_REV=1quecpih2
-
+# a patch/fragment/DTS change is caught by the stage-1 input hash, so no version
+# bump is needed to see it; BOARD_KERNEL_REV moves only in the landing commit
 CLONE_ONLY=1  ./tools/build-kernel-deb.sh <board>   # do the patches still apply?
 CONFIG_ONLY=1 ./tools/build-kernel-deb.sh <board>   # config merge + kernelrelease
 ./build-firmware.sh <board>                        # everything (hours)
@@ -232,6 +234,41 @@ re-fetched on every run, so an edit that is not a patch file simply vanishes. A
 patch that no longer applies fails loudly (`CLONE_ONLY=1` is the cheap way to
 find out) instead of silently producing a kernel that does not contain your
 change.
+
+---
+
+## 5b. Stamps: what triggers a rebuild, and when versions move
+
+Each stage hashes its inputs and compares them with a stamp in
+`out/<board>/stamps/`; it rebuilds only when the hash changed, and writes the
+stamp only after the build succeeded. One stamp per component: `kernel`,
+`kmod-<driver>`, `vendor`, `rootfs-pkgs`, `images`. A new `kernel` hash also
+invalidates every `kmod-*` stamp, because the kernel stamp is their input.
+
+```bash
+STAMPS_ONLY=1 ./build-firmware.sh <board>   # every component's hash + fresh/stale and the stage-5 path, no docker/debos
+FORCE_ALL=1   ./build-firmware.sh <board>   # ignore all stamps (stage 5 stays incremental)
+```
+
+The incremental path needs no network: it refreshes only the local apt source
+(`apt-get update` with `Dir::Etc::sourcelist=…/apt-local-repo.sources`) and, in
+place of the recipe's closing `apt-get update`, deletes that source file and its
+`/var/lib/apt/lists` entries. A dependency the local repo cannot satisfy is the
+one case that falls back to a full `apt-get update` (warned, retried once).
+Both tar producers write `out/<board>/rootfs.tar.id`, and the `images` stamp
+hashes that file instead of the tar's size+mtime. The vendor deb is looked up
+through the repo index (`Packages:` / `Filename:`) rather than a rebuilt name,
+and `inputs_hash` ignores editor junk (`*.swp *~ *.orig *.rej .#*`).
+
+**Versions move only in the commit that lands the change.** `BOARD_KERNEL_REV`,
+`VENDOR_VER` and the kmod deb versions are bumped once, with the patch /
+firmware / driver they belong to — not per local try. The stamps already detect
+the edited input by content, and stage 5 installs the local repo's exact
+versions (`--reinstall --allow-downgrades`), so a same-version rebuild still
+reaches `rootfs.tar` and the images; bumping every iteration only churns
+versions. The one exception is a **running board**: apt will not replace an
+installed package with an equal version, so a same-version deb needs `dpkg -i`
+or a reflash.
 
 ---
 
@@ -323,7 +360,7 @@ Cannot open access to console, the root account is locked.
 
 | Change | Rebuild | Time |
 |---|---|---|
-| DTB only | `build-kernel-deb.sh` (bump `BOARD_KERNEL_REV`) + `build-firmware.sh`, reflash **efi only** | ~1 h + ~1 min |
+| DTB only | `build-firmware.sh` (the DTS hash changes, so stage 1 rebuilds), reflash **efi only** | ~1 h + ~1 min |
 | Kernel modules (out-of-tree) | `build-kmods.sh` + `build-firmware.sh`, reflash **system** | ~40 min |
 | Desktop packages | full `build-firmware.sh` | 40-60 min |
 | Kernel pin (`META_QCOM_TAG`) | `fetch-upstream.sh` + full build | hours |

@@ -1,0 +1,105 @@
+== package count ==
+NEW: 1240  BASE: 1240
+
+== Package/Version/Status diff ==
+1045,1046c1045,1046
+< linux-image-7.2.0-qcom-next-20260826	7.2.0-qcom-next-20260826-7quecpih1	install ok installed
+< linux-sysctl-defaults	7.2.0-qcom-next-20260826-7quecpih1	install ok installed
+---
+> linux-image-7.2.0-qcom-next-20260826	7.2.0-qcom-next-20260826-6quecpih1	install ok installed
+> linux-sysctl-defaults	7.2.0-qcom-next-20260826-6quecpih1	install ok installed
+1146,1147c1146,1147
+< quectel-pi-h1-vendor	7.2.0-qcom-next-20260826-7quecpih1	install ok installed
+< read-edid	2+7.2.0-qcom-next-20260826-7quecpih1	install ok installed
+---
+> quectel-pi-h1-vendor	7.2.0-qcom-next-20260826-6quecpih1	install ok installed
+> read-edid	3+7.2.0-qcom-next-20260826-6quecpih1	install ok installed
+
+== any package not 'install ok installed' (NEW) ==
+(empty above = all installed)
+
+== diversions: no update-initramfs diversion in either ==
+x-new/var/lib/dpkg/diversions:0
+x-base/var/lib/dpkg/diversions:0
+diff of diversions:
+identical
+
+== /usr/sbin/update-initramfs is a real file in both ==
+x-new/usr/sbin/update-initramfs:  POSIX shell script, ASCII text executable
+x-base/usr/sbin/update-initramfs: POSIX shell script, ASCII text executable
+1ef6d3a20f437b39e3d04e095f62fa79  x-new/usr/sbin/update-initramfs
+1ef6d3a20f437b39e3d04e095f62fa79  x-base/usr/sbin/update-initramfs
+
+== vendor package payload check (md5 vs dpkg md5sums) ==
+-- new
+OK etc/modules-load.d/lt9611.conf
+NOT EXTRACTED etc/systemd/system/quectel-pi-h1-grow-rootfs.service
+NOT EXTRACTED etc/systemd/system/quectel-pi-h1-restore-mac.service
+OK usr/lib/firmware/LT9611UXD.bin
+OK usr/lib/firmware/lt9611uxc_fw.bin
+OK usr/lib/systemd/system-sleep/50-adbd-usb-resume
+-- base
+OK etc/modules-load.d/lt9611.conf
+NOT EXTRACTED etc/systemd/system/quectel-pi-h1-grow-rootfs.service
+NOT EXTRACTED etc/systemd/system/quectel-pi-h1-restore-mac.service
+OK usr/lib/firmware/LT9611UXD.bin
+OK usr/lib/firmware/lt9611uxc_fw.bin
+
+== whole-rootfs md5 verification against /var/lib/dpkg/info/*.md5sums ==
+-- NEW: 80839 OK, 6 FAILED, 3 unreadable
+md5sum: usr/share/alsa/ucm2/NXP/iMX8/Librem_5/Librem: No such file or directory
+usr/share/alsa/ucm2/NXP/iMX8/Librem_5/Librem: FAILED open or read
+md5sum: usr/share/alsa/ucm2/NXP/iMX8/Librem_5_Devkit/Librem: No such file or directory
+usr/share/alsa/ucm2/NXP/iMX8/Librem_5_Devkit/Librem: FAILED open or read
+md5sum: usr/share/gnome-maps/icons/hicolor/16x16/apps/explore-symbolic: No such file or directory
+usr/share/gnome-maps/icons/hicolor/16x16/apps/explore-symbolic: FAILED open or read
+lib/modules/7.2.0-qcom-next-20260826/modules.alias: FAILED
+lib/modules/7.2.0-qcom-next-20260826/modules.alias.bin: FAILED
+lib/modules/7.2.0-qcom-next-20260826/modules.dep: FAILED
+lib/modules/7.2.0-qcom-next-20260826/modules.dep.bin: FAILED
+usr/share/vim/vim91/doc/help.txt: FAILED
+usr/share/vim/vim91/doc/tags: FAILED
+md5sum: WARNING: 3 listed files could not be read
+md5sum: WARNING: 6 computed checksums did NOT match
+-- BASE: 80838 OK, 6 FAILED, 3 unreadable
+md5sum: usr/share/alsa/ucm2/NXP/iMX8/Librem_5/Librem: No such file or directory
+usr/share/alsa/ucm2/NXP/iMX8/Librem_5/Librem: FAILED open or read
+md5sum: usr/share/alsa/ucm2/NXP/iMX8/Librem_5_Devkit/Librem: No such file or directory
+usr/share/alsa/ucm2/NXP/iMX8/Librem_5_Devkit/Librem: FAILED open or read
+md5sum: usr/share/gnome-maps/icons/hicolor/16x16/apps/explore-symbolic: No such file or directory
+usr/share/gnome-maps/icons/hicolor/16x16/apps/explore-symbolic: FAILED open or read
+lib/modules/7.2.0-qcom-next-20260826/modules.alias: FAILED
+lib/modules/7.2.0-qcom-next-20260826/modules.alias.bin: FAILED
+lib/modules/7.2.0-qcom-next-20260826/modules.dep: FAILED
+lib/modules/7.2.0-qcom-next-20260826/modules.dep.bin: FAILED
+usr/share/vim/vim91/doc/help.txt: FAILED
+usr/share/vim/vim91/doc/tags: FAILED
+md5sum: WARNING: 3 listed files could not be read
+md5sum: WARNING: 6 computed checksums did NOT match
+
+== dpkg log tail (last apt run inside the incremental chroot) ==
+2026-12-17 06:09:48 status unpacked quectel-pi-h1-kmod-yt6801:arm64 7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:48 status half-installed quectel-pi-h1-kmod-yt6801:arm64 7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:48 status unpacked quectel-pi-h1-kmod-yt6801:arm64 7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:48 upgrade quectel-pi-h1-vendor:arm64 2+7.2.0-qcom-next-20260826-7quecpih1 2+7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:48 status half-configured quectel-pi-h1-vendor:arm64 2+7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:48 status unpacked quectel-pi-h1-vendor:arm64 2+7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:48 status half-installed quectel-pi-h1-vendor:arm64 2+7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:48 status unpacked quectel-pi-h1-vendor:arm64 2+7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:49 startup packages configure
+2026-12-17 06:09:49 configure linux-image-7.2.0-qcom-next-20260826:arm64 7.2.0-qcom-next-20260826-7quecpih1 <none>
+2026-12-17 06:09:49 status unpacked linux-image-7.2.0-qcom-next-20260826:arm64 7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:49 status half-configured linux-image-7.2.0-qcom-next-20260826:arm64 7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:49 status installed linux-image-7.2.0-qcom-next-20260826:arm64 7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:49 configure linux-headers-7.2.0-qcom-next-20260826:arm64 7.2.0-qcom-next-20260826-7quecpih1 <none>
+2026-12-17 06:09:49 status unpacked linux-headers-7.2.0-qcom-next-20260826:arm64 7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:49 status half-configured linux-headers-7.2.0-qcom-next-20260826:arm64 7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:49 status installed linux-headers-7.2.0-qcom-next-20260826:arm64 7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:49 configure quectel-pi-h1-kmod-yt6801:arm64 7.2.0-qcom-next-20260826-7quecpih1 <none>
+2026-12-17 06:09:49 status unpacked quectel-pi-h1-kmod-yt6801:arm64 7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:49 status half-configured quectel-pi-h1-kmod-yt6801:arm64 7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:51 status installed quectel-pi-h1-kmod-yt6801:arm64 7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:51 configure quectel-pi-h1-vendor:arm64 2+7.2.0-qcom-next-20260826-7quecpih1 <none>
+2026-12-17 06:09:51 status unpacked quectel-pi-h1-vendor:arm64 2+7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:51 status half-configured quectel-pi-h1-vendor:arm64 2+7.2.0-qcom-next-20260826-7quecpih1
+2026-12-17 06:09:51 status installed quectel-pi-h1-vendor:arm64 2+7.2.0-qcom-next-20260826-7quecpih1

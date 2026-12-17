@@ -1,0 +1,79 @@
+== adbd / gadget in NEW ==
+lrwxrwxrwx | 0/0 | 0 | ./etc/systemd/system/multi-user.target.wants/adbd.service -> /usr/lib/systemd/system/adbd.service
+-rwxr-xr-x | 0/0 | 423840 | ./usr/lib/android-sdk/platform-tools/adbd
+-rwxr-xr-x | 0/0 | 2459 | ./usr/lib/android-sdk/platform-tools/adbd-usb-gadget
+-rw-r--r-- | 0/0 | 69 | ./usr/lib/modules-load.d/adbd.conf
+-rw-r--r-- | 0/0 | 513 | ./usr/lib/systemd/system/adbd.service
+-rwxr-xr-x | 0/0 | 228 | ./usr/lib/systemd/system-sleep/50-adbd-usb-resume
+-rw-r--r-- | 0/0 | 426 | ./usr/lib/systemd/system/usb-gadget.target
+lrwxrwxrwx | 0/0 | 0 | ./usr/sbin/adbd -> ../lib/android-sdk/platform-tools/adbd
+drwxr-xr-x | 0/0 | 0 | ./usr/share/doc/adbd/
+-rw-r--r-- | 0/0 | 7123 | ./usr/share/doc/adbd/changelog.Debian.gz
+-rw-r--r-- | 0/0 | 39807 | ./usr/share/doc/adbd/copyright
+-rw-r--r-- | 0/0 | 3769 | ./usr/share/doc/adbd/NOTICE.gz
+-rw-r--r-- | 0/0 | 2190 | ./usr/share/doc/adbd/OVERVIEW.TXT.gz
+-rw-r--r-- | 0/0 | 1751 | ./usr/share/doc/adbd/README.adbd
+-rw-r--r-- | 0/0 | 678 | ./usr/share/lintian/overrides/adbd
+-rw-r--r-- | 0/0 | 624 | ./var/lib/dpkg/info/adbd.list
+-rw-r--r-- | 0/0 | 696 | ./var/lib/dpkg/info/adbd.md5sums
+-rwxr-xr-x | 0/0 | 1252 | ./var/lib/dpkg/info/adbd.postinst
+-rwxr-xr-x | 0/0 | 444 | ./var/lib/dpkg/info/adbd.postrm
+-rwxr-xr-x | 0/0 | 245 | ./var/lib/dpkg/info/adbd.prerm
+-rw-r--r-- | 0/0 | 57 | ./var/lib/systemd/deb-systemd-helper-enabled/adbd.service.dsh-also
+-rw-r--r-- | 0/0 | 0 | ./var/lib/systemd/deb-systemd-helper-enabled/multi-user.target.wants/adbd.service
+
+== adbd enablement (identical in both) ==
+new.norm:lrwxrwxrwx	0/0	0	./etc/systemd/system/multi-user.target.wants/adbd.service -> /usr/lib/systemd/system/adbd.service
+base.norm:lrwxrwxrwx	0/0	0	./etc/systemd/system/multi-user.target.wants/adbd.service -> /usr/lib/systemd/system/adbd.service
+new.norm:-rw-r--r--	0/0	57	./var/lib/systemd/deb-systemd-helper-enabled/adbd.service.dsh-also
+base.norm:-rw-r--r--	0/0	57	./var/lib/systemd/deb-systemd-helper-enabled/adbd.service.dsh-also
+
+== /etc/systemd/system tree: no difference at all (see static-1 attr.diff) ==
+NEW entries under /etc/systemd/system: 72, BASE: 72
+
+== default.target ==
+new.norm:lrwxrwxrwx | 0/0 | 0 | ./usr/lib/systemd/system/default.target -> graphical.target
+base.norm:lrwxrwxrwx | 0/0 | 0 | ./usr/lib/systemd/system/default.target -> graphical.target
+
+== unit + helper file contents (md5 NEW vs BASE) ==
+173aaa7c71bda3ff9f3570c31bce986e  x-new/usr/lib/systemd/system/adbd.service
+173aaa7c71bda3ff9f3570c31bce986e  x-base/usr/lib/systemd/system/adbd.service
+72784f80fec431734f09f0d6599d0883  x-new/usr/lib/android-sdk/platform-tools/adbd-usb-gadget
+72784f80fec431734f09f0d6599d0883  x-base/usr/lib/android-sdk/platform-tools/adbd-usb-gadget
+d35f2676f1c059645a8b3c6276b0bf83  x-new/usr/lib/modules-load.d/adbd.conf
+d35f2676f1c059645a8b3c6276b0bf83  x-base/usr/lib/modules-load.d/adbd.conf
+ac326d2f8affda6f37860f317f4703bb  x-new/etc/modules-load.d/lt9611.conf
+ac326d2f8affda6f37860f317f4703bb  x-base/etc/modules-load.d/lt9611.conf
+bcc131ee51af0a1ee600aac6b2ebf067  x-new/usr/lib/systemd/system/usb-gadget.target
+bcc131ee51af0a1ee600aac6b2ebf067  x-base/usr/lib/systemd/system/usb-gadget.target
+
+-- adbd.service:
+[Unit]
+Description=Android Debug Bridge (ADB) daemon
+Documentation=file:/usr/share/doc/adbd/README.adbd
+Wants=network-online.target sys-kernel-config.mount
+After=network-online.target
+
+[Service]
+Type=notify
+ExecStartPre=/usr/lib/android-sdk/platform-tools/adbd-usb-gadget setup
+ExecStart=/usr/lib/android-sdk/platform-tools/adbd
+ExecStartPost=/usr/lib/android-sdk/platform-tools/adbd-usb-gadget activate
+ExecStopPost=/usr/lib/android-sdk/platform-tools/adbd-usb-gadget reset
+
+[Install]
+WantedBy=multi-user.target
+-- modules-load.d/adbd.conf:
+# libcomposite is needed for `adbd` to be used over USB
+libcomposite
+-- modules-load.d/lt9611.conf:
+# i2c0 registers before the rootfs, so udev's autoload uevent for these bridges
+# is lost; both probe and the one with no chip at its address exits with -ENODEV.
+lontium_lt9611uxd
+lontium_lt9611uxc
+-- NEW-only file usr/lib/systemd/system-sleep/50-adbd-usb-resume (from vendor deb 7quecpih1):
+#!/bin/sh
+# The gadget is bound to the UDC once at boot; after a resume it is not re-bound
+# and adb reports "offline" forever, so re-run the unit's own setup/activate.
+[ "$1" = "post" ] || exit 0
+systemctl restart adbd.service

@@ -90,10 +90,12 @@ In-tree driver sources (the LT9611UXD bridge, the waveshare panel) live in
 `KERNEL_FILES`, so there is exactly one copy per driver. Only real diffs against
 the upstream tag belong in `boards/<board>/kernel/patches/`.
 
-**Bump `BOARD_KERNEL_REV` whenever a patch, a `KERNEL_FILES` entry, a fragment
-or a DTS changes.** apt only replaces an installed kernel when the version
-increases; with the revision unchanged the new deb is a no-op and the board
-keeps booting the old kernel.
+**`BOARD_KERNEL_REV` is bumped only in the commit that lands a patch, a
+`KERNEL_FILES` entry, a fragment or a DTS change.** `build-firmware.sh` stage 1
+hashes those inputs and rebuilds on any change, and stage 5 reinstalls the local
+repo's exact version into the rootfs, so a local iteration reaches the image
+without a bump. The exception is a running board: apt will not replace an equal
+version, so a same-version deb needs `dpkg -i` or a reflash.
 
 ## 4. Switches
 

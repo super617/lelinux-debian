@@ -27,7 +27,7 @@ add any new pitfall to the skill that owns that area.**
 | ID | Issue | Evidence | Fix direction |
 |---|---|---|---|
 | S1 | `repo_put` (tools/lib.sh) silently replaces a deb with another one of the **same version** | 17:02 rebuild left `linux-image…-1quecpih1` with different bytes from the flashed one | refuse to overwrite an existing `Package_Version` with different content unless `FORCE=1`; or embed a build counter in the version |
-| S2 | The kernel step is skipped when the debs exist; patches/config edits without a `BOARD_KERNEL_REV` bump reuse the old kernel | `build-firmware.sh` step 1 checks file presence only | stamp file with a hash of patches, `KERNEL_FILES`, DTS, fragments and `META_QCOM_TAG`; rebuild (or die "bump BOARD_KERNEL_REV") on mismatch |
+| S2 | The kernel step is skipped when the debs exist; patches/config edits without a `BOARD_KERNEL_REV` bump reuse the old kernel | `build-firmware.sh` step 1 checked file presence only | **resolved 2026-12-17** by per-component input-hash stamps (`kernel`, `kmod-*`, `vendor`, `rootfs-pkgs`, `images`, `stamps/` under `out/<board>/`) in `build-firmware.sh` + `tools/lib.sh`: a changed input rebuilds that component. Evidence `log/2026-12-17-incremental-rootfs/run4-stamps-build2.txt` (stamps fresh, stage 5 incremental, images rebuilt) |
 | S3 | `config-diff.txt` compares against `out/flash/rootfs/boot/config-$KVER`, a leftover of the old flow | tools/build-kernel-deb.sh:162 | take the QLI config from the QLI linux-image deb (download it), or drop the report when absent, documented |
 
 ## 2. Structure / board-agnostic debts
@@ -135,9 +135,10 @@ Open: this fix has not been booted on hardware yet (image rebuilt 2026-12-16).
 
 ## 7. Work order
 
-1. S1, S2, S3 (stale artifacts) — now the top priority, because the LT9611 work
+1. S1, S3 (stale artifacts) — now the top priority, because the LT9611 work
    needed four kernel-deb revisions in one afternoon (`1quecpih1` -> `5quecpih1`)
-   and S1/S2 are exactly the traps that makes dangerous.
+   and S1 is exactly the trap that makes that dangerous. S2 (skipped kernel step)
+   is resolved by the input-hash stamps, see §1.
 2. B5, B6 (board logic leaking into shared files) — cheap now, expensive with a
    second board in the tree.
 3. F1 (stage selection) — the user asked for a `buildall`-style flow;

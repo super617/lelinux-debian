@@ -1,0 +1,21 @@
+== identity files ==
+-- etc/machine-id
+6352daeaf7f1aef47b54215abf8dd20d  x-new/etc/machine-id
+6352daeaf7f1aef47b54215abf8dd20d  x-base/etc/machine-id
+-- etc/hostname
+c72246579c4437c07cebb86fbcbc6d90  x-new/etc/hostname
+c72246579c4437c07cebb86fbcbc6d90  x-base/etc/hostname
+-- etc/fstab
+4215f4b77571603bee82ef427ea0ef84  x-new/etc/fstab
+4215f4b77571603bee82ef427ea0ef84  x-base/etc/fstab
+
+== /etc/resolv.conf ==
+in NEW tar: 0; in BASE tar: 0
+(absent in both: tar -x reports 'Not found in archive' for both)
+
+== /run cleanliness (the run1 leak is gone) ==
+NEW /run entries: 2, BASE: 2
+new.norm:drwxr-xr-x | 0/0 | 0 | ./run/
+new.norm:drwxrwxrwt | 0/0 | 0 | ./run/lock/
+base.norm:drwxr-xr-x | 0/0 | 0 | ./run/
+base.norm:drwxrwxrwt | 0/0 | 0 | ./run/lock/

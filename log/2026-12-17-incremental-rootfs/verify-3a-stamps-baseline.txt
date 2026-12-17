@@ -1,0 +1,12 @@
+[1;32m[+][0m Quectel Pi H1 (quectel-pi-h1)
+    kernel   = 7.2.0-qcom-next-20260826 (deb version 7.2.0-qcom-next-20260826-7quecpih1)
+    mode     = rolling
+    variant  = gnome
+    out      = /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1
+
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de fresh
+    kmod-yt6801        e44a5d853a4c9ea85b8e1268834a89409f9f87b15af479f61c8ecbe2d94c1ffe fresh
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        e0b95dae37cc2d19e525b5a1ab51fcf86b5330d100a04480f435607b160eced6 fresh
+    images             f34bc2cf515e40ab9dfae555565b4ec91269430e76a131d7ec85ac9ddb19b171 fresh

@@ -1,0 +1,54 @@
+== numeric owner histogram ==
+-- new
+ 114570 0/0
+    163 6/12
+      7 0/42
+      6 0/30
+      3 42/0
+      3 0/8
+      3 0/43
+      2 106/112
+      2 100/102
+      2 0/986
+      2 0/110
+      1 998/998
+      1 105/0
+      1 104/111
+      1 0/999
+      1 0/996
+      1 0/990
+      1 0/4
+      1 0/109
+      1 0/105
+-- base
+ 114566 0/0
+    163 6/12
+      7 0/42
+      6 0/30
+      3 42/0
+      3 0/8
+      3 0/43
+      2 106/112
+      2 100/102
+      2 0/986
+      2 0/110
+      1 998/998
+      1 105/0
+      1 104/111
+      1 0/999
+      1 0/996
+      1 0/990
+      1 0/4
+      1 0/109
+      1 0/105
+
+== all non-0/0 entries in NEW that are not in BASE (and vice versa) ==
+identical
+
+== setuid/setgid entries: identical set, no mode change ==
+NEW: 29 entries, BASE: 29 entries
+identical (mode+owner+size+path)
+
+== abnormal 0/0-vs-not check for the known recipe artefact ==
+new.norm:drwxrwsr-x | 100/102 | 0 | ./var/lib/tpm2-tss/system/keystore/
+base.norm:drwxrwsr-x | 100/102 | 0 | ./var/lib/tpm2-tss/system/keystore/

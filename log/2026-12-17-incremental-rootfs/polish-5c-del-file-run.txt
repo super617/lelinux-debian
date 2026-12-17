@@ -1,0 +1,201 @@
+== polish-5c-del-file-run (2026-12-17T15:31:12+08:00)
+marker removed: ls: cannot access 'boards/quectel-pi-h1/rootfs/etc/sdk-stamp-test': No such file or directory
+rootfs.tar.id before: 5caae874ee0fe760a48e266887b39cb006a74efd6f7bf9a963c3474441a4c832
+[1;32m[+][0m Quectel Pi H1 (quectel-pi-h1)
+    kernel   = 7.2.0-qcom-next-20260826 (deb version 7.2.0-qcom-next-20260826-7quecpih1)
+    mode     = rolling
+    variant  = gnome
+    out      = /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1
+[1;32m[+][0m 1/6 kernel deb (7.2.0-qcom-next-20260826-7quecpih1)
+[1;32m[+][0m      kernel unchanged, skipped
+[1;32m[+][0m 2/6 out-of-tree driver debs
+[1;32m[+][0m      yt6801 unchanged, skipped
+[1;32m[+][0m 3/6 vendor deb (quectel-pi-h1-vendor 2)
+[1;32m[+][0m      building (inputs changed or the deb is missing)
+[1;32m[+][0m packing chip firmware
+    + lt9611uxc_fw.bin -> usr/lib/firmware/
+    + LT9611UXD.bin -> usr/lib/firmware/
+[1;32m[+][0m packing /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/boards/quectel-pi-h1/rootfs
+    + etc
+    + etc/modules-load.d
+    + etc/modules-load.d/lt9611.conf
+    + etc/systemd
+    + etc/systemd/system
+    + etc/systemd/system/hibernate.target
+    + etc/systemd/system/hybrid-sleep.target
+    + etc/systemd/system/multi-user.target.wants
+    + etc/systemd/system/multi-user.target.wants/quectel-pi-h1-grow-rootfs.service
+    + etc/systemd/system/multi-user.target.wants/quectel-pi-h1-restore-mac.service
+    + etc/systemd/system/quectel-pi-h1-grow-rootfs.service
+    + etc/systemd/system/quectel-pi-h1-restore-mac.service
+    + etc/systemd/system/suspend.target
+    + etc/systemd/system/suspend-then-hibernate.target
+    + usr
+    + usr/lib
+    + usr/lib/systemd
+    + usr/lib/systemd/system-sleep
+    + usr/lib/systemd/system-sleep/50-adbd-usb-resume
+[1;32m[+][0m artifact: /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/local-repo/quectel-pi-h1-vendor_2+7.2.0-qcom-next-20260826-7quecpih1_arm64.deb
+     new Debian package, version 2.0.
+     size 27276 bytes: control archive=448 bytes.
+         546 bytes,    11 lines      control              
+     Package: quectel-pi-h1-vendor
+     Version: 2+7.2.0-qcom-next-20260826-7quecpih1
+     Architecture: arm64
+     Maintainer: Quectel Pi H1 SDK <devnull@example.invalid>
+     Depends: linux-image-7.2.0-qcom-next-20260826 (= 7.2.0-qcom-next-20260826-7quecpih1)
+     Section: misc
+     Priority: optional
+     Description: Quectel Pi H1 chip firmware and system files
+      Firmware blobs the board's display bridge needs, plus the systemd units that
+      are board specific. Installed through the local apt repo so a rootfs build
+      always carries them and their ownership/layout come from dpkg.
+
+    drwxr-xr-x root/root         0 2026-12-17 10:43 ./
+    drwxr-xr-x root/root         0 2026-12-17 15:31 ./etc/
+    drwxr-xr-x root/root         0 2026-12-16 17:28 ./etc/modules-load.d/
+    -rw-r--r-- root/root       198 2026-12-16 17:28 ./etc/modules-load.d/lt9611.conf
+    drwxr-xr-x root/root         0 2026-12-16 14:25 ./etc/systemd/
+    drwxr-xr-x root/root         0 2026-12-17 14:26 ./etc/systemd/system/
+    drwxr-xr-x root/root         0 2026-12-16 14:25 ./etc/systemd/system/multi-user.target.wants/
+    -rw-r--r-- root/root       346 2026-12-16 14:25 ./etc/systemd/system/quectel-pi-h1-grow-rootfs.service
+    -rw-r--r-- root/root       417 2026-12-16 14:25 ./etc/systemd/system/quectel-pi-h1-restore-mac.service
+    drwxr-xr-x root/root         0 2026-12-17 10:43 ./usr/
+    drwxr-xr-x root/root         0 2026-12-17 10:43 ./usr/lib/
+    drwxr-xr-x root/root         0 2026-12-17 15:31 ./usr/lib/firmware/
+    -rw-r--r-- root/root     34697 2026-12-17 15:31 ./usr/lib/firmware/LT9611UXD.bin
+    -rw-r--r-- root/root     17932 2026-12-17 15:31 ./usr/lib/firmware/lt9611uxc_fw.bin
+    drwxr-xr-x root/root         0 2026-12-17 10:43 ./usr/lib/systemd/
+    drwxr-xr-x root/root         0 2026-12-17 10:43 ./usr/lib/systemd/system-sleep/
+    -rwxr-xr-x root/root       228 2026-12-17 10:43 ./usr/lib/systemd/system-sleep/50-adbd-usb-resume
+    lrwxrwxrwx root/root         0 2026-12-17 10:03 ./etc/systemd/system/hibernate.target -> /dev/null
+    lrwxrwxrwx root/root         0 2026-12-17 10:03 ./etc/systemd/system/hybrid-sleep.target -> /dev/null
+    lrwxrwxrwx root/root         0 2026-12-16 14:25 ./etc/systemd/system/multi-user.target.wants/quectel-pi-h1-grow-rootfs.service -> ../quectel-pi-h1-grow-rootfs.service
+    lrwxrwxrwx root/root         0 2026-12-16 14:25 ./etc/systemd/system/multi-user.target.wants/quectel-pi-h1-restore-mac.service -> ../quectel-pi-h1-restore-mac.service
+    lrwxrwxrwx root/root         0 2026-12-17 10:03 ./etc/systemd/system/suspend-then-hibernate.target -> /dev/null
+    lrwxrwxrwx root/root         0 2026-12-17 10:03 ./etc/systemd/system/suspend.target -> /dev/null
+[1;32m[+][0m 4/6 indexing /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/local-repo
+[1;32m[+][0m      packages = linux-image-7.2.0-qcom-next-20260826,linux-headers-7.2.0-qcom-next-20260826,quectel-pi-h1-kmod-yt6801,quectel-pi-h1-vendor
+[1;32m[+][0m 5/6 Debian rootfs (gnome)
+    stamp    = 5d683b2f5c5c
+[1;32m[+][0m      incremental = reusing /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/rootfs.tar, installing the changed debs
+[1;32m[+][0m incremental rootfs: /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/rootfs.tar
+    kernel   = 7.2.0-qcom-next-20260826 (deb version 7.2.0-qcom-next-20260826-7quecpih1)
+    variant  = gnome
+    packages = linux-image-7.2.0-qcom-next-20260826 linux-headers-7.2.0-qcom-next-20260826 quectel-pi-h1-kmod-yt6801 quectel-pi-h1-vendor
+[1;32m[+][0m extracting /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/rootfs.tar (5.1G)
+Adding 'local diversion of /usr/sbin/update-initramfs to /usr/sbin/update-initramfs.distrib'
+[1;32m[+][0m apt-get update (local repository only) + install
+Ign:1 file:/media/apt-local-repo  InRelease
+Ign:2 file:/media/apt-local-repo  Release
+Get:3 file:/media/apt-local-repo  Packages
+Err:4 file:/media/apt-local-repo  Translation-en
+  File not found - /media/apt-local-repo/en.xz (2: No such file or directory)
+Err:4 file:/media/apt-local-repo  Translation-en
+  File not found - /media/apt-local-repo/en.bz2 (2: No such file or directory)
+Err:4 file:/media/apt-local-repo  Translation-en
+  File not found - /media/apt-local-repo/en.lzma (2: No such file or directory)
+Err:4 file:/media/apt-local-repo  Translation-en
+  File not found - /media/apt-local-repo/en.gz (2: No such file or directory)
+Err:4 file:/media/apt-local-repo  Translation-en
+  File not found - /media/apt-local-repo/en.lz4 (2: No such file or directory)
+Err:4 file:/media/apt-local-repo  Translation-en
+  File not found - /media/apt-local-repo/en.zst (2: No such file or directory)
+Ign:4 file:/media/apt-local-repo  Translation-en
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+0 upgraded, 0 newly installed, 4 reinstalled, 0 to remove and 0 not upgraded.
+Need to get 0 B/44.1 MB of archives.
+After this operation, 0 B of additional disk space will be used.
+Get:1 file:/media/apt-local-repo  linux-headers-7.2.0-qcom-next-20260826 7.2.0-qcom-next-20260826-7quecpih1 [10.1 MB]
+Get:2 file:/media/apt-local-repo  linux-image-7.2.0-qcom-next-20260826 7.2.0-qcom-next-20260826-7quecpih1 [32.7 MB]
+Get:3 file:/media/apt-local-repo  quectel-pi-h1-kmod-yt6801 7.2.0-qcom-next-20260826-7quecpih1 [1303 kB]
+Get:4 file:/media/apt-local-repo  quectel-pi-h1-vendor 2+7.2.0-qcom-next-20260826-7quecpih1 [27.3 kB]
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 102049 files and directories currently installed.)
+Preparing to unpack .../linux-headers-7.2.0-qcom-next-20260826_7.2.0-qcom-next-20260826-7quecpih1_arm64.deb ...
+Unpacking linux-headers-7.2.0-qcom-next-20260826 (7.2.0-qcom-next-20260826-7quecpih1) over (7.2.0-qcom-next-20260826-7quecpih1) ...
+Preparing to unpack .../linux-image-7.2.0-qcom-next-20260826_7.2.0-qcom-next-20260826-7quecpih1_arm64.deb ...
+Unpacking linux-image-7.2.0-qcom-next-20260826 (7.2.0-qcom-next-20260826-7quecpih1) over (7.2.0-qcom-next-20260826-7quecpih1) ...
+Preparing to unpack .../quectel-pi-h1-kmod-yt6801_7.2.0-qcom-next-20260826-7quecpih1_arm64.deb ...
+Unpacking quectel-pi-h1-kmod-yt6801 (7.2.0-qcom-next-20260826-7quecpih1) over (7.2.0-qcom-next-20260826-7quecpih1) ...
+Preparing to unpack .../quectel-pi-h1-vendor_2+7.2.0-qcom-next-20260826-7quecpih1_arm64.deb ...
+Unpacking quectel-pi-h1-vendor (2+7.2.0-qcom-next-20260826-7quecpih1) over (2+7.2.0-qcom-next-20260826-7quecpih1) ...
+Setting up linux-image-7.2.0-qcom-next-20260826 (7.2.0-qcom-next-20260826-7quecpih1) ...
+Setting up linux-headers-7.2.0-qcom-next-20260826 (7.2.0-qcom-next-20260826-7quecpih1) ...
+Setting up quectel-pi-h1-kmod-yt6801 (7.2.0-qcom-next-20260826-7quecpih1) ...
+Setting up quectel-pi-h1-vendor (2+7.2.0-qcom-next-20260826-7quecpih1) ...
+
+Pending kernel upgrade!
+
+Running kernel version:
+  6.8.0-149-generic
+
+Diagnostics:
+  The currently running kernel version is not the expected kernel version 7.2.0-qcom-next-20260826.
+
+Restarting the system to load the new kernel will not be handled automatically, so you should consider rebooting. [Return]
+
+Failed to check for processor microcode upgrades.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Removing 'local diversion of /usr/sbin/update-initramfs to /usr/sbin/update-initramfs.distrib'
+update-initramfs: Generating /boot/initrd.img-7.2.0-qcom-next-20260826
+[1;32m[+][0m refreshed dtbs.tar.gz from linux-image-7.2.0-qcom-next-20260826
+[1;32m[+][0m packing rootfs.tar.new
+[1;32m[+][0m done: /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/rootfs.tar (5.1G), kernel 7.2.0-qcom-next-20260826-7quecpih1
+[1;32m[+][0m 6/6 UKI and flash images
+[1;32m[+][0m      building (rootfs or image inputs changed)
+[1;32m[+][0m kernel = 7.2.0-qcom-next-20260826
+[1;32m[+][0m dtb    = qcom/qcs6490-quectel-pi-h1.dtb (152K)
+Kernel version not specified, starting autodetection 😖.
+Real-Mode Kernel Header magic not found
+Tool readelf not installed!
+Found uname version: 7.2.0-qcom-next-20260826
+Wrote unsigned /out/linux-quectel-pi-h1.efi
+[1;32m[+][0m PE machine = 0xaa64
+[*] sections: .text,.rodata,.data,.sbat,.sdmagic,.reloc,.osrel,.cmdline,.dtb,.uname,.linux,.initrd
+-rw-r--r-- 1 root root 32M Dec 17 15:34 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/linux-quectel-pi-h1.efi
+[*] unpacking the rootfs (inside fakeroot, keeps root:root and setuid)
+[*] writing /etc/fstab (debos leaves it UNCONFIGURED)
+[*] unlocking root and debian (password: debian) for serial/adb debugging
+[*] building system.img (8GiB, ext4, mke2fs -d writes the tree in)
+[*] checking file owners inside the image (must be root:root, not 1000)
+User:     0   Group:     0   Project:     0   Size: 1991
+Inode: 2726   Type: regular    Mode:  04755   Flags: 0x80000
+User:     0   Group:     0   Project:     0   Size: 335168
+[1;32m[+][0m rootfs part done
+[1;32m[+][0m building efi.img (512MiB FAT32 with the DTB-carrying UKI)
+[1;32m[+][0m copying boards/quectel-pi-h1/flash/rawprogram0.xml (no patch*.xml, it would rewrite the vendor GPT)
+[1;32m[+][0m done
+-rw-rw-r-- 1 igni igni 512M Dec 17 15:34 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash/efi.img
+-rw-rw-r-- 1 igni igni  613 Dec 17 15:34 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash/rawprogram0.xml
+-rw-rw-r-- 1 igni igni 8.0G Dec 17 15:34 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash/system-small.img
+
+flash (after the board is in 9008):
+  cd /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash && sudo qdl -s ufs -i . prog_firehose_Qcm6490_ddr.elf rawprogram0.xml
+[1;32m[+][0m all done
+-rw-rw-r-- 1 igni igni 512M Dec 17 15:34 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash/efi.img
+-rw-rw-r-- 1 igni igni 8.0G Dec 17 15:34 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash/system-small.img
+-rw-r--r-- 1 root root  32M Dec 17 15:34 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/linux-quectel-pi-h1.efi
+-rw-r--r-- 1 root root 5.1G Dec 17 15:34 /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/rootfs.tar
+
+flash (hold USB_BOOT while powering on to enter 9008, lsusb | grep 05c6:9008):
+  cd /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/flash
+  qdl -s ufs -i . prog_firehose_Qcm6490_ddr.elf rawprogram0.xml
+
+  first boot: the desktop wizard creates the first account (the image ships none)
+  serial: before an account exists the serial port only shows boot logs
+real 3:24.53
+RC=0
+rootfs.tar.id after: b282d67da8dc69a89a524d89a427937b88bdd7412761e90a462979863022684d
+tar sdk-stamp-test count: 0
+tar apt-local-repo count: 0
+apt http Get/Hit lines: 0

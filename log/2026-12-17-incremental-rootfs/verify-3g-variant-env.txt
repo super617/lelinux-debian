@@ -1,0 +1,20 @@
+### INPUT: VARIANT=console (env override, no files touched)
+
+--- STAMPS_ONLY=1 VARIANT=console ---
+[1;32m[+][0m Quectel Pi H1 (quectel-pi-h1)
+    kernel   = 7.2.0-qcom-next-20260826 (deb version 7.2.0-qcom-next-20260826-7quecpih1)
+    mode     = rolling
+    variant  = console
+    out      = /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1
+
+    component          hash                                                             stamp
+    kernel             bb3b592ab7ae380f86252fb631a949232df5ad2c2db05f4e4019c41e2f4db6de fresh
+    kmod-yt6801        e44a5d853a4c9ea85b8e1268834a89409f9f87b15af479f61c8ecbe2d94c1ffe fresh
+    vendor             34d96a5393721e90c6f9ac528a505a526503c0785cb7fd0f8188dbb341763e9a fresh
+    rootfs-pkgs        f1d2bd5482421395d3d7183aee32888ba9af9cf18d30bee0a61a49a54c0be043 fresh
+    images             b64d16a6f3d95c89c236e948689dfc8de1fdc07f8c13fd255cee0cc6d664675f fresh
+
+--- stage-5 decision recomputed for VARIANT=console (not running debos) ---
+computed ROOTFS_STAMP = 0897c0c163ad60fc1af83c4e8c3ac12d4d90d8f7c052b6d30499143d88e46f51
+recorded rootfs.stamp = 5d683b2f5c5c047e5cbfcfd91fb0ec3aef1e088b05a658ff2d63fc643c02d6b0
+=> real run: FULL debos path
