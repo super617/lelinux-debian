@@ -1,0 +1,2 @@
+# Pull the eth MAC unit in when the yt6801 link appears (persist mounts later).
+ACTION=="add", SUBSYSTEM=="net", DRIVERS=="yt6801", TAG+="systemd", ENV{SYSTEMD_WANTS}+="quectel-net-mac@%k.service"

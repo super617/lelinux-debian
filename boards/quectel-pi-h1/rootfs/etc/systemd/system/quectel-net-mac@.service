@@ -1,0 +1,13 @@
+[Unit]
+Description=Set the factory MAC of %i from persist NVRAM
+ConditionPathExists=/var/persist/mac_addr
+Wants=var-persist.mount
+After=var-persist.mount
+Before=NetworkManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+StandardInput=null
+TimeoutStartSec=20
+ExecStart=/usr/libexec/quectel-net-mac eth %i

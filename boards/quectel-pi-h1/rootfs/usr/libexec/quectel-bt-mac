@@ -1,0 +1,38 @@
+#!/bin/sh
+# Apply the factory Bluetooth address to hci0, idempotently.
+set -eu
+
+PROG=quectel-bt-mac
+PARSER=${QUECTEL_NV_MAC:-/usr/libexec/quectel-nv-mac}
+
+dev=${1:?usage: $PROG hciN}
+[ "$dev" = hci0 ] || { logger -t "$PROG" "skipping $dev: only hci0 is handled"; exit 0; }
+
+if ! mac=$("$PARSER" bt); then
+	logger -t "$PROG" "skipping $dev: no valid factory BT address in persist"
+	exit 0
+fi
+
+# bluetoothctl's mgmt menu needs no tty; btmgmt hangs without one.
+mgmt() { timeout -k 2 8 bluetoothctl --timeout 2 "mgmt.$@" </dev/null 2>&1; }
+
+info=$(mgmt info) || true
+cur=$(printf '%s\n' "$info" | awk '$1 == "addr" { print tolower($2); exit }')
+# The mgmt index appears only after the firmware download; let the unit retry.
+[ -n "$cur" ] || exit 75
+[ "$cur" != "$mac" ] || exit 0
+
+powered=no
+printf '%s\n' "$info" | grep -q 'current settings:.* powered' && powered=yes
+[ "$powered" = no ] || mgmt power off >/dev/null
+mgmt public-addr "$mac" >/dev/null
+[ "$powered" = no ] || mgmt power on >/dev/null
+
+cur=$(mgmt info | awk '$1 == "addr" { print tolower($2); exit }')
+if [ "$cur" = "$mac" ]; then
+	logger -t "$PROG" "$dev address set to $mac"
+	exit 0
+fi
+# Power-on applies the address asynchronously; the retry confirms it.
+logger -t "$PROG" "$dev reports ${cur:-no address} after setting $mac, retrying"
+exit 75

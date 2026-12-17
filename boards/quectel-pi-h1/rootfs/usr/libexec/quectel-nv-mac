@@ -1,0 +1,47 @@
+#!/bin/sh
+# Print one factory MAC from the persist partition; never invents a value.
+set -eu
+
+PROG=quectel-nv-mac
+NV=${NV_DATA:-/var/persist/NV_data}
+MACFILE=${MAC_FILE:-/var/persist/mac_addr}
+HEAD='Quec-Head-nv1-v1'
+TAIL='Quec-Tail-nv1-v1'
+
+field=${1:-}
+[ -n "$field" ] || { echo "usage: $PROG <bt|wlan|eth> [file]" >&2; exit 2; }
+case $field in
+bt|wlan) src=$NV ;;
+eth)     src=$MACFILE ;;
+*)       echo "$PROG: unknown field '$field'" >&2; exit 2 ;;
+esac
+[ $# -ge 2 ] && src=$2
+[ -r "$src" ] || { echo "$PROG: $src not readable" >&2; exit 1; }
+
+if [ "$field" = eth ]; then
+	raw=$(tr -d '[:space:]:-' < "$src")
+else
+	# FCT v1 layout: 16-byte magics at 0x000 and 0x200 around the fields.
+	[ "$(dd if="$src" bs=1 count=16 2>/dev/null)" = "$HEAD" ] ||
+		{ echo "$PROG: no Quec head magic in $src" >&2; exit 1; }
+	[ "$(dd if="$src" bs=1 skip=512 count=16 2>/dev/null)" = "$TAIL" ] ||
+		{ echo "$PROG: no Quec tail magic in $src" >&2; exit 1; }
+	# bt is stored least-significant byte first at 0xF0; wlan as text at 0xE0.
+	if [ "$field" = bt ]; then off=240; else off=224; fi
+	raw=$(dd if="$src" bs=1 skip="$off" count=12 2>/dev/null)
+fi
+
+[ "${#raw}" -eq 12 ] || { echo "$PROG: field $field is missing or not 12 hex chars" >&2; exit 1; }
+case $raw in *[!0-9a-fA-F]*) echo "$PROG: field $field is not hex: $raw" >&2; exit 1 ;; esac
+
+pair='\(..\)\(..\)\(..\)\(..\)\(..\)\(..\)'
+if [ "$field" = bt ]; then
+	mac=$(printf '%s' "$raw" | sed "s/$pair/\\6:\\5:\\4:\\3:\\2:\\1/")
+else
+	mac=$(printf '%s' "$raw" | sed "s/$pair/\\1:\\2:\\3:\\4:\\5:\\6/")
+fi
+mac=$(printf '%s' "$mac" | tr 'A-F' 'a-f')
+
+[ "$mac" != "00:00:00:00:00:00" ] || { echo "$PROG: field $field is all zero" >&2; exit 1; }
+[ $((0x${mac%%:*} & 1)) -eq 0 ] || { echo "$PROG: field $field is multicast ($mac)" >&2; exit 1; }
+printf '%s\n' "$mac"

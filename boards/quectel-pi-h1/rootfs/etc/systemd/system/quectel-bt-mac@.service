@@ -1,0 +1,17 @@
+[Unit]
+Description=Set the factory Bluetooth address from persist NVRAM (%i)
+ConditionPathExists=/var/persist/NV_data
+Wants=var-persist.mount
+After=var-persist.mount sys-subsystem-bluetooth-devices-%i.device
+BindsTo=sys-subsystem-bluetooth-devices-%i.device
+StartLimitIntervalSec=120
+StartLimitBurst=20
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+Restart=on-failure
+RestartSec=3
+StandardInput=null
+TimeoutStartSec=30
+ExecStart=/usr/libexec/quectel-bt-mac %i

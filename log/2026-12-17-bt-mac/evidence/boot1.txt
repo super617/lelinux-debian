@@ -1,0 +1,55 @@
+### boot
+ 21:11:19 up 1 min,  0 users,  load average: 2.25, 1.06, 0.40
+e2be861d-9047-4073-ac64-809fa177a5a1
+### timings
+Dec 17 21:10:07.121464 debian quectel-net-mac[492]: skipping eth0: no valid factory eth address in persist
+Dec 17 21:10:07.621665 debian systemd[1]: Created slice system-quectel\x2dbt\x2dmac.slice - Slice /system/quectel-bt-mac.
+Dec 17 21:10:08.111760 debian kernel: Bluetooth: hci0: QCA setup on UART is completed
+Dec 17 21:10:08.789997 debian systemd[1]: Starting bluetooth.service - Bluetooth service...
+Dec 17 21:10:08.866712 debian systemd[1]: Starting quectel-bt-mac@hci0.service - Set the factory Bluetooth address from persist NVRAM (hci0)...
+Dec 17 21:10:08.877510 debian systemd[1]: quectel-pi-h1-grow-rootfs.service - Grow root filesystem to fill the system partition (quectel-pi-h1) skipped, unmet condition check ConditionPathExists=!/var/lib/.rootfs-grown
+Dec 17 21:10:09.686563 debian systemd[1]: Started quectel-pi-h1-first-boot-finish.service - Quectel Pi H1: finish first-boot setup once a normal user exists.
+Dec 17 21:10:10.307360 debian systemd[1]: quectel-pi-h1-first-boot-finish.service: Deactivated successfully.
+Dec 17 21:10:25.439514 debian quectel-bt-mac[1428]: failed: hci0 did not answer mgmt in 5s
+Dec 17 21:10:25.441645 debian systemd[1]: quectel-bt-mac@hci0.service: Main process exited, code=exited, status=1/FAILURE
+Dec 17 21:10:25.442534 debian systemd[1]: quectel-bt-mac@hci0.service: Failed with result 'exit-code'.
+Dec 17 21:10:25.443528 debian systemd[1]: Failed to start quectel-bt-mac@hci0.service - Set the factory Bluetooth address from persist NVRAM (hci0).
+### unit
+× quectel-bt-mac@hci0.service - Set the factory Bluetooth address from persist NVRAM (hci0)
+     Loaded: loaded (/etc/systemd/system/quectel-bt-mac@.service; static)
+     Active: failed (Result: exit-code) since Thu 2026-12-17 21:10:25 +10; 53s ago
+ Invocation: f08dc03bfdc345638f2b49812ac88587
+    Process: 678 ExecStart=/usr/libexec/quectel-bt-mac hci0 (code=exited, status=1/FAILURE)
+   Main PID: 678 (code=exited, status=1/FAILURE)
+   Mem peak: 4M
+        CPU: 73ms
+
+Dec 17 21:10:08 debian systemd[1]: Starting quectel-bt-mac@hci0.service - Set the factory Bluetooth address from persist NVRAM (hci0)...
+Dec 17 21:10:25 debian systemd[1]: quectel-bt-mac@hci0.service: Main process exited, code=exited, status=1/FAILURE
+Dec 17 21:10:25 debian systemd[1]: quectel-bt-mac@hci0.service: Failed with result 'exit-code'.
+Dec 17 21:10:25 debian systemd[1]: Failed to start quectel-bt-mac@hci0.service - Set the factory Bluetooth address from persist NVRAM (hci0).
+### bluetooth.service
+● bluetooth.service - Bluetooth service
+     Loaded: loaded (/usr/lib/systemd/system/bluetooth.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-17 21:10:09 +10; 1min 10s ago
+ Invocation: 5983d4e1a4d1450d8c9021d888e2f3a0
+       Docs: man:bluetoothd(8)
+   Main PID: 665 (bluetoothd)
+     Status: "Running"
+      Tasks: 1 (limit: 8880)
+     Memory: 3.6M (peak: 4.3M)
+        CPU: 47ms
+     CGroup: /system.slice/bluetooth.service
+             └─665 /usr/libexec/bluetooth/bluetoothd
+### btmgmt
+hci0:	Primary controller
+	addr 00:00:00:00:5A:AD version 7 manufacturer 29 class 0x000000
+	supported settings: powered connectable fast-connectable discoverable bondable link-security ssp br/edr le advertising secure-conn debug-keys privacy configuration static-addr phy-configuration 
+	current settings: ssp br/edr le secure-conn 
+### bluetoothctl
+Controller 00:00:00:00:5A:AD (public)
+	Powered: no
+### eth0
+02:55:7b:58:79:07
+### net journal
+Dec 17 21:10:07.121464 debian quectel-net-mac[492]: skipping eth0: no valid factory eth address in persist

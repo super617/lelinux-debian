@@ -1,0 +1,37 @@
+#!/bin/sh
+# Apply the factory MAC of one persist field to a network interface, idempotently.
+set -eu
+
+PROG=quectel-net-mac
+PARSER=${QUECTEL_NV_MAC:-/usr/libexec/quectel-nv-mac}
+
+field=${1:?usage: $PROG <eth|wlan> <iface>}
+iface=${2:?usage: $PROG <eth|wlan> <iface>}
+
+if ! mac=$("$PARSER" "$field"); then
+	logger -t "$PROG" "skipping $iface: no valid factory $field address in persist"
+	exit 0
+fi
+
+[ -r "/sys/class/net/$iface/address" ] || {
+	logger -t "$PROG" "skipping $iface: interface not present"
+	exit 0
+}
+
+cur=$(tr 'A-F' 'a-f' < "/sys/class/net/$iface/address")
+if [ "$cur" = "$mac" ]; then
+	exit 0
+fi
+
+# Bounded and stdin-free: this runs from a udev RUN rule, never block udev.
+if ! timeout 5 /usr/bin/ip link set dev "$iface" address "$mac" </dev/null; then
+	logger -t "$PROG" "failed: $iface refused address $mac"
+	exit 1
+fi
+
+cur=$(tr 'A-F' 'a-f' < "/sys/class/net/$iface/address")
+if [ "$cur" != "$mac" ]; then
+	logger -t "$PROG" "failed: $iface reports $cur after setting $mac"
+	exit 1
+fi
+logger -t "$PROG" "$iface address set to $mac"
