@@ -289,6 +289,59 @@
 
 
 /*
+ * Bluetooth: the onboard QCA1023 (SOC 0x23, hci_qca ROME path) sits on uart7;
+ * rb3gen2 puts a wcn6750-bt node there. BT_EN is tlmm85.
+ */
+&wcn6750_pmu {
+	/delete-property/ bt-enable-gpios;
+};
+
+&uart7 {
+	bluetooth {
+		compatible = "qcom,qca9377-bt";
+		enable-gpios = <&tlmm 85 GPIO_ACTIVE_HIGH>;
+		max-speed = <3000000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&bt_en>;
+		/* The module is board-powered: drop the wcn6750 pmu supplies */
+		/delete-property/ vddrfacmn-supply;
+		/delete-property/ vddaon-supply;
+		/delete-property/ vddbtcmx-supply;
+		/delete-property/ vddrfa0p8-supply;
+		/delete-property/ vddrfa1p7-supply;
+		/delete-property/ vddrfa1p2-supply;
+	};
+};
+
+/*
+ * QCA1023 module rails (tlmm132 3V3, tlmm130 1V8), shared by BT and Wi-Fi.
+ * Always on: BT has no other consumer to enable them.
+ */
+/ {
+	wifi_3v3_vreg: wifi-3v3-vreg {
+		compatible = "regulator-fixed";
+		regulator-name = "wifi_3v3_vreg";
+		regulator-always-on;
+		regulator-boot-on;
+		gpios = <&tlmm 132 GPIO_ACTIVE_HIGH>;
+		regulator-min-microvolt = <3000000>;
+		regulator-max-microvolt = <3000000>;
+		enable-active-high;
+	};
+
+	wifi_1v8_vreg: wifi-1v8-vreg {
+		compatible = "regulator-fixed";
+		regulator-name = "wifi_1v8_vreg";
+		regulator-always-on;
+		regulator-boot-on;
+		gpios = <&tlmm 130 GPIO_ACTIVE_HIGH>;
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		enable-active-high;
+	};
+};
+
+/*
  * USB host: all four USB-A ports hang off an external hub U1701(CH334F) whose
  * upstream connects to the SoC's usb_2 (0x8c00000), not the Type-C usb_1. usb_2
  * is status=disabled in kodiak.dtsi; enable it with the values used in the

@@ -1,0 +1,30 @@
+[   11.463113] Bluetooth: hci0: QCA Product ID   :0x00000008
+[   11.469096] Bluetooth: hci0: QCA SOC Version  :0x00000023
+[   11.474704] Bluetooth: hci0: QCA ROM Version  :0x00000302
+[   11.485803] Bluetooth: hci0: QCA Patch Version:0x00000111
+[   11.496480] Bluetooth: hci0: QCA controller version 0x00230302
+[   11.503622] Bluetooth: hci0: QCA Downloading qca/rampatch_00230302.bin
+[   11.660939] Bluetooth: hci0: Frame reassembly failed (-84)
+[   11.769767] Bluetooth: hci0: QCA Downloading qca/nvm_00230302.bin
+[   11.967589] Bluetooth: hci0: QCA setup on UART is completed
+[  153.528007] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[  153.528024] Bluetooth: BNEP filters: protocol multicast
+[  153.528041] Bluetooth: BNEP socket layer initialized
+[  153.540874] Bluetooth: MGMT ver 1.23
+[  153.569574] Bluetooth: RFCOMM TTY layer initialized
+[  153.569587] Bluetooth: RFCOMM socket layer initialized
+[  153.569595] Bluetooth: RFCOMM ver 1.11
+[  153.570940] Bluetooth: hci0: setting up ROME/QCA6390
+[  156.169480] Bluetooth: hci0: command 0xfc00 tx timeout
+[  156.174984] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  156.182345] Bluetooth: hci0: Retry BT power ON:0
+[  156.393731] Bluetooth: hci0: Frame reassembly failed (-84)
+[  156.646203] Bluetooth: hci0: QCA Product ID   :0x00000008
+[  156.646230] Bluetooth: hci0: QCA SOC Version  :0x00000023
+[  156.646241] Bluetooth: hci0: QCA ROM Version  :0x00000302
+[  156.646251] Bluetooth: hci0: QCA Patch Version:0x00000111
+[  156.646265] Bluetooth: hci0: QCA controller version 0x00230302
+[  156.646278] Bluetooth: hci0: QCA Downloading qca/rampatch_00230302.bin
+[  156.794454] Bluetooth: hci0: Frame reassembly failed (-84)
+[  156.901473] Bluetooth: hci0: QCA Downloading qca/nvm_00230302.bin
+[  157.100367] Bluetooth: hci0: QCA setup on UART is completed

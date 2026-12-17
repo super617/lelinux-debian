@@ -1,0 +1,19 @@
+---
+mmc2
+---
+ath11k_ahb             32768  0
+ath11k                454656  1 ath11k_ahb
+mac80211             1232896  1 ath11k
+cfg80211             1183744  2 ath11k,mac80211
+---
+[    0.000000] OF: reserved mem: 0x0000000080c00000..0x00000000817fffff (12288 KiB) nomap non-reusable wlan-fw@80c00000
+[    0.000000] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    3.543231] efifb: Truecolor: size=8:8:8:8, shift=24:16:8:0
+[    4.277488] sdhci_msm 8804000.mmc: Got CD GPIO
+[    4.326463] mmc2: SDHCI controller on 8804000.mmc [8804000.mmc] using ADMA 64-bit
+[    4.613009] mmc2: new UHS-I speed SDR104 SDHC card at address aaaa
+[   11.568346] wlan: loading driver v4.5.25.62
+[   11.572999] ath_hif_sdio: HIF (Atheros/multi-bss)
+[  152.678309] R0: wlan: [336:E :HDD] hdd_hif_register_driver: 18411: hif registration timedout
+[  152.687380] R0: wlan: [336:F :HDD] hdd_driver_init: WLAN Driver Initialization failed

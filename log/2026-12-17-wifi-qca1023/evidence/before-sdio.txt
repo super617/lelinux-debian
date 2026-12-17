@@ -1,0 +1,6 @@
+btqca                  20480  1 hci_uart
+bluetooth             655360  12 btqca,hci_uart,bnep
+ath11k_ahb             32768  0
+ath11k                454656  1 ath11k_ahb
+mac80211             1232896  1 ath11k
+cfg80211             1183744  2 ath11k,mac80211

@@ -1,0 +1,20 @@
+[   10.953704] Bluetooth: SCO socket layer initialized
+[   11.017734] Bluetooth: HCI UART driver ver 2.3
+[   11.017738] Bluetooth: HCI UART protocol H4 registered
+[   11.017765] Bluetooth: HCI UART protocol LL registered
+[   11.017787] Bluetooth: HCI UART protocol QCA registered
+[   11.033396] Bluetooth: hci0: setting up ROME/QCA6390
+[   13.509496] Bluetooth: hci0: command 0xfc00 tx timeout
+[   13.515157] Bluetooth: hci0: Reading QCA version information failed (-110)
+[   13.522386] Bluetooth: hci0: Retry BT power ON:0
+[   16.005308] Bluetooth: hci0: command 0xfc00 tx timeout
+[   16.010988] Bluetooth: hci0: Reading QCA version information failed (-110)
+[   16.018196] Bluetooth: hci0: Retry BT power ON:1
+[   18.501282] Bluetooth: hci0: command 0xfc00 tx timeout
+[   18.508698] Bluetooth: hci0: Reading QCA version information failed (-110)
+[   18.517683] Bluetooth: hci0: Retry BT power ON:2
+[   20.997258] Bluetooth: hci0: command 0xfc00 tx timeout
+[   21.004801] Bluetooth: hci0: Reading QCA version information failed (-110)
+[  153.500567] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[  153.500586] Bluetooth: BNEP filters: protocol multicast
+[  153.500601] Bluetooth: BNEP socket layer initialized

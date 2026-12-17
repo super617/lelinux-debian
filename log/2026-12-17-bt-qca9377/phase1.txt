@@ -1,0 +1,212 @@
+Phase 1 - BT (QCA9377) identification on the board, read-only
+================================================================
+Date: 2026-12-17
+Board: Quectel Pi H1 (QCS6490), image 7.2.0-qcom-next-20260826,
+       quectel-pi-h1-vendor 7quecpih1, adb root over Type-C.
+Access used: `adb shell` read-only (no sysfs writes, no rebuild, no flash).
+
+1. Which DT node creates hci0
+-----------------------------
+$ adb shell cat /sys/bus/serial/devices/serial0-0/uevent
+DRIVER=hci_uart_qca
+OF_NAME=bluetooth
+OF_FULLNAME=/soc@0/geniqup@9c0000/serial@99c000/bluetooth
+OF_COMPATIBLE_0=qcom,wcn6750-bt
+OF_COMPATIBLE_N=1
+MODALIAS=of:NbluetoothT(null)Cqcom,wcn6750-bt
+
+So hci0 is a serdev client of uart7 (serial@99c000, QUPV3_0_SE7) whose
+compatible is inherited from qcs6490-rb3gen2.dts:
+
+  le2.1/kernel/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts:1430
+    &uart7 {
+        ...
+        bluetooth: bluetooth {
+            compatible = "qcom,wcn6750-bt";
+            vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;   (6 pmu supplies)
+            max-speed = <3200000>;
+        };
+    };
+
+2. Which UART, and why there is no /dev/ttyHS*
+----------------------------------------------
+$ adb shell 'D=/proc/device-tree/soc@0/geniqup@9c0000/serial@99c000;
+             tr -d "\0" < $D/compatible; tr -d "\0" < $D/status'
+qcom,geni-uart
+okay
+
+$ adb shell 'for f in /proc/device-tree/aliases/serial0 /proc/device-tree/aliases/serial1;
+             do echo -n "$f="; tr -d "\0" < $f; echo; done'
+/proc/device-tree/aliases/serial0=/soc@0/geniqup@9c0000/serial@994000
+/proc/device-tree/aliases/serial1=/soc@0/geniqup@9c0000/serial@99c000
+
+$ adb shell 'ls /dev/ttyHS* /dev/ttyMSM*'
+ls: cannot access '/dev/ttyHS*': No such file or directory
+/dev/ttyMSM0
+
+uart7 = 0x99c000 (kodiak.dtsi:1593, GCC_QUPV3_WRAP0_S7_CLK) = alias
+serial1 = vendor DTS `serial1 = &uart7` = the UART the vendor drives with
+`qcom-hciattach /dev/ttyHS1 qca -t120 3000000 flow`. There is no ttyHS1 on
+our image because the serdev child is enabled: hci_uart_qca owns the port.
+The vendor 6.6 DTS instead keeps that child `status = "disabled"` so the tty
+stays free for hciattach - that is the whole difference, not a missing UART.
+
+3. BT_EN (tlmm 85) and SW_CTRL (tlmm 86) state
+----------------------------------------------
+$ adb shell grep -E "^pin 8[56] " /sys/kernel/debug/pinctrl/f100000.pinctrl/pinmux-pins
+pin 85 (GPIO_85): device wcn6750-pmu function gpio group gpio85
+pin 86 (GPIO_86): UNCLAIMED
+
+$ adb shell grep -E " gpio8[56] " /sys/kernel/debug/gpio
+ gpio85  : out low  func0 2mA no pull
+ gpio86  : in  low  func0 2mA pull down
+
+$ adb shell rfkill list
+0: hci0: Bluetooth
+        Soft blocked: yes
+        Hard blocked: no
+
+GPIO 85 is claimed by the pwrseq provider `wcn6750-pmu`
+(qcs6490-rb3gen2.dts:329, `bt-enable-gpios = <&tlmm 85 GPIO_ACTIVE_HIGH>`),
+driven low = BT rail off. It is low *at read time* because the failed wcn6750
+init ends in qca_power_off(); the pin is nevertheless owned by the pmu, which
+matters for design A (see 5).
+
+$ adb shell 'cat /proc/device-tree/soc@0/geniqup@9c0000/serial@99c000/bluetooth/*'
+compatible=qcom,wcn6750-bt
+max-speed=0x00 0x70 0x30 0x00   (3200000)
+vddaon-supply / vddbtcmx-supply / vddrfa0p8-supply / vddrfa1p2-supply
+vddrfa1p7-supply / vddrfacmn-supply   (all -> wcn6750-pmu regulators)
+
+4. Why hci0 times out
+---------------------
+$ adb shell 'dmesg | grep -i -E "hci|qca"'
+[   10.515276] Bluetooth: hci0: setting up wcn6750
+[   12.933301] Bluetooth: hci0: command 0xfc00 tx timeout
+[   12.938788] Bluetooth: hci0: Reading QCA version information failed (-110)
+[   12.945933] Bluetooth: hci0: Retry BT power ON:0
+... (3 retries, then)
+[   21.189369] Bluetooth: hci0: AOSP get vendor capabilities (-110)
+
+The controller on uart7 is a QCA9377 (ROME family), but the inherited node
+makes hci_qca take the WCN6750 branch:
+  - drivers/bluetooth/hci_qca.c:2828  { .compatible = "qcom,wcn6750-bt" }
+    -> qca_soc_data_wcn6750 -> QCA_WCN6750
+  - qca_setup() logs "setting up wcn6750", calls qca_regulator_init() ->
+    pwrseq_qcom_wcn (wcn6750 rail sequence) and then
+    qca_read_soc_version(..., QCA_WCN6750) -> AOSP vendor-capability flow.
+A ROME chip does not answer that flow: every command times out (-110), the
+driver powers the pmu down (gpio85 -> low) and never loads a patch/NVM.
+
+hci_qca does support this chip: hci_qca.c:2822
+  { .compatible = "qcom,qca9377-bt" },      /* no .data -> QCA_ROME */
+and for QCA_ROME the probe takes the `default:` branch which does
+  devm_gpiod_get_optional(dev, "enable", GPIOD_OUT_LOW)   (hci_qca.c:2566)
+and qca_power_on() raises it itself (hci_qca.c:1874-1880, msleep(150)).
+No regulator, no pwrseq and no rfkill driver is needed -> design A.
+
+btqca names for QCA_ROME are qca/rampatch_%08x.bin and qca/nvm_%08x.bin
+(btqca.c:907 and :1005, soc_ver from the 0xfc00 reply). Both files the
+QCA9377 needs are already in the image, from Debian:
+
+$ adb shell dpkg -S /usr/lib/firmware/qca/rampatch_00440302.bin
+firmware-atheros: /usr/lib/firmware/qca/rampatch_00440302.bin
+$ adb shell ls -l /lib/firmware/qca/{rampatch,nvm}_00440302.bin
+-rw-r--r-- 1 root root  2041 ... nvm_00440302.bin
+-rw-r--r-- 1 root root 67948 ... rampatch_00440302.bin
+(/lib -> usr/lib on this rootfs, hence the /usr path in dpkg -S.)
+
+Vendor blobs kept as plan B (1.7 SDK, not in this image):
+  .../wifi-bt-drv/files/WiFi/meta_build/load_meta/bt_firmware/tfbtfw11.tlv
+  63380 bytes, md5 64509cb16f3cac3106dc721718522e40
+  .../tfbtnv11.bin  2121 bytes, md5 02bdb7aa532c4f8afd425d58798ae205
+The vendor image installs them as /usr/lib/firmware/qca/tfbtfw11.tlv and
+tfbtnv11.bin; their loader is the patched userspace qcom-hciattach (TLV flow),
+whereas btqca asks for rampatch_/nvm_<rom_ver>.bin. Only relevant if the
+controller reports a ROM version we have no file for (phase 2, see 6).
+
+5. Vendor DTS cross-check (read-only)
+-------------------------------------
+QPi-SDK/kernel/arch/arm64/boot/dts/qcom/qcs6490-idp-pi.dts
+   39   bluetooth0 = &bluetooth;   40-42  serial1 = &uart7; hsuart0 = &uart4
+  345   rfkill { compatible = "quec,rfkill"; pinctrl-0 = <&bt_en>, <&sw_ctrl>;
+                 bt_en-gpios = <&tlmm 85 GPIO_ACTIVE_HIGH>; }
+ 1452   bt_en:    gpio85, gpio, output-low, bias-disable
+ 1569   sw_ctrl:  gpio86, gpio, bias-pull-down
+ 1607   &uart7 { bluetooth { status = "disabled"; //TODO for QCA1023
+                          compatible = "qcom,wcn6750-bt";
+                          enable-gpios = <&tlmm 85 GPIO_ACTIVE_HIGH>;
+                          swctrl-gpios = <&tlmm 86 GPIO_ACTIVE_HIGH>;
+                          max-speed = <3200000>; + pmic supplies } }
+Vendor userspace: layers/meta-quectel/recipes-quectel/wifi-bt-drv/files/WiFi/
+scripts/check_mac_addr writes /etc/bluetooth/.bt_nv.bin, toggles
+/sys/devices/platform/rfkill/bt_en 0->1, then runs qcom-hciattach at 3000000
+with flow control. So: BT on uart7, BT_EN = gpio85, BT firmware UART speed
+3000000 - all three facts match what the plan assumed.
+
+Corroboration in the vendor boot image on this host:
+$ strings backup/dtb_a.img | grep -c wcn6750-bt   -> 1
+$ strings backup/dtb_a.img | grep quec,rfkill     -> quec,rfkill
+
+6. DTS hunk written (design A) - boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts
+----------------------------------------------------------------------------------
++ &wcn6750_pmu { /delete-property/ bt-enable-gpios; };
++ &uart7 { bluetooth {
++     compatible = "qcom,qca9377-bt";
++     enable-gpios = <&tlmm 85 GPIO_ACTIVE_HIGH>;
++     max-speed = <3000000>;
++     pinctrl-names = "default"; pinctrl-0 = <&bt_en>;
++     /delete-property/ vddrfacmn-supply; ... (the 6 wcn6750 pmu supplies)
++ }; };
+
+Why each line:
+- compatible qca9377-bt -> QCA_ROME branch: enable-gpios + own BT_EN handling.
+- enable-gpios tlmm85     -> hci_qca raises BT_EN itself (vendor did it from
+  check_mac_addr via /sys/devices/platform/rfkill/bt_en). No rfkill driver.
+- max-speed 3000000       -> same speed the vendor hciattach used. The rb3gen2
+  value (3200000) is a wcn6750 figure and is not in the qca_baudrate table.
+- pinctrl-0 = <&bt_en>    -> reuse the inherited gpio85 state (gpio,
+  output-low, bias-disable) so the pad is a GPIO before the driver claims it.
+- /delete-property/ bt-enable-gpios *must* be done: wcn6750-pmu is probed and
+  holds gpio85 via devm_gpiod_get_optional("bt-enable", GPIOD_OUT_LOW), so a
+  second devm_gpiod_get_optional("enable") on the BT node would return -EBUSY
+  and hci_qca would not probe at all. The pmu keeps its wifi rails and its
+  pinctrl-0 = <&bt_en>; only the BT GPIO claim is dropped.
+- /delete-property/ vdd*-supply -> QCA9377 is powered from the board, not from
+  the wcn6750 pmu LDOs; dropping them also removes the phandle coupling to
+  wcn6750-pmu in case the wifi work disables that node.
+
+Checked, not built (build only after the lead's GO BUILD):
+  cpp + dtc of the board DTS against out/quectel-pi-h1/kernel/{src,obj}
+  compiles with only the pre-existing warnings, and the flattened result is
+    bluetooth { compatible = "qcom,qca9377-bt"; max-speed = <0x2dc6c0>;
+                enable-gpios = <&tlmm 0x55 GPIO_ACTIVE_HIGH>;
+                pinctrl-0 = <bt-en-state>; }        /* no vdd supplies */
+    wcn6750-pmu { ... }                             /* no bt-enable-gpios */
+  i.e. exactly the node the driver needs, and the 6 stale supplies and the
+  pmu BT_EN claim are gone.
+
+7. Coordination / risks
+-----------------------
+- The same DTS is being edited by the wifi task. My hunk sits between the
+  touch node and the "USB host" block; the wifi hunk (usb_1/pon_pwrkey
+  wakeup-source, sdhc_1 regulators) is elsewhere. Re-read the file before
+  every edit; my hunk must not be merged with theirs.
+- If the wifi work removes (not disables) the wcn6750-pmu node or the
+  `bt_en` pinctrl label, my `&wcn6750_pmu` reference / `pinctrl-0 = <&bt_en>`
+  has to be revisited.
+- sw_ctrl (gpio86) needs no change: it is already an input with pull-down and
+  the ROME path never reads it. UART7 keeps its rb3gen2 sleep pinctrl and the
+  tlmm 31 wake interrupt.
+
+8. What phase 2 must show (not yet measured)
+-------------------------------------------
+dmesg: "Bluetooth: hci0: setting up ROME/QCA6390", then
+"QCA controller version 0x00...", "QCA Downloading qca/rampatch_<ver>.bin",
+"qca/nvm_<ver>.bin", then "hci0: ... " with no 0xfc00 timeout; chip_answer /
+fw_version in /sys/kernel/debug/bluetooth/hci0/*, hciconfig hci0 UP with a
+non-zero BD address, `bluetoothctl scan on` listing devices. If the ROM
+version has no matching Debian file, record the requested name from dmesg and
+switch to the vendor tfbtfw11.tlv/tfbtnv11.bin (plan B). If hci0 comes up with
+00:00:00:00:00:00, plan C (local-bd-address / btmgmt public-addr via the deb
+channel) applies.
