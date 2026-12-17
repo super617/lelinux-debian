@@ -1,0 +1,67 @@
+[    8.604224] debian kernel: OF: reserved mem: 0x0000000080c00000..0x00000000817fffff (12288 KiB) nomap non-reusable wlan-fw@80c00000
+[    8.631250] debian kernel: mmc1: new UHS-I speed SDR104 SDIO card at address 0001
+[   11.142071] debian systemd[1]: Starting systemd-fsck@dev-disk-by\x2dpartlabel-persist.service - File System Check on /dev/disk/by-partlabel/persist...
+[   11.301722] debian systemd-fsck[530]: persist: clean, 59/7680 files, 3465/7680 blocks
+[   11.319626] debian systemd[1]: Finished systemd-fsck@dev-disk-by\x2dpartlabel-persist.service - File System Check on /dev/disk/by-partlabel/persist.
+[   11.432226] debian systemd[1]: Mounting var-persist.mount - /var/persist...
+[   11.553992] debian systemd[1]: Mounted var-persist.mount - /var/persist.
+[   12.216856] debian systemd[1]: Starting quectel-wlan-load.service - Load the wlan driver after persist for the factory MAC...
+[   12.504539] debian kernel: wlan: loading driver v4.5.25.62
+[   12.677541] debian kernel: ar6k_wlan mmc1:0001:1: Direct firmware load for bdwlan0000 failed with error -2
+[   12.678533] debian kernel: __ol_transfer_bin_file: Failed to get bdwlan0000:-2
+[   12.678669] debian kernel: __ol_transfer_bin_file: Trying to load default bdwlan30.bin
+[   12.703970] debian kernel: ar6k_wlan mmc1:0001:1: Direct firmware load for qsetup30.bin failed with error -2
+[   13.156039] debian kernel: R0: wlan: [622:E :SAP] dfs_init_radar_filters[217]: Unknown dfs domain 0 
+[   13.179026] debian NetworkManager[744]: <info>  [1797516040.1115] device (wlan0): driver supports Access Point (AP) mode
+[   13.180551] debian NetworkManager[744]: <info>  [1797516040.1130] manager: (wlan0): new 802.11 Wi-Fi device (/org/freedesktop/NetworkManager/Devices/3)
+[   13.185389] debian NetworkManager[744]: <info>  [1797516040.1179] rfkill1: found Wi-Fi radio killswitch (at /sys/devices/platform/soc@0/7c4000.mmc/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/ieee80211/phy0/rfkill1) (driver ar6k_wlan)
+[   13.198879] debian NetworkManager[744]: <info>  [1797516040.1314] device (wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[   13.209586] debian NetworkManager[744]: <warn>  [1797516040.1421] device (wlan0): set-hw-addr: failed to set MAC address to B2:37:00:DE:D8:71 (scanning) (NME_UNSPEC)
+[   13.258339] debian NetworkManager[744]: <info>  [1797516040.1908] device (wlan0): supplicant interface state: internal-starting -> disconnected
+[   13.258416] debian NetworkManager[744]: <info>  [1797516040.1909] Wi-Fi P2P device controlled by interface wlan0 created
+[   13.258612] debian NetworkManager[744]: <info>  [1797516040.1911] manager: (p2p-dev-wlan0): new 802.11 Wi-Fi P2P device (/org/freedesktop/NetworkManager/Devices/5)
+[   13.258782] debian NetworkManager[744]: <info>  [1797516040.1913] device (p2p-dev-wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[   13.259065] debian NetworkManager[744]: <info>  [1797516040.1916] device (wlan0): state change: unavailable -> disconnected (reason 'supplicant-available', managed-type: 'full')
+[   13.259452] debian NetworkManager[744]: <info>  [1797516040.1919] device (p2p-dev-wlan0): state change: unavailable -> disconnected (reason 'none', managed-type: 'full')
+[   13.261785] debian wpa_supplicant[745]: wlan0: CTRL-EVENT-SCAN-FAILED ret=-11
+[   13.285974] debian kernel: wlan: driver loaded in 792000
+[   13.319868] debian systemd[1]: Finished quectel-wlan-load.service - Load the wlan driver after persist for the factory MAC.
+[   14.090258] debian systemd[834]: Startup finished in 675ms.
+[   22.696543] debian systemd[1]: Startup finished in 3.379s (firmware) + 192ms (loader) + 6.929s (kernel) + 15.766s (userspace) = 26.269s.
+[   24.715760] debian NetworkManager[744]: <info>  [1797516051.6482] policy: auto-activating connection 'gis-wlan0-test' (4839d165-d658-44c6-abd5-496fa92440b7)
+[   24.716754] debian NetworkManager[744]: <info>  [1797516051.6492] device (wlan0): Activation: starting connection 'gis-wlan0-test' (4839d165-d658-44c6-abd5-496fa92440b7)
+[   24.716898] debian NetworkManager[744]: <info>  [1797516051.6494] device (wlan0): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+[   24.717782] debian NetworkManager[744]: <info>  [1797516051.6503] device (wlan0): state change: prepare -> config (reason 'none', managed-type: 'full')
+[   24.718379] debian NetworkManager[744]: <info>  [1797516051.6509] device (wlan0): Activation: (wifi) access point 'gis-wlan0-test' has security, but secrets are required.
+[   24.718402] debian NetworkManager[744]: <info>  [1797516051.6509] device (wlan0): state change: config -> need-auth (reason 'none', managed-type: 'full')
+[   24.721211] debian NetworkManager[744]: <info>  [1797516051.6537] device (wlan0): state change: need-auth -> prepare (reason 'none', managed-type: 'full')
+[   24.723590] debian NetworkManager[744]: <info>  [1797516051.6549] device (wlan0): state change: prepare -> config (reason 'none', managed-type: 'full')
+[   24.724639] debian NetworkManager[744]: <info>  [1797516051.6571] device (wlan0): Activation: (wifi) connection 'gis-wlan0-test' has security, and secrets exist.  No new secrets needed.
+[   24.750590] debian wpa_supplicant[745]: wlan0: Trying to associate with SSID 'xiupax_5g'
+[   24.757528] debian NetworkManager[744]: <info>  [1797516051.6900] device (wlan0): supplicant interface state: disconnected -> associating
+[   24.757563] debian NetworkManager[744]: <info>  [1797516051.6901] device (p2p-dev-wlan0): supplicant management interface state: disconnected -> associating
+[   24.861233] debian wpa_supplicant[745]: wlan0: Associated with 54:a7:03:0e:ad:cc
+[   24.861322] debian wpa_supplicant[745]: wlan0: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+[   24.868584] debian NetworkManager[744]: <info>  [1797516051.8010] device (wlan0): supplicant interface state: associating -> associated
+[   24.868682] debian NetworkManager[744]: <info>  [1797516051.8011] device (p2p-dev-wlan0): supplicant management interface state: associating -> associated
+[   24.958839] debian wpa_supplicant[745]: wlan0: WPA: Key negotiation completed with 54:a7:03:0e:ad:cc [PTK=CCMP GTK=TKIP]
+[   24.958946] debian wpa_supplicant[745]: wlan0: CTRL-EVENT-CONNECTED - Connection to 54:a7:03:0e:ad:cc completed [id=0 id_str=]
+[   24.962350] debian NetworkManager[744]: <info>  [1797516051.8948] device (wlan0): supplicant interface state: associated -> completed
+[   24.962416] debian NetworkManager[744]: <info>  [1797516051.8949] device (wlan0): Activation: (wifi) Stage 2 of 5 (Device Configure) successful. Connected to wireless network "xiupax_5g"
+[   24.962460] debian NetworkManager[744]: <info>  [1797516051.8949] device (p2p-dev-wlan0): supplicant management interface state: associated -> completed
+[   24.962858] debian NetworkManager[744]: <info>  [1797516051.8953] device (wlan0): state change: config -> ip-config (reason 'none', managed-type: 'full')
+[   24.964573] debian NetworkManager[744]: <info>  [1797516051.8970] dhcp4 (wlan0): activation: beginning transaction (timeout in 45 seconds)
+[   24.971852] debian avahi-daemon[591]: Joining mDNS multicast group on interface wlan0.IPv6 with address fe80::5c72:be4e:f33f:1887.
+[   24.971911] debian avahi-daemon[591]: New relevant interface wlan0.IPv6 for mDNS.
+[   24.971957] debian avahi-daemon[591]: Registering new address record for fe80::5c72:be4e:f33f:1887 on wlan0.*.
+[   25.494086] debian NetworkManager[744]: <info>  [1797516052.4265] dhcp4 (wlan0): state changed no lease
+[   26.519992] debian NetworkManager[744]: <info>  [1797516053.4524] dhcp4 (wlan0): state changed new lease, address=192.168.3.113, acd pending
+[   26.677166] debian NetworkManager[744]: <info>  [1797516053.6096] dhcp4 (wlan0): state changed new lease, address=192.168.3.113
+[   26.678902] debian avahi-daemon[591]: Joining mDNS multicast group on interface wlan0.IPv4 with address 192.168.3.113.
+[   26.678974] debian avahi-daemon[591]: New relevant interface wlan0.IPv4 for mDNS.
+[   26.679996] debian NetworkManager[744]: <info>  [1797516053.6124] policy: set 'gis-wlan0-test' (wlan0) as default for IPv4 routing and DNS
+[   26.679059] debian avahi-daemon[591]: Registering new address record for 192.168.3.113 on wlan0.IPv4.
+[   26.704822] debian NetworkManager[744]: <info>  [1797516053.6365] device (wlan0): state change: ip-config -> ip-check (reason 'none', managed-type: 'full')
+[   26.747508] debian NetworkManager[744]: <info>  [1797516053.6800] device (wlan0): state change: ip-check -> secondaries (reason 'none', managed-type: 'full')
+[   26.747985] debian NetworkManager[744]: <info>  [1797516053.6805] device (wlan0): state change: secondaries -> activated (reason 'none', managed-type: 'full')
+[   26.754958] debian NetworkManager[744]: <info>  [1797516053.6874] device (wlan0): Activation: successful, device activated.

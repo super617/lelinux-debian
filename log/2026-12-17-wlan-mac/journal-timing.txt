@@ -1,0 +1,16 @@
+[   10.209796] debian systemd[1]: Found device dev-disk-by\x2dpartlabel-persist.device - C2G072 persist.
+[   10.889215] debian kernel: wlan: loading driver v4.5.25.62
+[   11.023864] debian kernel: ar6k_wlan mmc1:0001:1: Direct firmware load for bdwlan0000 failed with error -2
+[   11.068223] debian kernel: ar6k_wlan mmc1:0001:1: Direct firmware load for qsetup30.bin failed with error -2
+[   11.145864] debian systemd[1]: Starting systemd-fsck@dev-disk-by\x2dpartlabel-persist.service - File System Check on /dev/disk/by-partlabel/persist...
+[   11.211151] debian systemd-fsck[517]: persist: clean, 59/7680 files, 3465/7680 blocks
+[   11.246832] debian systemd[1]: Finished systemd-fsck@dev-disk-by\x2dpartlabel-persist.service - File System Check on /dev/disk/by-partlabel/persist.
+[   11.556908] debian kernel: ar6k_wlan mmc1:0001:1: Direct firmware load for wlan/wlan_mac.bin failed with error -2
+[   11.571941] debian kernel: wlan: driver loaded in 828000
+[   12.129165] debian systemd[1]: Created slice system-quectel\x2dnet\x2dmac.slice - Slice /system/quectel-net-mac.
+[   12.164066] debian systemd[1]: Mounting var-persist.mount - /var/persist...
+[   12.260652] debian systemd[1]: Mounted var-persist.mount - /var/persist.
+[   12.853438] debian systemd[1]: Starting quectel-net-mac@eth0.service - Set the factory MAC of eth0 from persist NVRAM...
+[   12.900314] debian quectel-net-mac[683]: eth0 address set to dc:2e:97:af:4e:a2
+[   13.045132] debian systemd[1]: Finished quectel-net-mac@eth0.service - Set the factory MAC of eth0 from persist NVRAM.
+[   13.329774] debian NetworkManager[754]: <info>  [1797509165.6942] rfkill1: found Wi-Fi radio killswitch (at /sys/devices/platform/soc@0/7c4000.mmc/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/ieee80211/phy0/rfkill1) (driver ar6k_wlan)

@@ -1,0 +1,10 @@
+[Unit]
+Description=Load the wlan driver after persist for the factory MAC
+Wants=var-persist.mount
+After=var-persist.mount
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+StandardInput=null
+ExecStart=/sbin/modprobe wlan

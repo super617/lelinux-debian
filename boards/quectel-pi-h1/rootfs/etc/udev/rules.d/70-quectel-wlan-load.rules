@@ -1,0 +1,2 @@
+# Suppress modalias autoload for the QCA9377 SDIO device; load it after persist.
+SUBSYSTEM=="sdio", ENV{MODALIAS}=="sdio:c00v0271d0701", ENV{MODALIAS}="", TAG+="systemd", ENV{SYSTEMD_WANTS}+="quectel-wlan-load.service"

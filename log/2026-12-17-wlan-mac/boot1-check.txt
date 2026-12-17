@@ -1,0 +1,15 @@
+BOOT_ID=eb9a04d0-ddb5-4938-927d-68b8b1cd20ad
+ADDR=dc:2e:97:af:4d:75
+SCAN_BSS=57
+WLAN_MAC_ERR_DMESG=0
+WLAN_MAC_ERR_JOURNAL=0
+active
+active
+UNIT                   LOAD   ACTIVE SUB    DESCRIPTION
+tee-supplicant.service loaded failed failed TEE Supplicant
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.

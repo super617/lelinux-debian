@@ -1,0 +1,30 @@
+[    8.241387] debian kernel: OF: reserved mem: 0x0000000080c00000..0x00000000817fffff (12288 KiB) nomap non-reusable wlan-fw@80c00000
+[    8.266699] debian kernel: mmc1: new UHS-I speed SDR104 SDIO card at address 0001
+[   10.808875] debian systemd[1]: Starting systemd-fsck@dev-disk-by\x2dpartlabel-persist.service - File System Check on /dev/disk/by-partlabel/persist...
+[   11.007960] debian systemd-fsck[540]: persist: clean, 59/7680 files, 3465/7680 blocks
+[   11.053408] debian systemd[1]: Finished systemd-fsck@dev-disk-by\x2dpartlabel-persist.service - File System Check on /dev/disk/by-partlabel/persist.
+[   11.414199] debian systemd[1]: Mounting var-persist.mount - /var/persist...
+[   11.508627] debian systemd[1]: Mounted var-persist.mount - /var/persist.
+[   11.776534] debian systemd[1]: Starting quectel-wlan-load.service - Load the wlan driver after persist for the factory MAC...
+[   12.070210] debian kernel: wlan: loading driver v4.5.25.62
+[   12.243632] debian kernel: ar6k_wlan mmc1:0001:1: Direct firmware load for bdwlan0000 failed with error -2
+[   12.243903] debian kernel: __ol_transfer_bin_file: Failed to get bdwlan0000:-2
+[   12.243955] debian kernel: __ol_transfer_bin_file: Trying to load default bdwlan30.bin
+[   12.264840] debian kernel: ar6k_wlan mmc1:0001:1: Direct firmware load for qsetup30.bin failed with error -2
+[   12.736034] debian kernel: R0: wlan: [627:E :SAP] dfs_init_radar_filters[217]: Unknown dfs domain 0 
+[   12.762717] debian NetworkManager[727]: <info>  [1797516115.4285] rfkill1: found Wi-Fi radio killswitch (at /sys/devices/platform/soc@0/7c4000.mmc/mmc_host/mmc1/mmc1:0001/mmc1:0001:1/ieee80211/phy0/rfkill1) (driver ar6k_wlan)
+[   12.764789] debian NetworkManager[727]: <info>  [1797516115.4306] device (wlan0): driver supports Access Point (AP) mode
+[   12.765253] debian NetworkManager[727]: <info>  [1797516115.4311] manager: (wlan0): new 802.11 Wi-Fi device (/org/freedesktop/NetworkManager/Devices/3)
+[   12.791015] debian NetworkManager[727]: <info>  [1797516115.4569] device (wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[   12.804760] debian NetworkManager[727]: <warn>  [1797516115.4706] device (wlan0): set-hw-addr: failed to set MAC address to 32:93:7B:35:B8:4D (scanning) (NME_UNSPEC)
+[   12.855363] debian NetworkManager[727]: <info>  [1797516115.5212] device (wlan0): supplicant interface state: internal-starting -> disconnected
+[   12.855444] debian NetworkManager[727]: <info>  [1797516115.5213] Wi-Fi P2P device controlled by interface wlan0 created
+[   12.855638] debian NetworkManager[727]: <info>  [1797516115.5215] manager: (p2p-dev-wlan0): new 802.11 Wi-Fi P2P device (/org/freedesktop/NetworkManager/Devices/5)
+[   12.855798] debian NetworkManager[727]: <info>  [1797516115.5216] device (p2p-dev-wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[   12.856092] debian NetworkManager[727]: <info>  [1797516115.5219] device (wlan0): state change: unavailable -> disconnected (reason 'supplicant-available', managed-type: 'full')
+[   12.856488] debian NetworkManager[727]: <info>  [1797516115.5223] device (p2p-dev-wlan0): state change: unavailable -> disconnected (reason 'none', managed-type: 'full')
+[   12.861346] debian wpa_supplicant[730]: wlan0: CTRL-EVENT-SCAN-FAILED ret=-11
+[   12.868241] debian kernel: wlan: driver loaded in 804000
+[   12.870780] debian systemd[1]: Finished quectel-wlan-load.service - Load the wlan driver after persist for the factory MAC.
+[   13.621171] debian systemd[841]: Startup finished in 676ms.
+[   20.855152] debian systemd[1]: Startup finished in 3.382s (firmware) + 197ms (loader) + 6.730s (kernel) + 14.124s (userspace) = 24.435s.

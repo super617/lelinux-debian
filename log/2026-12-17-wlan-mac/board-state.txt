@@ -1,0 +1,8 @@
+addr=00:03:7f:50:00:01
+mount=/dev/sda2 ext4 /var/persist
+persist=Intf0MacAddress=DC2E97AF4D75 END
+total 12
+-rw-r--r-- 1 root root 10250 Dec 17 18:42 qcom_cfg.ini
+/sys/devices/platform/soc@0/7c4000.mmc/mmc_host/mmc1/mmc1:0001/mmc1:0001:1
+sdio:c00v0271d0701
+lrwxrwxrwx 1 root root 0 Dec 17 22:06 /sys/class/net/wlan0/device/driver -> ../../../../../../../../bus/sdio/drivers/ar6k_wlan

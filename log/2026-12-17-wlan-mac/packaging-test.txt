@@ -1,0 +1,9 @@
+$ dpkg-deb -c <scratch deb> | grep wlan
+-rw-r--r-- root/root       215 2026-12-17 21:43 ./etc/systemd/system/quectel-wlan-load.service
+-rw-r--r-- root/root       219 2026-12-17 21:43 ./etc/udev/rules.d/70-quectel-wlan-load.rules
+drwxr-xr-x root/root         0 2026-12-17 21:42 ./usr/lib/firmware/wlan/
+-rw-r--r-- root/root     10250 2026-12-17 16:42 ./usr/lib/firmware/wlan/qcom_cfg.ini
+lrwxrwxrwx root/root         0 2026-12-17 21:42 ./usr/lib/firmware/wlan/wlan_mac.bin -> /var/persist/wlan_mac.bin
+
+$ readlink <staged>/usr/lib/firmware/wlan/wlan_mac.bin
+/var/persist/wlan_mac.bin
