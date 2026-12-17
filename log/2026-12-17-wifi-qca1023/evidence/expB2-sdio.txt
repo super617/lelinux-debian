@@ -1,0 +1,8 @@
+0x0271
+0x0701
+../../../../../../../../bus/sdio/drivers/ar6k_wlan
+nft_compat             20480  4
+nf_tables             286720  57 nft_compat,nft_chain_nat
+wlan                 5971968  0
+cfg80211             1183744  3 ath11k,wlan,mac80211
+x_tables               45056  5 xt_conntrack,nft_compat,xt_addrtype,ip_tables,xt_MASQUERADE

@@ -1,0 +1,14 @@
+[    0.000000] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    3.531103] efifb: Truecolor: size=8:8:8:8, shift=24:16:8:0
+[    5.769519] mmc1: SDHCI controller on 7c4000.mmc [7c4000.mmc] using ADMA 64-bit
+[    5.820620] mmc1: queuing unknown CIS tuple 0x01 [d9 01 ff] (3 bytes)
+[    5.841638] mmc1: queuing unknown CIS tuple 0x1a [01 01 00 02 07] (5 bytes)
+[    5.863923] mmc1: queuing unknown CIS tuple 0x1b [c1 41 30 30 ff ff 32 00] (8 bytes)
+[    5.883688] mmc1: queuing unknown CIS tuple 0x14 [] (0 bytes)
+[    5.902387] mmc1: new UHS-I speed SDR104 SDIO card at address 0001
+[   10.923452] wlan: loading driver v4.5.25.62
+[   10.946043] hifDeviceInserted: Dumping clocks (50000000,384000000)
+[   11.173495] ar6k_wlan mmc1:0001:1: Direct firmware load for bdwlan0000 failed with error -2
+[   11.187958] ar6k_wlan mmc1:0001:1: Direct firmware load for qsetup30.bin failed with error -2
+[   11.616111] R0: wlan: [408:E :SAP] dfs_init_radar_filters[217]: Unknown dfs domain 0 

@@ -1,0 +1,315 @@
+Experiment log -- QCA1023 power (contract: PLAN-exp.md)
+========================================================
+Board: Quectel Pi H1 (QCS6490), adb serial 44afa12f, image 8quecpih1.
+Every step below was measured on hardware; raw output in evidence/.
+
+Fast loop actually used (no full build, no rootfs rebuild):
+  1. edit boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts   (edit tool)
+  2. cp that file to $OUT/kernel/src/arch/arm64/boot/dts/qcom/  (what
+     tools/build-kernel-deb.sh step 3 does; out/ is staging, not committed)
+  3. docker run ... qcs6490-kmod:4  make O=$OBJ ARCH=arm64
+     CROSS_COMPILE=aarch64-linux-gnu- qcom/qcs6490-quectel-pi-h1.dtb      0.9 s
+  4. cp the new .dtb over $OUT/rootfs-x/usr/lib/linux-image-$KVER/qcom/
+     qcs6490-quectel-pi-h1.dtb   (the staging path make-uki.sh reads)
+  5. tools/make-uki.sh quectel-pi-h1                                     0.7 s
+     checked: PE 0xaa64, sections contain .dtb, the .dtb section's first
+     154568 bytes are byte-identical to the new dtb (tail is padding)
+  6. rebuild ONLY efi.img with the same commands tools/make-flash-image.sh
+     uses (truncate 512M, mkfs.vfat -F 32 -n efi, UKI ->
+     EFI/Linux/linux-qcm6490-idp.efi, bootaa64.efi, loader entries, mcopy),
+     plus a rawprogram-efi.xml holding only the efi <program> line from
+     boards/quectel-pi-h1/flash/rawprogram0.xml (system untouched)
+  7. adb shell "/sbin/reboot edl" -> qdl -s ufs -i . prog_firehose_Qcm6490_ddr.elf
+     rawprogram-efi.xml  (no sudo needed on this host)   -> "flashed efi"
+  8. adb wait-for-device, then measure
+Files: /tmp/dts.base, /tmp/dts.expA, /tmp/dtb.base, /tmp/dtb.expA,
+       /tmp/efi.base.img, /tmp/uki.base (pre-change copies for rollback).
+
+Experiment A -- rail lifetime only
+----------------------------------
+Change (nothing else): regulator-always-on; regulator-boot-on; on
+/wifi-3v3-vreg (tlmm132) and /wifi-1v8-vreg (tlmm130).
+Blob proof: fdtget -p on the built dtb lists regulator-always-on and
+regulator-boot-on under both nodes; the running board has
+/proc/device-tree/wifi-{3v3,1v8}-vreg/regulator-always-on.
+
+Measured, before (boot1) -> after A (evidence/before-*.txt, expA-*.txt):
+
+  /sys/kernel/debug/gpio
+    gpio84  : out low  -> out low     (CHIP_EN: unchanged, see note)
+    gpio85  : out low  -> out high    (BT_EN, hci_qca drives it)
+    gpio130 : out low  -> out high    (wifi_1v8_vreg)  PASS
+    gpio132 : out low  -> out high    (wifi_3v3_vreg)  PASS
+
+  dmesg, Bluetooth (before: only "command 0xfc00 tx timeout" +
+  "Reading QCA version information failed (-110)" at 18 s, no ids):
+    [  11.463113] Bluetooth: hci0: QCA Product ID   :0x00000008
+    [  11.469096] Bluetooth: hci0: QCA SOC Version  :0x00000023
+    [  11.474704] Bluetooth: hci0: QCA ROM Version  :0x00000302
+    [  11.485803] Bluetooth: hci0: QCA Patch Version:0x00000111
+    [  11.496480] Bluetooth: hci0: QCA controller version 0x00230302
+    [  11.503622] Bluetooth: hci0: QCA Downloading qca/rampatch_00230302.bin
+    [  11.769767] Bluetooth: hci0: QCA Downloading qca/nvm_00230302.bin
+    [  11.967589] Bluetooth: hci0: QCA setup on UART is completed
+
+  bluetoothctl list / show (before: "No default controller available"):
+    Controller 00:00:00:00:5A:AD debian [default]
+      Manufacturer: 0x001d (29)  Version 0x07  Powered: yes
+    hciconfig hci0: Bus: UART, UP RUNNING, HCI 4.1, LMP subversion 0x25a,
+      RX errors 0, TX 393 commands / 0 errors
+
+  SDIO still absent, as expected: /sys/bus/sdio/devices is empty and the only
+  mmc host is mmc2 (8804000.mmc, the SD card slot). wlan.ko still ends in
+  "hdd_hif_register_driver: hif registration timedout" -> sdhc_1 (7c4000) is
+  still disabled by the firmware fixup, untouched by this experiment.
+
+Verdict: A passes the stated criteria. The rails are the only blocker for BT;
+BT works even though gpio84 (CHIP_EN) is still low, i.e. the pwrseq reset line
+is not needed for the BT half of the module (it only ever gets driven when
+sdhc_1 probes, and sdhc_1 is disabled).
+
+Side observations (not fixed here): BT address is the unset 00:00:00:00:5A:AD,
+one "0xfc00 tx timeout" + "Frame reassembly failed (-84)" appears on the
+bluetoothd re-power at ~153 s and then recovers on the retry; neither is
+blocking a working controller.
+
+Experiment B0 -- how the DT reaches the kernel (read-only, no UEFI work)
+-----------------------------------------------------------------------
+Per the lead's 09:29 message: no UEFI changes, compare the DT delivery path.
+
+1. There is NO dtbo_a partition on this board. Only dtb_a/dtb_b (64 MiB each).
+   dtb_a is a FAT filesystem (first bytes eb 3c 90 "mkfs.fat"), not a raw blob:
+     mdir/mcopy dtb_a -> /combined-dtb.dtb, 311,688 bytes, mtime 2018-03-09
+     model      = "Quectel Technologies, Inc. QuecPi Alpha"
+     compatible = "qcom,qcs6490-idp", "qcom,qcs6490"
+     root props = qcom,msm-id <0x1f1 0x10000 0x1f2 0x10000 0x1db 0x10000 0x203 0x10000>
+                  qcom,board-id <0x22 0x00 0x22 0x01 0x22 0x600 0x22 0x601>
+                  no qcom,pmic-id
+     /soc@0/mmc@7c4000 status = "ok", has bus-width 4, supports-cqe,
+       mmc-hs400-*, resets, non-removable, no-sd, vmmc/vqmmc and the vendor's
+       quec,wifi-en-gpio (tlmm84), no mmc-pwrseq, no no-mmc
+   It is a fully merged base DTB (has __symbols__, no fragment@/__overlay__
+   nodes at all), i.e. 1.7's kernel gets one vendor 6.6 DTB, with sdhc_1 okay.
+   dtb_b is a different image (md5 d91fe34e... vs 7f614da9...), not used.
+
+2. Our UKI carries our own 7.2 DTB, and its root has NO qcom,msm-id,
+   qcom,board-id or qcom,pmic-id (fdtget -> FDT_ERR_NOTFOUND). Alias numbering
+   also differs from the vendor image:
+     vendor: mmc0 = /soc@0/mmc@7c4000   mmc1 = /soc@0/mmc@8804000
+     ours:             mmc1 = 7c4000    mmc2 = 8804000   (no mmc0 at all)
+
+3. Our DTB really does reach the kernel, patch by patch: pulled /sys/firmware/
+   fdt (156,379 B vs our 154,568 B) and diffed as dts against the built DTB.
+   Exactly four hunks, all of them firmware/kernel fixup additions:
+     /chosen            + linux,uefi-mmap-{desc-ver,desc-size,size,start},
+                          linux,uefi-system-table, bootargs   (EFI stub/kernel)
+     /memory@80000000   reg filled with the board memory map  (firmware)
+     /firmware          + qcom,platform-parts-info (subset-* part info,
+                          feature-code "Unknown", serial-number 0x68ade515,
+                          subset-wlan part-count = 1)          (firmware)
+     /soc@0/mmc@7c4000  status "okay" -> "disabled"            (firmware)
+   Everything else is byte-identical: model is still "Quectel Pi H1", the
+   mmc-pwrseq/vmmc/vqmmc/no-mmc properties are ours. So the UKI's .dtb section
+   is what boots, and the EFI DT fixup path is called on it (it is the pass that
+   inserts qcom,platform-parts-info). Nothing in the kernel tree mentions
+   qcom,platform-parts-info (grep over out/quectel-pi-h1/kernel/src) and the
+   cmdline carries no DT/overlay parameter, so the status flip is firmware-side.
+
+Reading of the evidence: the same UEFI boots vendor 1.7 with sdhc_1 okay, so it
+is not a hardcoded "disable sdhc_1"; the decision is keyed on something in the
+DT it is handed. The two candidate keys are (a) our missing qcom,msm-id /
+qcom,board-id -- every board-id-keyed fixup/overlay selection is undefined for a
+DT that carries none, and (b) the alias renumbering (7c4000 is mmc0 for the
+vendor, mmc1 for us). (a) is the more likely key and is a two-line DTS change.
+
+Experiment B1b -- make the aliases match the vendor exactly
+-----------------------------------------------------------
+Change: /aliases mmc1 (sdhc_1) and mmc2 (sdhc_2) deleted, then mmc0 = &sdhc_1,
+mmc1 = &sdhc_2, i.e. the vendor's numbering (its dtb_a has 7c4000 = mmc0).
+Measured after efi flash + boot: running fdt /soc@0/mmc@7c4000 status =
+"disabled", /sys/class/mmc_host = mmc1 only (the SD card host took the new
+mmc1 alias), no SDIO device, wlan.ko still "hif registration timedout".
+NEGATIVE, reverted.
+
+Experiment B1a -- vendor qcom,msm-id / qcom,board-id on our root
+---------------------------------------------------------------
+Change: qcom,msm-id = <0x1f1 0x10000 0x1f2 0x10000 0x1db 0x10000 0x203 0x10000>;
+        qcom,board-id = <0x22 0x00 0x22 0x01 0x22 0x600 0x22 0x601>;
+(the values read out of dtb_a's combined-dtb.dtb). Nothing else.
+Measured: running fdt carries the ids (fdtget -t x -> 1f1 10000 1f2 10000 ...)
+yet /soc@0/mmc@7c4000 is still "disabled", mmc hosts = mmc2 only, no SDIO.
+NEGATIVE, reverted.
+Incident on this boot: right after the flash the board dropped off USB and
+re-appeared as 05c6:900e ("QUSB_BULK", qdl: "Collecting crash dump from device",
+asking for OCIMEM.BIN) for ~6 min before it came back in adb by itself; the
+journal of that boot (journalctl -b -1, 19:40:12-19:43:58) ends in
+systemd-shutdown, pstore is empty, so the crash text is not recoverable. The
+next boot ran the same B1a DT with rails high and BT fine, so the ids are not
+obviously dangerous, but B1a buys nothing and is reverted.
+
+Experiment B1c -- status = "ok" instead of "okay" on sdhc_1
+----------------------------------------------------------
+Change: one string. Nothing else. PASS on the gate: the node survives.
+Measured after efi flash + boot (evidence/expB1c-*.txt):
+  running fdt /soc@0/mmc@7c4000 status = "ok"   (was "disabled")
+  /sys/class/mmc_host = mmc1 mmc2                 (7c4000 got its host back)
+  dmesg: "sdhci_msm 7c4000.mmc: allocated mmc-pwrseq"
+         "mmc1: SDHCI controller on 7c4000.mmc [7c4000.mmc] using ADMA 64-bit"
+         "mmc1: Failed to initialize a non-removable card"      (+40 ms)
+  /sys/bus/sdio/devices: EMPTY, no vendor/device id to report yet
+  wlan.ko: "hdd_hif_register_driver: hif registration timedout" (no SDIO node)
+  gpio130/132 high, gpio85 high, gpio84 low at rest (pwrseq asserted = off)
+So the firmware fixup treats the status string literally: "okay" gets rewritten
+to "disabled", "ok" is left alone. That is the actual difference between the
+vendor 1.7 DT (which spells it "ok") and ours.
+
+Why the card still does not answer -- measured, not guessed:
+  /sys/kernel/debug/mmc1/err_stats: Command CRC Errors Occurred 6,
+  Command Timeout 0, Data timeout 0, err_state 1. So CMD5 gets an answer but
+  with a bad checksum, i.e. the bus is alive and the module is powered.
+  Power path was verified independently: unbind/bind of 7c4000.mmc with a 10 ms
+  polling loop on /sys/kernel/debug/gpio shows gpio130/gpio132 high throughout
+  and gpio84 HIGH for ~80-100 ms while the host powers up (pwrseq releases
+  CHIP_EN), then low again once the failed init powers down. Rails: 3.0 V and
+  1.8 V, the same microvolt values as the vendor DT (0x2dc6c0 / 0x1b7740).
+  sdhci_msm prints "there are no valid maps for state default" 4x = one per
+  sdc1 pinctrl-0 phandle: 7.2's kodiak.dtsi sdc1 state nodes carry only
+  `pins = ...` with no bias/drive-strength, so pinctrl-msm builds zero maps and
+  nothing is applied. The vendor DT's sdc1 states carry
+  clk bias-disable + drive-strength 16, cmd/data bias-pull-up + drive 10,
+  rclk bias-pull-down. Missing CMD/DATA pull-ups are the plausible cause of a
+  CRC error without a timeout. (The matching sdc2 states in our DT do have
+  bias/drive, so the difference is not a generic 7.2 problem.)
+Next step proposed: B2 = give the four sdc1 default states the vendor's
+bias/drive-strength values (board DTS overrides on &sdc1_clk/&sdc1_cmd/
+&sdc1_data/&sdc1_rclk), nothing else.
+
+Experiment B2 -- sdc1 pin bias/drive-strength (on top of B1c)
+-------------------------------------------------------------
+Change, DT only, two things from B1c kept: for the four sdc1 default pin states
+add the vendor DT's values, nothing else:
+  &sdc1_clk  { bias-disable;  drive-strength = <16>; };
+  &sdc1_cmd  { bias-pull-up;  drive-strength = <10>; };
+  &sdc1_data { bias-pull-up;  drive-strength = <10>; };
+  &sdc1_rclk { bias-pull-down; };
+Measured after efi flash + boot (evidence/expB2-*.txt):
+  "sdhci_msm 7c4000.mmc: allocated mmc-pwrseq"
+  "mmc1: SDHCI controller on 7c4000.mmc [7c4000.mmc] using ADMA 64-bit"
+  "mmc1: new UHS-I speed SDR104 SDIO card at address 0001"
+  /sys/bus/sdio/devices/mmc1:0001:1  vendor 0x0271  device 0x0701  (as planned)
+  driver: ar6k_wlan (ath10k_sdio did not grab it, no blacklist needed)
+  wlan.ko: "hifDeviceInserted: Dumping clocks (50000000,384000000)",
+           "Direct firmware load for bdwlan0000 failed" -> falls back to
+           bdwlan30.bin, "ath_hif_sdio: HIF (Atheros/multi-bss)",
+           "wlan: driver loaded in 1068000"
+  ip link: wlan0 (00:03:7f:50:00:01) and p2p0 appear
+  iw dev wlan0 scan -> 64 BSS lines, e.g. "SSID: Quectel_Pi" at -19 dBm,
+           "SSID: xiupax_5g" at -37 dBm
+  gpio84/85/130/132 all HIGH now (84 stays high: the controller is powered)
+  BT unchanged: "Controller 00:00:00:00:5A:AD debian [default]", QCA ROM
+           0x00000302 / SOC 0x00000023 still read after the reboot
+Note: the board had no `iw`, so `apt-get install -y iw` was run on it for the
+scan check; nothing else on the board was changed and no package went into the
+build.
+The "no valid maps for state default" lines are gone (the sdc1 states now
+produce pinctrl maps), which is also the only visible difference from B1c.
+
+PASS. Then a plain `adb reboot` (no flash) was done to check the fix is not a
+one-boot artefact: SDIO 0271:0701 present again, wlan0 up, 64 BSS, BT controller
+present, driver loaded.
+
+Final DTS state in boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts
+(all comments trimmed to their reason, dtb rebuilt after the comment edit and
+compared byte-identical to the flashed one):
+  1. wifi_3v3_vreg / wifi_1v8_vreg: regulator-always-on + regulator-boot-on.
+  2. &sdc1_clk/&sdc1_cmd/&sdc1_data/&sdc1_rclk: vendor bias/drive-strength.
+  3. &sdhc_1 status = "ok"  (not "okay": the UEFI DT fixup rewrites "okay").
+Rollback: /tmp/efi.base.img (pre-experiment), /tmp/efi.expA.img (Experiment A).
+
+Artifacts of the passing build (out/ is not committed):
+  out/quectel-pi-h1/kernel/obj/arch/arm64/boot/dts/qcom/qcs6490-quectel-pi-h1.dtb
+  out/quectel-pi-h1/linux-quectel-pi-h1.efi
+  out/quectel-pi-h1/flash/efi.img  (+ rawprogram-efi.xml, efi line only)
+Copies: /tmp/dtb.expB2, /tmp/dts.expB2, /tmp/efi.expB2.img-backed up efi.
+
+What is NOT done / not verified: the kernel deb in out/.../local-repo is still
+the old one (no version bump, no full ./build-firmware.sh per the contract), so
+a fresh image build must pick these DTS changes up on the next real build. The
+module's BD address is still the unset 00:00:00:00:5A:AD, one "0xfc00 tx
+timeout"+"Frame reassembly failed (-84)" still appears at bluetoothd's re-power
+and recovers on the retry, and qcom_cfg.ini is read from /usr/lib/firmware/wlan
+(vendor deb) - none of that was touched here.
+
+Step 1-4 finalization (after lead's 10:06/10:37 messages)
+--------------------------------------------------------
+1. DTS = Experiment A + B1c + B2, comments trimmed to their reason (no "Exp"
+   wording). Rebuilt after the comment edits: byte-identical DTB
+   (md5 10292c513184b0da78abf721d6d681b3).
+   NOTE: `git diff` of this file vs HEAD also shows the pre-existing
+   uncommitted wifi-pwrseq / usb_2 / usb_1-wakeup hunks from before this task.
+2. qcacld.conf KMOD_AUTOLOAD=no. Rebuilt deb: only
+   ./lib/modules/$KVER/updates/wlan.ko, no modules-load.d entry.
+   ath10k_sdio would claim 0271:0701 (sdio.c:2664-2665, CONFIG_ATH10K_SDIO=m),
+   blacklist already present as boards/quectel-pi-h1/rootfs/etc/modprobe.d/
+   qcacld.conf and confirmed in the built vendor deb + rootfs.tar.
+3. qcacld trim: already minimal (223 .*.o.cmd -> 222/222 .c used; 586 files
+   used-or-build-system; only ADAPTATIONS.md 7,159 B not compiled). Tree
+   587 files / 27,543,143 B (pre-trim 637 / 29,127,429 B, README §2).
+4. Fixed obj-tree side effect of my earlier dtb-only loop: kernel.release had
+   become "7.2.0+" (make without LOCALVERSION); restored with LOCALVERSION=
+   -qcom-next-20260826, `make kernelrelease` verified.
+
+Full build: ./build-firmware.sh quectel-pi-h1 -> build2.log (about 7 min:
+kernel deb rev 9 rebuilt, kmod-qcacld, vendor, incremental rootfs, UKI, images;
+0 errors in log; all stamps fresh afterwards; stage 5 was the incremental
+local-repo rootfs update, recipe stamp unchanged).
+Verified artifacts: kernel deb DTB md5 == 10292c51...; UKI .dtb section first
+154,660 bytes == same; rootfs.tar has ./etc/modprobe.d/qcacld.conf,
+./usr/lib/modules/$KVER/updates/wlan.ko and NO modules-load.d/wlan.conf.
+
+Full flash: adb /sbin/reboot edl -> qdl -s ufs -i . prog_firehose_Qcm6490_ddr.elf
+rawprogram0.xml -> "flashed efi" + "flashed system" (efi 174762, system 167772 kB/s).
+
+Measured on the freshly flashed image (boot 1 and a clean `/sbin/reboot` boot 2,
+different boot_id):
+  systemd-modules-load started 8.67 s -> Finished at 11.38-12.03 s (no 140 s stall;
+    only libcomposite / goodix_ts / lt9611uxd / lt9611uxc are in modules-load)
+  SDIO 0271:0701 appears at ~8.6 s, wlan.ko loaded at ~10.6 s by udev on the SDIO
+    modalias, driver ar6k_wlan, ath10k not loaded (lsmod count 0), "wlan: driver
+    loaded in 1152000"
+  wlan0 00:03:7f:50:00:01 + p2p0, `ip link set wlan0 up` then `iw dev wlan0 scan`
+    -> 67-68 BSS (xiupax, xiupax_5g, ...)
+  BT hardware init fine: QCA Product 0x08, SOC 0x23, ROM 0x0302, "QCA setup on
+    UART is completed" at 11.5-11.9 s
+  BUT bluetooth.service stays inactive on this image: another teammate's
+    untracked unit quectel-bt-mac@hci0.service (boards/quectel-pi-h1/rootfs/etc/
+    systemd/system/quectel-bt-mac@.service + usr/libexec/quectel-bt-mac) is
+    Before=bluetooth.service and its `btmgmt --index 0 --timeout 15 info` hangs
+    (still running after minutes). `systemctl stop quectel-bt-mac@hci0.service`
+    -> bluetooth.service active, `bluetoothctl list` shows
+    Controller 00:00:00:00:5A:AD debian [default]. Not caused by the Wi-Fi work;
+    needs btmac's fix. (tee-supplicant.service also failed at boot.)
+
+Step 3 actual trim (lead's 2nd request) -- removed the one unused file
+---------------------------------------------------------------------
+Re-derived from the 223 out/quectel-pi-h1/kmod-build/qcacld/.*.o.cmd
+(source_/deps_/savedcmd_ tokens resolved against the build dir):
+  582 files referenced by the build + 4 build-system files
+  (Makefile, Kbuild, Kconfig, Android.mk at the root) = 586 of 587.
+  The only file not used by the build: ADAPTATIONS.md (7,159 B, porting notes).
+Removed it (copy kept at /tmp/qcacld-ADAPTATIONS.md.saved), no empty dirs left.
+  before: 587 files, 27,543,143 bytes
+  after:  586 files, 27,535,984 bytes   (-1 file, -7,159 bytes)
+(the 637 -> 586 bulk trim was already done in the earlier session, README §2)
+tools/build-kmods.sh quectel-pi-h1 qcacld from the trimmed tree: rc=0, 42 s,
+deb 24,426,474 B, dpkg-deb -c = ./lib/modules/$KVER/updates/wlan.ko only,
+wlan.ko 135,325,016 B (same sizes as pre-trim: the doc was not compiled).
+Installed on the board: adb push -> `apt install --reinstall -y /tmp/wlan.deb`
+(plain apt install said "already newest"), board wlan.ko md5
+ae832c35a34d9d0617762d9011a3da0a == the freshly built deb's.
+Then /sbin/reboot (new boot_id d055310b...): SDIO 0271:0701 -> ar6k_wlan,
+wlan.ko loaded at 11.1 s (modules-load finished 11.8 s), wlan0 present,
+`ip link set wlan0 up; iw dev wlan0 scan` -> 69 BSS, ath10k not loaded,
+BT hardware init fine (QCA SOC 0x23 / ROM 0x0302, "setup on UART completed").
+Note: the kmod-qcacld stamp now reads stale (its input hash includes the tree);
+the next ./build-firmware.sh rebuilds only that 42 s step, nothing else.

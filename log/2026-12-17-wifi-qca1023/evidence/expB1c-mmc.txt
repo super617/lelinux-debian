@@ -1,0 +1,21 @@
+[    3.117313] platform 7c4000.mmc: Adding to iommu group 0
+[    5.461957] sdhci_msm 7c4000.mmc: there are no valid maps for state default
+[    5.462004] sdhci_msm 7c4000.mmc: there are no valid maps for state default
+[    5.462045] sdhci_msm 7c4000.mmc: there are no valid maps for state default
+[    5.462084] sdhci_msm 7c4000.mmc: there are no valid maps for state default
+[    5.462725] sdhci_msm 7c4000.mmc: allocated mmc-pwrseq
+[    5.613463] mmc1: SDHCI controller on 7c4000.mmc [7c4000.mmc] using ADMA 64-bit
+[    5.654293] mmc1: Failed to initialize a non-removable card
+[   11.547172] ath_hif_sdio: HIF (Atheros/multi-bss)
+[    5.462004] sdhci_msm 7c4000.mmc: there are no valid maps for state default
+[    5.462045] sdhci_msm 7c4000.mmc: there are no valid maps for state default
+[    5.462084] sdhci_msm 7c4000.mmc: there are no valid maps for state default
+[    5.462725] sdhci_msm 7c4000.mmc: allocated mmc-pwrseq
+[    5.613463] mmc1: SDHCI controller on 7c4000.mmc [7c4000.mmc] using ADMA 64-bit
+[    5.654293] mmc1: Failed to initialize a non-removable card
+[  306.239539] sdhci_msm 7c4000.mmc: there are no valid maps for state default
+[  306.239595] sdhci_msm 7c4000.mmc: there are no valid maps for state default
+[  306.239638] sdhci_msm 7c4000.mmc: there are no valid maps for state default
+[  306.239680] sdhci_msm 7c4000.mmc: there are no valid maps for state default
+[  306.240500] sdhci_msm 7c4000.mmc: allocated mmc-pwrseq
+[  306.384257] mmc1: SDHCI controller on 7c4000.mmc [7c4000.mmc] using ADMA 64-bit

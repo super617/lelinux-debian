@@ -1,0 +1,20 @@
+BSS 54:a7:03:0e:ad:cc(on wlan0)
+	signal: -37.00 dBm
+	SSID: xiupax_5g
+		 * OBSS non-GF present: 0
+		 * BSS Transition
+	BSS Load:
+BSS 50:fe:39:eb:62:27(on wlan0)
+	signal: -35.00 dBm
+	SSID: Quectel_Pi
+		 * OBSS non-GF present: 0
+		 * BSS Transition
+		 * SSID List
+BSS 50:fe:39:eb:62:26(on wlan0)
+	signal: -19.00 dBm
+	SSID: Quectel_Pi
+		 * OBSS non-GF present: 0
+		 * BSS Transition
+		 * SSID List
+BSS 5a:fe:39:eb:62:26(on wlan0)
+	signal: -20.00 dBm

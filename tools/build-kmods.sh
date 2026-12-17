@@ -114,7 +114,7 @@ for name in "${names[@]}"; do
         -w "$bdir" \
         "$KMOD_IMAGE" bash -c '
 set -e
-make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LOCALVERSION="$LV" \
+make -j"$(nproc)" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LOCALVERSION="$LV" \
      modules "$@"
 for ko in ./*.ko; do
     [ -f "$ko" ] || continue

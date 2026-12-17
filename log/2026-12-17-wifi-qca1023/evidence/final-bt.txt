@@ -1,0 +1,9 @@
+Controller 00:00:00:00:5A:AD (public)
+	Manufacturer: 0x001d (29)
+	Version: 0x07 (7)
+	Name: debian
+	Alias: debian
+	Class: 0x006c0000 (7077888)
+[   11.472242] Bluetooth: hci0: QCA Product ID   :0x00000008
+[   11.478947] Bluetooth: hci0: QCA SOC Version  :0x00000023
+[   11.484716] Bluetooth: hci0: QCA ROM Version  :0x00000302

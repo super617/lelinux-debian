@@ -339,6 +339,50 @@
 		regulator-max-microvolt = <1800000>;
 		enable-active-high;
 	};
+
+	wifi_pwrseq: wifi-pwrseq {
+		compatible = "mmc-pwrseq-simple";
+		/* ACTIVE_LOW: asserted while off, released high at power-up. */
+		reset-gpios = <&tlmm 84 GPIO_ACTIVE_LOW>;
+		post-power-on-delay-ms = <100>;
+	};
+};
+
+/* QCA1023 Wi-Fi on sdhc_1 (SDIO). 7.2's sdc1 states carry no bias/drive, so
+ * CMD fails CRC; these are the vendor DT's values. */
+&sdc1_clk {
+	bias-disable;
+	drive-strength = <16>;
+};
+
+&sdc1_cmd {
+	bias-pull-up;
+	drive-strength = <10>;
+};
+
+&sdc1_data {
+	bias-pull-up;
+	drive-strength = <10>;
+};
+
+&sdc1_rclk {
+	bias-pull-down;
+};
+
+&sdhc_1 {
+	/* The UEFI DT fixup rewrites status "okay" to "disabled"; "ok" survives. */
+	status = "ok";
+	bus-width = <4>;
+	non-removable;
+	no-sd;
+	/* SDIO only: no eMMC/HS400, and CQE is not usable for SDIO. */
+	no-mmc;
+	/delete-property/ supports-cqe;
+	cap-sdio-irq;
+	keep-power-in-suspend;
+	vmmc-supply = <&wifi_3v3_vreg>;
+	vqmmc-supply = <&wifi_1v8_vreg>;
+	mmc-pwrseq = <&wifi_pwrseq>;
 };
 
 /*

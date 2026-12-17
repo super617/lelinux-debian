@@ -1,0 +1,4 @@
+ gpio84  : out high func0 2mA pull down
+ gpio85  : out high func0 2mA no pull
+ gpio130 : out high func0 2mA pull down
+ gpio132 : out high func0 2mA pull down

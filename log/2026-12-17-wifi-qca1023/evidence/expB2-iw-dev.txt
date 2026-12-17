@@ -1,0 +1,13 @@
+phy#0
+	Interface p2p0
+		ifindex 4
+		wdev 0x2
+		addr 02:03:7f:d6:00:01
+		type managed
+		txpower 0.00 dBm
+	Interface wlan0
+		ifindex 3
+		wdev 0x1
+		addr 00:03:7f:50:00:01
+		type managed
+		txpower 0.00 dBm

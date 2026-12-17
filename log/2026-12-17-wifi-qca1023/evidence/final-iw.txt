@@ -1,0 +1,7 @@
+Interface wlan0
+	ifindex 3
+	wdev 0x1
+	addr 00:03:7f:50:00:01
+	type managed
+	wiphy 0
+	txpower 0.00 dBm
