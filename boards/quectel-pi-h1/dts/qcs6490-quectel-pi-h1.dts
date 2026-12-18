@@ -399,6 +399,8 @@
 	snps,dis_enblslpm_quirk;
 	snps,dis-u2-entry-quirk;
 	snps,dis-u1-entry-quirk;
+	/* Arm the HS/DP/DM PHY wake IRQs instead of powering off the controller. */
+	wakeup-source;
 	status = "okay";
 };
 
