@@ -1,0 +1,19 @@
+S2c baseline on current image (old DTB model QCM6490-IDP, hog on GPIO142)
+Card: 0 [QCM6490IDP] qcm6490 - QCM6490-IDP
+Routing set via amixer -D hw:0 per UCM draft Headphones + Headset Mic:
+  see s2c-route-setup.txt (0 failures)
+Playback: timeout 20 speaker-test -D hw:0,2 -c2 -t sine -l1
+  exit 0; output in s2c-speaker-test.txt
+  new dmesg after play: [604.509658] wcd937x_codec audio-codec-0: clk already disabled
+  no q6apm/gpr/APM errors during play (APM timeout only once at boot 16.233254)
+Capture:
+  arecord -D hw:0,3 -f S16_LE -r 48000 -c 1 -d 5 -> failed: Channels count non available
+  arecord -D hw:0,3 -f S16_LE -r 48000 -c 2 -d 5 -> exit 0, 960044-byte wav
+  RMS (s2c-capture-rms.txt): frames=240000 ch=2 48000Hz
+    overall_rms=210.280 lsb (-43.85 dBFS)
+    ch0 rms=297.381 lsb (-40.84 dBFS) peak=28450
+    ch1 rms=0.000 lsb peak=0
+  new audio dmesg during capture: [638.587352] wcd937x_codec audio-codec-0: clk already disabled
+  no q6apm graph errors; APM timeout remains only boot probe timeout.
+Note: board auto-suspended/resumed around t=627s (PM suspend exit, USB gadget re-enumerated);
+boot_id unchanged b1531e95-c66f-41c9-b8b0-773cfef6eeaa; adb transiently dropped.

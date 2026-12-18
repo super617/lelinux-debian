@@ -1,0 +1,51 @@
+boot_id=9f46a89c-98a1-4a8c-a9f4-a935dad22993
+uptime=167.60 1239.96
+fdt_md5=a256a09ff557a934d1cfa5a5a02ebe80
+--- cards
+ 0 [QuectelPiH1    ]: qcm6490 - Quectel-Pi-H1
+                      Quectel-Pi-H1
+--- sound model
+Quectel-Pi-H1
+--- gpio142
+ gpio141 : in  low  func0 2mA no pull
+ gpio142 : out low  func0 2mA pull down
+ gpio143 : in  low  func0 2mA pull down
+--- wpctl status
+Audio
+ ├─ Devices:
+ │      48. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   50. Built-in Audio Headphones playback  [vol: 0.40]
+ │  
+ ├─ Sources:
+ │  *   56. Built-in Audio Headset microphone   [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        67. GNOME Settings                                              
+             52. monitor_FR     
+             53. input_FR        < Headphones playback:monitor_FR	[active]
+             69. monitor_FL     
+             70. input_FL        < Headphones playback:monitor_FL	[active]
+        68. GNOME Settings                                              
+             72. monitor_FR     
+             75. input_FL        < Headset microphone:capture_FL	[active]
+             76. input_FR        < Headset microphone:capture_FR	[active]
+             77. monitor_FL     
+
+Video
+--- devices_deferred
+17a10040.wifi	ath11k: failed to get rproc
+--- tplg/ucm files
+lrwxrwxrwx 1 root root   20 Apr 14 06:41 /usr/lib/firmware/qcom/qcm6490/Quectel-Pi-H1-tplg.bin -> QCM6490-IDP-tplg.bin
+
+/usr/share/alsa/ucm2/conf.d/qcm6490/:
+total 8
+-rw-r--r-- 1 root root 539 Apr 14 06:41 QCM6490-IDP.conf
+-rw-r--r-- 1 root root 502 Dec 18  2026 Quectel-Pi-H1.conf
+
+/usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/:
+total 4
+-rw-r--r-- 1 root root 2500 Dec 18  2026 HiFi.conf

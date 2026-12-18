@@ -1,0 +1,116 @@
+===DATE===
+2026-12-18 12:47:24 +0700
+===UPTIME===
+ 12:47:24 up 9 min,  2 users,  load average: 1.37, 0.52, 0.33
+===UDC===
+total 0
+lrwxrwxrwx 1 root root 0 Dec 18 12:46 a600000.usb -> ../../devices/platform/soc@0/a600000.usb/udc/a600000.usb
+/sys/class/usb_role/a600000.usb-role-switch/role=device
+===G1===
+UDC=a600000.usb
+-rw------- 1 root root 0 Dec 18 12:47 /dev/usb-ffs/adb/ep0
+===ADBD===
+active
+2590 /usr/lib/android-sdk/platform-tools/adbd
+===DMESG===
+[    1.047456] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    1.065431] /soc@0/eud@88e0000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    1.073148] /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/eud@88e0000
+[    1.080962] /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    2.148441] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    2.168183] /soc@0/eud@88e0000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    2.176572] /soc@0/eud@88e0000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    2.184313] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    2.192038] /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/eud@88e0000
+[    2.199895] /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    3.130495] platform a600000.usb: Adding to iommu group 10
+[    5.332308] sysfs: cannot create duplicate filename '/devices/platform/soc@0/a600000.usb/software_node'
+[    9.977104] scsi 0:0:0:49476: Attached scsi generic sg1 type 30
+[   10.428647] get offset 0x110, ver=0x1052
+[  553.647202] dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[  557.434551] dwc3-qcom a600000.usb: request 00000000f4f979a7 was not queued to ep0out
+[  557.476047] ffs_data_put(): freeing
+===TRACE===
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 71/71   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+   systemd-sleep-2527    [007] .....   553.448157: suspend_resume: suspend_enter[3] begin
+   systemd-sleep-2527    [007] .....   553.448159: suspend_resume: sync_filesystems[0] begin
+   systemd-sleep-2527    [007] .....   553.476994: suspend_resume: sync_filesystems[0] end
+   systemd-sleep-2527    [000] .....   553.485403: suspend_resume: freeze_processes[0] begin
+   systemd-sleep-2527    [000] .....   553.517090: suspend_resume: freeze_processes[0] end
+   systemd-sleep-2527    [000] .....   553.517092: suspend_resume: suspend_enter[3] end
+   systemd-sleep-2527    [004] .....   553.528832: suspend_resume: dpm_prepare[2] begin
+   systemd-sleep-2527    [004] .....   553.529940: suspend_resume: dpm_prepare[2] end
+   systemd-sleep-2527    [004] .....   553.529940: suspend_resume: dpm_suspend[2] begin
+   systemd-sleep-2527    [001] .....   556.001691: suspend_resume: dpm_suspend[2] end
+   systemd-sleep-2527    [001] .....   556.001699: suspend_resume: dpm_suspend_late[2] begin
+   systemd-sleep-2527    [001] .....   556.013206: suspend_resume: dpm_suspend_late[2] end
+   systemd-sleep-2527    [001] .....   556.014146: suspend_resume: dpm_suspend_noirq[2] begin
+   systemd-sleep-2527    [001] .....   556.040117: suspend_resume: dpm_suspend_noirq[2] end
+   systemd-sleep-2527    [001] .....   556.040225: suspend_resume: CPU_OFF[7] begin
+   systemd-sleep-2527    [001] .....   556.045316: suspend_resume: CPU_OFF[7] end
+   systemd-sleep-2527    [001] .....   556.045320: suspend_resume: CPU_OFF[6] begin
+   systemd-sleep-2527    [001] .....   556.048882: suspend_resume: CPU_OFF[6] end
+   systemd-sleep-2527    [001] .....   556.048886: suspend_resume: CPU_OFF[5] begin
+   systemd-sleep-2527    [001] .....   556.051730: suspend_resume: CPU_OFF[5] end
+   systemd-sleep-2527    [001] .....   556.051733: suspend_resume: CPU_OFF[4] begin
+   systemd-sleep-2527    [001] .....   556.054665: suspend_resume: CPU_OFF[4] end
+   systemd-sleep-2527    [001] .....   556.054669: suspend_resume: CPU_OFF[3] begin
+   systemd-sleep-2527    [001] .....   556.058900: suspend_resume: CPU_OFF[3] end
+   systemd-sleep-2527    [001] .....   556.058904: suspend_resume: CPU_OFF[2] begin
+   systemd-sleep-2527    [001] .....   556.062899: suspend_resume: CPU_OFF[2] end
+   systemd-sleep-2527    [001] .....   556.062903: suspend_resume: CPU_OFF[1] begin
+   systemd-sleep-2527    [000] .....   556.067142: suspend_resume: CPU_OFF[1] end
+   systemd-sleep-2527    [000] d....   556.067146: suspend_resume: syscore_suspend[0] begin
+   systemd-sleep-2527    [000] d....   556.067188: suspend_resume: syscore_suspend[0] end
+   systemd-sleep-2527    [000] d....   556.067188: suspend_resume: machine_suspend[3] begin
+   systemd-sleep-2527    [000] d....   556.067188: suspend_resume: machine_suspend[3] end
+   systemd-sleep-2527    [000] d....   556.067188: suspend_resume: syscore_resume[0] begin
+   systemd-sleep-2527    [000] dN...   556.067208: suspend_resume: syscore_resume[0] end
+   systemd-sleep-2527    [000] .....   556.067359: suspend_resume: CPU_ON[1] begin
+   systemd-sleep-2527    [000] .....   556.070594: suspend_resume: CPU_ON[1] end
+   systemd-sleep-2527    [000] .....   556.070608: suspend_resume: CPU_ON[2] begin
+   systemd-sleep-2527    [000] .....   556.073028: suspend_resume: CPU_ON[2] end
+   systemd-sleep-2527    [000] .....   556.073041: suspend_resume: CPU_ON[3] begin
+   systemd-sleep-2527    [000] .....   556.075528: suspend_resume: CPU_ON[3] end
+   systemd-sleep-2527    [000] .....   556.075540: suspend_resume: CPU_ON[4] begin
+   systemd-sleep-2527    [000] .....   556.077202: suspend_resume: CPU_ON[4] end
+   systemd-sleep-2527    [000] .....   556.077215: suspend_resume: CPU_ON[5] begin
+   systemd-sleep-2527    [000] .....   556.078382: suspend_resume: CPU_ON[5] end
+   systemd-sleep-2527    [000] .....   556.078394: suspend_resume: CPU_ON[6] begin
+   systemd-sleep-2527    [000] .....   556.079620: suspend_resume: CPU_ON[6] end
+   systemd-sleep-2527    [000] .....   556.079634: suspend_resume: CPU_ON[7] begin
+   systemd-sleep-2527    [000] .....   556.081048: suspend_resume: CPU_ON[7] end
+   systemd-sleep-2527    [000] .....   556.081064: suspend_resume: dpm_resume_noirq[16] begin
+   systemd-sleep-2527    [000] .....   556.406788: suspend_resume: dpm_resume_noirq[16] end
+ irq/126-8804000-150     [000] d..1.   556.407152: wakeup_source_activate: mmc2 state=0xe0001
+     ksoftirqd/0-14      [000] d.s2.   556.407452: wakeup_source_activate: c440000.spmi:pmic@0:rtc@6100 state=0xe0002
+     kworker/0:0-2438    [000] d..2.   556.407590: wakeup_source_deactivate: c440000.spmi:pmic@0:rtc@6100 state=0xf0001
+   systemd-sleep-2527    [000] .....   556.407960: suspend_resume: dpm_resume_early[16] begin
+   systemd-sleep-2527    [000] .....   556.412140: suspend_resume: dpm_resume_early[16] end
+   systemd-sleep-2527    [000] .....   556.412144: suspend_resume: dpm_resume[16] begin
+   systemd-sleep-2527    [000] .....   556.592409: suspend_resume: dpm_resume[16] end
+   systemd-sleep-2527    [000] .....   556.592414: suspend_resume: dpm_complete[16] begin
+   systemd-sleep-2527    [000] .....   556.596333: suspend_resume: dpm_complete[16] end
+   systemd-sleep-2527    [000] .....   556.596337: suspend_resume: console_resume_all[3] begin
+   systemd-sleep-2527    [000] .....   557.256811: suspend_resume: console_resume_all[3] end
+   systemd-sleep-2527    [000] .....   557.256815: suspend_resume: thaw_processes[0] begin
+   systemd-sleep-2527    [000] .....   557.276554: suspend_resume: thaw_processes[0] end
+    usb ffs open-2594    [000] d....   557.557396: ffs_ep0w: (ffs_ep0_write+0x0/0x930 [usb_f_fs])
+    usb ffs open-2594    [000] d..1.   557.586386: ffs_ep0w_ret: (vfs_write+0xdc/0x380 <- ffs_ep0_write) ret=228
+    usb ffs open-2594    [000] d....   557.586447: ffs_ep0w: (ffs_ep0_write+0x0/0x930 [usb_f_fs])
+    usb ffs open-2594    [000] d..1.   557.589271: ffs_ep0w_ret: (vfs_write+0xdc/0x380 <- ffs_ep0_write) ret=32
+ adbd-usb-gadget-2596    [003] d....   557.594578: gadget_bind: (gadget_bind_driver+0x0/0x2a0)
+ adbd-usb-gadget-2596    [003] d....   557.594601: ffs_bind: (ffs_func_bind+0x0/0xac0 [usb_f_fs])
+ adbd-usb-gadget-2596    [003] d..1.   557.594626: ffs_bind_ret: (usb_add_function+0x6c/0x140 [libcomposite] <- ffs_func_bind) ret=0
+ adbd-usb-gadget-2596    [000] d..1.   557.598835: gadget_bind_ret: (really_probe+0xc4/0x2d0 <- gadget_bind_driver) ret=0

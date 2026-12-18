@@ -1,0 +1,47 @@
+PipeWire 'pipewire-0' [1.6.9, p@debian, cookie:1586565469]
+ └─ Clients:
+        33. WirePlumber                         [1.6.9, p@debian, pid:2007]
+        34. pipewire                            [1.6.9, p@debian, pid:2009]
+        47. WirePlumber [export]                [1.6.9, p@debian, pid:2007]
+        54. gnome-shell                         [1.6.9, p@debian, pid:2129]
+        55. GNOME Shell Volume Control          [1.6.9, p@debian, pid:2129]
+        56. GNOME Volume Control Media Keys     [1.6.9, p@debian, pid:2245]
+        57. Blueman                             [1.6.9, p@debian, pid:2268]
+        58. xdg-desktop-portal                  [1.6.9, p@debian, pid:2530]
+        59. Mutter                              [1.6.9, p@debian, pid:2129]
+        60. GNOME Settings                      [1.6.9, p@debian, pid:2711]
+        68. wpctl                               [1.6.9, p@debian, pid:2972]
+
+Audio
+ ├─ Devices:
+ │      48. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   35. Dummy Output                        [vol: 0.78]
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        62. GNOME Settings                                              
+             61. input_FR        < Dummy Output:monitor_FR	[active]
+             63. monitor_FL     
+             64. input_FL        < Dummy Output:monitor_FL	[active]
+             65. monitor_FR     
+
+Video
+ ├─ Devices:
+ │      49. Iris Decoder                        [v4l2]
+ │      50. Iris Encoder                        [v4l2]
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:

@@ -1,0 +1,19 @@
+2026-12-18 13:07:22 +0700
+ 13:07:22 up 29 min,  2 users,  load average: 0.34, 0.33, 0.35
+active
+4168 /usr/lib/android-sdk/platform-tools/adbd
+card0-DP-1 status=disconnected enabled=disabled dpms=On
+card0-DP-2 status=disconnected enabled=disabled dpms=On
+card0-HDMI-A-1 status=connected enabled=enabled dpms=On
+card0-Writeback-1 status=unknown enabled=disabled dpms=On
+dpu119=0
+dpuenc=0
+printk=4	4	1	7
+tracing_on=0
+tracer=nop
+kprobe=0
+wakealarm=/sys/devices/platform/soc@0/8c00000.usb/power/wakeup=enabled
+/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.1.auto/power/wakeup=enabled
+/sys/bus/usb/devices/usb1/power/wakeup=enabled
+/sys/bus/usb/devices/1-1/power/wakeup=enabled
+/sys/bus/usb/devices/1-1.2/power/wakeup=enabled

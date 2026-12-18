@@ -1,0 +1,13 @@
+boot_id: b1531e95-c66f-41c9-b8b0-773cfef6eeaa
+7.2.0-qcom-next-20260826
+#12quecpih1 SMP PREEMPT Fri Dec 18 07:43:46 UTC 2026
+fdt_md5: f8864029fd43f065e9aa14be0fb6cf45  /sys/firmware/fdt
+sound.compatible: qcom,qcm6490-idp-sndcard
+sound.model: QCM6490-IDP
+sound children:
+audio-routing  model  wcd-capture-dai-link
+compatible     name   wcd-playback-dai-link
+audio-codec-0.compatible: qcom,wcd9370-codec
+regulator-codec-3v3.name: codec_3v3_vreg
+/proc/device-tree/audio-codec-0        /proc/device-tree/sound
+/proc/device-tree/regulator-codec-3v3

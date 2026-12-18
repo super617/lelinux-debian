@@ -1,0 +1,25 @@
+entry at 05:47:40 poll 2
+exit at 05:48:02 poll 89
+FAIL: adbd/adb did not return after PM suspend exit; capturing state via serial BEFORE recovery
+serial fail state bytes=12940
+[?2004hroot@debian:~# echo ===ARM_A_FAIL_STATE===; date "+%F %T %z"; uptime
+[?2004l===ARM_A_FAIL_STATE===
+[?2004hroot@debian:~# echo ===UDC===; ls -l /sys/class/udc/; for r in /sys/class/usb_role/*/role; do echo $r=$(cat $r 2>&1); done
+[?2004l===UDC===
+[?2004hroot@debian:~# echo ===G1===; echo UDC=$(cat /sys/kernel/config/usb_gadget/g1/UDC 2>&1); ls -l /dev/usb-ffs/adb/ep0 2>&1
+[?2004l===G1===
+[?2004hroot@debian:~# echo ===ADBD===; systemctl status adbd --no-pager -l | tail -40; pgrep -a adbd
+[?2004l===ADBD===
+[?2004hroot@debian:~# echo ===DMESG===; dmesg | grep -E "udc a600000|g1|FunctionFS|failed to start|a600000|ffs" | tail -120
+[?2004l===DMESG===
+[  577.155540] udc a600000.usb: failed to start g1: -19
+[?2004hroot@debian:~# echo ===TRACE===; tail -500 /sys/kernel/debug/tracing/trace
+[?2004l===TRACE===
+    usb ffs open-2758    [002] d....   577.134365: ffs_ep0w: (ffs_ep0_write+0x0/0x930 [usb_f_fs])
+ adbd-usb-gadget-2760    [005] d....   577.155521: gadget_bind: (gadget_bind_driver+0x0/0x2a0)
+ adbd-usb-gadget-2760    [005] d....   577.155531: ffs_bind: (ffs_func_bind+0x0/0xac0 [usb_f_fs])
+ adbd-usb-gadget-2760    [005] d..1.   577.155533: ffs_bind_ret: (usb_add_function+0x6c/0x140 [libcomposite] <- ffs_func_bind) ret=-19
+    usb ffs open-2758    [004] dn.1.   577.163449: ffs_ep0w_ret: (vfs_write+0xdc/0x380 <- ffs_ep0_write) ret=228
+    usb ffs open-2758    [004] d....   577.163474: ffs_ep0w: (ffs_ep0_write+0x0/0x930 [usb_f_fs])
+ adbd-usb-gadget-2760    [005] d..1.   577.168502: gadget_bind_ret: (really_probe+0xc4/0x2d0 <- gadget_bind_driver) ret=-19
+    usb ffs open-2758    [004] d..1.   577.171146: ffs_ep0w_ret: (vfs_write+0xdc/0x380 <- ffs_ep0_write) ret=32

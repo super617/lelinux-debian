@@ -1,0 +1,7 @@
+  0: Headphones
+    Headphones playback
+  1: Headset Mic
+    Headset microphone
+  2: Line Out
+    Line Out playback (WCD9370 AUX)
+BATCH_RC=0

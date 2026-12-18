@@ -1,0 +1,38 @@
+[    9.977104] scsi 0:0:0:49476: Attached scsi generic sg1 type 30
+[  577.155540] udc a600000.usb: failed to start g1: -19
+[  577.168541] UDC core: g1: couldn't find an available UDC or it's busy
+[  815.256819] ADBD_ACT_RETRY ok attempt=1
+[  843.175195] ADBD_ACT_RETRY ok attempt=1
+[  863.959567] ADBD_ACT_RETRY ok attempt=1
+---journal---
+[  863.431993] debian adbd[3313]: 12-18 12:53:27.072  3313  3319 I adbd    : usb.cpp:300 USB event: FUNCTIONFS_ENABLE
+[  863.431993] debian adbd[3313]: 12-18 12:53:27.072  3313  3319 W adbd    : usb.cpp:328 received FUNCTIONFS_ENABLE while already enabled?
+[  863.431993] debian adbd[3313]: 12-18 12:53:27.072  3313  3356 I adbd    : transport.cpp:1253 UsbFfs: connection terminated: read 78 failed with error Cannot send after transport endpoint shutdown
+[  863.431993] debian adbd[3313]: 12-18 12:53:27.072  3313  3313 I adbd    : adb.cpp:177 UsbFfs: offline
+[  863.431993] debian adbd[3313]: 12-18 12:53:27.072  3313  3313 I adbd    : transport.cpp:936 destroying transport UsbFfs
+[  863.431993] debian adbd[3313]: 12-18 12:53:27.072  3313  3313 I adbd    : usb.cpp:169 UsbFfsConnection being destroyed
+[  863.488157] debian systemd-sleep[3435]: System returned from sleep operation 'suspend'.
+[  863.489415] debian kernel: PM: suspend exit
+[  863.511739] debian systemd[1]: Stopping adbd.service - Android Debug Bridge (ADB) daemon...
+[  863.624143] debian systemd[1]: adbd.service: Deactivated successfully.
+[  863.625231] debian systemd[1]: Stopped adbd.service - Android Debug Bridge (ADB) daemon.
+[  863.632754] debian systemd[1]: Starting adbd.service - Android Debug Bridge (ADB) daemon...
+[  863.687943] debian adbd[3478]: 12-18 12:53:27.329  3478  3478 E adbd    : auth.cpp:204 Failed to get adbd socket: Success
+[  863.687943] debian adbd[3478]: 12-18 12:53:27.329  3478  3478 E adbd    : adbd_auth.cpp:98 adbd_auth: failed to get adbd authentication socket: Success
+[  863.687943] debian adbd[3478]: 12-18 12:53:27.329  3478  3478 I adbd    : main.cpp:306 adbd started
+[  863.687943] debian adbd[3478]: 12-18 12:53:27.329  3478  3480 E adbd    : adbd_auth.cpp:300 adbd_auth: socket unavailable, disabling user prompts
+[  863.688949] debian adbd[3478]: 12-18 12:53:27.329  3478  3481 I adbd    : usb_ffs.cpp:275 opening control endpoint /dev/usb-ffs/adb/ep0
+[  863.719640] debian adbd[3478]: 12-18 12:53:27.361  3478  3481 I adbd    : usb.cpp:154 UsbFfsConnection constructed
+[  863.719897] debian adbd[3478]: 12-18 12:53:27.361  3478  3484 I adbd    : usb.cpp:261 UsbFfs-monitor thread spawned
+[  863.725522] debian adbd[3478]: 12-18 12:53:27.367  3478  3484 I adbd    : usb.cpp:300 USB event: FUNCTIONFS_BIND
+[  863.741399] debian unknown: ADBD_ACT_RETRY ok attempt=1
+[  863.735899] debian systemd[1]: Started adbd.service - Android Debug Bridge (ADB) daemon.
+[  863.768574] debian systemd[1]: systemd-suspend.service: Deactivated successfully.
+[  863.769354] debian systemd[1]: Finished systemd-suspend.service - System Suspend.
+[  863.771363] debian systemd[1]: Reached target suspend.target - Suspend.
+[  863.772118] debian systemd[1]: Stopped target suspend.target - Suspend.
+[  863.773688] debian systemd-logind[584]: Operation 'suspend' finished.
+[  863.938822] debian adbd[3478]: 12-18 12:53:27.580  3478  3484 I adbd    : usb.cpp:300 USB event: FUNCTIONFS_ENABLE
+[  863.939019] debian adbd[3478]: 12-18 12:53:27.580  3478  3518 I adbd    : usb.cpp:407 UsbFfs-worker thread spawned
+[  864.358504] debian adbd[3478]: 12-18 12:53:28.000  3478  3478 I adbd    : adb.cpp:173 UsbFfs: already offline
+[  864.358504] debian adbd[3478]: 12-18 12:53:28.000  3478  3478 I adbd    : adb.cpp:395 authentication not required

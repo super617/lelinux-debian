@@ -1,0 +1,25 @@
+A) Temp edit on board HiFi.conf: removed both ConflictingDevice blocks.
+- host boards/.../HiFi.conf unchanged md5 4ac03f3b3355baa0abc20fca70659da5
+- board temp HiFi.conf md5 ef2511da9d334655056c5aa25cce2651 (only change: conflicts removed)
+- restarted wireplumber (then both wireplumber+pipewire); fresh card device id 50; current sink id 54 Headphones.
+Result: NOT a single profile. pw-dump 50 still shows 2 HiFi profiles:
+  1) "HiFi (Headphones, Headset Mic)" -> Sink device [Headphones], Source [Headset Mic]
+  2) "HiFi (Headset Mic, Line Out)" -> Sink device [Line Out], Source [Headset Mic]
+Routes:
+  [Out] Line Out: profiles [2], devices [0]
+  [In] Headset Mic: profiles [2,1], devices [1]
+  [Out] Headphones: profiles [1], devices [2]
+Available: both profile 1 and 2 = yes; Headphones route available yes.
+Default sink: Built-in Audio Headphones playback (id 54); Source: Headset microphone (id 55); gpio142 = out low pull down.
+So conflict removal did not merge profiles; hypothesis not yet tested: ACP splits outputs that share PlaybackPCM hw:0,2 into separate profiles.
+
+B) Source check in out/quectel-pi-h1/kernel/src/sound/soc/codecs/lpass-rx-macro.c:
+- UCM Line Out enables RX_MACRO RX0 MUX AIF1_PB + RX_MACRO RX1 MUX AIF1_PB,
+  RX INT2_1 MIX1 INP0=RX0 (RX_RX0), RX INT2_2 MUX=RX1 (RX_RX1).
+- DAPM routes: RX_RX0 <- RX_MACRO RX0 MUX; RX_RX1 <- RX_MACRO RX1 MUX;
+  RX INT2_1 MIX1 -> RX INT2_1 INTERP -> RX INT2 SEC MIX -> RX INT2 MIX2 -> AUX_OUT;
+  RX INT2_2 MUX -> RX INT2_2 INTERP -> RX INT2 SEC MIX -> RX INT2 MIX2 -> AUX_OUT.
+- Therefore line-out volume controls are RX_RX0 Digital Volume (left, CDC_RX_RX0_RX_VOL_CTL)
+  and RX_RX1 Digital Volume (right, CDC_RX_RX1_RX_VOL_CTL). RX_RX2 is NOT selected in this path.
+  (Controls exist at lpass-rx-macro.c lines 2996, 3019.)
+- Not yet run: A/B line-out playback at 84 vs 90 vs 96 and clipping at 0.75 pipewire vol.

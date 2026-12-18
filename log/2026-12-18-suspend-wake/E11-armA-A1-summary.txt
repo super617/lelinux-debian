@@ -1,0 +1,4 @@
+entry at 05:47:01 poll 2
+exit at 05:47:24 poll 92
+adb back at 05:47:24 poll 3
+CYCLE A1 PASSED

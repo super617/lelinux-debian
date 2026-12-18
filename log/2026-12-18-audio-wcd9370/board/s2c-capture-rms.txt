@@ -1,0 +1,1 @@
+frames=240000 channels=2 rate=48000 bits=16; overall_rms=210.280 lsb (-43.85 dBFS); ch0: rms=297.381 lsb (-40.84 dBFS) peak=28450; ch1: rms=0.000 lsb (-999.00 dBFS) peak=0

@@ -1,0 +1,5 @@
+boot_id=9f46a89c-98a1-4a8c-a9f4-a935dad22993 uptime=533.86 4037.42
+ef2511da9d334655056c5aa25cce2651  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+=== alsaucm conflicts/supported ===
+alsaucm: error failed to get list _conflictingdevs/Line: No such file or directory
+RC=1

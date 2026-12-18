@@ -1,0 +1,3 @@
+arecord: set_params:1398: Channels count non available
+ARECORD_RC=1
+ls: cannot access '/tmp/s2c-capture.wav': No such file or directory

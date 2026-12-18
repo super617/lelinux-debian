@@ -1,0 +1,14 @@
+[   10.468665] wcd937x_codec audio-codec-0: missing qcom,mbhc-buttons-vthreshold-microvolt entry
+[   11.113682] qcom,apr 3700000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:1
+[   11.134434] qcom,apr 3700000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:2
+[   16.233254] qcom-apm gprsvc:service:2:1: CMD timeout for [1001021] opcode
+[   16.303657] qcom-soundwire 3210000.soundwire: din-ports (0) mismatch with controller (1)
+[   16.312162] qcom-soundwire 3210000.soundwire: dout-ports (5) mismatch with controller (6)
+[   16.337494] qcom-soundwire 3230000.soundwire: din-ports (3) mismatch with controller (4)
+[   16.352052] wcd937x_codec audio-codec-0: bound sdw:2:0:0217:010a:00:4 (ops wcd_sdw_component_ops [snd_soc_wcd_common])
+[   16.352092] wcd937x_codec audio-codec-0: bound sdw:3:0:0217:010a:00:3 (ops wcd_sdw_component_ops [snd_soc_wcd_common])
+[   16.376383] snd-sc8280xp sound: ASoC: Parent card not yet available, widget card binding deferred
+[   16.381432] input: QCM6490-IDP Headset Jack as /devices/platform/sound/sound/card0/input5
+[   16.474040]  MultiMedia1 Playback: ASoC: no backend DAIs enabled for MultiMedia1 Playback, possibly missing ALSA mixer-based routing or UCM profile
+[  604.509658] wcd937x_codec audio-codec-0: clk already disabled
+[  638.587352] wcd937x_codec audio-codec-0: clk already disabled

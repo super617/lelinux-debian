@@ -1,0 +1,40 @@
+3244:2026-12-18T12:21:24+07:00 debian systemd-logind[696]: The system will suspend now!
+3270:2026-12-18T12:21:24+07:00 debian kernel: PM: suspend entry (deep)
+3399:2026-12-18T12:21:33+07:00 debian systemd-sleep[4782]: System returned from sleep operation 'suspend'.
+3401:2026-12-18T12:21:33+07:00 debian kernel: PM: suspend exit
+3607:2026-12-18T12:21:42+07:00 debian systemd-logind[696]: The system will suspend now!
+3621:2026-12-18T12:21:43+07:00 debian kernel: PM: suspend entry (deep)
+3751:2026-12-18T12:21:55+07:00 debian systemd-sleep[5100]: System returned from sleep operation 'suspend'.
+3752:2026-12-18T12:21:55+07:00 debian kernel: PM: suspend exit
+3946:2026-12-18T12:22:12+07:00 debian systemd-logind[696]: The system will suspend now!
+3960:2026-12-18T12:22:12+07:00 debian kernel: PM: suspend entry (deep)
+4091:2026-12-18T12:22:32+07:00 debian kernel: PM: suspend exit
+4092:2026-12-18T12:22:32+07:00 debian systemd-sleep[5228]: System returned from sleep operation 'suspend'.
+4367:2026-12-18T12:23:57+07:00 debian kernel: [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+4383:2026-12-18T12:24:05+07:00 debian kernel: [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+4389:2026-12-18T12:24:09+07:00 debian kernel: [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+4395:2026-12-18T12:24:14+07:00 debian kernel: [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+4514:2026-12-18T12:28:15+07:00 debian systemd-logind[696]: The system will suspend now!
+4534:2026-12-18T12:28:16+07:00 debian kernel: PM: suspend entry (deep)
+4670:2026-12-18T12:28:31+07:00 debian systemd-sleep[6028]: System returned from sleep operation 'suspend'.
+4671:2026-12-18T12:28:31+07:00 debian kernel: PM: suspend exit
+4944:2026-12-18T12:31:50+07:00 debian systemd-logind[696]: The system will suspend now!
+4959:2026-12-18T12:31:51+07:00 debian kernel: PM: suspend entry (deep)
+5082:2026-12-18T12:32:00+07:00 debian systemd-logind[696]: Power key pressed short.
+5091:2026-12-18T12:32:00+07:00 debian kernel: PM: suspend exit
+5093:2026-12-18T12:32:00+07:00 debian systemd-sleep[6511]: System returned from sleep operation 'suspend'.
+5306:2026-12-18T12:32:32+07:00 debian systemd-logind[696]: The system will suspend now!
+5321:2026-12-18T12:32:33+07:00 debian kernel: PM: suspend entry (deep)
+5453:2026-12-18T12:33:35+07:00 debian systemd-sleep[6804]: System returned from sleep operation 'suspend'.
+5454:2026-12-18T12:33:35+07:00 debian kernel: PM: suspend exit
+5646:2026-12-18T12:33:51+07:00 debian systemd-logind[696]: The system will suspend now!
+5660:2026-12-18T12:33:51+07:00 debian kernel: PM: suspend entry (deep)
+5795:2026-12-18T12:34:54+07:00 debian systemd-sleep[7067]: System returned from sleep operation 'suspend'.
+5796:2026-12-18T12:34:54+07:00 debian kernel: PM: suspend exit
+5817:2026-12-18T12:34:54+07:00 debian kernel: udc a600000.usb: failed to start g1: -19
+5819:2026-12-18T12:34:54+07:00 debian kernel: UDC core: g1: couldn't find an available UDC or it's busy
+5828:2026-12-18T12:34:54+07:00 debian systemd[1]: Failed to start adbd.service - Android Debug Bridge (ADB) daemon.
+5831:2026-12-18T12:34:54+07:00 debian (sd-exec-strv)[7078]: /usr/lib/systemd/system-sleep/50-adbd-usb-resume failed with exit status 1.
+6011:2026-12-18T12:36:50+07:00 debian systemd-logind[696]: Power key pressed short.
+6012:2026-12-18T12:36:50+07:00 debian systemd-logind[696]: The system will suspend now!
+6026:2026-12-18T12:36:51+07:00 debian kernel: PM: suspend entry (deep)

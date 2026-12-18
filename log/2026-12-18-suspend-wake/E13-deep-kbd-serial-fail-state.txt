@@ -1,0 +1,303 @@
+
+[?2004l[?2004hroot@debian:~# echo ===E13_FAIL_STATE===; date "+%F %T %z"; uptime
+[?2004l===E13_FAIL_STATE===
+2026-12-18 13:06:02 +0700
+ 13:06:02 up 28 min,  2 users,  load average: 1.14, 0.41, 0.38
+[?2004hroot@debian:~# echo ===UDC===; ls -l /sys/class/udc/; for r in /sys/class/usb_role/*/role; do echo $r=$(cat $r 2>&1); done
+[?2004l===UDC===
+total 0
+lrwxrwxrwx 1 root root 0 Dec 18 12:46 a600000.usb -> ../../devices/platform/soc@0/a600000.usb/udc/a600000.usb
+/sys/class/usb_role/a600000.usb-role-switch/role=device
+[?2004hroot@debian:~# echo ===G1===; echo UDC=$(cat /sys/kernel/config/usb_gadget/g1/UDC 2>&1); ls -l /dev/usb-ffs/adb/ep0 2>&1
+[?2004l===G1===
+UDC=cat: /sys/kernel/config/usb_gadget/g1/UDC: No such file or directory
+ls: cannot access '/dev/usb-ffs/adb/ep0': No such file or directory
+[?2004hroot@debian:~# echo ===ADBD===; systemctl status adbd --no-pager -l | tail -40; pgrep -a adbd
+[?2004l===ADBD===
+× adbd.service - Android Debug Bridge (ADB) daemon
+     Loaded: loaded (/usr/lib/systemd/system/adbd.service; enabled; preset: enabled)
+     Active: failed (Result: exit-code) since Fri 2026-12-18 13:05:46 +07; 16s ago
+   Duration: 12min 19.160s
+ Invocation: 6bc372410b714692ada8fb7435a3513e
+       Docs: file:/usr/share/doc/adbd/README.adbd
+    Process: 4027 ExecStartPre=/usr/lib/android-sdk/platform-tools/adbd-usb-gadget setup (code=exited, status=0/SUCCESS)
+    Process: 4042 ExecStart=/usr/lib/android-sdk/platform-tools/adbd (code=killed, signal=TERM)
+    Process: 4047 ExecStartPost=/usr/lib/android-sdk/platform-tools/adbd-usb-gadget activate (code=exited, status=1/FAILURE)
+    Process: 4054 ExecStopPost=/usr/lib/android-sdk/platform-tools/adbd-usb-gadget reset (code=exited, status=0/SUCCESS)
+   Main PID: 4042 (code=killed, signal=TERM)
+   Mem peak: 3M
+        CPU: 151ms
+
+Dec 18 13:05:46 debian adbd[4042]: 12-18 13:05:46.704  4042  4042 E adbd    : adbd_auth.cpp:98 adbd_auth: failed to get adbd authentication socket: Success
+Dec 18 13:05:46 debian adbd[4042]: 12-18 13:05:46.704  4042  4044 E adbd    : adbd_auth.cpp:300 adbd_auth: socket unavailable, disabling user prompts
+Dec 18 13:05:46 debian adbd[4042]: 12-18 13:05:46.704  4042  4042 I adbd    : main.cpp:306 adbd started
+Dec 18 13:05:46 debian adbd[4042]: 12-18 13:05:46.704  4042  4045 I adbd    : usb_ffs.cpp:275 opening control endpoint /dev/usb-ffs/adb/ep0
+Dec 18 13:05:46 debian adbd[4042]: 12-18 13:05:46.741  4042  4045 I adbd    : usb.cpp:154 UsbFfsConnection constructed
+Dec 18 13:05:46 debian adbd[4042]: 12-18 13:05:46.741  4042  4051 I adbd    : usb.cpp:261 UsbFfs-monitor thread spawned
+Dec 18 13:05:46 debian adbd-usb-gadget[4047]: /usr/lib/android-sdk/platform-tools/adbd-usb-gadget: 71: echo: echo: I/O error
+Dec 18 13:05:46 debian systemd[1]: adbd.service: Control process exited, code=exited, status=1/FAILURE
+Dec 18 13:05:46 debian systemd[1]: adbd.service: Failed with result 'exit-code'.
+Dec 18 13:05:46 debian systemd[1]: Failed to start adbd.service - Android Debug Bridge (ADB) daemon.
+[?2004hroot@debian:~# echo ===DMESG===; dmesg | tail -120
+[?2004l===DMESG===
+[ 1582.659761] geni_i2c 980000.i2c: Unbalanced pm_runtime_enable!
+[ 1582.659778] geni_i2c 984000.i2c: Unbalanced pm_runtime_enable!
+[ 1582.659786] geni_i2c 98c000.i2c: Unbalanced pm_runtime_enable!
+[ 1582.667871] fxpm, fxgmac_resume callin
+[ 1582.668858] fxgmac_net_powerup callin
+[ 1582.668861] fxgmac start callin here.
+[ 1582.668875] CHIP_RESET 0x80000001
+[ 1582.680924] fxgmac_write_ephy_reg id 16 ok, ctrl=0x08100204, data=0x0000006a
+[ 1582.680959] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000052
+[ 1582.681018] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000231d
+[ 1582.681122] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000051
+[ 1582.681153] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x000004a9
+[ 1582.681184] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000057
+[ 1582.681215] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000274c
+[ 1582.681246] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00c
+[ 1582.681276] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000070
+[ 1582.681307] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00d
+[ 1582.681336] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[ 1582.681367] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00e
+[ 1582.681397] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00002600
+[ 1582.681506] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000027
+[ 1582.681565] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000a812
+[ 1582.681569] fxgmac_dismiss_all_int callin
+[ 1582.681611] fxgmac hw init call in
+[ 1582.681616] fxgmac_flush_tx_queues, reg=0x0000000066da7e78, val=0x001f0009
+[ 1582.681693] fxgmac_flush_tx_queues wait... reg=0x0000000066da7e78, val=0x00000000
+[ 1582.681795] enable_rss callout, rss ctrl reg=0x80001807
+[ 1582.682109] config_wol callout
+[ 1582.687542] need to map TXq(0) to TC
+[ 1582.687597] yt6801 0000:01:00.0 eth0: 1 Tx hardware queues, 8192 byte fifo per queue
+[ 1582.687617] yt6801 0000:01:00.0 eth0: 4 Rx hardware queues, 8192 byte fifo per queue
+[ 1582.687785] fxgmac_write_ephy_reg id 4 ok, ctrl=0x08040204, data=0x00001de1
+[ 1582.687845] fxgmac_write_ephy_reg id 0 ok, ctrl=0x08000204, data=0x00009140
+[ 1582.687855] fxgmac enable rx checksum.
+[ 1582.687866] fxgmac_update_vlan_hash_tabl done, hash tbl=00000000.
+[ 1582.687879] fxgmac enable MAC rx vlan stripping.
+[ 1582.687947] fxgmac_write_ephy_reg id 18 ok, ctrl=0x08120204, data=0x00000c00
+[ 1582.687952] fxgmac hw init callout
+[ 1582.688196] fxgmac_net_powerup callout, powerstate=2.
+[ 1582.688241] fxpm, fxgmac_resume callout
+[ 1582.795027] ath11k 17a10040.wifi: wcn6750 hw1.0
+[ 1583.451459] OOM killer enabled.
+[ 1583.454752] Restarting tasks: Starting
+[ 1583.460677] Restarting tasks: Done
+[ 1583.464232] efivarfs: resyncing variable state
+[ 1583.514121] efivarfs: finished resyncing variable state
+[ 1583.523787] PM: suspend exit
+[ 1583.594551] dwc3-qcom a600000.usb: request 0000000026c452ed was not queued to ep0out
+[ 1583.637835] ffs_data_put(): freeing
+[ 1583.647385] unloading
+[ 1583.682205] file system registered
+[ 1583.715967] read descriptors
+[ 1583.719129] bcdVersion must be 0x0100, stored in Little Endian order. Userspace driver should be fixed, accepting 0x0001 for compatibility.
+[ 1583.732100] bcdVersion must be 0x0100, stored in Little Endian order. Userspace driver should be fixed, accepting 0x0001 for compatibility.
+[ 1583.736749] udc a600000.usb: failed to start g1: -19
+[ 1583.745029] read strings
+[ 1583.750128] UDC core: g1: couldn't find an available UDC or it's busy
+[ 1583.842370] ffs_data_put(): freeing
+[ 1583.852982] unloading
+[ 1583.913812] fxmac, get_wol, 0x20, 0x20
+[ 1583.935304] fxgmac_close callin
+[ 1583.946872] free_channels, tx_ring=000000008bfd8a93
+[ 1583.951963] free_channels, rx_ring=00000000b02518bd
+[ 1583.956992] free_channels, channel=00000000f62269d6
+[ 1583.963520] fxgmac_close callout
+[ 1583.975062] fxgmac_open callin
+[ 1583.978241] alloc_channels, channel_head=00000000f62269d6, size=4*1344
+[ 1583.984964] allecho ===TRACE===; tail -500 /sys/kernel/debug/tracing/trace
+oc_channels, tx_ring=000000008bfd8a93, size=1*192
+[ 1583.991146] alloc_channels, rx_ring=00000000b02518bd, size=4*192
+[ 1583.997325] alloc_channels callout ok
+[ 1584.001165] fxgmac_alloc_ring..ch=0, tx_desc_cnt=1024, rx_desc_cnt=1024
+[ 1584.007999] fxgmac_alloc_ring..ch=1, tx_desc_cnt=1024, rx_desc_cnt=1024
+[ 1584.014829] fxgmac_alloc_ring..ch=2, tx_desc_cnt=1024, rx_desc_cnt=1024
+[ 1584.021702] fxgmac_alloc_ring..ch=3, tx_desc_cnt=1024, rx_desc_cnt=1024
+[ 1584.028540] alloc_rings callout ok
+[ 1584.028543] fxgmac start callin here.
+[ 1584.028558] CHIP_RESET 0x80000001
+[ 1584.050323] fxgmac_write_ephy_reg id 16 ok, ctrl=0x08100204, data=0x0000006a
+[ 1584.057644] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000052
+[ 1584.064947] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000231d
+[ 1584.072267] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000051
+[ 1584.079544] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x000004a9
+[ 1584.086813] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000057
+[ 1584.094080] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000274c
+[ 1584.101344] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00c
+[ 1584.108607] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000070
+[ 1584.115874] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00d
+[ 1584.123136] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[ 1584.130398] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00e
+[ 1584.137665] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00002600
+[ 1584.145011] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000027
+[ 1584.152308] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000a812
+[ 1584.159549] fxgmac_dismiss_all_int callin
+[ 1584.159588] fxgmac hw init call in
+[ 1584.159592] fxgmac_flush_tx_queues, reg=0x0000000066da7e78, val=0x001f0009
+[ 1584.159653] fxgmac_flush_tx_queues wait... reg=0x0000000066da7e78, val=0x00000000
+[ 1584.159748] enable_rss callout, rss ctrl reg=0x80001807
+[ 1584.188240] config_wol callout
+[ 1584.193290] need to map TXq(0) to TC
+[ 1584.197032] yt6801 0000:01:00.0 eth0: 1 Tx hardware queues, 8192 byte fifo per queue
+[ 1584.205007] yt6801 0000:01:00.0 eth0: 4 Rx hardware queues, 8192 byte fifo per queue
+[ 1584.213104] fxgmac_write_ephy_reg id 4 ok, ctrl=0x08040204, data=0x00001de1
+[ 1584.220312] fxgmac_write_ephy_reg id 0 ok, ctrl=0x08000204, data=0x00009140
+[ 1584.227470] fxgmac enable rx checksum.
+[ 1584.231337] fxgmac_update_vlan_hash_tabl done, hash tbl=00000000.
+[ 1584.237610] fxgmac enable MAC rx vlan stripping.
+[ 1584.242425] fxgmac_write_ephy_reg id 18 ok, ctrl=0x08120204, data=0x00000c00
+[ 1584.249663] fxgmac hw init callout
+[ 1584.253366] fxgmac_open callout
+[ 1586.212838] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00c
+[ 1586.220218] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00002600
+[ 1586.227527] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00d
+[ 1586.234840] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[ 1586.242250] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00e
+[ 1586.249562] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000040
+[ 1586.256844] fxgmac led cfg (speed 1000): led0=0x2600 led2=0x0040
+[ 1586.263121] yt6801 now is link up, mac_speed=1000.
+[ 1586.962656] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[ 1590.874894] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[ 1594.114501] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+echo ===E13_FAIL_END===
+[?2004hroot@debian:~# echo ===TRACE===; tail -500 /sys/kernel/debug/tracing/trace
+[?2004l===TRACE===
+# tracer: function
+#
+# entries-in-buffer/entries-written: 122/122   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+   systemd-sleep-3977    [007] .....  1579.731511: suspend_resume: suspend_enter[3] begin
+   systemd-sleep-3977    [007] .....  1579.731512: suspend_resume: sync_filesystems[0] begin
+   systemd-sleep-3977    [000] .....  1579.764728: suspend_resume: sync_filesystems[0] end
+   systemd-sleep-3977    [002] .....  1579.770904: suspend_resume: freeze_processes[0] begin
+   systemd-sleep-3977    [002] .....  1579.803050: suspend_resume: freeze_processes[0] end
+   systemd-sleep-3977    [002] .....  1579.803052: suspend_resume: suspend_enter[3] end
+   systemd-sleep-3977    [003] .....  1579.813307: suspend_resume: dpm_prepare[2] begin
+   systemd-sleep-3977    [003] .....  1579.818321: suspend_resume: dpm_prepare[2] end
+   systemd-sleep-3977    [003] .....  1579.818324: suspend_resume: dpm_suspend[2] begin
+  kworker/u32:23-3998    [000] d.h..  1579.838196: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+  kworker/u32:23-3998    [000] d.h..  1579.838247: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+  kworker/u32:23-3998    [000] d.h..  1579.838436: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1579.838485: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1579.838532: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1579.838580: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1579.838791: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1579.839078: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1579.839126: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1579.839442: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1579.853244: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1579.853292: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1579.853358: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1579.853407: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1579.952349: irq_handler_entry: irq=162 name=dp_hs_phy_irq
+ irq/162-dp_hs_p-241     [000] .....  1579.952366: qcom_dwc3_resume_irq <-irq_thread_fn
+   systemd-sleep-3977    [003] .....  1582.278273: suspend_resume: dpm_suspend[2] end
+   systemd-sleep-3977    [003] .....  1582.278277: suspend_resume: dpm_suspend_late[2] begin
+   systemd-sleep-3977    [003] .....  1582.284932: suspend_resume: dpm_suspend_late[2] end
+   systemd-sleep-3977    [003] .....  1582.285401: suspend_resume: dpm_suspend_noirq[2] begin
+   systemd-sleep-3977    [003] .....  1582.307750: suspend_resume: dpm_suspend_noirq[2] end
+   systemd-sleep-3977    [003] .....  1582.307993: suspend_resume: CPU_OFF[7] begin
+   systemd-sleep-3977    [003] .....  1582.311243: suspend_resume: CPU_OFF[7] end
+   systemd-sleep-3977    [003] .....  1582.311244: suspend_resume: CPU_OFF[6] begin
+   systemd-sleep-3977    [003] .....  1582.313531: suspend_resume: CPU_OFF[6] end
+   systemd-sleep-3977    [003] .....  1582.313532: suspend_resume: CPU_OFF[5] begin
+   systemd-sleep-3977    [003] .....  1582.315520: suspend_resume: CPU_OFF[5] end
+   systemd-sleep-3977    [003] .....  1582.315522: suspend_resume: CPU_OFF[4] begin
+   systemd-sleep-3977    [003] .....  1582.317797: suspend_resume: CPU_OFF[4] end
+   systemd-sleep-3977    [003] .....  1582.317798: suspend_resume: CPU_OFF[3] begin
+   systemd-sleep-3977    [000] .....  1582.319617: suspend_resume: CPU_OFF[3] end
+   systemd-sleep-3977    [000] .....  1582.319619: suspend_resume: CPU_OFF[2] begin
+   systemd-sleep-3977    [000] .....  1582.321285: suspend_resume: CPU_OFF[2] end
+   systemd-sleep-3977    [000] .....  1582.321286: suspend_resume: CPU_OFF[1] begin
+   systemd-sleep-3977    [000] .....  1582.322912: suspend_resume: CPU_OFF[1] end
+   systemd-sleep-3977    [000] d....  1582.322914: suspend_resume: syscore_suspend[0] begin
+   systemd-sleep-3977    [000] d....  1582.322945: suspend_resume: syscore_suspend[0] end
+   systemd-sleep-3977    [000] d....  1582.322945: suspend_resume: machine_suspend[3] begin
+   systemd-sleep-3977    [000] d....  1582.322945: suspend_resume: machine_suspend[3] end
+   systemd-sleep-3977    [000] d....  1582.322945: suspend_resume: syscore_resume[0] begin
+   systemd-sleep-3977    [000] d....  1582.322956: suspend_resume: syscore_resume[0] end
+   systemd-sleep-3977    [000] .....  1582.322987: suspend_resume: CPU_ON[1] begin
+   systemd-sleep-3977    [000] .....  1582.324189: suspend_resume: CPU_ON[1] end
+   systemd-sleep-3977    [000] .....  1582.324194: suspend_resume: CPU_ON[2] begin
+   systemd-sleep-3977    [000] .....  1582.325295: suspend_resume: CPU_ON[2] end
+   systemd-sleep-3977    [000] .....  1582.325301: suspend_resume: CPU_ON[3] begin
+   systemd-sleep-3977    [000] .....  1582.326492: suspend_resume: CPU_ON[3] end
+   systemd-sleep-3977    [000] .....  1582.326498: suspend_resume: CPU_ON[4] begin
+   systemd-sleep-3977    [002] .....  1582.328637: suspend_resume: CPU_ON[4] end
+   systemd-sleep-3977    [002] .....  1582.328645: suspend_resume: CPU_ON[5] begin
+   systemd-sleep-3977    [002] .....  1582.330334: suspend_resume: CPU_ON[5] end
+   systemd-sleep-3977    [002] .....  1582.330340: suspend_resume: CPU_ON[6] begin
+   systemd-sleep-3977    [002] .....  1582.332126: suspend_resume: CPU_ON[6] end
+   systemd-sleep-3977    [002] .....  1582.332133: suspend_resume: CPU_ON[7] begin
+   systemd-sleep-3977    [002] .....  1582.333904: suspend_resume: CPU_ON[7] end
+   systemd-sleep-3977    [002] .....  1582.333912: suspend_resume: dpm_resume_noirq[16] begin
+   systemd-sleep-3977    [002] .....  1582.658171: suspend_resume: dpm_resume_noirq[16] end
+          <idle>-0       [000] dNh1.  1582.658529: irq_handler_entry: irq=162 name=dp_hs_phy_irq
+ irq/162-dp_hs_p-241     [000] .....  1582.658618: qcom_dwc3_resume_irq <-irq_thread_fn
+ irq/126-8804000-150     [000] d..1.  1582.658633: wakeup_source_activate: mmc2 state=0x210001
+   systemd-sleep-3977    [002] .....  1582.658666: suspend_resume: dpm_resume_early[16] begin
+   systemd-sleep-3977    [002] .....  1582.660588: suspend_resume: dpm_resume_early[16] end
+   systemd-sleep-3977    [002] .....  1582.660590: suspend_resume: dpm_resume[16] begin
+  kworker/u32:23-3998    [000] .....  1582.667704: xhci_resume <-xhci_plat_resume_common
+  kworker/u32:23-3998    [000] d.h1.  1582.667751: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+  kworker/u32:23-3998    [000] d.h5.  1582.667762: wakeup_source_activate: usb1 state=0x210002
+  kworker/u32:23-3998    [000] d.h5.  1582.667764: wakeup_source_deactivate: usb1 state=0x220001
+  kworker/u32:23-3998    [000] d..3.  1582.667777: wakeup_source_activate: usb1 state=0x220002
+  kworker/u32:23-3998    [000] d..3.  1582.667777: wakeup_source_deactivate: usb1 state=0x230001
+  kworker/u32:16-3992    [002] .....  1582.667816: hub_resume <-usb_resume_interface.isra.0
+  kworker/u32:16-3992    [002] d..2.  1582.667874: wakeup_source_activate: 1-1 state=0x230002
+  kworker/u32:16-3992    [002] d..2.  1582.667876: wakeup_source_deactivate: 1-1 state=0x240001
+  kworker/u32:16-3992    [002] .....  1582.667974: usb_port_resume <-usb_generic_driver_resume
+          <idle>-0       [000] d.h1.  1582.708890: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.  1582.724607: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1582.724960: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+  kworker/u32:16-3992    [002] .....  1582.725135: hub_resume <-usb_resume_interface.isra.0
+          <idle>-0       [000] d.h1.  1582.725307: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1582.725656: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1582.726007: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1582.726387: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+  kworker/u32:16-3992    [002] .....  1582.726627: usb_port_resume <-usb_generic_driver_resume
+          <idle>-0       [000] dNh1.  1582.726776: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+  kworker/u32:16-3992    [002] d..2.  1582.726817: wakeup_source_activate: 1-1.2 state=0x240002
+  kworker/u32:16-3992    [002] d..2.  1582.726819: wakeup_source_deactivate: 1-1.2 state=0x250001
+  kworker/u32:17-3993    [000] .....  1582.726819: usb_port_resume <-usb_generic_driver_resume
+   kworker/u32:7-2532    [000] d.h1.  1582.726846: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1582.726894: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1582.726947: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1582.741060: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1582.741562: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1582.752193: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1582.768619: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1582.768692: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1582.772192: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1582.785225: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1582.785671: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] dNh1.  1582.786684: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+   systemd-sleep-3977    [002] .....  1582.786812: suspend_resume: dpm_resume[16] end
+   systemd-sleep-3977    [002] .....  1582.786814: suspend_resume: dpm_complete[16] begin
+   systemd-sleep-3977    [002] .....  1582.789995: suspend_resume: dpm_complete[16] end
+   systemd-sleep-3977    [002] .....  1582.789998: suspend_resume: console_resume_all[3] begin
+   systemd-sleep-3977    [002] .....  1583.450576: suspend_resume: console_resume_all[3] end
+   systemd-sleep-3977    [002] .....  1583.450578: suspend_resume: thaw_processes[0] begin
+  NetworkManager-708     [000] d.h..  1583.460567: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+   systemd-sleep-3977    [002] .....  1583.464205: suspend_resume: thaw_processes[0] end
+          <idle>-0       [000] d.h1.  1584.023999: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1584.156179: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1584.464004: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.  1584.557027: irq_handler_entry: irq=164 name=xhci-hcd:usb1
+          <idle>-0       [001] d.s2.  1587.909491: wakeup_source_deactivate: mmc2 state=0x260000
+   kworker/u32:4-3984    [000] d..2.  1599.006928: wakeup_source_activate: c440000.spmi:pmic@0:rtc@6100 state=0x260001
+     kworker/0:2-3851    [000] d..2.  1599.007099: wakeup_source_deactivate: c440000.spmi:pmic@0:rtc@6100 state=0x270000
+[?2004hroot@debian:~# echo ===E13_FAIL_END===
+[?2004l===E13_FAIL_END===
+[?2004hroot@debian:~# [ 1602.881259] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed

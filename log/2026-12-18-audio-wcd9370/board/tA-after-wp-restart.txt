@@ -1,0 +1,36 @@
+WP_RESTART_RC=0
+=== wpctl status ===
+Audio
+ ├─ Devices:
+ │      48. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   71. Built-in Audio Headphones playback  [vol: 0.40]
+ │  
+ ├─ Sources:
+ │  *   51. Built-in Audio Headset microphone   [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        67. GNOME Settings                                              
+             43. monitor_FL     
+             44. input_FL        < Headphones playback:monitor_FL	[active]
+             45. monitor_FR     
+             52. input_FR        < Headphones playback:monitor_FR	[active]
+        68. GNOME Settings                                              
+             35. monitor_FR     
+             36. monitor_FL     
+             39. input_FR        < Headphones playback:monitor_FR	[active]
+             40. input_FL        < Headphones playback:monitor_FL	[active]
+        75. GNOME Settings                                              
+             79. input_FL        < Headset microphone:capture_FL	[active]
+             80. input_FR        < Headset microphone:capture_FR	[active]
+             81. monitor_FL     
+             82. monitor_FR     
+
+Video
+=== alert/gpio142 ===
+ gpio141 : in  low  func0 2mA no pull
+ gpio142 : out low  func0 2mA pull down
+ gpio143 : in  low  func0 2mA pull down

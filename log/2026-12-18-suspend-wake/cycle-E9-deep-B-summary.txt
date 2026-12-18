@@ -1,0 +1,31 @@
+irq filter: irq == 136 || irq == 138 || irq == 139 || irq == 144 || irq == 145 || irq == 148 || irq == 149
+adb disconnected at poll 5 (05:32:36)
+adb back at poll 61 (05:33:37)
+== E9-deep-B IRQ deltas (wake-relevant names) ==
+  irq 11: +8707 GICv3                     27 Level     arch_timer
+  irq 136: +1 PDC                       12 Edge      dp_hs_phy_irq
+  irq 139: +31 GICv3                    274 Level     xhci-hcd:usb1
+  irq 144: +1 pmic_arb                6430823 Edge      pm8xxx_rtc_alarm
+  irq 151: +130 GICv3                    165 Level     dwc3
+== E9-deep-B display/DPU after ==
+  /sys/class/drm/card0-DP-1 status=disconnected enabled=disabled dpms=On
+  /sys/class/drm/card0-DP-2 status=disconnected enabled=disabled dpms=On
+  /sys/class/drm/card0-HDMI-A-1 status=connected enabled=enabled dpms=On
+  /sys/class/drm/card0-Writeback-1 status=unknown enabled=disabled dpms=On
+  new DPU errors: 0
+== E9-deep-B wakeup_source deltas ==
+  1-1: active 4->5 event 4->5
+  1-1.1: active 2->3 event 2->3
+  1-1.2: active 3->4 event 3->4
+  c440000.spmi:pmic@0:rtc@6100: active 13->14 event 13->14
+  mmc2: active 5->6 event 5->6
+  usb1: active 7->9 event 7->9
+== E9-deep-B trace skeleton ==
+     systemd-sleep-6804    [000] d....   806.278922: suspend_resume: machine_suspend[3] begin
+     systemd-sleep-6804    [000] d....   806.278922: suspend_resume: machine_suspend[3] end
+     systemd-sleep-6804    [003] .....   806.290643: suspend_resume: dpm_resume_noirq[16] begin
+     systemd-sleep-6804    [003] .....   806.614898: suspend_resume: dpm_resume_noirq[16] end
+       ksoftirqd/3-36      [003] d.s..   806.615177: irq_handler_entry: irq=144 name=pm8xxx_rtc_alarm
+       ksoftirqd/3-36      [003] d.s2.   806.615182: wakeup_source_activate: c440000.spmi:pmic@0:rtc@6100 state=0x2c0001
+   irq/125-8804000-148     [000] d..1.   806.615251: wakeup_source_activate: mmc2 state=0x2c0002
+       kworker/3:3-3610    [003] d..2.   806.615299: wakeup_source_deactivate: c440000.spmi:pmic@0:rtc@6100 state=0x2d0001

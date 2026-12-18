@@ -1,0 +1,83 @@
+Apr 14 06:11:12 debian systemd[832]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+Apr 14 06:11:12 debian systemd[832]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+Apr 14 06:11:12 debian systemd[832]: Started pipewire.service - PipeWire Multimedia Service.
+Apr 14 06:11:12 debian systemd[832]: Started wireplumber.service - Multimedia Service Session Manager.
+Apr 14 06:11:12 debian systemd[832]: Started filter-chain.service - PipeWire filter chain daemon.
+Apr 14 06:11:12 debian systemd[832]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Activating via systemd: service name='org.freedesktop.RealtimeKit1' unit='rtkit-daemon.service' requested by ':1.24' (uid=108 pid=872 comm="/usr/bin/pipewire")
+Apr 14 06:11:12 debian wireplumber[873]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:11:12 debian wireplumber[873]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:11:12 debian wireplumber[873]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:11:12 debian wireplumber[873]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:11:12 debian wireplumber[873]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+Apr 14 06:11:12 debian wireplumber[873]: [0:00:13.892262025] [873]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 06:11:12 debian wireplumber[873]: [0:00:13.892544317] [923]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Apr 14 06:11:12 debian wireplumber[873]: [0:00:13.894600983] [923] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=873 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:11:12 debian dbus-daemon[629]: [system] Rejected send message, 1 matched rules; type="method_call", sender=":1.2" (uid=0 pid=619 comm="/usr/libexec/bluetooth/bluetoothd") interface="org.bluez.GattProfile1" member="Release" error name="(unset)" requested_reply="0" destination=":1.33" (uid=108 pid=873 comm="/usr/bin/wireplumber")
+Apr 14 06:11:14 debian wireplumber[873]: spa.alsa: Failed to get the verb HiFi
+Apr 14 06:11:14 debian wireplumber[873]: spa.alsa: No UCM verb is valid for <<<SplitPCM=1>>>hw:0
+Apr 14 06:11:14 debian kernel:  MultiMedia1 Playback: ASoC: no backend DAIs enabled for MultiMedia1 Playback, possibly missing ALSA mixer-based routing or UCM profile
+Apr 14 06:21:43 debian systemd[1982]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+Apr 14 06:21:43 debian systemd[1982]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+Apr 14 06:21:43 debian systemd[1982]: Started pipewire.service - PipeWire Multimedia Service.
+Apr 14 06:21:43 debian systemd[1982]: Started wireplumber.service - Multimedia Service Session Manager.
+Apr 14 06:21:43 debian systemd[1982]: Started filter-chain.service - PipeWire filter chain daemon.
+Apr 14 06:21:43 debian systemd[1982]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Apr 14 06:21:43 debian wireplumber[2007]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:21:43 debian wireplumber[2007]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:21:43 debian wireplumber[2007]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:21:43 debian wireplumber[2007]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:21:43 debian wireplumber[2007]: spa.alsa: Failed to get the verb HiFi
+Apr 14 06:21:43 debian wireplumber[2007]: spa.alsa: No UCM verb is valid for <<<SplitPCM=1>>>hw:0
+Apr 14 06:21:43 debian wireplumber[2007]: [0:10:38.549040224] [2007]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 06:21:43 debian wireplumber[2007]: [0:10:38.549439599] [2036]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Apr 14 06:21:56 debian systemd[832]: Stopping filter-chain.service - PipeWire filter chain daemon...
+Apr 14 06:21:56 debian systemd[832]: Stopping pipewire-pulse.service - PipeWire PulseAudio...
+Apr 14 06:21:56 debian systemd[832]: Stopped filter-chain.service - PipeWire filter chain daemon.
+Apr 14 06:21:56 debian systemd[832]: Stopped pipewire-pulse.service - PipeWire PulseAudio.
+Apr 14 06:21:56 debian systemd[832]: Stopping wireplumber.service - Multimedia Service Session Manager...
+Apr 14 06:21:56 debian systemd[832]: Stopped wireplumber.service - Multimedia Service Session Manager.
+Apr 14 06:21:56 debian systemd[832]: Stopping pipewire.service - PipeWire Multimedia Service...
+Apr 14 06:21:56 debian systemd[832]: Stopped pipewire.service - PipeWire Multimedia Service.
+Apr 14 06:21:56 debian systemd[832]: Closed pipewire-pulse.socket - PipeWire PulseAudio.
+Apr 14 06:21:56 debian systemd[832]: Closed pipewire.socket - PipeWire Multimedia System Sockets.
+Apr 14 06:25:08 debian systemd[1982]: Stopping wireplumber.service - Multimedia Service Session Manager...
+Apr 14 06:25:08 debian systemd[1982]: Stopping filter-chain.service - PipeWire filter chain daemon...
+Apr 14 06:25:08 debian systemd[1982]: Stopping pipewire-pulse.service - PipeWire PulseAudio...
+Apr 14 06:25:08 debian systemd[1982]: Stopped filter-chain.service - PipeWire filter chain daemon.
+Apr 14 06:25:08 debian systemd[1982]: Stopped wireplumber.service - Multimedia Service Session Manager.
+Apr 14 06:25:08 debian systemd[1982]: Stopped pipewire-pulse.service - PipeWire PulseAudio.
+Apr 14 06:25:08 debian systemd[1982]: pipewire-pulse.service: Consumed 1.641s CPU time, 4.7M memory peak.
+Apr 14 06:25:08 debian systemd[1982]: Stopping pipewire.service - PipeWire Multimedia Service...
+Apr 14 06:25:08 debian xdg-desktop-por[2530]: Caught PipeWire error: connection error
+Apr 14 06:25:08 debian systemd[1982]: Stopped pipewire.service - PipeWire Multimedia Service.
+Apr 14 06:25:08 debian systemd[1982]: Started pipewire.service - PipeWire Multimedia Service.
+Apr 14 06:25:08 debian systemd[1982]: Started wireplumber.service - Multimedia Service Session Manager.
+Apr 14 06:25:08 debian systemd[1982]: Started filter-chain.service - PipeWire filter chain daemon.
+Apr 14 06:25:08 debian systemd[1982]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Apr 14 06:25:08 debian wireplumber[3001]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:25:08 debian wireplumber[3001]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:25:08 debian wireplumber[3001]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:25:08 debian wireplumber[3001]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:25:08 debian wireplumber[3001]: spa.alsa: Path HP is not a volume or mute control
+Apr 14 06:25:08 debian wireplumber[3001]: [0:14:03.678125510] [3001]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 06:25:08 debian wireplumber[3001]: [0:14:03.678606865] [3026]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'

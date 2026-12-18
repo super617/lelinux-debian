@@ -1,0 +1,100 @@
+Apr 14 06:42:35 debian urm[675]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to read from file: /proc/834/environ, Error: No such file or directory
+Apr 14 06:42:35 debian kernel: sysctl table check failed: ath_pktlog/cld/(null) procname is null
+Apr 14 06:42:35 debian kernel: sysctl table check failed: ath_pktlog/cld/(null) No proc_handler
+Apr 14 06:42:35 debian kernel: sysctl table check failed: ath_pktlog/cld/(null) procname is null
+Apr 14 06:42:35 debian NetworkManager[754]: <info>  [1776116555.2098] platform-linux: do-change-link[3]: failure 95 (Operation not supported), will try SETLINK instead of NEWLINK
+Apr 14 06:42:35 debian NetworkManager[754]: <warn>  [1776116555.2099] platform-linux: do-change-link[3]: failure 95 (Operation not supported)
+Apr 14 06:42:35 debian NetworkManager[754]: <warn>  [1776116555.2100] device (wlan0): set-hw-addr: failed to set MAC address to 66:92:2D:B8:C6:EF (scanning) (NME_UNSPEC)
+Apr 14 06:42:35 debian kernel: sysctl table check failed: ath_pktlog/cld/(null) No proc_handler
+Apr 14 06:42:35 debian kernel: sysctl table check failed: ath_pktlog/cld/(null) procname is null
+Apr 14 06:42:35 debian kernel: sysctl table check failed: ath_pktlog/cld/(null) No proc_handler
+Apr 14 06:42:35 debian wpa_supplicant[732]: nl80211: Set scan default IEs failed: ret=-22 (Invalid argument)
+Apr 14 06:42:35 debian kernel: sysctl table check failed: ath_pktlog/cld/(null) procname is null
+Apr 14 06:42:35 debian wpa_supplicant[732]: wlan0: CTRL-EVENT-SCAN-FAILED ret=-11
+Apr 14 06:42:35 debian kernel: sysctl table check failed: ath_pktlog/cld/(null) No proc_handler
+Apr 14 06:42:35 debian kernel: sysctl table check failed: ath_pktlog/cld/(null) procname is null
+Apr 14 06:42:35 debian kernel: sysctl table check failed: ath_pktlog/cld/(null) No proc_handler
+Apr 14 06:42:35 debian kernel: cld: failed to register sysctls!
+Apr 14 06:42:35 debian kernel: ATH_PKTLOGpktlog_attach: sysctl register failed for cld
+Apr 14 06:42:35 debian kernel: ol_pktlog_init: pktlogmod_init failed ret:-1
+Apr 14 06:42:35 debian systemd[1]: Finished quectel-wlan-load.service - Load the wlan driver after persist for the factory MAC.
+Apr 14 06:42:35 debian systemd[833]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+Apr 14 06:42:35 debian systemd[833]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+Apr 14 06:42:35 debian systemd[833]: Started pipewire.service - PipeWire Multimedia Service.
+Apr 14 06:42:35 debian systemd[833]: Started wireplumber.service - Multimedia Service Session Manager.
+Apr 14 06:42:35 debian systemd[833]: Started filter-chain.service - PipeWire filter chain daemon.
+Apr 14 06:42:35 debian systemd[833]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Apr 14 06:42:35 debian dbus-daemon[626]: [system] Activating via systemd: service name='org.freedesktop.RealtimeKit1' unit='rtkit-daemon.service' requested by ':1.24' (uid=108 pid=873 comm="/usr/bin/pipewire")
+Apr 14 06:42:35 debian wireplumber[878]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:42:35 debian wireplumber[878]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:42:35 debian wireplumber[878]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:42:35 debian wireplumber[878]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:42:35 debian /usr/libexec/gdm-wayland-session[882]: dbus-daemon[882]: [session uid=108 pid=882 pidfd=5] Activated service 'org.freedesktop.systemd1' failed: Process org.freedesktop.systemd1 exited with status 1
+Apr 14 06:42:35 debian gnome-session[884]: gnome-session-binary[884]: WARNING: Could not check if unit gnome-session-wayland@gnome-login.target is active: Error calling StartServiceByName for org.freedesktop.systemd1: Process org.freedesktop.systemd1 exited with status 1
+Apr 14 06:42:35 debian gnome-session-binary[884]: WARNING: Could not check if unit gnome-session-wayland@gnome-login.target is active: Error calling StartServiceByName for org.freedesktop.systemd1: Process org.freedesktop.systemd1 exited with status 1
+Apr 14 06:42:35 debian wireplumber[878]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+Apr 14 06:42:36 debian wireplumber[878]: [0:00:14.486814369] [878]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 06:42:36 debian wireplumber[878]: [0:00:14.487291869] [930]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Apr 14 06:42:36 debian wireplumber[878]: [0:00:14.491033223] [930] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Apr 14 06:42:37 debian colord[969]: failed to get edid data: EDID length is too small
+Apr 14 06:42:37 debian adsprpcd[607]: apps_std_imp.c:1172: Warning: apps_std_fopen_with_env failed with 0x2 for .//lowi//lowi_lp.conf (No such file or directory)
+Apr 14 06:42:37 debian adsprpcd[607]: mod_table.c:911: Error 0x2: open_mod_table_handle_invoke failed for handle:0xb904c360, sc:0x13050100
+Apr 14 06:42:38 debian gnome-shell[915]: Failed to parse saved session file: Failed to open file “/var/lib/gdm3/.config/mutter/sessions/105c5da68b169eeae177611655589705300000008840000.ms”: No such file or directory
+Apr 14 06:42:38 debian gnome-shell[915]: Failed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)
+Apr 14 06:42:38 debian gnome-shell[915]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+Apr 14 06:42:38 debian /usr/libexec/gdm-wayland-session[882]: dbus-daemon[882]: [session uid=108 pid=882 pidfd=5] Activated service 'org.freedesktop.systemd1' failed: Process org.freedesktop.systemd1 exited with status 1
+Apr 14 06:42:38 debian gsd-sharing[1037]: Failed to handle service change: GDBus.Error:org.freedesktop.DBus.Error.Spawn.ChildExited: Process org.freedesktop.systemd1 exited with status 1
+Apr 14 06:42:38 debian gsd-sharing[1037]: Failed to handle service change: GDBus.Error:org.freedesktop.DBus.Error.Spawn.ChildExited: Process org.freedesktop.systemd1 exited with status 1
+Apr 14 06:42:38 debian upowerd[1030]: g_udev_device_get_sysfs_path: assertion 'G_UDEV_IS_DEVICE (device)' failed
+Apr 14 06:42:38 debian upowerd[1030]: g_udev_client_query_by_sysfs_path: assertion 'sysfs_path != NULL' failed
+Apr 14 06:42:38 debian kernel: ALSA: Control name 'stream0.vol_ctrl0 MultiMedia1 Playback Volume' truncated to 'stream0.vol_ctrl0 MultiMedia1 Playback Volu'
+Apr 14 06:42:38 debian kernel: ALSA: Control name 'stream2.vol_ctrl2 MultiMedia3 Playback Volume' truncated to 'stream2.vol_ctrl2 MultiMedia3 Playback Volu'
+Apr 14 06:42:38 debian kernel: input: Quectel-Pi-H1 Headset Jack as /devices/platform/sound/sound/card0/input5
+Apr 14 06:42:38 debian upowerd[1030]: g_udev_device_get_sysfs_path: assertion 'G_UDEV_IS_DEVICE (device)' failed
+Apr 14 06:42:38 debian upowerd[1030]: g_udev_client_query_by_sysfs_path: assertion 'sysfs_path != NULL' failed
+Apr 14 06:42:38 debian upowerd[1030]: g_udev_device_get_sysfs_path: assertion 'G_UDEV_IS_DEVICE (device)' failed
+Apr 14 06:42:38 debian upowerd[1030]: g_udev_client_query_by_sysfs_path: assertion 'sysfs_path != NULL' failed
+Apr 14 06:42:38 debian systemd[1]: alsa-state.service - Manage Sound Card State (restore and store) skipped, unmet condition check ConditionPathExists=/etc/alsa/state-daemon.conf
+Apr 14 06:42:38 debian systemd[1]: Starting alsa-restore.service - Save/Restore Sound Card State...
+Apr 14 06:42:38 debian alsactl[1206]: No state is present for card QuectelPiH1
+Apr 14 06:42:38 debian alsactl[1206]: No state is present for card QuectelPiH1
+Apr 14 06:42:38 debian systemd[1]: Finished alsa-restore.service - Save/Restore Sound Card State.
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 1 matched rules; type="method_call", sender=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd") interface="org.bluez.GattProfile1" member="Release" error name="(unset)" requested_reply="0" destination=":1.33" (uid=108 pid=878 comm="/usr/bin/wireplumber")
+Apr 14 06:42:38 debian kernel:  MultiMedia1 Playback: ASoC: no backend DAIs enabled for MultiMedia1 Playback, possibly missing ALSA mixer-based routing or UCM profile
+Apr 14 06:42:38 debian wireplumber[878]: spa.alsa: Path HP is not a volume or mute control
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian dbus-daemon[626]: [system] Rejected send message, 0 matched rules; type="error", sender=":1.32" (uid=108 pid=878 comm="/usr/bin/wireplumber") interface="(unset)" member="(unset)" error name="org.bluez.MediaEndpoint1.Error.NotImplemented" requested_reply="0" destination=":1.4" (uid=0 pid=621 comm="/usr/libexec/bluetooth/bluetoothd")
+Apr 14 06:42:38 debian gnome-shell[915]: Failed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)
+Apr 14 06:42:38 debian org.gnome.Shell.desktop[1242]: Errors from xkbcomp are not fatal to the X server
+Apr 14 06:42:38 debian kernel: Bluetooth: hci0: Frame reassembly failed (-84)
+Apr 14 06:42:38 debian gsd-media-keys[1090]: Failed to grab accelerator for keybinding settings:hibernate
+Apr 14 06:42:38 debian gsd-media-keys[1090]: Failed to grab accelerator for keybinding settings:playback-repeat
+Apr 14 06:42:38 debian kernel: Bluetooth: hci0: Frame reassembly failed (-84)
+Apr 14 06:42:41 debian urm[675]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /proc/1353/environ, Error: No such process
+Apr 14 06:42:41 debian adbd[1366]: 04-14 06:42:41.409  1366  1366 E adbd    : auth.cpp:204 Failed to get adbd socket: Success
+Apr 14 06:42:41 debian adbd[1366]: 04-14 06:42:41.409  1366  1366 E adbd    : adbd_auth.cpp:98 adbd_auth: failed to get adbd authentication socket: Success
+Apr 14 06:42:42 debian urm[675]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to read from file: /proc/1543/stat, Error: No such process
+Apr 14 06:42:42 debian urm[675]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /proc/1543/environ, Error: No such file or directory
+Apr 14 06:42:44 debian quectel-bt-mac[1560]: hci0 address set to dc:2e:97:af:4c:48
+Apr 14 06:42:44 debian systemd[1]: Finished quectel-bt-mac@hci0.service - Set the factory Bluetooth address from persist NVRAM (hci0).
+Apr 14 06:42:46 debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+Apr 14 06:42:56 debian kernel: platform 17a10040.wifi: deferred probe pending: ath11k: failed to get rproc
+Apr 14 06:43:03 debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+Apr 14 06:43:04 debian xdg-desktop-por[1259]: Failed to create secret proxy: Error calling StartServiceByName for org.freedesktop.secrets: Timeout was reached

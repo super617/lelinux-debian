@@ -1,0 +1,291 @@
+[
+  {
+    "id": 50,
+    "type": "PipeWire:Interface:Device",
+    "version": 3,
+    "permissions": [ "r", "w", "x", "m" ],
+    "info": {
+      "change-mask": [ "props", "params" ],
+      "props": {
+        "alsa.card": 0,
+        "alsa.card_name": "QCM6490-IDP",
+        "alsa.driver_name": "snd_soc_sc8280xp",
+        "alsa.id": "QCM6490IDP",
+        "alsa.long_card_name": "QCM6490-IDP",
+        "api.acp.auto-port": false,
+        "api.acp.auto-profile": false,
+        "api.alsa.card": 0,
+        "api.alsa.card.longname": "QCM6490-IDP",
+        "api.alsa.card.name": "QCM6490-IDP",
+        "api.alsa.path": "hw:0",
+        "api.alsa.split-enable": true,
+        "api.alsa.use-acp": true,
+        "api.dbus.ReserveDevice1": "Audio0",
+        "api.dbus.ReserveDevice1.Priority": -20,
+        "client.id": 49,
+        "device.api": "alsa",
+        "device.bus-path": "platform-sound",
+        "device.description": "Built-in Audio",
+        "device.enum.api": "udev",
+        "device.form-factor": "internal",
+        "device.icon-name": "audio-card-analog",
+        "device.name": "alsa_card.platform-sound",
+        "device.nick": "QCM6490-IDP",
+        "device.plugged.usec": 16243325,
+        "device.string": 0,
+        "device.subsystem": "sound",
+        "device.sysfs.path": "/devices/platform/sound/sound/card0",
+        "factory.id": 15,
+        "media.class": "Audio/Device",
+        "object.id": 50,
+        "object.path": "alsa:acp:QCM6490IDP",
+        "object.serial": 50,
+        "spa.object.id": 2
+      },
+      "params": {
+        "EnumProfile": [
+          {
+            "index": 0,
+            "name": "off",
+            "description": "Off",
+            "priority": 0,
+            "available": "yes",
+            "classes": [
+              0
+            ]
+          },
+          {
+            "index": 1,
+            "name": "HiFi (Headphones, Headset Mic)",
+            "description": "HiFi quality Music (Headphones, Headset Mic)",
+            "priority": 8300,
+            "available": "yes",
+            "classes": [
+              2,
+              [
+                "Audio/Source",
+                1,
+                "card.profile.devices",
+                [ 1 ]
+              ],
+              [
+                "Audio/Sink",
+                1,
+                "card.profile.devices",
+                [ 2 ]
+              ]
+            ]
+          },
+          {
+            "index": 2,
+            "name": "HiFi (Headset Mic, Line Out)",
+            "description": "HiFi quality Music (Headset Mic, Line Out)",
+            "priority": 8200,
+            "available": "yes",
+            "classes": [
+              2,
+              [
+                "Audio/Source",
+                1,
+                "card.profile.devices",
+                [ 1 ]
+              ],
+              [
+                "Audio/Sink",
+                1,
+                "card.profile.devices",
+                [ 0 ]
+              ]
+            ]
+          },
+          {
+            "index": 3,
+            "name": "pro-audio",
+            "description": "Pro Audio",
+            "priority": 1,
+            "available": "unknown",
+            "classes": [
+              2,
+              [
+                "Audio/Source",
+                2,
+                "card.profile.devices",
+                [ 5, 6 ]
+              ],
+              [
+                "Audio/Sink",
+                2,
+                "card.profile.devices",
+                [ 3, 4 ]
+              ]
+            ]
+          }
+        ],
+        "Profile": [
+          {
+            "index": 1,
+            "name": "HiFi (Headphones, Headset Mic)",
+            "description": "HiFi quality Music (Headphones, Headset Mic)",
+            "priority": 8300,
+            "available": "yes",
+            "classes": [
+              2,
+              [
+                "Audio/Source",
+                1,
+                "card.profile.devices",
+                [ 1 ]
+              ],
+              [
+                "Audio/Sink",
+                1,
+                "card.profile.devices",
+                [ 2 ]
+              ]
+            ],
+            "save": false
+          }
+        ],
+        "EnumRoute": [
+          {
+            "index": 0,
+            "direction": "Output",
+            "name": "[Out] Line Out",
+            "description": "Line Out playback (WCD9370 AUX)",
+            "priority": 100,
+            "available": "unknown",
+            "info": [
+              3,
+              "port.type",
+              "line",
+              "device.icon_name",
+              "audio-speakers",
+              "card.profile.port",
+              "0"
+            ],
+            "profiles": [ 2 ],
+            "devices": [ 0 ]
+          },
+          {
+            "index": 1,
+            "direction": "Input",
+            "name": "[In] Headset Mic",
+            "description": "Headset microphone",
+            "priority": 100,
+            "available": "yes",
+            "info": [
+              4,
+              "port.type",
+              "headset",
+              "port.availability-group",
+              "Mic",
+              "device.icon_name",
+              "audio-headset",
+              "card.profile.port",
+              "1"
+            ],
+            "profiles": [ 2, 1 ],
+            "devices": [ 1 ]
+          },
+          {
+            "index": 2,
+            "direction": "Output",
+            "name": "[Out] Headphones",
+            "description": "Headphones playback",
+            "priority": 200,
+            "available": "yes",
+            "info": [
+              4,
+              "port.type",
+              "headphones",
+              "port.availability-group",
+              "Headphone",
+              "device.icon_name",
+              "audio-headphones",
+              "card.profile.port",
+              "2"
+            ],
+            "profiles": [ 1 ],
+            "devices": [ 2 ]
+          }
+        ],
+        "Route": [
+          {
+            "index": 1,
+            "direction": "Input",
+            "name": "[In] Headset Mic",
+            "description": "Headset microphone",
+            "priority": 100,
+            "available": "yes",
+            "info": [
+              6,
+              "port.type",
+              "headset",
+              "port.availability-group",
+              "Mic",
+              "device.icon_name",
+              "audio-headset",
+              "card.profile.port",
+              "1",
+              "route.hw-mute",
+              "true",
+              "route.hw-volume",
+              "true"
+            ],
+            "profiles": [ 2, 1 ],
+            "device": 1,
+            "props": {
+              "mute": false,
+              "channelVolumes": [ 1.000000, 1.000000 ],
+              "volumeBase": 0.562351,
+              "volumeStep": 0.000015,
+              "channelMap": [ "FL", "FR" ],
+              "softVolumes": [ 1.000000, 1.000000 ],
+              "latencyOffsetNsec": 0
+            },
+            "devices": [ 1 ],
+            "profile": 1,
+            "save": false
+          },
+          {
+            "index": 2,
+            "direction": "Output",
+            "name": "[Out] Headphones",
+            "description": "Headphones playback",
+            "priority": 200,
+            "available": "yes",
+            "info": [
+              6,
+              "port.type",
+              "headphones",
+              "port.availability-group",
+              "Headphone",
+              "device.icon_name",
+              "audio-headphones",
+              "card.profile.port",
+              "2",
+              "route.hw-mute",
+              "false",
+              "route.hw-volume",
+              "false"
+            ],
+            "profiles": [ 1 ],
+            "device": 2,
+            "props": {
+              "mute": false,
+              "channelVolumes": [ 0.063997, 0.063997 ],
+              "volumeBase": 1.000000,
+              "volumeStep": 0.000015,
+              "channelMap": [ "FL", "FR" ],
+              "softVolumes": [ 0.063997, 0.063997 ],
+              "latencyOffsetNsec": 0
+            },
+            "devices": [ 2 ],
+            "profile": 1,
+            "save": false
+          }
+        ]
+      }
+    }
+  }
+]

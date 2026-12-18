@@ -1,0 +1,6 @@
+TR=/sys/kernel/debug/tracing; for e in ffs_bind ffs_bind_ret ffs_ep0w ffs_ep0w_ret gadget_bind gadget_bind_ret; do echo 0 > $TR/events/kprobes/$e/enable 2>/dev/null; done; echo > $TR/kprobe_events; echo > $TR/trace; echo -n 'kprobes_now='; wc -l < $TR/kprobe_events; echo -n 'tracing_on='; cat $TR/tracing_on; echo -n 'printk='; cat /proc/sys/kernel/printk; echo KPROBE_CLEAN_DONE
+[?2004lkprobes_now=0
+tracing_on=0
+printk=4	4	1	7
+KPROBE_CLEAN_DONE
+[?2004hroot@debian:~# 

@@ -1,0 +1,150 @@
+Apr 14 06:21:45 debian systemd[1982]: app-gnome-user\x2ddirs\x2dupdate\x2dgtk-2253.scope: No PIDs left to attach to the scope's control group, refusing.
+Apr 14 06:21:45 debian systemd[1982]: app-gnome-user\x2ddirs\x2dupdate\x2dgtk-2253.scope: Failed with result 'resources'.
+Apr 14 06:21:45 debian systemd[1982]: Failed to start app-gnome-user\x2ddirs\x2dupdate\x2dgtk-2253.scope - Application launched by gnome-session-binary.
+Apr 14 06:21:45 debian systemd[1982]: Reached target org.gnome.SettingsDaemon.A11ySettings.target - GNOME accessibility target.
+Apr 14 06:21:45 debian systemd[1982]: Reached target org.gnome.SettingsDaemon.Datetime.target - GNOME date & time target.
+Apr 14 06:21:45 debian systemd[1982]: Reached target org.gnome.SettingsDaemon.ScreensaverProxy.target - GNOME FreeDesktop screensaver target.
+Apr 14 06:21:45 debian systemd[1982]: Started org.gnome.SettingsDaemon.Housekeeping.service - GNOME maintenance of expirable data service.
+Apr 14 06:21:45 debian systemd[1982]: Reached target org.gnome.SettingsDaemon.Housekeeping.target - GNOME maintenance of expirable data target.
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.gnome.Shell.Notifications'
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Activating via systemd: service name='org.gtk.vfs.UDisks2VolumeMonitor' unit='gvfs-udisks2-volume-monitor.service' requested by ':1.25' (uid=1000 pid=2129 comm="/usr/bin/gnome-shell")
+Apr 14 06:21:45 debian systemd[1982]: Started org.gnome.SettingsDaemon.PrintNotifications.service - GNOME printer notifications service.
+Apr 14 06:21:45 debian systemd[1982]: Reached target org.gnome.SettingsDaemon.PrintNotifications.target - GNOME printer notifications target.
+Apr 14 06:21:45 debian systemd[1982]: Starting gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor...
+Apr 14 06:21:45 debian systemd[1982]: Started org.gnome.SettingsDaemon.Rfkill.service - GNOME RFKill support service.
+Apr 14 06:21:45 debian systemd[1982]: Reached target org.gnome.SettingsDaemon.Rfkill.target - GNOME RFKill support target.
+Apr 14 06:21:45 debian systemd[1982]: Started org.gnome.SettingsDaemon.Smartcard.service - GNOME smartcard service.
+Apr 14 06:21:45 debian systemd[1982]: Reached target org.gnome.SettingsDaemon.Smartcard.target - GNOME smartcard target.
+Apr 14 06:21:45 debian systemd[1982]: Started org.gnome.SettingsDaemon.UsbProtection.service - GNOME USB protection service.
+Apr 14 06:21:45 debian systemd[1982]: Started org.gnome.SettingsDaemon.Sharing.service - GNOME file sharing service.
+Apr 14 06:21:45 debian systemd[1982]: Reached target org.gnome.SettingsDaemon.Sharing.target - GNOME file sharing target.
+Apr 14 06:21:45 debian systemd[1982]: Reached target org.gnome.SettingsDaemon.UsbProtection.target - GNOME USB protection target.
+Apr 14 06:21:45 debian systemd[1982]: Started org.gnome.SettingsDaemon.Sound.service - GNOME sound sample caching service.
+Apr 14 06:21:45 debian systemd[1982]: Reached target org.gnome.SettingsDaemon.Sound.target - GNOME sound sample caching target.
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Activating service name='org.gnome.ScreenSaver' requested by ':1.49' (uid=1000 pid=2286 comm="/usr/libexec/gsd-usb-protection")
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.gtk.vfs.UDisks2VolumeMonitor'
+Apr 14 06:21:45 debian systemd[1982]: Started gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor.
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Activating via systemd: service name='org.gtk.vfs.GPhoto2VolumeMonitor' unit='gvfs-gphoto2-volume-monitor.service' requested by ':1.25' (uid=1000 pid=2129 comm="/usr/bin/gnome-shell")
+Apr 14 06:21:45 debian systemd[1982]: Starting gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor...
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Activating service name='org.gnome.OnlineAccounts' requested by ':1.33' (uid=1000 pid=2212 comm="/usr/libexec/evolution-source-registry")
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.gnome.ScreenSaver'
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.gnome.evolution.dataserver.Sources5'
+Apr 14 06:21:45 debian systemd[1982]: Started evolution-source-registry.service - Evolution source registry.
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.gnome.Shell.CalendarServer'
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Activating via systemd: service name='org.gnome.evolution.dataserver.Calendar8' unit='evolution-calendar-factory.service' requested by ':1.32' (uid=1000 pid=2195 comm="/usr/libexec/gnome-shell-calendar-server")
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.gtk.vfs.GPhoto2VolumeMonitor'
+Apr 14 06:21:45 debian systemd[1982]: Started gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor.
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Activating via systemd: service name='org.gtk.vfs.GoaVolumeMonitor' unit='gvfs-goa-volume-monitor.service' requested by ':1.25' (uid=1000 pid=2129 comm="/usr/bin/gnome-shell")
+Apr 14 06:21:45 debian goa-daemon[2420]: goa-daemon version 3.54.5 starting
+Apr 14 06:21:45 debian systemd[1982]: Starting evolution-calendar-factory.service - Evolution calendar service...
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Activating service name='org.gnome.Identity' requested by ':1.58' (uid=1000 pid=2420 comm="/usr/libexec/goa-daemon")
+Apr 14 06:21:45 debian systemd[1982]: Starting gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor...
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.gnome.OnlineAccounts'
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.gnome.Identity'
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.gtk.vfs.GoaVolumeMonitor'
+Apr 14 06:21:45 debian systemd[1982]: Started gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor.
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Activating via systemd: service name='org.gtk.vfs.AfcVolumeMonitor' unit='gvfs-afc-volume-monitor.service' requested by ':1.25' (uid=1000 pid=2129 comm="/usr/bin/gnome-shell")
+Apr 14 06:21:45 debian systemd[1982]: Starting gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor...
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.gtk.vfs.AfcVolumeMonitor'
+Apr 14 06:21:45 debian systemd[1982]: Started gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor.
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Activating via systemd: service name='org.gtk.vfs.MTPVolumeMonitor' unit='gvfs-mtp-volume-monitor.service' requested by ':1.25' (uid=1000 pid=2129 comm="/usr/bin/gnome-shell")
+Apr 14 06:21:45 debian systemd[1982]: Starting gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor...
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.gnome.evolution.dataserver.Calendar8'
+Apr 14 06:21:45 debian systemd[1982]: Started evolution-calendar-factory.service - Evolution calendar service.
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Activating via systemd: service name='org.gnome.evolution.dataserver.AddressBook10' unit='evolution-addressbook-factory.service' requested by ':1.61' (uid=1000 pid=2430 comm="/usr/libexec/evolution-calendar-factory")
+Apr 14 06:21:45 debian systemd[1982]: Starting evolution-addressbook-factory.service - Evolution address book service...
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.gtk.vfs.MTPVolumeMonitor'
+Apr 14 06:21:45 debian systemd[1982]: Started gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor.
+Apr 14 06:21:45 debian gnome-shell[2129]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+Apr 14 06:21:45 debian gsd-usb-protect[2286]: Failed to fetch USBGuard parameters: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.usbguard1 was not provided by any .service files
+Apr 14 06:21:45 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.gnome.evolution.dataserver.AddressBook10'
+Apr 14 06:21:45 debian systemd[1982]: Started evolution-addressbook-factory.service - Evolution address book service.
+Apr 14 06:21:45 debian gnome-shell[2129]: Unable to mount volume SDCARD: Gio.IOErrorEnum: Error mounting /dev/mmcblk2p1 at /media/p/SDCARD: Filesystem type exfat not configured in kernel.
+Apr 14 06:21:46 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.gnome.Shell.Screencast'
+Apr 14 06:21:46 debian systemd[1982]: Started org.gnome.SettingsDaemon.Color.service - GNOME color management service.
+Apr 14 06:21:46 debian systemd[1982]: Reached target org.gnome.SettingsDaemon.Color.target - GNOME color management target.
+Apr 14 06:21:46 debian systemd[1982]: Started org.gnome.SettingsDaemon.Keyboard.service - GNOME keyboard configuration service.
+Apr 14 06:21:46 debian systemd[1982]: Reached target org.gnome.SettingsDaemon.Keyboard.target - GNOME keyboard configuration target.
+Apr 14 06:21:46 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Activating via systemd: service name='org.freedesktop.portal.Desktop' unit='xdg-desktop-portal.service' requested by ':1.48' (uid=1000 pid=2264 comm="/usr/bin/gnome-software --gapplication-service")
+Apr 14 06:21:46 debian systemd[1982]: Starting xdg-desktop-portal.service - Portal service...
+Apr 14 06:21:46 debian systemd[1982]: Started org.gnome.SettingsDaemon.Wacom.service - GNOME Wacom tablet support service.
+Apr 14 06:21:46 debian systemd[1982]: Reached target org.gnome.SettingsDaemon.Wacom.target - GNOME Wacom tablet support target.
+Apr 14 06:21:46 debian systemd[1982]: Started org.gnome.SettingsDaemon.Power.service - GNOME power management service.
+Apr 14 06:21:46 debian systemd[1982]: Reached target org.gnome.SettingsDaemon.Power.target - GNOME power management target.
+Apr 14 06:21:46 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Activating via systemd: service name='org.freedesktop.portal.Documents' unit='xdg-document-portal.service' requested by ':1.72' (uid=1000 pid=2530 comm="/usr/libexec/xdg-desktop-portal")
+Apr 14 06:21:46 debian systemd[1982]: Starting xdg-document-portal.service - flatpak document portal service...
+Apr 14 06:21:46 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+Apr 14 06:21:46 debian systemd[1982]: Started xdg-document-portal.service - flatpak document portal service.
+Apr 14 06:21:46 debian systemd[1982]: Started org.gnome.SettingsDaemon.MediaKeys.service - GNOME keyboard shortcuts service.
+Apr 14 06:21:46 debian systemd[1982]: Reached target org.gnome.SettingsDaemon.MediaKeys.target - GNOME keyboard shortcuts target.
+Apr 14 06:21:46 debian systemd[1982]: Reached target gnome-session.target - GNOME Session.
+Apr 14 06:21:46 debian systemd[1982]: Reached target gnome-session-wayland@gnome.target - GNOME Wayland Session (session: gnome).
+Apr 14 06:21:46 debian systemd[1982]: Reached target graphical-session.target - Current graphical user session.
+Apr 14 06:21:46 debian systemd[1982]: gnome-initial-setup-first-login.service - GNOME Initial Setup skipped, unmet condition check ConditionPathExists=!/home/p/.config/gnome-initial-setup-done
+Apr 14 06:21:46 debian gsd-keyboard[2242]: g_variant_unref: assertion 'value != NULL' failed
+Apr 14 06:21:46 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Activating via systemd: service name='org.freedesktop.impl.portal.desktop.gnome' unit='xdg-desktop-portal-gnome.service' requested by ':1.72' (uid=1000 pid=2530 comm="/usr/libexec/xdg-desktop-portal")
+Apr 14 06:21:46 debian systemd[1982]: Starting localsearch-3.service - Tracker file system data miner...
+Apr 14 06:21:46 debian systemd[1982]: Starting xdg-desktop-portal-gnome.service - Portal service (GNOME implementation)...
+Apr 14 06:21:46 debian blueman.desktop[2268]: blueman-applet 06.21.46 WARNING  PluginManager:93 load_plugin: Failed to start plugin GameControllerWakelock: Only X11 platform is supported
+Apr 14 06:21:46 debian gsd-media-keys[2245]: Failed to grab accelerator for keybinding settings:hibernate
+Apr 14 06:21:46 debian gsd-media-keys[2245]: Failed to grab accelerator for keybinding settings:playback-repeat
+Apr 14 06:21:46 debian blueman.desktop[2268]: blueman-applet 06.21.46 WARNING  PluginManager:153 __load_plugin: Not loading PPPSupport because its conflict has higher priority
+Apr 14 06:21:46 debian blueman.desktop[2268]: blueman-applet 06.21.46 WARNING  PluginManager:153 __load_plugin: Not loading DhcpClient because its conflict has higher priority
+Apr 14 06:21:46 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Activating via systemd: service name='org.bluez.obex' unit='obex.service' requested by ':1.54' (uid=1000 pid=2268 comm="/usr/bin/python3 /usr/bin/blueman-applet")
+Apr 14 06:21:46 debian systemd[1982]: Starting obex.service - Bluetooth OBEX service...
+Apr 14 06:21:46 debian obexd[2578]: OBEX daemon 5.82
+Apr 14 06:21:46 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.bluez.obex'
+Apr 14 06:21:46 debian systemd[1982]: Started obex.service - Bluetooth OBEX service.
+Apr 14 06:21:46 debian systemd[1982]: Started localsearch-3.service - Tracker file system data miner.
+Apr 14 06:21:46 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Activating service name='org.gnome.Settings.GlobalShortcutsProvider' requested by ':1.76' (uid=1000 pid=2565 comm="/usr/libexec/xdg-desktop-portal-gnome")
+Apr 14 06:21:46 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.gnome.Settings.GlobalShortcutsProvider'
+Apr 14 06:21:46 debian gnome-shell[2129]: GNOME Shell started at Tue Apr 14 2026 06:21:45 GMT+0900 (Yakutsk Standard Time)
+Apr 14 06:21:46 debian gnome-shell[2129]: Registering session with GDM
+Apr 14 06:21:46 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gnome'
+Apr 14 06:21:46 debian systemd[1982]: Started xdg-desktop-portal-gnome.service - Portal service (GNOME implementation).
+Apr 14 06:21:46 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Activating via systemd: service name='org.freedesktop.impl.portal.desktop.gtk' unit='xdg-desktop-portal-gtk.service' requested by ':1.72' (uid=1000 pid=2530 comm="/usr/libexec/xdg-desktop-portal")
+Apr 14 06:21:46 debian systemd[1982]: Starting xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation)...
+Apr 14 06:21:46 debian blueman-tray[2580]: gtk_widget_get_scale_factor: assertion 'GTK_IS_WIDGET (widget)' failed
+Apr 14 06:21:46 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'
+Apr 14 06:21:46 debian systemd[1982]: Started xdg-desktop-portal-gtk.service - Portal service (GTK/GNOME implementation).
+Apr 14 06:21:47 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+Apr 14 06:21:47 debian systemd[1982]: Started xdg-desktop-portal.service - Portal service.
+Apr 14 06:21:47 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Activating via systemd: service name='org.gtk.vfs.Metadata' unit='gvfs-metadata.service' requested by ':1.25' (uid=1000 pid=2129 comm="/usr/bin/gnome-shell")
+Apr 14 06:21:47 debian systemd[1982]: Starting gvfs-metadata.service - Virtual filesystem metadata service...
+Apr 14 06:21:47 debian dbus-daemon[2000]: [session uid=1000 pid=2000 pidfd=5] Successfully activated service 'org.gtk.vfs.Metadata'
+Apr 14 06:21:47 debian systemd[1982]: Started gvfs-metadata.service - Virtual filesystem metadata service.
+Apr 14 06:21:49 debian gnome-software[2264]: Only 0 apps for recent list, hiding
+Apr 14 06:21:49 debian gnome-software[2264]: Only 0 apps for curated list, hiding
+Apr 14 06:21:50 debian gnome-software[2264]: failed to get featured apps: no apps to show
+Apr 14 06:21:53 debian systemd[1982]: Started app-gnome-org.gnome.Settings-2711.scope - Application launched by gnome-shell.
+Apr 14 06:21:54 debian gnome-software[2264]: Failed to reload changed app filter: App filtering is globally disabled
+Apr 14 06:21:54 debian gnome-software[2264]: Failed to reload changed app filter: App filtering is globally disabled
+Apr 14 06:22:02 debian localsearch-3[2806]: Could not get landlock supported ABI: Function not implemented
+Apr 14 06:22:02 debian localsearch-3[2806]: Refusing to extract file data since Landlock could not be enabled. Update your kernel to fix this warning.
+Apr 14 06:25:08 debian systemd[1982]: Stopping wireplumber.service - Multimedia Service Session Manager...
+Apr 14 06:25:08 debian systemd[1982]: Stopping filter-chain.service - PipeWire filter chain daemon...
+Apr 14 06:25:08 debian systemd[1982]: Stopping pipewire-pulse.service - PipeWire PulseAudio...
+Apr 14 06:25:08 debian systemd[1982]: Stopped filter-chain.service - PipeWire filter chain daemon.
+Apr 14 06:25:08 debian systemd[1982]: Stopped wireplumber.service - Multimedia Service Session Manager.
+Apr 14 06:25:08 debian systemd[1982]: Stopped pipewire-pulse.service - PipeWire PulseAudio.
+Apr 14 06:25:08 debian systemd[1982]: pipewire-pulse.service: Consumed 1.641s CPU time, 4.7M memory peak.
+Apr 14 06:25:08 debian systemd[1982]: Stopping pipewire.service - PipeWire Multimedia Service...
+Apr 14 06:25:08 debian xdg-desktop-por[2530]: Caught PipeWire error: connection error
+Apr 14 06:25:08 debian systemd[1982]: Stopped pipewire.service - PipeWire Multimedia Service.
+Apr 14 06:25:08 debian systemd[1982]: Started pipewire.service - PipeWire Multimedia Service.
+Apr 14 06:25:08 debian systemd[1982]: Started wireplumber.service - Multimedia Service Session Manager.
+Apr 14 06:25:08 debian (sd-pam)[2993]: pam_unix(login:session): session closed for user p
+Apr 14 06:25:08 debian (sd-pam)[2993]: pam_wtmpdb(login:session): update_logout: Updating logout time did not return SQLITE_DONE: 8
+Apr 14 06:25:08 debian systemd[1982]: Started filter-chain.service - PipeWire filter chain daemon.
+Apr 14 06:25:08 debian systemd[1982]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Apr 14 06:25:08 debian xdg-desktop-por[2530]: Realtime error: Could not get pidns for pid 3001: Could not fstatat ns/pid: Not a directory
+Apr 14 06:25:08 debian xdg-desktop-por[2530]: Realtime error: Could not get pidns for pid 3001: Could not fstatat ns/pid: Not a directory
+Apr 14 06:25:08 debian wireplumber[3001]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:25:08 debian wireplumber[3001]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:25:08 debian wireplumber[3001]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:25:08 debian wireplumber[3001]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:25:08 debian wireplumber[3001]: spa.alsa: Path HP is not a volume or mute control
+Apr 14 06:25:08 debian wireplumber[3001]: [0:14:03.678125510] [3001]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 06:25:08 debian wireplumber[3001]: [0:14:03.678606865] [3026]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Apr 14 06:25:13 debian gsd-media-keys[2245]: Unable to get default sink
+Apr 14 06:25:22 debian xdg-desktop-por[2530]: Realtime error: Could not get pidns for pid 3051: Could not fstatat ns/pid: Not a directory

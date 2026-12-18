@@ -1,0 +1,10 @@
+IRQF=irq == 144 || irq == 146 || irq == 162 || irq == 163 || irq == 164
+tracer=function
+filter=irq == 144 || irq == 146 || irq == 162 || irq == 163 || irq == 164
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup using /dev/rtc0 at Thu Jan  1 00:28:42 1970
+alarm=1722
+13:05:22
+serial PM entry at 06:05:23 poll 2
+serial PM exit at 06:05:46 poll 94
+FAIL: PM exit seen but adb did not return; capturing via serial BEFORE recovery

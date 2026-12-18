@@ -1,0 +1,18 @@
+boot_id=9f46a89c-98a1-4a8c-a9f4-a935dad22993
+uptime=34.98 236.14
+fdt_md5: a256a09ff557a934d1cfa5a5a02ebe80  /sys/firmware/fdt
+sound.model: Quectel-Pi-H1
+sound.compatible: qcom,qcm6490-idp-sndcard
+audio-amplifier
+audio-codec-0
+regulator-codec-3v3
+audio-amplifier.compatible: simple-audio-amplifier
+audio-amplifier.enable-gpios:  00 00 00 4d 00 00 00 8e 00 00 00 00
+--- hog check:
+--- cards:
+ 0 [QuectelPiH1    ]: qcm6490 - Quectel-Pi-H1
+                      Quectel-Pi-H1
+--- gpio142:
+ gpio141 : in  low  func0 2mA no pull
+ gpio142 : out low  func0 2mA pull down
+ gpio143 : in  low  func0 2mA pull down

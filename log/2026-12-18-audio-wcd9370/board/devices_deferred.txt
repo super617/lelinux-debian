@@ -1,0 +1,1 @@
+17a10040.wifi	ath11k: failed to get rproc

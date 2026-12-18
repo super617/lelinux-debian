@@ -1,0 +1,3 @@
+Recording WAVE '/tmp/s2c-capture.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+ARECORD_C2_RC=0
+-rw-r--r-- 1 root root 960044 Apr 14 06:22 /tmp/s2c-capture.wav

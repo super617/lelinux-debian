@@ -1,0 +1,35 @@
+boot_id=19a1a31d-534a-4a76-89c0-1af9d0a0a54b
+Tue Apr 14 06:31:06 AM +09 2026
+--- wpctl status
+Audio
+ ├─ Devices:
+ │      48. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   50. Built-in Audio Headphones playback  [vol: 0.40]
+ │  
+ ├─ Sources:
+ │  *   56. Built-in Audio Headset microphone   [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Video
+--- amixer
+HPHL Switch =   : values=on
+HPHR Switch =   : values=on
+HPHL_RDAC Switch =   : values=on
+HPHR_RDAC Switch =   : values=on
+AUX_RDAC Switch =   : values=off
+LO Switch =   : values=off
+RX INT0_1 MIX1 INP0 =   : values=5
+RX INT1_1 MIX1 INP0 =   : values=6
+RX INT2_1 MIX1 INP0 =   : values=0
+RX_MACRO RX0 MUX =   : values=1
+RX_MACRO RX1 MUX =   : values=1
+RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia3 =   : values=on,off
+--- gpio142
+ gpio141 : in  low  func0 2mA no pull
+ gpio142 : out high func0 2mA no pull
+ gpio143 : in  low  func0 2mA pull down

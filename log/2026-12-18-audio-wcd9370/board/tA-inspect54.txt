@@ -1,0 +1,54 @@
+    alsa.card = "0"
+    alsa.card_name = "Quectel-Pi-H1"
+    alsa.class = "generic"
+    alsa.device = "2"
+    alsa.driver_name = "snd_soc_sc8280xp"
+    alsa.id = "MultiMedia3 Playback (*)"
+    alsa.long_card_name = "Quectel-Pi-H1"
+    alsa.mixer_device = "_ucm0001.hw:QuectelPiH1"
+    alsa.name = ""
+    alsa.resolution_bits = "16"
+    alsa.subclass = "generic-mix"
+    alsa.subdevice = "0"
+    alsa.subdevice_name = "subdevice #0"
+    alsa.sync.id = "00000000:00000000:00000000:00000000"
+    api.alsa.card.longname = "Quectel-Pi-H1"
+    api.alsa.card.name = "Quectel-Pi-H1"
+    api.alsa.headroom = "480"
+    api.alsa.open.ucm = "true"
+    api.alsa.path = "hw:QuectelPiH1,2"
+    api.alsa.pcm.card = "0"
+    api.alsa.pcm.stream = "playback"
+    api.alsa.period-num = "8"
+    api.alsa.period-size = "480"
+    device.api = "alsa"
+    device.profile.description = "Headphones playback"
+    device.profile.name = "HiFi: Headphones: sink"
+    device.routes = "1"
+    factory.name = "api.alsa.pcm.sink"
+  * node.description = "Built-in Audio Headphones playback"
+  * node.name = "alsa_output.platform-sound.HiFi__Headphones__sink"
+  * object.path = "alsa:acp:QuectelPiH1:2:playback"
+  * priority.driver = "712"
+  * priority.session = "712"
+===
+Apr 14 06:46:50 debian systemd[1676]: Stopping pipewire-pulse.service - PipeWire PulseAudio...
+Apr 14 06:46:50 debian systemd[1676]: Stopped filter-chain.service - PipeWire filter chain daemon.
+Apr 14 06:46:50 debian systemd[1676]: Stopped pipewire-pulse.service - PipeWire PulseAudio.
+Apr 14 06:46:50 debian systemd[1676]: pipewire-pulse.service: Consumed 2.865s CPU time, 16.5M memory peak.
+Apr 14 06:46:50 debian systemd[1676]: Stopped wireplumber.service - Multimedia Service Session Manager.
+Apr 14 06:46:50 debian systemd[1676]: Stopping pipewire.service - PipeWire Multimedia Service...
+Apr 14 06:46:50 debian xdg-desktop-por[2211]: Caught PipeWire error: connection error
+Apr 14 06:46:50 debian systemd[1676]: Stopped pipewire.service - PipeWire Multimedia Service.
+Apr 14 06:46:50 debian systemd[1676]: pipewire.service: Consumed 3.490s CPU time, 11M memory peak.
+Apr 14 06:46:50 debian systemd[1676]: Started pipewire.service - PipeWire Multimedia Service.
+Apr 14 06:46:50 debian systemd[1676]: Started wireplumber.service - Multimedia Service Session Manager.
+Apr 14 06:46:50 debian systemd[1676]: Started filter-chain.service - PipeWire filter chain daemon.
+Apr 14 06:46:50 debian systemd[1676]: Started pipewire-pulse.service - PipeWire PulseAudio.
+Apr 14 06:46:50 debian wireplumber[2816]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:46:50 debian wireplumber[2816]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:46:50 debian wireplumber[2816]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:46:50 debian wireplumber[2816]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:46:51 debian wireplumber[2816]: spa.alsa: Path HP is not a volume or mute control
+Apr 14 06:46:51 debian wireplumber[2816]: [0:04:29.859400782] [2816]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 06:46:51 debian wireplumber[2816]: [0:04:29.859962865] [2843]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'

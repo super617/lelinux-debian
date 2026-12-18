@@ -1,0 +1,16 @@
+===DATE===
+2026-12-18 12:47:39 +0700
+===UPTIME===
+ 12:47:39 up 9 min,  2 users,  load average: 1.20, 0.53, 0.33
+===UDC===
+total 0
+lrwxrwxrwx 1 root root 0 Dec 18 12:46 a600000.usb -> ../../devices/platform/soc@0/a600000.usb/udc/a600000.usb
+/sys/class/usb_role/a600000.usb-role-switch/role=device
+===G1===
+UDC=a600000.usb
+-rw------- 1 root root 0 Dec 18 12:47 /dev/usb-ffs/adb/ep0
+===ADBD===
+active
+2590 /usr/lib/android-sdk/platform-tools/adbd
+===WAKEALARM===
+current=

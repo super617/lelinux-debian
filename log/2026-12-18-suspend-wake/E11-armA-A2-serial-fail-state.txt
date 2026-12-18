@@ -1,0 +1,161 @@
+[?2004l[?2004h
+[?2004l
+[?2004hroot@debian:~# echo ===ARM_A_FAIL_STATE===; date "+%F %T %z"; uptime
+[?2004l===ARM_A_FAIL_STATE===
+2026-12-18 12:48:17 +0700
+ 12:48:17 up 10 min,  2 users,  load average: 2.24, 0.84, 0.44
+[?2004hroot@debian:~# echo ===UDC===; ls -l /sys/class/udc/; for r in /sys/class/usb_role/*/role; do echo $r=$(cat $r 2>&1); done
+[?2004l===UDC===
+total 0
+lrwxrwxrwx 1 root root 0 Dec 18 12:46 a600000.usb -> ../../devices/platform/soc@0/a600000.usb/udc/a600000.usb
+/sys/class/usb_role/a600000.usb-role-switch/role=device
+[?2004hroot@debian:~# echo ===G1===; echo UDC=$(cat /sys/kernel/config/usb_gadget/g1/UDC 2>&1); ls -l /dev/usb-ffs/adb/ep0 2>&1
+[?2004l===G1===
+UDC=cat: /sys/kernel/config/usb_gadget/g1/UDC: No such file or directory
+ls: cannot access '/dev/usb-ffs/adb/ep0': No such file or directory
+[?2004hroot@debian:~# echo ===ADBD===; systemctl status adbd --no-pager -l | tail -40; pgrep -a adbd
+[?2004l===ADBD===
+× adbd.service - Android Debug Bridge (ADB) daemon
+     Loaded: loaded (/usr/lib/systemd/system/adbd.service; enabled; preset: enabled)
+     Active: failed (Result: exit-code) since Fri 2026-12-18 12:48:02 +07; 16s ago
+   Duration: 37.673s
+ Invocation: f3661909670840b08ba7d691e5e4421d
+       Docs: file:/usr/share/doc/adbd/README.adbd
+    Process: 2741 ExecStartPre=/usr/lib/android-sdk/platform-tools/adbd-usb-gadget setup (code=exited, status=0/SUCCESS)
+    Process: 2755 ExecStart=/usr/lib/android-sdk/platform-tools/adbd (code=killed, signal=TERM)
+    Process: 2760 ExecStartPost=/usr/lib/android-sdk/platform-tools/adbd-usb-gadget activate (code=exited, status=1/FAILURE)
+    Process: 2767 ExecStopPost=/usr/lib/android-sdk/platform-tools/adbd-usb-gadget reset (code=exited, status=0/SUCCESS)
+   Main PID: 2755 (code=killed, signal=TERM)
+   Mem peak: 3.7M
+        CPU: 148ms
+
+Dec 18 12:48:02 debian adbd[2755]: 12-18 12:48:02.353  2755  2755 E adbd    : adbd_auth.cpp:98 adbd_auth: failed to get adbd authentication socket: Success
+Dec 18 12:48:02 debian adbd[2755]: 12-18 12:48:02.353  2755  2755 I adbd    : main.cpp:306 adbd started
+Dec 18 12:48:02 debian adbd[2755]: 12-18 12:48:02.353  2755  2757 E adbd    : adbd_auth.cpp:300 adbd_auth: socket unavailable, disabling user prompts
+Dec 18 12:48:02 debian adbd[2755]: 12-18 12:48:02.353  2755  2758 I adbd    : usb_ffs.cpp:275 opening control endpoint /dev/usb-ffs/adb/ep0
+Dec 18 12:48:02 debian adbd[2755]: 12-18 12:48:02.390  2755  2758 I adbd    : usb.cpp:154 UsbFfsConnection constructed
+Dec 18 12:48:02 debian adbd[2755]: 12-18 12:48:02.391  2755  2764 I adbd    : usb.cpp:261 UsbFfs-monitor thread spawned
+Dec 18 12:48:02 debian adbd-usb-gadget[2760]: /usr/lib/android-sdk/platform-tools/adbd-usb-gadget: 71: echo: echo: I/O error
+Dec 18 12:48:02 debian systemd[1]: adbd.service: Control process exited, code=exited, status=1/FAILURE
+Dec 18 12:48:02 debian systemd[1]: adbd.service: Failed with result 'exit-code'.
+Dec 18 12:48:02 debian systemd[1]: Failed to start adbd.service - Android Debug Bridge (ADB) daemon.
+[?2004hroot@debian:~# echo ===DMESG===; dmesg | grep -E "udc a600000|g1|FunctionFS|failed to start|a600000|ffs" | tail -120
+[?2004l===DMESG===
+[    1.047456] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    1.065431] /soc@0/eud@88e0000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    1.073148] /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/eud@88e0000
+[    1.080962] /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    2.148441] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    2.168183] /soc@0/eud@88e0000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    2.176572] /soc@0/eud@88e0000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    2.184313] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    2.192038] /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/eud@88e0000
+[    2.199895] /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    3.130495] platform a600000.usb: Adding to iommu group 10
+[    5.332308] sysfs: cannot create duplicate filename '/devices/platform/soc@0/a600000.usb/software_node'
+[    9.977104] scsi 0:0:0:49476: Attached scsi generic sg1 type 30
+[   10.428647] get offset 0x110, ver=0x1052
+[  553.647202] dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[  557.434551] dwc3-qcom a600000.usb: request 00000000f4f979a7 was not queued to ep0out
+[  557.476047] ffs_data_put(): freeing
+[  573.296836] dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[  577.016616] dwc3-qcom a600000.usb: request 000000009cadec05 was not queued to ep0out
+[  577.057232] ffs_data_put(): freeing
+[  577.155540] udc a600000.usb: failed to start g1: -19
+[  577.168541] UDC core: g1: couldn't find an available UDC or it's busy
+[  577.245557] ffs_data_put(): freeing
+[?2004hroot@debian:~# echo ===TRACE===; tail -500 /sys/kernel/debug/tracing/trace
+[?2004l===TRACE===
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 77/77   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+          <idle>-0       [002] d.s2.   561.521690: wakeup_source_deactivate: mmc2 state=0x100000
+  kworker/u32:16-2541    [003] d..2.   568.096338: wakeup_source_activate: c440000.spmi:pmic@0:rtc@6100 state=0x100001
+     kworker/3:0-2690    [003] d..2.   568.096441: wakeup_source_deactivate: c440000.spmi:pmic@0:rtc@6100 state=0x110000
+   systemd-sleep-2713    [003] .....   573.092661: suspend_resume: suspend_enter[3] begin
+   systemd-sleep-2713    [003] .....   573.092666: suspend_resume: sync_filesystems[0] begin
+   systemd-sleep-2713    [000] .....   573.128698: suspend_resume: sync_filesystems[0] end
+   systemd-sleep-2713    [000] .....   573.137812: suspend_resume: freeze_processes[0] begin
+   systemd-sleep-2713    [000] .....   573.171177: suspend_resume: freeze_processes[0] end
+   systemd-sleep-2713    [000] .....   573.171181: suspend_resume: suspend_enter[3] end
+   systemd-sleep-2713    [000] .....   573.182568: suspend_resume: dpm_prepare[2] begin
+   systemd-sleep-2713    [000] .....   573.185222: suspend_resume: dpm_prepare[2] end
+   systemd-sleep-2713    [000] .....   573.185225: suspend_resume: dpm_suspend[2] begin
+   systemd-sleep-2713    [000] .....   575.645519: suspend_resume: dpm_suspend[2] end
+   systemd-sleep-2713    [000] .....   575.645525: suspend_resume: dpm_suspend_late[2] begin
+   systemd-sleep-2713    [000] .....   575.653341: suspend_resume: dpm_suspend_late[2] end
+   systemd-sleep-2713    [000] .....   575.654005: suspend_resume: dpm_suspend_noirq[2] begin
+   systemd-sleep-2713    [000] .....   575.678168: suspend_resume: dpm_suspend_noirq[2] end
+   systemd-sleep-2713    [000] .....   575.678454: suspend_resume: CPU_OFF[7] begin
+   systemd-sleep-2713    [000] .....   575.682286: suspend_resume: CPU_OFF[7] end
+   systemd-sleep-2713    [000] .....   575.682289: suspend_resume: CPU_OFF[6] begin
+   systemd-sleep-2713    [000] .....   575.685023: suspend_resume: CPU_OFF[6] end
+   systemd-sleep-2713    [000] .....   575.685026: suspend_resume: CPU_OFF[5] begin
+   systemd-sleep-2713    [000] .....   575.687418: suspend_resume: CPU_OFF[5] end
+   systemd-sleep-2713    [000] .....   575.687421: suspend_resume: CPU_OFF[4] begin
+   systemd-sleep-2713    [000] .....   575.689720: suspend_resume: CPU_OFF[4] end
+   systemd-sleep-2713    [000] .....   575.689723: suspend_resume: CPU_OFF[3] begin
+   systemd-sleep-2713    [000] .....   575.692187: suspend_resume: CPU_OFF[3] end
+   systemd-sleep-2713    [000] .....   575.692190: suspend_resume: CPU_OFF[2] begin
+   systemd-sleep-2713    [000] .....   575.694713: suspend_resume: CPU_OFF[2] end
+   systemd-sleep-2713    [000] .....   575.694716: suspend_resume: CPU_OFF[1] begin
+   systemd-sleep-2713    [000] .....   575.697359: suspend_resume: CPU_OFF[1] end
+   systemd-sleep-2713    [000] d....   575.697362: suspend_resume: syscore_suspend[0] begin
+   systemd-sleep-2713    [000] d....   575.697396: suspend_resume: syscore_suspend[0] end
+   systemd-sleep-2713    [000] d....   575.697396: suspend_resume: machine_suspend[3] begin
+   systemd-sleep-2713    [000] d....   575.697396: suspend_resume: machine_suspend[3] end
+   systemd-sleep-2713    [000] d....   575.697396: suspend_resume: syscore_resume[0] begin
+   systemd-sleep-2713    [000] d....   575.697411: suspend_resume: syscore_resume[0] end
+   systemd-sleep-2713    [000] .....   575.697478: suspend_resume: CPU_ON[1] begin
+   systemd-sleep-2713    [000] .....   575.699132: suspend_resume: CPU_ON[1] end
+   systemd-sleep-2713    [000] .....   575.699140: suspend_resume: CPU_Oecho ===ARM_A_FAIL_END===
+N[2] begin
+   systemd-sleep-2713    [000] .....   575.700772: suspend_resume: CPU_ON[2] end
+   systemd-sleep-2713    [000] .....   575.700780: suspend_resume: CPU_ON[3] begin
+   systemd-sleep-2713    [000] .....   575.703133: suspend_resume: CPU_ON[3] end
+   systemd-sleep-2713    [000] .....   575.703142: suspend_resume: CPU_ON[4] begin
+   systemd-sleep-2713    [000] .....   575.705304: suspend_resume: CPU_ON[4] end
+   systemd-sleep-2713    [000] .....   575.705313: suspend_resume: CPU_ON[5] begin
+   systemd-sleep-2713    [000] .....   575.707016: suspend_resume: CPU_ON[5] end
+   systemd-sleep-2713    [000] .....   575.707025: suspend_resume: CPU_ON[6] begin
+   systemd-sleep-2713    [000] .....   575.708785: suspend_resume: CPU_ON[6] end
+   systemd-sleep-2713    [000] .....   575.708793: suspend_resume: CPU_ON[7] begin
+   systemd-sleep-2713    [000] .....   575.710553: suspend_resume: CPU_ON[7] end
+   systemd-sleep-2713    [000] .....   575.710565: suspend_resume: dpm_resume_noirq[16] begin
+   systemd-sleep-2713    [000] .....   576.035906: suspend_resume: dpm_resume_noirq[16] end
+ irq/126-8804000-150     [000] d..1.   576.036171: wakeup_source_activate: mmc2 state=0x110001
+     ksoftirqd/0-14      [000] d.s2.   576.036270: wakeup_source_activate: c440000.spmi:pmic@0:rtc@6100 state=0x110002
+     kworker/0:0-2438    [000] d..2.   576.036396: wakeup_source_deactivate: c440000.spmi:pmic@0:rtc@6100 state=0x120001
+   systemd-sleep-2713    [000] .....   576.036697: suspend_resume: dpm_resume_early[16] begin
+   systemd-sleep-2713    [000] .....   576.039823: suspend_resume: dpm_resume_early[16] end
+   systemd-sleep-2713    [000] .....   576.039826: suspend_resume: dpm_resume[16] begin
+   systemd-sleep-2713    [000] .....   576.221247: suspend_resume: dpm_resume[16] end
+   systemd-sleep-2713    [000] .....   576.221253: suspend_resume: dpm_complete[16] begin
+   systemd-sleep-2713    [000] .....   576.224018: suspend_resume: dpm_complete[16] end
+   systemd-sleep-2713    [000] .....   576.224023: suspend_resume: console_resume_all[3] begin
+   systemd-sleep-2713    [000] .....   576.883659: suspend_resume: console_resume_all[3] end
+   systemd-sleep-2713    [000] .....   576.883663: suspend_resume: thaw_processes[0] begin
+   systemd-sleep-2713    [006] .....   576.897933: suspend_resume: thaw_processes[0] end
+    usb ffs open-2758    [002] d....   577.134365: ffs_ep0w: (ffs_ep0_write+0x0/0x930 [usb_f_fs])
+ adbd-usb-gadget-2760    [005] d....   577.155521: gadget_bind: (gadget_bind_driver+0x0/0x2a0)
+ adbd-usb-gadget-2760    [005] d....   577.155531: ffs_bind: (ffs_func_bind+0x0/0xac0 [usb_f_fs])
+ adbd-usb-gadget-2760    [005] d..1.   577.155533: ffs_bind_ret: (usb_add_function+0x6c/0x140 [libcomposite] <- ffs_func_bind) ret=-19
+    usb ffs open-2758    [004] dn.1.   577.163449: ffs_ep0w_ret: (vfs_write+0xdc/0x380 <- ffs_ep0_write) ret=228
+    usb ffs open-2758    [004] d....   577.163474: ffs_ep0w: (ffs_ep0_write+0x0/0x930 [usb_f_fs])
+ adbd-usb-gadget-2760    [005] d..1.   577.168502: gadget_bind_ret: (really_probe+0xc4/0x2d0 <- gadget_bind_driver) ret=-19
+    usb ffs open-2758    [004] d..1.   577.171146: ffs_ep0w_ret: (vfs_write+0xdc/0x380 <- ffs_ep0_write) ret=32
+          <idle>-0       [006] d.s2.   581.292432: wakeup_source_deactivate: mmc2 state=0x130000
+  kworker/u32:26-2551    [001] d..2.   592.800004: wakeup_source_activate: c440000.spmi:pmic@0:rtc@6100 state=0x130001
+     kworker/1:1-2607    [001] d..2.   592.800118: wakeup_source_deactivate: c440000.spmi:pmic@0:rtc@6100 state=0x140000
+[?2004hroot@debian:~# echo ===ARM_A_FAIL_END===
+[?2004l===ARM_A_FAIL_END===
+[?2004hroot@debian:~# [  596.860899] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed

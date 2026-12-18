@@ -1,0 +1,356 @@
+===WAKEUP_ATTRS===
+/sys/bus/usb/devices/1-1.1/power/wakeup=enabled
+/sys/bus/usb/devices/1-1.2/power/wakeup=enabled
+/sys/bus/usb/devices/1-1/power/wakeup=enabled
+/sys/bus/usb/devices/usb1/power/wakeup=enabled
+/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/power/wakeup=enabled
+/sys/devices/platform/soc@0/8c00000.usb/power/wakeup=enabled
+===WAKEUP_SRC===
+name		active_count	event_count	wakeup_count	expire_count	active_since	total_time	max_time	last_change	prevent_suspend_time
+sap_dfs_wakelock	0		0		0		0		0		0		0		0		0
+qcom_sap_wakelock	0		0		0		0		0		0		0		0		0
+qcom_rx_wakelock	0		0		0		0		0		0		0		0		0
+wlan_auto_shutdown_wl	0		0		0		0		0		0		0		0		0
+wlan_ap_assoc_lost_wl	0		0		0		0		0		0		0		0		0
+wlan_disassoc_rec_wl	0		0		0		0		0		0		0		0		0
+wlan_deauth_rec_wl	0		0		0		0		0		0		0		0		0
+wlan_assoc_req_wl	0		0		0		0		0		0		0		0		0
+wlan_auth_req_wl	0		0		0		0		0		0		0		0		0
+wlan_wow_wl 	0		0		0		0		0		0		0		0		0
+wlan_extscan_wl	0		0		0		0		0		0		0		0		0
+wlan_pno_wl 	0		0		0		0		0		0		0		0		0
+0000:01:00.0	0		0		0		0		0		0		0		0		0
+wlan        	1		1		0		0		0		831		831		15963		0
+ucsi-source-psy-pmic_glink.ucsi.01	3		5		0		0		0		0		0		11491		0
+a300000.remoteproc	0		0		0		0		0		0		0		0		0
+3700000.remoteproc	0		0		0		0		0		0		0		0		0
+4080000.remoteproc	0		0		0		0		0		0		0		0		0
+1-1.1       	3		3		0		0		0		0		0		806533		0
+1-1         	5		5		0		0		0		0		0		806475		0
+1-1.2       	4		4		0		0		0		0		0		806533		0
+usb1        	9		9		0		0		0		0		0		806475		0
+pmic_glink.ucsi.0	2		17		0		2		0		184		128		12564		0
+xhci-hcd.0.auto	0		0		0		0		0		0		0		0		0
+mmc1        	0		0		0		0		0		0		0		0		0
+a600000.usb 	0		0		0		0		0		0		0		0		0
+8c00000.usb 	0		0		0		0		0		0		0		0		0
+qcom-battmgr-wls	1		1		0		0		0		0		0		5173		0
+qcom-battmgr-usb	1		1		0		0		0		0		0		5173		0
+c440000.spmi:pmic@0:pon@1300:pwrkey	0		0		0		0		0		0		0		0		0
+alarmtimer.1.auto	0		0		0		0		0		0		0		0		0
+qcom-battmgr-bat	2		3		0		0		0		12		12		41144		0
+c440000.spmi:pmic@0:rtc@6100	14		14		0		0		0		1		0		806454		0
+mmc2        	6		6		0		5		2785		28413		5217		806454		0
+99c000.serial	0		0		0		0		0		0		0		0		0
+c265000.thermal-sensor	0		0		0		0		0		0		0		0		0
+c263000.thermal-sensor	0		0		0		0		0		0		0		0		0
+autosleep   	0		0		0		0		0		0		0		0		0
+deleted     	0		0		0		0		0		0		0		0		0
+===STATS===
+fail=0
+failed_freeze=0
+failed_prepare=0
+failed_resume=0
+failed_resume_early=0
+failed_resume_noirq=0
+failed_suspend=0
+failed_suspend_late=0
+failed_suspend_noirq=0
+last_failed_dev=
+last_failed_errno=0
+last_failed_step=
+success=6
+===WAKEUP_COUNT===
+51
+===INTERRUPTS===
+            CPU0       CPU1       CPU2       CPU3       CPU4       CPU5       CPU6       CPU7       
+  11:      88214      63502     220147      58228      18471      99181      25057      28871  GICv3                     27 Level     arch_timer
+  13:     125025          0          0          0          0          0          0          0  GICv3                    261 Level     ipcc_0
+  14:      42500          0          0          0          0          0          0          0  GICv3                     37 Level     18200000.rsc
+  15:          0          0          0          0          0          0          0          0  GICv3                    962 Edge      qcom-scm
+  16:        203          0          0          0          0          0          0          0  ipcc                       0 Edge      aoss-qmp
+  17:          6          0          0          0          0          0          0          0  ipcc                    196610 Edge      smp2p-adsp
+  18:          3          0          0          0          0          0          0          0  ipcc                    393218 Edge      smp2p-cdsp
+  19:          0          0          0          0          0          0          0          0  ipcc                    131074 Edge      smp2p-mpss
+  20:          0          0          0          0          0          0          0          0  ipcc                    1572866 Edge      smp2p-wpss
+  21:          0          0          0          0          0          0          0          0  GICv3                     97 Level     arm-smmu global fault
+  22:          0          0          0          0          0          0          0          0  GICv3                    128 Level     arm-smmu-context-fault
+  23:          0          0          0          0          0          0          0          0  GICv3                    129 Level     arm-smmu-context-fault
+  24:          0          0          0          0          0          0          0          0  GICv3                    130 Level     arm-smmu-context-fault
+  25:          0          0          0          0          0          0          0          0  GICv3                    131 Level     arm-smmu-context-fault
+  26:          0          0          0          0          0          0          0          0  GICv3                    132 Level     arm-smmu-context-fault
+  27:          0          0          0          0          0          0          0          0  GICv3                    133 Level     arm-smmu-context-fault
+  28:          0          0          0          0          0          0          0          0  GICv3                    134 Level     arm-smmu-context-fault
+  29:          0          0          0          0          0          0          0          0  GICv3                    135 Level     arm-smmu-context-fault
+  30:          0          0          0          0          0          0          0          0  GICv3                    136 Level     arm-smmu-context-fault
+  31:          0          0          0          0          0          0          0          0  GICv3                    137 Level     arm-smmu-context-fault
+  32:          0          0          0          0          0          0          0          0  GICv3                    138 Level     arm-smmu-context-fault
+  33:          0          0          0          0          0          0          0          0  GICv3                    139 Level     arm-smmu-context-fault
+  34:          0          0          0          0          0          0          0          0  GICv3                    140 Level     arm-smmu-context-fault
+  35:          0          0          0          0          0          0          0          0  GICv3                    141 Level     arm-smmu-context-fault
+  36:          0          0          0          0          0          0          0          0  GICv3                    142 Level     arm-smmu-context-fault
+  37:          0          0          0          0          0          0          0          0  GICv3                    143 Level     arm-smmu-context-fault
+  38:          0          0          0          0          0          0          0          0  GICv3                    144 Level     arm-smmu-context-fault
+  39:          0          0          0          0          0          0          0          0  GICv3                    145 Level     arm-smmu-context-fault
+  40:          0          0          0          0          0          0          0          0  GICv3                    146 Level     arm-smmu-context-fault
+  41:          0          0          0          0          0          0          0          0  GICv3                    147 Level     arm-smmu-context-fault
+  42:          0          0          0          0          0          0          0          0  GICv3                    148 Level     arm-smmu-context-fault
+  43:          0          0          0          0          0          0          0          0  GICv3                    149 Level     arm-smmu-context-fault
+  44:          0          0          0          0          0          0          0          0  GICv3                    150 Level     arm-smmu-context-fault
+  45:          0          0          0          0          0          0          0          0  GICv3                    213 Level     arm-smmu-context-fault
+  46:          0          0          0          0          0          0          0          0  GICv3                    214 Level     arm-smmu-context-fault
+  47:          0          0          0          0          0          0          0          0  GICv3                    215 Level     arm-smmu-context-fault
+  48:          0          0          0          0          0          0          0          0  GICv3                    216 Level     arm-smmu-context-fault
+  49:          0          0          0          0          0          0          0          0  GICv3                    217 Level     arm-smmu-context-fault
+  50:          0          0          0          0          0          0          0          0  GICv3                    218 Level     arm-smmu-context-fault
+  51:          0          0          0          0          0          0          0          0  GICv3                    219 Level     arm-smmu-context-fault
+ 103:          0          0          0          0          0          0          0          0  pmic_arb                136118444 Edge      max-min
+ 104:          0          0          0          0          0          0          0          0  pmic_arb                136126636 Edge      critical
+ 105:          0          0          0          0          0          0          0          0  pmic_arb                38207626 Edge      max-min
+ 106:          0          0          0          0          0          0          0          0  pmic_arb                38215818 Edge      critical
+ 107:          0          0          0          0          0          0          0          0  GICv3                    538 Level     c263000.thermal-sensor
+ 108:          0          0          0          0          0          0          0          0  GICv3                    540 Level     c263000.thermal-sensor
+ 109:          0          0          0          0          0          0          0          0  GICv3                    539 Level     c265000.thermal-sensor
+ 110:          0          0          0          0          0          0          0          0  GICv3                    541 Level     c265000.thermal-sensor
+ 112:      36766      22452      20591      17584       2938       7571       2492       3115  GICv3                     38 Level     arch_mem_timer
+ 113:          0          0          0          0          0          0          0          0  GICv3                     23 Level     arm-pmu
+ 115:          0          0          0          0          0          0          0          0  GICv3                    304 Level     bam_dma
+ 116:      13080          0          0          0          0          0          0          0  GICv3                    633 Level     980000.i2c
+ 117:         36          0          0          0          0          0          0          0  GICv3                    634 Level     984000.i2c
+ 118:         42          0          0          0          0          0          0          0  GICv3                    636 Level     98c000.i2c
+ 119:        725          0          0          0          0          0          0          0  GICv3                    638 Level     qcom_geni_serial_uart0
+ 120:        803          0          0          0          0          0          0          0  GICv3                    640 Level     qcom_geni_serial_uart1
+ 121:          0          0          0          0          0          0          0          0  msmgpio                   31 Edge      99c000.serial:wakeup
+ 122:      37253          0          0          0          0          0          0          0  GICv3                    297 Level     ufshcd
+ 123:          0          0          0          0          0          0          0          0  GICv3                    239 Level     mmc2
+ 124:          2          0          0          0          0          0          0          0  GICv3                    255 Level     8804000.mmc
+ 125:          6          0          0          0          0          0          0          0  msmgpio                   91 Edge      8804000.mmc cd
+ 126:          0          0          0          0          0          0          0          0  spmi-gpio                  5 Edge      Volume Up
+ 127:       2102          0          0          0          0          0          0          0  GICv3                    113 Level     9091000.pmu
+ 128:       1569          0          0          0          0          0          0          0  GICv3                    613 Level     90b6400.pmu
+ 136:          5          0          0          0          0          0          0          0  PDC                       12 Edge      dp_hs_phy_irq
+ 137:          0          0          0          0          0          0          0          0  GICv3                    614 Level     llcc_ecc
+ 138:          0          0          0          0          0          0          0          0  PDC                       13 Edge      dm_hs_phy_irq
+ 139:       2754          0          0          0          0          0          0          0  GICv3                    274 Level     xhci-hcd:usb1
+ 144:          1          0          0          1          0          0          0          0  pmic_arb                6430823 Edge      pm8xxx_rtc_alarm
+ 145:          0          0          0          1          0          0          0          0  pmic_arb                1302628 Edge      pmic_pwrkey
+ 146:          0          0          0          0          0          0          0          0  pmic_arb                1294436 Edge      pmic_resin
+ 147:          0          0          0          0          0          0          0          0  GICv3                     62 Level     dcvsh-irq-0
+ 148:          0          0          0          0          0          0          0          0  PDC                       14 Edge      dp_hs_phy_irq
+ 149:          0          0          0          0          0          0          0          0  PDC                       15 Edge      dm_hs_phy_irq
+ 150:          0          0          0          0          0          0          0          0  PDC                       17 Level     ss_phy_irq
+ 151:       2242          0          0          0          0          0          0          0  GICv3                    165 Level     dwc3
+ 152:          0          0          0          0          0          0          0          0  GICv3                     63 Level     dcvsh-irq-4
+ 153:          0          0          0          0          0          0          0          0  GICv3                     51 Level     dcvsh-irq-7
+ 154:          0          0          0          0          0          0          0          0  GICv3                    705 Level     arm-smmu global fault
+ 155:          0          0          0          0          0          0          0          0  GICv3                    707 Level     arm-smmu global fault
+ 156:          0          0          0          0          0          0          0          0  GICv3                    710 Level     arm-smmu-context-fault
+ 157:          0          0          0          0          0          0          0          0  GICv3                    711 Level     arm-smmu-context-fault
+ 166:      31958          0          0          0          0          0          0          0  GICv3                    684 Level     mmc1
+ 167:          0          0          0          0          0          0          0          0  PDC                       11 Level     88e0000.eud
+ 168:          2          0          0          0          0          0          0          0  GICv3                    688 Level     7c4000.mmc
+ 177:          0          0          0          0          0          0          0          0  GICv3                    181 Level     PCIe PME, aerdrv, pciehp, PCIe bwctrl
+ 179:       3450          0          0          0          0          0          0          0  msm_mdss                   0 Edge      msm
+ 180:          0          0          0          0          0          0          0          0  msm_mdss                   4 Edge      dsi_isr
+ 181:          0          0          0          0          0          0          0          0  msm_mdss                  12 Edge      dp_display_isr
+ 182:          0          0          0          0          0          0          0          0  msm_mdss                  14 Edge      dp_display_isr
+ 183:         14          0          0          0          0          0          0          0  msmgpio                   44 Edge      lt9611uxc
+ 184:          0          0          0          0          0          0          0          0  msmgpio                   60 Edge      HPD
+ 185:       5852          0          0          0          0          0          0          0  DW-PCI-MSI-0000:01:00.0    0 Edge      eth0
+ 186:          0          0          0          0          0          0          0          0  GICv3                    296 Edge      q6v5 wdog
+ 187:          0          0          0          0          0          0          0          0  smp2p-mpss    0 Edge      q6v5 fatal
+ 188:          0          0          0          0          0          0          0          0  smp2p-mpss    1 Edge      q6v5 ready
+ 189:          0          0          0          0          0          0          0          0  smp2p-mpss    2 Edge      q6v5 handover
+ 190:          0          0          0          0          0          0          0          0  smp2p-mpss    3 Edge      q6v5 stop
+ 191:          0          0          0          0          0          0          0          0  smp2p-mpss    7 Edge      q6v5 shutdown-ack
+ 192:          0          0          0          0          0          0          0          0  PDC                        6 Edge      q6v5 wdog
+ 193:          0          0          0          0          0          0          0          0  smp2p-adsp    0 Edge      q6v5 fatal
+ 194:          0          0          0          0          0          0          0          2  smp2p-adsp    1 Edge      q6v5 ready
+ 195:          0          0          0          0          0          0          0          4  smp2p-adsp    2 Edge      q6v5 handover
+ 196:          0          0          0          0          0          0          0          0  smp2p-adsp    3 Edge      q6v5 stop
+ 197:          0          0          0          0          0          0          0          0  smp2p-adsp    7 Edge      q6v5 shutdown-ack
+ 198:          0          0          0          0          0          0          0          0  GICv3                    610 Edge      q6v5 wdog
+ 199:          0          0          0          0          0          0          0          0  smp2p-cdsp    0 Edge      q6v5 fatal
+ 200:          0          0          0          0          0          0          0          1  smp2p-cdsp    1 Edge      q6v5 ready
+ 201:          0          0          0          0          0          0          0          1  smp2p-cdsp    2 Edge      q6v5 handover
+ 202:          0          0          0          0          0          0          0          0  smp2p-cdsp    3 Edge      q6v5 stop
+ 203:          0          0          0          0          0          0          0          0  smp2p-cdsp    7 Edge      q6v5 shutdown-ack
+ 232:        100          0          0          0          0          0          0          0  ipcc                    393216 Edge      glink-smem
+ 233:     125829          0          0          0          0          0          1          0  ipcc                    196608 Edge      glink-smem
+ 234:          7          0          0          0          0          0          0          0  pmic_arb                137429166 Edge      pm-adc5
+ 235:         28          0          0          0          0          0          0          0  pmic_arb                3211365 Edge      pm-adc5
+ 236:          0          0          0          0          0          0          0          0  pmic_arb                3407974 Edge      pm-adc-tm5-gen2
+ 237:          0          0          0          0          0          0          0          0  pmic_arb                136577197 Edge      temp-alarm
+ 238:          0          0          0          0          0          0          0          0  pmic_arb                17432706 Edge      temp-alarm
+ 239:          0          0          0          0          0          0          0          0  pmic_arb                34209929 Edge      temp-alarm
+ 240:          5          0          0          0          0          0          0          0  GICv3                    206 Level     iris
+ 241:       1956          0          0          0          0          0          0          0  GICv3                    332 Level     gpu-irq
+ 242:         14          0          0          0          0          0          0          0  GICv3                    336 Level     hfi
+ 243:          0          0          0          0          0          0          0          0  GICv3                    337 Level     gmu
+ 244:         20          0          0          0          0          0          0          0  GICv3                    202 Edge      soundwire
+IPI0:       5874       7046      11484      15029       8747       3935       2694       6477  Rescheduling interrupts
+IPI1:     172922     145484     262858     121136      53461     185116      44085      38901  Function call interrupts
+IPI2:          0          0          0          0          0          0          0          0  CPU stop interrupts
+IPI3:          0          0          0          0          0          0          0          0  CPU stop NMIs
+IPI4:       4096       6696       5645       5156       1741       2875       2063       3039  Timer broadcast interrupts
+IPI5:       3974       5220       5261       4099       3934       3135       2122       5786  IRQ work interrupts
+IPI6:          0          0          0          0          0          0          0          0  CPU backtrace interrupts
+IPI7:          0          0          0          0          0          0          0          0  KGDB roundup interrupts
+ Err:          0
+===DISPLAY===
+/sys/class/drm/card0-DP-1 status=disconnected enabled=disabled dpms=On
+/sys/class/drm/card0-DP-2 status=disconnected enabled=disabled dpms=On
+/sys/class/drm/card0-HDMI-A-1 status=connected enabled=enabled dpms=On
+/sys/class/drm/card0-Writeback-1 status=unknown enabled=disabled dpms=On
+===DPUERR===
+[  303.433379] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+[  311.583033] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+[  315.665251] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+[  319.763810] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+===DMESG===
+[  566.490411] Restarting tasks: Done
+[  566.543872] PM: suspend exit
+[  766.149032] PM: suspend entry (deep)
+[  769.930743] Restarting tasks: Starting
+[  769.937096] Restarting tasks: Done
+[  769.970330] PM: suspend exit
+[  803.670885] PM: suspend entry (deep)
+[  807.386228] Restarting tasks: Starting
+[  807.392161] Restarting tasks: Done
+[  807.449712] PM: suspend exit
+===JOURNAL===
+[  807.550708] debian systemd-sleep[6804]: Successfully thawed unit 'user.slice'.
+[  807.556694] debian systemd[1]: systemd-suspend.service: Deactivated successfully.
+[  807.557465] debian systemd[1]: Finished systemd-suspend.service - System Suspend.
+[  807.560195] debian systemd[1]: Stopped target sleep.target - Sleep.
+[  807.560592] debian systemd[1]: Reached target suspend.target - Suspend.
+[  807.561689] debian systemd[1]: Stopped target suspend.target - Suspend.
+[  807.567365] debian systemd-logind[696]: Operation 'suspend' finished.
+[  807.571032] debian NetworkManager[782]: <info>  [1797572015.4818] manager: sleep: wake requested (sleeping: yes  enabled: yes)
+[  807.575508] debian NetworkManager[782]: <info>  [1797572015.4863] device (eth0): state change: activated -> unmanaged (reason 'unmanaged-sleeping', managed-type: 'full')
+[  807.588901] debian ModemManager[802]: <msg> [sleep-monitor-systemd] system is resuming
+[  807.624195] debian NetworkManager[782]: <info>  [1797572015.5350] device (wlan0): state change: disconnected -> unmanaged (reason 'unmanaged-sleeping', managed-type: 'full')
+[  807.746773] debian adbd[6848]: 12-18 12:33:35.657  6848  6857 I adbd    : usb.cpp:300 USB event: FUNCTIONFS_ENABLE
+[  807.747235] debian adbd[6848]: 12-18 12:33:35.658  6848  6885 I adbd    : usb.cpp:407 UsbFfs-worker thread spawned
+[  808.689874] debian adbd[6848]: 12-18 12:33:36.600  6848  6848 I adbd    : adb.cpp:173 UsbFfs: already offline
+[  808.689874] debian adbd[6848]: 12-18 12:33:36.600  6848  6848 I adbd    : adb.cpp:395 authentication not required
+===TRACE===
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 107/107   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+   systemd-sleep-6804    [007] .....   803.674618: suspend_resume: suspend_enter[3] begin
+   systemd-sleep-6804    [007] .....   803.674620: suspend_resume: sync_filesystems[0] begin
+   systemd-sleep-6804    [006] .....   803.708986: suspend_resume: sync_filesystems[0] end
+   systemd-sleep-6804    [001] .....   803.719109: suspend_resume: freeze_processes[0] begin
+   systemd-sleep-6804    [001] .....   803.751339: suspend_resume: freeze_processes[0] end
+   systemd-sleep-6804    [001] .....   803.751341: suspend_resume: suspend_enter[3] end
+   systemd-sleep-6804    [001] .....   803.762034: suspend_resume: dpm_prepare[2] begin
+   systemd-sleep-6804    [001] .....   803.766148: suspend_resume: dpm_prepare[2] end
+   systemd-sleep-6804    [001] .....   803.766151: suspend_resume: dpm_suspend[2] begin
+  kworker/u32:22-4800    [000] d.h1.   803.769053: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+  kworker/u32:23-6050    [000] d.h1.   803.769104: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+  kworker/u32:23-6050    [000] dNH1.   803.769152: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   803.769514: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   803.769563: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   803.769725: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   803.769788: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   803.769837: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   803.769903: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   803.786058: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   803.786108: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   803.786402: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   803.786479: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   806.220577: irq_handler_entry: irq=136 name=dp_hs_phy_irq
+   systemd-sleep-6804    [001] .....   806.233269: suspend_resume: dpm_suspend[2] end
+   systemd-sleep-6804    [001] .....   806.233273: suspend_resume: dpm_suspend_late[2] begin
+   systemd-sleep-6804    [001] .....   806.238869: suspend_resume: dpm_suspend_late[2] end
+   systemd-sleep-6804    [001] .....   806.239398: suspend_resume: dpm_suspend_noirq[2] begin
+   systemd-sleep-6804    [001] .....   806.261365: suspend_resume: dpm_suspend_noirq[2] end
+   systemd-sleep-6804    [001] .....   806.261629: suspend_resume: CPU_OFF[7] begin
+   systemd-sleep-6804    [001] .....   806.265130: suspend_resume: CPU_OFF[7] end
+   systemd-sleep-6804    [001] .....   806.265132: suspend_resume: CPU_OFF[6] begin
+   systemd-sleep-6804    [001] .....   806.267554: suspend_resume: CPU_OFF[6] end
+   systemd-sleep-6804    [001] .....   806.267556: suspend_resume: CPU_OFF[5] begin
+   systemd-sleep-6804    [001] .....   806.270090: suspend_resume: CPU_OFF[5] end
+   systemd-sleep-6804    [001] .....   806.270092: suspend_resume: CPU_OFF[4] begin
+   systemd-sleep-6804    [001] .....   806.272628: suspend_resume: CPU_OFF[4] end
+   systemd-sleep-6804    [001] .....   806.272630: suspend_resume: CPU_OFF[3] begin
+   systemd-sleep-6804    [001] .....   806.274774: suspend_resume: CPU_OFF[3] end
+   systemd-sleep-6804    [001] .....   806.274776: suspend_resume: CPU_OFF[2] begin
+   systemd-sleep-6804    [001] .....   806.276795: suspend_resume: CPU_OFF[2] end
+   systemd-sleep-6804    [001] .....   806.276797: suspend_resume: CPU_OFF[1] begin
+   systemd-sleep-6804    [000] .....   806.278886: suspend_resume: CPU_OFF[1] end
+   systemd-sleep-6804    [000] d....   806.278889: suspend_resume: syscore_suspend[0] begin
+   systemd-sleep-6804    [000] d....   806.278922: suspend_resume: syscore_suspend[0] end
+   systemd-sleep-6804    [000] d....   806.278922: suspend_resume: machine_suspend[3] begin
+   systemd-sleep-6804    [000] d....   806.278922: suspend_resume: machine_suspend[3] end
+   systemd-sleep-6804    [000] d....   806.278922: suspend_resume: syscore_resume[0] begin
+   systemd-sleep-6804    [000] d....   806.278936: suspend_resume: syscore_resume[0] end
+   systemd-sleep-6804    [000] .....   806.279009: suspend_resume: CPU_ON[1] begin
+   systemd-sleep-6804    [000] .....   806.280472: suspend_resume: CPU_ON[1] end
+   systemd-sleep-6804    [000] .....   806.280480: suspend_resume: CPU_ON[2] begin
+   systemd-sleep-6804    [001] .....   806.281804: suspend_resume: CPU_ON[2] end
+   systemd-sleep-6804    [001] .....   806.281811: suspend_resume: CPU_ON[3] begin
+   systemd-sleep-6804    [001] .....   806.283208: suspend_resume: CPU_ON[3] end
+   systemd-sleep-6804    [001] .....   806.283214: suspend_resume: CPU_ON[4] begin
+   systemd-sleep-6804    [003] .....   806.285392: suspend_resume: CPU_ON[4] end
+   systemd-sleep-6804    [003] .....   806.285400: suspend_resume: CPU_ON[5] begin
+   systemd-sleep-6804    [003] .....   806.287070: suspend_resume: CPU_ON[5] end
+   systemd-sleep-6804    [003] .....   806.287077: suspend_resume: CPU_ON[6] begin
+   systemd-sleep-6804    [003] .....   806.288838: suspend_resume: CPU_ON[6] end
+   systemd-sleep-6804    [003] .....   806.288845: suspend_resume: CPU_ON[7] begin
+   systemd-sleep-6804    [003] .....   806.290633: suspend_resume: CPU_ON[7] end
+   systemd-sleep-6804    [003] .....   806.290643: suspend_resume: dpm_resume_noirq[16] begin
+   systemd-sleep-6804    [003] .....   806.614898: suspend_resume: dpm_resume_noirq[16] end
+     ksoftirqd/3-36      [003] d.s..   806.615177: irq_handler_entry: irq=144 name=pm8xxx_rtc_alarm
+     ksoftirqd/3-36      [003] d.s2.   806.615182: wakeup_source_activate: c440000.spmi:pmic@0:rtc@6100 state=0x2c0001
+ irq/125-8804000-148     [000] d..1.   806.615251: wakeup_source_activate: mmc2 state=0x2c0002
+     kworker/3:3-3610    [003] d..2.   806.615299: wakeup_source_deactivate: c440000.spmi:pmic@0:rtc@6100 state=0x2d0001
+   systemd-sleep-6804    [003] .....   806.615589: suspend_resume: dpm_resume_early[16] begin
+   systemd-sleep-6804    [003] .....   806.617965: suspend_resume: dpm_resume_early[16] end
+   systemd-sleep-6804    [003] .....   806.617968: suspend_resume: dpm_resume[16] begin
+   kworker/u32:5-6035    [000] d..3.   806.636507: wakeup_source_activate: usb1 state=0x2d0002
+   kworker/u32:5-6035    [000] d..3.   806.636509: wakeup_source_deactivate: usb1 state=0x2e0001
+   kworker/u32:5-6035    [000] d.h1.   806.636515: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+   kworker/u32:5-6035    [000] d.h5.   806.636522: wakeup_source_activate: usb1 state=0x2e0002
+   kworker/u32:5-6035    [000] d.h5.   806.636523: wakeup_source_deactivate: usb1 state=0x2f0001
+   kworker/u32:5-6035    [000] d..2.   806.636619: wakeup_source_activate: 1-1 state=0x2f0002
+   kworker/u32:5-6035    [000] d..2.   806.636620: wakeup_source_deactivate: 1-1 state=0x300001
+          <idle>-0       [000] d.h1.   806.677307: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   806.693398: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   806.693504: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   806.693583: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   806.693670: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   806.693979: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   806.694074: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   806.694200: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+   kworker/u32:3-6033    [000] d..2.   806.694238: wakeup_source_activate: 1-1.2 state=0x300002
+   kworker/u32:3-6033    [000] d..2.   806.694240: wakeup_source_deactivate: 1-1.2 state=0x310001
+          <idle>-0       [000] d.h1.   806.694264: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   806.694412: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+  kworker/u32:15-6044    [003] d..2.   806.694509: wakeup_source_activate: 1-1.1 state=0x310002
+  kworker/u32:15-6044    [003] d..2.   806.694511: wakeup_source_deactivate: 1-1.1 state=0x320001
+          <idle>-0       [000] d.h1.   806.694693: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   806.709919: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   806.710326: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   806.711405: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+   systemd-sleep-6804    [003] .....   806.711507: suspend_resume: dpm_resume[16] end
+   systemd-sleep-6804    [003] .....   806.711509: suspend_resume: dpm_complete[16] begin
+   systemd-sleep-6804    [003] .....   806.714838: suspend_resume: dpm_complete[16] end
+   systemd-sleep-6804    [003] .....   806.714841: suspend_resume: console_resume_all[3] begin
+  kworker/u32:20-4798    [000] d.h1.   806.716767: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+   systemd-sleep-6804    [003] .....   807.381961: suspend_resume: console_resume_all[3] end
+   systemd-sleep-6804    [003] .....   807.381964: suspend_resume: thaw_processes[0] begin
+     kworker/0:4-268     [000] d.h1.   807.390844: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+     kworker/0:4-268     [000] d.h1.   807.391052: irq_handler_entry: irq=139 name=xhci-hcd:usb1
+   systemd-sleep-6804    [001] .....   807.395750: suspend_resume: thaw_processes[0] end
+          <idle>-0       [000] d.s2.   811.644429: wakeup_source_deactivate: mmc2 state=0x330000

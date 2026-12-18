@@ -1,0 +1,4 @@
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup using /dev/rtc0 at Thu Jan  1 00:28:42 1970
+alarm=1722
+13:05:22

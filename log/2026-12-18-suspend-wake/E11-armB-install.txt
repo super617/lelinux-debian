@@ -1,0 +1,50 @@
+
+[?2004l[?2004hroot@debian:~# echo ARM_B_INSTALL_START $(date +%s)
+[?2004lARM_B_INSTALL_START 1797573082
+[?2004hroot@debian:~# echo 'IyEvYmluL3NoCiMgcnVudGltZS1vbmx5IHJldHJ5IHdyYXBwZXIgZm9yIGFkYmQtdXNiLWdhZGdldCBhY3RpdmF0ZSAoYXJtIEIgdGVzdCkKWyAiJDEiID0gImFjdGl2YXRlIiBdIHx8IGV4ZWMgL3Vzci9saWIvYW5kcm9pZC1zZGsvcGxhdGZvcm0tdG9vbHMvYWRiZC11c2ItZ2FkZ2V0ICIkQCIKaT0wCndoaWxlIDo7IGRvCiAgICBpPSQoKGkrMSkpCiAgICBpZiAvdXNyL2xpYi9hbmRyb2lkLXNkay9wbGF0Zm9ybS10b29scy9hZGJkLXVzYi1nYWRnZXQgYWN0aXZhdGU7IHRoZW4KICAgICAgICBlY2hvICJBREJEX0FDVF9SRVRSWSBvayBhdHRlbXB0PSRpIiA+IC9kZXYva21zZyAyPi9kZXYvbnVsbCB8fCB0cnVlCiAgICAgICAgZXhpdCAwCiAgICBmaQogICAgcmM9JD8KICAgIGVjaG8gIkFEQkRfQUNUX1JFVFJZIGZhaWwgYXR0ZW1wdD0kaSByYz0kcmMiID4gL2Rldi9rbXNnIDI+L2Rldi9udWxsIHx8IHRydWUKICAgIFsgIiRpIiAtZ2UgNTAgXSAmJiBleGl0IDEKICAgIHNsZWVwIDAuMDIKZG9uZQo=' | base64 -d > /run/adbd-activate-retry && chmod 755 /run/adbd-activate-retry && mkdir -p /run/systemd/system/adbd.service.d && echo 'W1NlcnZpY2VdCkV4ZWNTdGFydFBvc3Q9CkV4ZWNTdGFydFBvc3Q9L3J1bi9hZGJkLWFjdGl2YXRlLXJldHJ5IGFjdGl2YXRlCg==' | base64 -d > /run/systemd/system/adbd.service.d/10-activate-retry.conf
+[?2004l[?2004hroot@debian:~# ls -l /run/adbd-activate-retry /run/systemd/system/adbd.service.d/10-activate-retry.conf; echo ---; cat /run/adbd-activate-retry; echo ---; cat /run/systemd/system/adbd.service.d/10-activate-retry.conf; systemctl daemon-reload; systemctl cat adbd.service | tail -30; echo ARM_B_INSTALL_DONE
+[?2004l-rwxr-xr-x 1 root root 512 Dec 18 12:51 /run/adbd-activate-retry
+-rw-r--r-- 1 root root  73 Dec 18 12:51 /run/systemd/system/adbd.service.d/10-activate-retry.conf
+---
+#!/bin/sh
+# runtime-only retry wrapper for adbd-usb-gadget activate (arm B test)
+[ "$1" = "activate" ] || exec /usr/lib/android-sdk/platform-tools/adbd-usb-gadget "$@"
+i=0
+while :; do
+    i=$((i+1))
+    if /usr/lib/android-sdk/platform-tools/adbd-usb-gadget activate; then
+        echo "ADBD_ACT_RETRY ok attempt=$i" > /dev/kmsg 2>/dev/null || true
+        exit 0
+    fi
+    rc=$?
+    echo "ADBD_ACT_RETRY fail attempt=$i rc=$rc" > /dev/kmsg 2>/dev/null || true
+    [ "$i" -ge 50 ] && exit 1
+    sleep 0.02
+done
+---
+[Service]
+ExecStartPost=
+ExecStartPost=/run/adbd-activate-retry activate
+# /usr/lib/systemd/system/adbd.service
+[Unit]
+Description=Android Debug Bridge (ADB) daemon
+Documentation=file:/usr/share/doc/adbd/README.adbd
+Wants=network-online.target sys-kernel-config.mount
+After=network-online.target
+
+[Service]
+Type=notify
+ExecStartPre=/usr/lib/android-sdk/platform-tools/adbd-usb-gadget setup
+ExecStart=/usr/lib/android-sdk/platform-tools/adbd
+ExecStartPost=/usr/lib/android-sdk/platform-tools/adbd-usb-gadget activate
+ExecStopPost=/usr/lib/android-sdk/platform-tools/adbd-usb-gadget reset
+
+[Install]
+WantedBy=multi-user.target
+
+# /run/systemd/system/adbd.service.d/10-activate-retry.conf
+[Service]
+ExecStartPost=
+ExecStartPost=/run/adbd-activate-retry activate
+ARM_B_INSTALL_DONE
+[?2004hroot@debian:~# 

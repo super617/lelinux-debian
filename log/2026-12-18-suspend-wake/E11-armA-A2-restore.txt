@@ -1,0 +1,11 @@
+
+[?2004l[?2004hroot@debian:~# echo RESTORE_START; date '+%F %T %z'
+[?2004lRESTORE_START
+2026-12-18 12:48:50 +0700
+[?2004hroot@debian:~# echo '4 4 1 7' > /proc/sys/kernel/printk; TR=/sys/kernel/debug/tracing; echo 0 > $TR/tracing_on; for e in power/suspend_resume power/wakeup_source_activate power/wakeup_source_deactivate; do echo 0 > $TR/events/$e/enable 2>/dev/null; done; echo > $TR/kprobe_events; echo > $TR/trace; echo -n 'printk='; cat /proc/sys/kernel/printk; echo -n 'kprobes='; wc -l < $TR/kprobe_events; echo -n 'tracing_on='; cat $TR/tracing_on; echo RESTORE_DONE
+[?2004l-bash: /sys/kernel/debug/tracing/kprobe_events: Device or resource busy
+printk=4	4	1	7
+kprobes=6
+tracing_on=0
+RESTORE_DONE
+[?2004hroot@debian:~# 

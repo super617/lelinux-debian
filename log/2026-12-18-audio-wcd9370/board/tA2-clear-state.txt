@@ -1,0 +1,43 @@
+=== proof alsaucm b3 ===
+  list is empty
+  list is empty
+RC=0
+=== clear state and restart ===
+HOME=/home/p
+total 16
+drwx------ 2 p p 4096 Apr 14 06:49 .
+drwx------ 3 p p 4096 Apr 14 04:49 ..
+-rw-rw-r-- 1 p p  257 Apr 14 06:44 default-routes
+-rw-rw-r-- 1 p p  980 Apr 14 06:49 stream-properties
+ls: cannot access '/home/p/.local/state/wireplumber': No such file or directory
+RESTART_RC=0
+=== wpctl status ===
+Audio
+ ├─ Devices:
+ │      50. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   54. Built-in Audio Headphones playback  [vol: 0.40]
+ │  
+ ├─ Sources:
+ │  *   55. Built-in Audio Headset microphone   [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        64. GNOME Settings                                              
+             66. input_FL        < Headphones playback:monitor_FL	[active]
+             67. input_FR        < Headphones playback:monitor_FR	[active]
+             68. monitor_FL     
+             69. monitor_FR     
+        65. GNOME Settings                                              
+             72. input_FL        < Headset microphone:capture_FL	[active]
+             73. input_FR        < Headset microphone:capture_FR	[active]
+             74. monitor_FL     
+             75. monitor_FR     
+
+Video
+=== gpio142 ===
+ gpio141 : in  low  func0 2mA no pull
+ gpio142 : out low  func0 2mA pull down
+ gpio143 : in  low  func0 2mA pull down

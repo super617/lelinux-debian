@@ -1,0 +1,20 @@
+--- RX_RX2 Digital Volume
+numid=30,iface=MIXER,name='RX_RX2 Digital Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=124,step=0
+  : values=84
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
+--- RX_RX2 Mix Digital Volume
+numid=32,iface=MIXER,name='RX_RX2 Mix Digital Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=124,step=0
+  : values=84
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
+--- RX_RX0 Digital Volume
+numid=33,iface=MIXER,name='RX_RX0 Digital Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=124,step=0
+  : values=84
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
+--- RX_RX1 Digital Volume
+numid=29,iface=MIXER,name='RX_RX1 Digital Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=124,step=0
+  : values=84
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1

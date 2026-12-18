@@ -1,0 +1,56 @@
+=== wpctl during play ===
+Audio
+ ├─ Devices:
+ │      50. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   54. Built-in Audio Headphones playback  [vol: 0.40]
+ │  
+ ├─ Sources:
+ │  *   55. Built-in Audio Headset microphone   [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        62. GNOME Settings                                              
+             66. input_FL        < Headphones playback:monitor_FL	[active]
+             67. input_FR        < Headphones playback:monitor_FR	[active]
+             68. monitor_FL     
+             69. monitor_FR     
+        63. GNOME Settings                                              
+             72. input_FL        < Headset microphone:capture_FL	[active]
+             73. input_FR        < Headset microphone:capture_FR	[active]
+             74. monitor_FL     
+             75. monitor_FR     
+        83. PipeWire ALSA [speaker-test]                                
+             85. output_FL       > Headphones playback:playback_FL	[active]
+             87. output_FR       > Headphones playback:playback_FR	[active]
+
+Video
+=== pcm2p status ===
+state: RUNNING
+owner_pid   : 3000
+trigger_time: 848.199331238
+tstamp      : 883.286216902
+delay       : 1665
+avail       : 2175
+avail_max   : 2655
+-----
+hw_ptr      : 1684319
+appl_ptr    : 1685984
+=== play output ===
+
+speaker-test 1.2.14
+
+Playback device is pipewire
+Stream parameters are 48000Hz, S16_LE, 2 channels
+Sine wave rate is 440.0000Hz
+Rate set to 48000Hz (requested 48000Hz)
+Buffer size range from 64 to 1048576
+Period size range from 32 to 524288
+Periods = 4
+was set period_size = 12000
+was set buffer_size = 48000
+ 0 - Front Left
+ 1 - Front Right
+Time per period = 5.000298

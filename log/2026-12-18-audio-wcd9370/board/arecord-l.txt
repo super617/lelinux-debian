@@ -1,0 +1,7 @@
+**** List of CAPTURE Hardware Devices ****
+card 0: QCM6490IDP [QCM6490-IDP], device 1: MultiMedia2 Capture (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: QCM6490IDP [QCM6490-IDP], device 3: MultiMedia4 Capture (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0

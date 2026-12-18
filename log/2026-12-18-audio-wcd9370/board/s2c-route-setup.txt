@@ -1,0 +1,245 @@
++ amixer -D hw:0 cset name='HPHL Volume' '20'
+numid=8,iface=MIXER,name='HPHL Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=20,step=0
+  : values=20
+  | dBscale-min=0.00dB,step=0.07dB,mute=1
++ amixer -D hw:0 cset name='HPHR Volume' '20'
+numid=9,iface=MIXER,name='HPHR Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=20,step=0
+  : values=20
+  | dBscale-min=0.00dB,step=0.07dB,mute=1
++ amixer -D hw:0 cset name='ADC2 Volume' '10'
+numid=11,iface=MIXER,name='ADC2 Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=20,step=0
+  : values=10
+  | dBscale-min=0.00dB,step=0.25dB,mute=1
++ amixer -D hw:0 cset name='RX_RX0 Digital Volume' '84'
+numid=33,iface=MIXER,name='RX_RX0 Digital Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=124,step=0
+  : values=84
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
++ amixer -D hw:0 cset name='RX_RX1 Digital Volume' '84'
+numid=29,iface=MIXER,name='RX_RX1 Digital Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=124,step=0
+  : values=84
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
++ amixer -D hw:0 cset name='RX_COMP1 Switch' '0'
+numid=35,iface=MIXER,name='RX_COMP1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
++ amixer -D hw:0 cset name='RX_COMP2 Switch' '0'
+numid=36,iface=MIXER,name='RX_COMP2 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
++ amixer -D hw:0 cset name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia3' '1'
+numid=142,iface=MIXER,name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia3'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=on,off
++ amixer -D hw:0 cset name='MultiMedia4 Mixer TX_CODEC_DMA_TX_3' '1'
+numid=140,iface=MIXER,name='MultiMedia4 Mixer TX_CODEC_DMA_TX_3'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=on,off
++ amixer -D hw:0 cset name='HPHL_RDAC Switch' '1'
+numid=95,iface=MIXER,name='HPHL_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
++ amixer -D hw:0 cset name='HPHR_RDAC Switch' '1'
+numid=96,iface=MIXER,name='HPHR_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
++ amixer -D hw:0 cset name='HPHL Switch' '1'
+numid=13,iface=MIXER,name='HPHL Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
++ amixer -D hw:0 cset name='HPHR Switch' '1'
+numid=14,iface=MIXER,name='HPHR Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
++ amixer -D hw:0 cset name='RX HPH Mode' 'CLS_H_LOHIFI'
+numid=5,iface=MIXER,name='RX HPH Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=9
+  ; Item #0 'CLS_H_NORMAL'
+  ; Item #1 'CLS_H_INVALID'
+  ; Item #2 'CLS_H_HIFI'
+  ; Item #3 'CLS_H_LP'
+  ; Item #4 'CLS_AB'
+  ; Item #5 'CLS_H_LOHIFI'
+  ; Item #6 'CLS_H_ULP'
+  ; Item #7 'CLS_AB_LP'
+  ; Item #8 'CLS_AB_HIFI'
+  : values=5
++ amixer -D hw:0 cset name='RX_HPH PWR Mode' 'LOHIFI'
+numid=39,iface=MIXER,name='RX_HPH PWR Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'ULP'
+  ; Item #1 'LOHIFI'
+  : values=1
++ amixer -D hw:0 cset name='RX_MACRO RX0 MUX' 'AIF1_PB'
+numid=97,iface=MIXER,name='RX_MACRO RX0 MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=5
+  ; Item #0 'ZERO'
+  ; Item #1 'AIF1_PB'
+  ; Item #2 'AIF2_PB'
+  ; Item #3 'AIF3_PB'
+  ; Item #4 'AIF4_PB'
+  : values=1
++ amixer -D hw:0 cset name='RX_MACRO RX1 MUX' 'AIF1_PB'
+numid=98,iface=MIXER,name='RX_MACRO RX1 MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=5
+  ; Item #0 'ZERO'
+  ; Item #1 'AIF1_PB'
+  ; Item #2 'AIF2_PB'
+  ; Item #3 'AIF3_PB'
+  ; Item #4 'AIF4_PB'
+  : values=1
++ amixer -D hw:0 cset name='RX INT0_1 MIX1 INP0' 'RX0'
+numid=118,iface=MIXER,name='RX INT0_1 MIX1 INP0'
+  ; type=ENUMERATED,access=rw------,values=1,items=11
+  ; Item #0 'ZERO'
+  ; Item #1 'DEC0'
+  ; Item #2 'DEC1'
+  ; Item #3 'IIR0'
+  ; Item #4 'IIR1'
+  ; Item #5 'RX0'
+  ; Item #6 'RX1'
+  ; Item #7 'RX2'
+  ; Item #8 'RX3'
+  ; Item #9 'RX4'
+  ; Item #10 'RX5'
+  : values=5
++ amixer -D hw:0 cset name='RX INT1_1 MIX1 INP0' 'RX1'
+numid=121,iface=MIXER,name='RX INT1_1 MIX1 INP0'
+  ; type=ENUMERATED,access=rw------,values=1,items=11
+  ; Item #0 'ZERO'
+  ; Item #1 'DEC0'
+  ; Item #2 'DEC1'
+  ; Item #3 'IIR0'
+  ; Item #4 'IIR1'
+  ; Item #5 'RX0'
+  ; Item #6 'RX1'
+  ; Item #7 'RX2'
+  ; Item #8 'RX3'
+  ; Item #9 'RX4'
+  ; Item #10 'RX5'
+  : values=6
++ amixer -D hw:0 cset name='RX INT0 DEM MUX' 'CLSH_DSM_OUT'
+numid=114,iface=MIXER,name='RX INT0 DEM MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'NORMAL_DSM_OUT'
+  ; Item #1 'CLSH_DSM_OUT'
+  : values=1
++ amixer -D hw:0 cset name='RX INT1 DEM MUX' 'CLSH_DSM_OUT'
+numid=136,iface=MIXER,name='RX INT1 DEM MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'NORMAL_DSM_OUT'
+  ; Item #1 'CLSH_DSM_OUT'
+  : values=1
++ amixer -D hw:0 cset name='AUX_RDAC Switch' '0'
+numid=94,iface=MIXER,name='AUX_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
++ amixer -D hw:0 cset name='LO Switch' '0'
+numid=15,iface=MIXER,name='LO Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
++ amixer -D hw:0 cset name='RX INT2_1 MIX1 INP0' 'ZERO'
+numid=124,iface=MIXER,name='RX INT2_1 MIX1 INP0'
+  ; type=ENUMERATED,access=rw------,values=1,items=11
+  ; Item #0 'ZERO'
+  ; Item #1 'DEC0'
+  ; Item #2 'DEC1'
+  ; Item #3 'IIR0'
+  ; Item #4 'IIR1'
+  ; Item #5 'RX0'
+  ; Item #6 'RX1'
+  ; Item #7 'RX2'
+  ; Item #8 'RX3'
+  ; Item #9 'RX4'
+  ; Item #10 'RX5'
+  : values=0
++ amixer -D hw:0 cset name='ADC2_MIXER Switch' '1'
+numid=91,iface=MIXER,name='ADC2_MIXER Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
++ amixer -D hw:0 cset name='ADC2 MUX' 'INP2'
+numid=89,iface=MIXER,name='ADC2 MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'INP2'
+  ; Item #1 'INP3'
+  : values=0
++ amixer -D hw:0 cset name='ADC2 Switch' '1'
+numid=20,iface=MIXER,name='ADC2 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
++ amixer -D hw:0 cset name='TX DEC0 MUX' 'SWR_MIC'
+numid=175,iface=MIXER,name='TX DEC0 MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'MSM_DMIC'
+  ; Item #1 'SWR_MIC'
+  ; Item #2 'ANC_FB_TUNE1'
+  : values=1
++ amixer -D hw:0 cset name='TX SMIC MUX0' 'ADC1'
+numid=183,iface=MIXER,name='TX SMIC MUX0'
+  ; type=ENUMERATED,access=rw------,values=1,items=13
+  ; Item #0 'ZERO'
+  ; Item #1 'ADC0'
+  ; Item #2 'ADC1'
+  ; Item #3 'ADC2'
+  ; Item #4 'ADC3'
+  ; Item #5 'SWR_DMIC0'
+  ; Item #6 'SWR_DMIC1'
+  ; Item #7 'SWR_DMIC2'
+  ; Item #8 'SWR_DMIC3'
+  ; Item #9 'SWR_DMIC4'
+  ; Item #10 'SWR_DMIC5'
+  ; Item #11 'SWR_DMIC6'
+  ; Item #12 'SWR_DMIC7'
+  : values=2
++ amixer -D hw:0 cset name='TX_AIF1_CAP Mixer DEC0' '1'
+numid=143,iface=MIXER,name='TX_AIF1_CAP Mixer DEC0'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
++ amixer -D hw:0 cset name='TX_DEC0 Volume' '110'
+numid=70,iface=MIXER,name='TX_DEC0 Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=124,step=0
+  : values=110
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
+=== selected values ===
+--- HPHL Switch
+  : values=on
+--- HPHR Switch
+  : values=on
+--- HPHL_RDAC Switch
+  : values=on
+--- HPHR_RDAC Switch
+  : values=on
+--- AUX_RDAC Switch
+  : values=off
+--- LO Switch
+  : values=off
+--- RX INT0_1 MIX1 INP0
+  : values=5
+--- RX INT1_1 MIX1 INP0
+  : values=6
+--- RX INT2_1 MIX1 INP0
+  : values=0
+--- RX_MACRO RX0 MUX
+  : values=1
+--- RX_MACRO RX1 MUX
+  : values=1
+--- RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia3
+  : values=on,off
+--- MultiMedia4 Mixer TX_CODEC_DMA_TX_3
+  : values=on,off
+--- ADC2 MUX
+  : values=0
+--- ADC2 Switch
+  : values=on
+--- ADC2_MIXER Switch
+  : values=on
+--- TX DEC0 MUX
+  : values=1
+--- TX SMIC MUX0
+  : values=2
+--- TX_AIF1_CAP Mixer DEC0
+  : values=on

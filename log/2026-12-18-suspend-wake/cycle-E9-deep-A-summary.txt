@@ -1,0 +1,23 @@
+irq filter: irq == 136 || irq == 138 || irq == 139 || irq == 144 || irq == 145 || irq == 148 || irq == 149
+adb disconnected at poll 5 (05:31:54)
+adb back at poll 9 (05:32:02)
+== E9-deep-A IRQ deltas (wake-relevant names) ==
+  irq 11: +8917 GICv3                     27 Level     arch_timer
+  irq 139: +31 GICv3                    274 Level     xhci-hcd:usb1
+  irq 145: +1 pmic_arb                1302628 Edge      pmic_pwrkey
+  irq 151: +133 GICv3                    165 Level     dwc3
+== E9-deep-A display/DPU after ==
+  /sys/class/drm/card0-DP-1 status=disconnected enabled=disabled dpms=On
+  /sys/class/drm/card0-DP-2 status=disconnected enabled=disabled dpms=On
+  /sys/class/drm/card0-HDMI-A-1 status=connected enabled=enabled dpms=On
+  /sys/class/drm/card0-Writeback-1 status=unknown enabled=disabled dpms=On
+  new DPU errors: 0
+== E9-deep-A wakeup_source deltas ==
+  mmc2: active 4->5 event 4->5
+== E9-deep-A trace skeleton ==
+     systemd-sleep-6511    [000] d....   768.747487: suspend_resume: machine_suspend[3] begin
+     systemd-sleep-6511    [000] d....   768.747487: suspend_resume: machine_suspend[3] end
+     systemd-sleep-6511    [003] .....   768.759475: suspend_resume: dpm_resume_noirq[16] begin
+     systemd-sleep-6511    [003] .....   769.084021: suspend_resume: dpm_resume_noirq[16] end
+   irq/125-8804000-148     [000] d..1.   769.084319: wakeup_source_activate: mmc2 state=0x2a0001
+       ksoftirqd/3-36      [003] d.s..   769.084405: irq_handler_entry: irq=145 name=pmic_pwrkey

@@ -1,0 +1,100 @@
+Apr 14 06:26:51 debian PackageKit[1006]: uid 1000 obtained auth for org.freedesktop.packagekit.system-sources-refresh
+Apr 14 06:26:52 debian PackageKit[1006]: refresh-cache transaction /82_ecbaebaa from uid 1000 finished with failed after 650ms
+Apr 14 06:26:52 debian gnome-software[1853]: Only 0 apps for recent list, hiding
+Apr 14 06:26:52 debian gnome-software[1853]: Only 0 apps for curated list, hiding
+Apr 14 06:26:52 debian PackageKit[1006]: resolve transaction /83_aceeddca from uid 1000 finished with success after 551ms
+Apr 14 06:26:53 debian gnome-software[1853]: failed to get featured apps: no apps to show
+Apr 14 06:26:53 debian PackageKit[1006]: resolve transaction /84_caeeaaca from uid 1000 finished with success after 503ms
+Apr 14 06:26:54 debian PackageKit[1006]: resolve transaction /85_cdbcbead from uid 1000 finished with success after 530ms
+Apr 14 06:26:54 debian PackageKit[1006]: resolve transaction /86_cbaaaadd from uid 1000 finished with success after 495ms
+Apr 14 06:26:55 debian PackageKit[1006]: resolve transaction /87_ebceccda from uid 1000 finished with success after 537ms
+Apr 14 06:26:55 debian PackageKit[1006]: resolve transaction /88_adbcdced from uid 1000 finished with success after 566ms
+Apr 14 06:26:56 debian PackageKit[1006]: resolve transaction /89_aeabebbe from uid 1000 finished with success after 516ms
+Apr 14 06:26:56 debian PackageKit[1006]: resolve transaction /90_edceabeb from uid 1000 finished with success after 512ms
+Apr 14 06:26:56 debian gnome-software[1853]: Failed to reload changed app filter: App filtering is globally disabled
+Apr 14 06:26:57 debian gnome-software[1853]: Failed to reload changed app filter: App filtering is globally disabled
+Apr 14 06:26:57 debian PackageKit[1006]: resolve transaction /91_bdadabcd from uid 1000 finished with success after 525ms
+Apr 14 06:26:57 debian PackageKit[1006]: resolve transaction /92_dcedbaae from uid 1000 finished with success after 516ms
+Apr 14 06:26:58 debian PackageKit[1006]: get-updates transaction /93_cbcaeaca from uid 1000 finished with success after 861ms
+Apr 14 06:26:59 debian systemd[1]: Stopping user@108.service - User Manager for UID 108...
+Apr 14 06:26:59 debian systemd[817]: Activating special unit exit.target...
+Apr 14 06:26:59 debian systemd[817]: Stopped target default.target - Main User Target.
+Apr 14 06:26:59 debian systemd[817]: Stopped target sound.target - Sound Card.
+Apr 14 06:26:59 debian systemd[817]: Stopping filter-chain.service - PipeWire filter chain daemon...
+Apr 14 06:26:59 debian systemd[817]: Stopping gnome-keyring-daemon.service - GNOME Keyring daemon...
+Apr 14 06:26:59 debian systemd[817]: Stopping pipewire-pulse.service - PipeWire PulseAudio...
+Apr 14 06:26:59 debian systemd[817]: Stopped filter-chain.service - PipeWire filter chain daemon.
+Apr 14 06:26:59 debian systemd[817]: Stopped gnome-keyring-daemon.service - GNOME Keyring daemon.
+Apr 14 06:26:59 debian systemd[817]: Stopped pipewire-pulse.service - PipeWire PulseAudio.
+Apr 14 06:26:59 debian systemd[817]: Stopping wireplumber.service - Multimedia Service Session Manager...
+Apr 14 06:26:59 debian systemd[817]: Stopped wireplumber.service - Multimedia Service Session Manager.
+Apr 14 06:26:59 debian systemd[817]: Stopping dbus.service - D-Bus User Message Bus...
+Apr 14 06:26:59 debian systemd[817]: Stopping pipewire.service - PipeWire Multimedia Service...
+Apr 14 06:26:59 debian systemd[817]: Stopped dbus.service - D-Bus User Message Bus.
+Apr 14 06:26:59 debian systemd[817]: Stopped pipewire.service - PipeWire Multimedia Service.
+Apr 14 06:26:59 debian systemd[817]: Removed slice session.slice - User Core Session Slice.
+Apr 14 06:26:59 debian systemd[817]: Stopped target basic.target - Basic System.
+Apr 14 06:26:59 debian systemd[817]: Stopped target paths.target - Paths.
+Apr 14 06:26:59 debian systemd[817]: Stopped target sockets.target - Sockets.
+Apr 14 06:26:59 debian systemd[817]: Stopped target timers.target - Timers.
+Apr 14 06:26:59 debian systemd[817]: Closed dbus.socket - D-Bus User Message Bus Socket.
+Apr 14 06:26:59 debian systemd[817]: Closed dirmngr.socket - GnuPG network certificate management daemon.
+Apr 14 06:26:59 debian systemd[817]: Closed gcr-ssh-agent.socket - GCR ssh-agent wrapper.
+Apr 14 06:26:59 debian systemd[817]: Closed gnome-keyring-daemon.socket - GNOME Keyring daemon.
+Apr 14 06:26:59 debian systemd[817]: Closed gpg-agent-browser.socket - GnuPG cryptographic agent and passphrase cache (access for web browsers).
+Apr 14 06:26:59 debian systemd[817]: Closed gpg-agent-extra.socket - GnuPG cryptographic agent and passphrase cache (restricted).
+Apr 14 06:26:59 debian systemd[817]: Stopping gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation)...
+Apr 14 06:26:59 debian systemd[817]: Stopping gpg-agent.socket - GnuPG cryptographic agent and passphrase cache...
+Apr 14 06:26:59 debian systemd[817]: Closed keyboxd.socket - GnuPG public key management service.
+Apr 14 06:26:59 debian systemd[817]: Closed pipewire-pulse.socket - PipeWire PulseAudio.
+Apr 14 06:26:59 debian systemd[817]: Closed pipewire.socket - PipeWire Multimedia System Sockets.
+Apr 14 06:26:59 debian systemd[817]: Closed pk-debconf-helper.socket - debconf communication socket.
+Apr 14 06:26:59 debian systemd[817]: Closed speech-dispatcher.socket - Speech Dispatcher Socket.
+Apr 14 06:26:59 debian systemd[817]: Stopping ssh-agent.socket - OpenSSH Agent socket...
+Apr 14 06:26:59 debian systemd[817]: Closed gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+Apr 14 06:26:59 debian systemd[817]: Closed gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+Apr 14 06:26:59 debian systemd[817]: Closed ssh-agent.socket - OpenSSH Agent socket.
+Apr 14 06:26:59 debian systemd[817]: Removed slice app.slice - User Application Slice.
+Apr 14 06:26:59 debian systemd[817]: Reached target shutdown.target - Shutdown.
+Apr 14 06:26:59 debian systemd[817]: Finished systemd-exit.service - Exit the Session.
+Apr 14 06:26:59 debian systemd[817]: Reached target exit.target - Exit the Session.
+Apr 14 06:26:59 debian (sd-pam)[819]: pam_unix(systemd-user:session): session closed for user Debian-gdm
+Apr 14 06:26:59 debian systemd-logind[638]: Removed session 1.
+Apr 14 06:26:59 debian systemd[1]: user@108.service: Deactivated successfully.
+Apr 14 06:26:59 debian systemd[1]: Stopped user@108.service - User Manager for UID 108.
+Apr 14 06:26:59 debian systemd[1]: user@108.service: Consumed 1.544s CPU time, 47.1M memory peak.
+Apr 14 06:26:59 debian systemd[1]: Stopping user-runtime-dir@108.service - User Runtime Directory /run/user/108...
+Apr 14 06:26:59 debian systemd[1]: run-user-108.mount: Deactivated successfully.
+Apr 14 06:26:59 debian systemd[1]: user-runtime-dir@108.service: Deactivated successfully.
+Apr 14 06:26:59 debian systemd[1]: Stopped user-runtime-dir@108.service - User Runtime Directory /run/user/108.
+Apr 14 06:26:59 debian systemd[1]: Removed slice user-108.slice - User Slice of UID 108.
+Apr 14 06:26:59 debian systemd[1]: user-108.slice: Consumed 9.114s CPU time, 488.2M memory peak.
+Apr 14 06:26:59 debian PackageKit[1006]: get-updates transaction /94_acbaddee from uid 1000 finished with success after 887ms
+Apr 14 06:27:00 debian PackageKit[1006]: resolve transaction /95_beecddde from uid 1000 finished with success after 505ms
+Apr 14 06:27:04 debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+Apr 14 06:27:04 debian localsearch-3[2360]: Could not get landlock supported ABI: Function not implemented
+Apr 14 06:27:04 debian localsearch-3[2360]: Refusing to extract file data since Landlock could not be enabled. Update your kernel to fix this warning.
+Apr 14 06:27:08 debian systemd[1579]: Started app-gnome-org.gnome.Settings-2363.scope - Application launched by gnome-shell.
+Apr 14 06:27:18 debian systemd[1]: systemd-localed.service: Deactivated successfully.
+Apr 14 06:27:18 debian systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+Apr 14 06:27:19 debian systemd[1579]: app-gnome-org.gnome.Settings-2363.scope: Consumed 2.029s CPU time, 101.1M memory peak.
+Apr 14 06:27:24 debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+Apr 14 06:27:24 debian systemd[1579]: Started app-gnome-org.gnome.Settings-2433.scope - Application launched by gnome-shell.
+Apr 14 06:27:26 debian systemd[1579]: app-gnome-org.gnome.Settings-2433.scope: Consumed 828ms CPU time, 72.9M memory peak.
+Apr 14 06:27:30 debian kernel: wcd937x_codec audio-codec-0: cross connection found, Plug type 4
+Apr 14 06:27:33 debian kernel: wcd937x_codec audio-codec-0: wcd937x_mbhc_get_result_params: d1=5, c1=3, x1=0x2b98, z_val=35747 (milliohm)
+Apr 14 06:27:33 debian kernel: wcd937x_codec audio-codec-0: wcd937x_mbhc_get_result_params: d1=5, c1=3, x1=0x2d91, z_val=33595 (milliohm)
+Apr 14 06:27:33 debian kernel: wcd937x_codec audio-codec-0: wcd937x_mbhc_get_result_params: d1=5, c1=3, x1=0x2bf1, z_val=35348 (milliohm)
+Apr 14 06:27:33 debian gsd-media-keys[1832]: Unable to get default sink
+Apr 14 06:27:53 debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+Apr 14 06:27:53 debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+Apr 14 06:28:36 debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+Apr 14 06:28:36 debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+Apr 14 06:29:40 debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+Apr 14 06:29:49 debian runuser[2524]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+Apr 14 06:29:49 debian runuser[2524]: pam_unix(runuser:session): session closed for user p
+Apr 14 06:31:07 debian runuser[2539]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+Apr 14 06:31:07 debian runuser[2539]: pam_unix(runuser:session): session closed for user p
+Apr 14 06:31:15 debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+Apr 14 06:31:26 debian runuser[2618]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+Apr 14 06:31:27 debian runuser[2618]: pam_unix(runuser:session): session closed for user p

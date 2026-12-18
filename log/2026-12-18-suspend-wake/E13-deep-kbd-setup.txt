@@ -1,0 +1,3 @@
+IRQF=irq == 144 || irq == 146 || irq == 162 || irq == 163 || irq == 164
+tracer=function
+filter=irq == 144 || irq == 146 || irq == 162 || irq == 163 || irq == 164

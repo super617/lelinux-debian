@@ -1,0 +1,10 @@
+
+[?2004l[?2004hroot@debian:~# echo E13_RESTORE_START; echo 0 > /sys/class/rtc/rtc0/wakealarm; echo '4 4 1 7' > /proc/sys/kernel/printk; TR=/sys/kernel/debug/tracing; echo 0 > $TR/tracing_on; echo nop > $TR/current_tracer; echo > $TR/set_ftrace_filter; for e in power/suspend_resume power/wakeup_source_activate power/wakeup_source_deactivate irq/irq_handler_entry; do echo 0 > $TR/events/$e/enable 2>/dev/null; done; echo > $TR/trace; echo -n 'printk='; cat /proc/sys/kernel/printk; echo -n 'tracing_on='; cat $TR/tracing_on; echo -n 'tracer='; cat $TR/current_tracer; echo -n 'ftrace_filter_lines='; wc -l < $TR/set_ftrace_filter; echo -n 'kprobe_lines='; wc -l < $TR/kprobe_events; echo -n 'wakealarm='; cat /sys/class/rtc/rtc0/wakealarm 2>&1; echo E13_RESTORE_DONE
+[?2004lE13_RESTORE_START
+printk=4	4	1	7
+tracing_on=0
+tracer=nop
+ftrace_filter_lines=1
+kprobe_lines=0
+wakealarm=E13_RESTORE_DONE
+[?2004hroot@debian:~# 

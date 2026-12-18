@@ -1,0 +1,2 @@
+ 0 [QCM6490IDP     ]: qcm6490 - QCM6490-IDP
+                      QCM6490-IDP

@@ -1,0 +1,27 @@
+Board 44afa12f current boot: 19a1a31d-534a-4a76-89c0-1af9d0a0a54b, alive (uptime ~307s at check).
+Temp UCM still installed on board:
+  /usr/share/alsa/ucm2/conf.d/qcm6490/QCM6490-IDP.conf (our Quectel-Pi-H1.conf, md5 4c9fbefb...)
+  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf (md5 f9bf37be...)
+  backup /root/QCM6490-IDP.conf.stock (stock content md5 2edaa95a...)
+
+Line-out route applied via UCM (not WirePlumber profile switch):
+  printf 'set _verb HiFi\nset _enadev "Line Out"\n' | alsaucm -c hw:0 -b -
+  SET_ENADEV_RC=0, board stayed alive, boot_id unchanged.
+Applied amixer values (lineout-after-enadev.txt):
+  HPHL Switch=off HPHR Switch=off HPHL_RDAC Switch=off HPHR_RDAC Switch=off
+  AUX_RDAC Switch=on LO Switch=on
+  RX INT1_1 MIX1 INP0=0 (ZERO), RX INT2_1 MIX1 INP0=5 (RX0)
+  RX_MACRO RX0 MUX=1 (AIF1_PB), RX_MACRO RX1 MUX=0 (ZERO)
+  RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia3=on,off
+  gpio142 = out high (current image still has always-on hog; PA enabled)
+No new audio dmesg after enadev (only unrelated regdmn line).
+
+NOT YET DONE: line-out sine playback (~10s) and post-play dmesg capture, pending user/listener readiness.
+
+Crash report (previous boot b1531e95):
+  Last host write command before disconnect/reboot (~16:14 local):
+    adb -s 44afa12f shell 'runuser -u p -- env XDG_RUNTIME_DIR=/run/user/1000 wpctl set-profile 50 2; echo SET_PROFILE_RC=$?; sleep 2; echo "=== wpctl status ==="; runuser -u p -- env XDG_RUNTIME_DIR=/run/user/1000 wpctl status'
+    (profile 2 = "HiFi (Headset Mic, Line Out)"; produced no output, adb dropped)
+  No line-out playback was run before crash; no direct amixer line-out writes before crash.
+  Previous boot journal last entries visible (board time 06:26:58): gnome-control-c[2711]: Broken accounting of active state for widget ... (3 lines); no kernel panic/Oops/SError logged, no pstore.
+  After reconnect new boot_id 19a1a31d... uptime ~29s; later lead reported 44afa12f rebooted into 900e during this transition.

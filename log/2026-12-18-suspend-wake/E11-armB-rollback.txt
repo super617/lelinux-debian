@@ -1,0 +1,8 @@
+---verify---
+printk=4	4	1	7
+tracing_on=0
+kprobe_lines=0
+ls: cannot access '/run/adbd-activate-retry': No such file or directory
+ls: cannot access '/run/systemd/system/adbd.service.d/10-activate-retry.conf': No such file or directory
+12:ExecStartPost=/usr/lib/android-sdk/platform-tools/adbd-usb-gadget activate
+adbd=active

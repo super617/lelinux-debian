@@ -1,0 +1,35 @@
+echo E13_RECOVER_START $(date +%s); systemctl restart adbd.service; echo RECOVER_RC=$?; sleep 2; systemctl is-active adbd; systemctl status adbd --no-pager -l | tail -20; dmesg | grep -E 'udc a600000|g1|FunctionFS|failed to start' | tail -30; ls -l /sys/class/udc/; cat /sys/kernel/config/usb_gadget/g1/UDC 2>&1; ls -l /dev/usb-ffs/adb/ep0 2>&1; echo E13_RECOVER_DONE
+[?2004lE13_RECOVER_START 1797574023
+RECOVER_RC=0
+active
+       Docs: file:/usr/share/doc/adbd/README.adbd
+    Process: 4154 ExecStartPre=/usr/lib/android-sdk/platform-tools/adbd-usb-gadget setup (code=exited, status=0/SUCCESS)
+    Process: 4174 ExecStartPost=/usr/lib/android-sdk/platform-tools/adbd-usb-gadget activate (code=exited, status=0/SUCCESS)
+   Main PID: 4168 (adbd)
+      Tasks: 6 (limit: 8880)
+     Memory: 2.3M (peak: 3.9M)
+        CPU: 74ms
+     CGroup: /system.slice/adbd.service
+             └─4168 /usr/lib/android-sdk/platform-tools/adbd
+
+Dec 18 13:07:03 debian adbd[4168]: 12-18 13:07:03.549  4168  4171 I adbd    : usb_ffs.cpp:275 opening control endpoint /dev/usb-ffs/adb/ep0
+Dec 18 13:07:03 debian adbd[4168]: 12-18 13:07:03.549  4168  4170 E adbd    : adbd_auth.cpp:300 adbd_auth: socket unavailable, disabling user prompts
+Dec 18 13:07:03 debian adbd[4168]: 12-18 13:07:03.549  4168  4171 I adbd    : usb.cpp:154 UsbFfsConnection constructed
+Dec 18 13:07:03 debian adbd[4168]: 12-18 13:07:03.549  4168  4173 I adbd    : usb.cpp:261 UsbFfs-monitor thread spawned
+Dec 18 13:07:03 debian adbd[4168]: 12-18 13:07:03.575  4168  4173 I adbd    : usb.cpp:300 USB event: FUNCTIONFS_BIND
+Dec 18 13:07:03 debian systemd[1]: Started adbd.service - Android Debug Bridge (ADB) daemon.
+Dec 18 13:07:03 debian adbd[4168]: 12-18 13:07:03.855  4168  4173 I adbd    : usb.cpp:300 USB event: FUNCTIONFS_ENABLE
+Dec 18 13:07:03 debian adbd[4168]: 12-18 13:07:03.856  4168  4186 I adbd    : usb.cpp:407 UsbFfs-worker thread spawned
+Dec 18 13:07:04 debian adbd[4168]: 12-18 13:07:04.607  4168  4168 I adbd    : adb.cpp:173 UsbFfs: already offline
+Dec 18 13:07:04 debian adbd[4168]: 12-18 13:07:04.608  4168  4168 I adbd    : adb.cpp:395 authentication not required
+[    9.977104] scsi 0:0:0:49476: Attached scsi generic sg1 type 30
+[  577.155540] udc a600000.usb: failed to start g1: -19
+[  577.168541] UDC core: g1: couldn't find an available UDC or it's busy
+[ 1583.736749] udc a600000.usb: failed to start g1: -19
+[ 1583.750128] UDC core: g1: couldn't find an available UDC or it's busy
+total 0
+lrwxrwxrwx 1 root root 0 Dec 18 12:46 a600000.usb -> ../../devices/platform/soc@0/a600000.usb/udc/a600000.usb
+a600000.usb
+-rw------- 1 root root 0 Dec 18 13:07 /dev/usb-ffs/adb/ep0
+E13_RECOVER_DONE
+[?2004hroot@debian:~# 

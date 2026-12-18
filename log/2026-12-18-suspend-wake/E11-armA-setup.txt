@@ -1,0 +1,18 @@
+kprobe_events:
+p:kprobes/ffs_bind ffs_func_bind
+r16:kprobes/ffs_bind_ret ffs_func_bind ret=$retval
+p:kprobes/ffs_ep0w ffs_ep0_write
+r16:kprobes/ffs_ep0w_ret ffs_ep0_write ret=$retval
+p:kprobes/gadget_bind gadget_bind_driver
+r16:kprobes/gadget_bind_ret gadget_bind_driver ret=$retval
+---baseline---
+2026-12-18 12:46:00 +0700
+ 12:46:00 up 8 min,  2 users,  load average: 0.11, 0.30, 0.25
+UDC:
+total 0
+lrwxrwxrwx 1 root root 0 Dec 18 12:36 a600000.usb -> ../../devices/platform/soc@0/a600000.usb/udc/a600000.usb
+/sys/class/usb_role/a600000.usb-role-switch/role=device
+g1_UDC=a600000.usb
+-rw------- 1 root root 0 Dec 18 12:36 /dev/usb-ffs/adb/ep0
+active
+1363 /usr/lib/android-sdk/platform-tools/adbd

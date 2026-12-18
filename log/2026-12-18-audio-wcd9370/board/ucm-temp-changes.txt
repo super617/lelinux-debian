@@ -1,0 +1,19 @@
+=== before ===
+lrwxrwxrwx 1 root root 51 Aug 21  2026 /usr/share/alsa/ucm2/conf.d/qcm6490/QCM6490-IDP.conf -> ../../Qualcomm/qcm6490/QCM6490-IDP/QCM6490-IDP.conf
+2edaa95a03e59f7bb2ce0409c10ca192  /usr/share/alsa/ucm2/conf.d/qcm6490/QCM6490-IDP.conf
+-rw-r--r-- 1 root root 2197 Jun 12  2026 /usr/share/alsa/ucm2/Qualcomm/qcm6490/QCM6490-IDP/HiFi.conf
+bfbac4b35fcd9bcd384608a279f258fa  /usr/share/alsa/ucm2/Qualcomm/qcm6490/QCM6490-IDP/HiFi.conf
+=== backup and replace ===
+lrwxrwxrwx 1 root root 51 Aug 21  2026 /root/QCM6490-IDP.conf.stock -> ../../Qualcomm/qcm6490/QCM6490-IDP/QCM6490-IDP.conf
+boards/quectel-pi-h1/rootfs/usr/share/alsa/ucm2/conf.d/qcm6490/Quectel-Pi-H1.conf: 1 file pushed. 0.9 MB/s (502 bytes in 0.001s)
+boards/quectel-pi-h1/rootfs/usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf: 1 file pushed. 4.4 MB/s (2276 bytes in 0.000s)
+=== after ===
+-rw-rw-rw- 1 root root  502 Dec 18  2026 /usr/share/alsa/ucm2/conf.d/qcm6490/QCM6490-IDP.conf
+-rw-rw-rw- 1 root root 2276 Dec 18  2026 /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+4c9fbefb77b95075502fc129b3ed6a29  /usr/share/alsa/ucm2/conf.d/qcm6490/QCM6490-IDP.conf
+f9bf37be604728bfb6c3b2de69d4839c  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+md5sum: /root/QCM6490-IDP.conf.stock: No such file or directory
+-rw-r--r-- 1 root root  539 Apr 14 06:24 /root/QCM6490-IDP.conf.stock
+-rw-r--r-- 1 root root  502 Dec 18  2026 /usr/share/alsa/ucm2/conf.d/qcm6490/QCM6490-IDP.conf
+-rw-r--r-- 1 root root 2276 Dec 18  2026 /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+2edaa95a03e59f7bb2ce0409c10ca192  /root/QCM6490-IDP.conf.stock

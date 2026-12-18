@@ -1,0 +1,53 @@
+PipeWire 'pipewire-0' [1.6.9, p@debian, cookie:2946554836]
+ └─ Clients:
+        33. xdg-desktop-portal                  [1.6.9, p@debian, pid:2530]
+        34. WirePlumber                         [1.6.9, p@debian, pid:3001]
+        39. pipewire                            [1.6.9, p@debian, pid:3004]
+        40. Mutter                              [1.6.9, p@debian, pid:2129]
+        49. WirePlumber [export]                [1.6.9, p@debian, pid:3001]
+        59. GNOME Volume Control Media Keys     [1.6.9, p@debian, pid:2245]
+        60. GNOME Shell Volume Control          [1.6.9, p@debian, pid:2129]
+        61. GNOME Settings                      [1.6.9, p@debian, pid:2711]
+        64. Blueman                             [1.6.9, p@debian, pid:2268]
+        65. gnome-shell                         [1.6.9, p@debian, pid:2129]
+        82. wpctl                               [1.6.9, p@debian, pid:3063]
+
+Audio
+ ├─ Devices:
+ │      50. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   54. Built-in Audio Headphones playback  [vol: 0.40]
+ │  
+ ├─ Sources:
+ │  *   55. Built-in Audio Headset microphone   [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        62. GNOME Settings                                              
+             66. input_FL        < Headphones playback:monitor_FL	[active]
+             67. input_FR        < Headphones playback:monitor_FR	[active]
+             68. monitor_FL     
+             69. monitor_FR     
+        63. GNOME Settings                                              
+             72. input_FL        < Headset microphone:capture_FL	[active]
+             73. input_FR        < Headset microphone:capture_FR	[active]
+             74. monitor_FL     
+             75. monitor_FR     
+
+Video
+ ├─ Devices:
+ │      41. Iris Decoder                        [v4l2]
+ │      48. Iris Encoder                        [v4l2]
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:

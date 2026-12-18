@@ -1,0 +1,23 @@
+=== restore stock + install temp UCM for Quectel-Pi-H1 ===
+lrwxrwxrwx 1 root root   20 Apr 14 06:41 /usr/lib/firmware/qcom/qcm6490/Quectel-Pi-H1-tplg.bin -> QCM6490-IDP-tplg.bin
+
+/usr/share/alsa/ucm2/conf.d/qcm6490/:
+total 4
+-rw-r--r-- 1 root root 539 Apr 14 06:41 QCM6490-IDP.conf
+2edaa95a03e59f7bb2ce0409c10ca192  /usr/share/alsa/ucm2/conf.d/qcm6490/QCM6490-IDP.conf
+boards/quectel-pi-h1/rootfs/usr/share/alsa/ucm2/conf.d/qcm6490/Quectel-Pi-H1.conf: 1 file pushed. 0.7 MB/s (502 bytes in 0.001s)
+boards/quectel-pi-h1/rootfs/usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf: 1 file pushed. 3.2 MB/s (2500 bytes in 0.001s)
+lrwxrwxrwx 1 root root   20 Apr 14 06:41 /usr/lib/firmware/qcom/qcm6490/Quectel-Pi-H1-tplg.bin -> QCM6490-IDP-tplg.bin
+
+/usr/share/alsa/ucm2/conf.d/qcm6490/:
+total 8
+-rw-r--r-- 1 root root 539 Apr 14 06:41 QCM6490-IDP.conf
+-rw-r--r-- 1 root root 502 Dec 18  2026 Quectel-Pi-H1.conf
+
+/usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/:
+total 4
+-rw-r--r-- 1 root root 2500 Dec 18  2026 HiFi.conf
+2edaa95a03e59f7bb2ce0409c10ca192  /usr/share/alsa/ucm2/conf.d/qcm6490/QCM6490-IDP.conf
+4c9fbefb77b95075502fc129b3ed6a29  /usr/share/alsa/ucm2/conf.d/qcm6490/Quectel-Pi-H1.conf
+4ac03f3b3355baa0abc20fca70659da5  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+QCM6490-IDP-tplg.bin

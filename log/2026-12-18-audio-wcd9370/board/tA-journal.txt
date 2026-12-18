@@ -1,0 +1,60 @@
+Apr 14 06:43:24 debian wireplumber[1702]: [0:01:02.979920184] [1730]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Apr 14 06:43:24 debian urm[675]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /proc/1735/environ, Error: No such process
+Apr 14 06:43:24 debian urm[675]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to read from file: /proc/1791/environ, Error: No such file or directory
+Apr 14 06:43:24 debian systemd[1676]: app-gnome-gnome\x2dkeyring\x2dsecrets-1807.scope: Failed with result 'resources'.
+Apr 14 06:43:24 debian systemd[1676]: Failed to start app-gnome-gnome\x2dkeyring\x2dsecrets-1807.scope - Application launched by gnome-session-binary.
+Apr 14 06:43:24 debian systemd[1676]: app-gnome-gnome\x2dkeyring\x2dssh-1810.scope: Failed with result 'resources'.
+Apr 14 06:43:24 debian systemd[1676]: Failed to start app-gnome-gnome\x2dkeyring\x2dssh-1810.scope - Application launched by gnome-session-binary.
+Apr 14 06:43:24 debian gnome-session[1792]: gnome-session-binary[1792]: GnomeDesktop-WARNING: Could not create transient scope for PID 1823: GDBus.Error:org.freedesktop.DBus.Error.UnixProcessIdUnknown: Failed to set unit properties: No such process
+Apr 14 06:43:24 debian gnome-session-binary[1792]: GnomeDesktop-WARNING: Could not create transient scope for PID 1823: GDBus.Error:org.freedesktop.DBus.Error.UnixProcessIdUnknown: Failed to set unit properties: No such process
+Apr 14 06:43:26 debian systemd[1676]: Dependency failed for org.gnome.SettingsDaemon.XSettings.service - GNOME XSettings service.
+Apr 14 06:43:26 debian systemd[1676]: org.gnome.SettingsDaemon.XSettings.service: Job org.gnome.SettingsDaemon.XSettings.service/start failed with result 'dependency'.
+Apr 14 06:43:26 debian systemd[1676]: gnome-session-x11-services-ready.target: Job gnome-session-x11-services-ready.target/verify-active failed with result 'dependency'.
+Apr 14 06:43:26 debian gnome-shell[1836]: Failed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)
+Apr 14 06:43:26 debian at-spi2-registr[1868]: Failed to register client: GDBus.Error:org.gnome.SessionManager.AlreadyRegistered: Unable to register client
+Apr 14 06:43:26 debian gnome-session[1792]: gnome-session-binary[1792]: GnomeDesktop-WARNING: Could not create transient scope for PID 1937: GDBus.Error:org.freedesktop.DBus.Error.UnixProcessIdUnknown: Failed to set unit properties: No such process
+Apr 14 06:43:26 debian gnome-session-binary[1792]: GnomeDesktop-WARNING: Could not create transient scope for PID 1937: GDBus.Error:org.freedesktop.DBus.Error.UnixProcessIdUnknown: Failed to set unit properties: No such process
+Apr 14 06:43:26 debian gsd-usb-protect[1953]: Failed to fetch USBGuard parameters: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.usbguard1 was not provided by any .service files
+Apr 14 06:43:26 debian gnome-shell[1836]: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+Apr 14 06:43:26 debian gnome-shell[1836]: Unable to mount volume SDCARD: Gio.IOErrorEnum: Error mounting /dev/mmcblk2p1 at /media/p/SDCARD: Filesystem type exfat not configured in kernel.
+Apr 14 06:43:26 debian gsd-keyboard[1932]: g_variant_unref: assertion 'value != NULL' failed
+Apr 14 06:43:27 debian urm[675]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to read from file: /proc/2226/environ, Error: No such file or directory
+Apr 14 06:43:27 debian gsd-media-keys[1935]: Failed to grab accelerator for keybinding settings:playback-repeat
+Apr 14 06:43:27 debian gsd-media-keys[1935]: Failed to grab accelerator for keybinding settings:hibernate
+Apr 14 06:43:27 debian blueman.desktop[1973]: blueman-applet 06.43.27 WARNING  PluginManager:93 load_plugin: Failed to start plugin GameControllerWakelock: Only X11 platform is supported
+Apr 14 06:43:27 debian gnome-shell[915]: JS ERROR: Gio.IOErrorEnum: Xwayland exited unexpectedly
+Apr 14 06:43:27 debian gsd-power[1128]: update_mutter_backlight: assertion 'backlights != NULL' failed
+Apr 14 06:43:27 debian blueman-tray[2276]: gtk_widget_get_scale_factor: assertion 'GTK_IS_WIDGET (widget)' failed
+Apr 14 06:43:29 debian PackageKit[1017]: refresh-cache transaction /96_dbedabda from uid 1000 finished with failed after 636ms
+Apr 14 06:43:31 debian gnome-software[1954]: failed to get featured apps: no apps to show
+Apr 14 06:43:34 debian gnome-software[1954]: Failed to reload changed app filter: App filtering is globally disabled
+Apr 14 06:43:34 debian gnome-software[1954]: Failed to reload changed app filter: App filtering is globally disabled
+Apr 14 06:43:37 debian systemd[833]: Stopping filter-chain.service - PipeWire filter chain daemon...
+Apr 14 06:43:37 debian systemd[833]: Stopping pipewire-pulse.service - PipeWire PulseAudio...
+Apr 14 06:43:37 debian systemd[833]: Stopped filter-chain.service - PipeWire filter chain daemon.
+Apr 14 06:43:37 debian systemd[833]: Stopped pipewire-pulse.service - PipeWire PulseAudio.
+Apr 14 06:43:37 debian systemd[833]: Stopping wireplumber.service - Multimedia Service Session Manager...
+Apr 14 06:43:37 debian systemd[833]: Stopped wireplumber.service - Multimedia Service Session Manager.
+Apr 14 06:43:37 debian systemd[833]: Stopping pipewire.service - PipeWire Multimedia Service...
+Apr 14 06:43:37 debian systemd[833]: Stopped pipewire.service - PipeWire Multimedia Service.
+Apr 14 06:43:37 debian systemd[833]: Closed pipewire-pulse.socket - PipeWire PulseAudio.
+Apr 14 06:43:37 debian systemd[833]: Closed pipewire.socket - PipeWire Multimedia System Sockets.
+Apr 14 06:44:06 debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+Apr 14 06:44:49 debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+Apr 14 06:45:31 debian urm[675]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /proc/2705/environ, Error: No such process
+Apr 14 06:45:31 debian urm[675]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /proc/2708/environ, Error: No such process
+Apr 14 06:45:46 debian urm[675]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to read from file: /proc/2735/environ, Error: No such file or directory
+Apr 14 06:45:46 debian systemd[1676]: Stopping wireplumber.service - Multimedia Service Session Manager...
+Apr 14 06:45:46 debian systemd[1676]: Stopped wireplumber.service - Multimedia Service Session Manager.
+Apr 14 06:45:46 debian systemd[1676]: wireplumber.service: Consumed 1.460s CPU time, 8.3M memory peak.
+Apr 14 06:45:46 debian systemd[1676]: Started wireplumber.service - Multimedia Service Session Manager.
+Apr 14 06:45:46 debian xdg-desktop-por[2211]: Realtime error: Could not get pidns for pid 2738: Could not fstatat ns/pid: Not a directory
+Apr 14 06:45:46 debian xdg-desktop-por[2211]: Realtime error: Could not get pidns for pid 2738: Could not fstatat ns/pid: Not a directory
+Apr 14 06:45:46 debian wireplumber[2738]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:45:46 debian wireplumber[2738]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:45:46 debian wireplumber[2738]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:45:46 debian wireplumber[2738]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 06:45:47 debian wireplumber[2738]: spa.alsa: Path HP is not a volume or mute control
+Apr 14 06:45:47 debian wireplumber[2738]: wp-event-dispatcher: <WpAsyncEventHook:0xaaab12ff1870> failed: <WpSiStandardLink:0xaaab13086460> link failed: item deactivated before format was set
+Apr 14 06:45:47 debian wireplumber[2738]: [0:03:25.648764869] [2738]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 06:45:47 debian wireplumber[2738]: [0:03:25.649256640] [2753]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'

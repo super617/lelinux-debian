@@ -1,0 +1,109 @@
+---IDENT---
+2026-12-18 12:57:38 +0700
+ 12:57:38 up 19 min,  2 users,  load average: 0.21, 0.59, 0.49
+7.2.0-qcom-next-20260826
+s2idle [deep]
+---ADBD---
+active
+3478 /usr/lib/android-sdk/platform-tools/adbd
+total 0
+lrwxrwxrwx 1 root root 0 Dec 18 12:46 a600000.usb -> ../../devices/platform/soc@0/a600000.usb/udc/a600000.usb
+a600000.usb
+---DISPLAY---
+connected
+disabled
+Off
+---CHAIN---
+/sys/devices/platform/soc@0/8c00000.usb/power/wakeup=enabled
+/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.1.auto/power/wakeup=enabled
+/sys/bus/usb/devices/usb1/power/wakeup=enabled
+/sys/bus/usb/devices/1-1/power/wakeup=enabled
+/sys/bus/usb/devices/1-1.1/power/wakeup=enabled
+/sys/bus/usb/devices/1-1.2/power/wakeup=enabled
+---KEYBOARD-USBBUS---
+## 1-1.2
+idVendor=046d
+idProduct=c345
+product=Logi TKL Mechanical Keyboard
+manufacturer=Logitech
+speed=12
+bDeviceClass=00
+bNumInterfaces= 3
+power/wakeup=enabled
+power/control=on
+power/runtime_status=active
+total 0 drwxr-xr-x 5 root root     0 Jan  1  1970 1-1.2:1.0 drwxr-xr-x 5 root root     0 Jan  1  1970 1-1.2:1.1 drwxr-xr-x 5 root root     0 Jan  1  1970 1-1.2:1.2 -rw-r--r-- 1 root root  4096 Dec 18 12:57 authorized -rw-r--r-- 1 root root  4096 Dec 18 12:57 avoid_reset_quirk -r--r--r-- 1 root root  4096 Jan  1  1970 bcdDevice -rw-r--r-- 1 root root  4096 Dec 18 12:57 bConfigurationValue -r--r--r-- 1 root root  4096 Jan  1  1970 bDeviceClass -r--r--r-- 1 root root  4096 Dec 18 12:57 bDeviceProtocol -r--r--r-- 1 root root  4096 Dec 18 12:57 bDeviceSubClass -r--r--r-- 1 root root  4096 Dec 18 12:57 bmAttributes -r--r--r-- 1 root root  4096 Dec 18 12:57 bMaxPacketSize0 -r--r--r-- 1 root root  4096 Dec 18 12:57 bMaxPower -r--r--r-- 1 root root  4096 Dec 18 12:57 bNumConfigurations -r--r--r-- 1 root root  4096 Dec 18 12:57 bNumInterfaces -r--r--r-- 1 root root  4096 Dec 18 12:36 busnum -r--r--r-- 1 root root  4096 Dec 18 12:57 configuration -r--r--r-- 1 root root 65553 Jan  1  1970 descriptors -r--r--r-- 1 root root  4096 Dec 18 12:57 dev -r--r--r-- 1 root root  4096 Dec 18 12:36 devnum -r--r--r-- 1 root root  4096 Dec 18 12:57 devpath -r--r--r-- 1 root root  4096 Dec 18 12:57 devspec lrwxrwxrwx 1 root root     0 Dec 18 12:36 driver -> ../../../../../../../../bus/usb/drivers/usb drwxr-xr-x 3 root root     0 Dec 18 12:57 ep_00 -r--r--r-- 1 root root  4096 Jan  1  1970 idProduct -r--r--r-- 1 root root  4096 Jan  1  1970 idVendor -r--r--r-- 1 root root  4096 Dec 18 12:57 ltm_capable -r--r--r-- 1 root root  4096 Jan  1  1970 manufacturer -r--r--r-- 1 root root  4096 Dec 18 12:57 maxchild lrwxrwxrwx 1 root root     0 Dec 18 12:57 port -> ../1-1:1.0/1-1-port2 drwxr-xr-x 2 root root     0 Jan  1  1970 power -r--r--r-- 1 root root  4096 Jan  1  1970 product -r--r--r-- 1 root root  4096 Dec 18 12:57 quirks -r--r--r-- 1 root root  4096 Dec 18 12:57 removable --w------- 1 root root  4096 Dec 18 12:57 remove -r--r--r-- 1 root root  4096 Dec 18 12:57 rx_lanes -r--r--r-- 1 root root  4096 Dec 18 12:36 speed lrwxrwxrwx 1 root root     0 Jan  1  1970 subsystem -> ../../../../../../../../bus/usb -r--r--r-- 1 root root  4096 Dec 18 12:57 tx_lanes -rw-r--r-- 1 root root  4096 Jan  1  1970 uevent -r--r--r-- 1 root root  4096 Dec 18 12:57 urbnum -r--r--r-- 1 root root  4096 Dec 18 12:57 version drwxr-xr-x 3 root root     0 Dec 18 12:36 wakeup 
+## /sys/bus/usb/devices/1-1.2:1.0/
+DEVTYPE=usb_interface
+DRIVER=usbhid
+PRODUCT=46d/c345/5600
+INTERFACE=3/1/1
+0003:046D:C345.0002 authorized bAlternateSetting bInterfaceClass bInterfaceNumber bInterfaceProtocol bInterfaceSubClass bNumEndpoints driver ep_81 modalias power subsystem supports_autosuspend uevent 
+## /sys/bus/usb/devices/1-1.2:1.1/
+DEVTYPE=usb_interface
+DRIVER=usbhid
+PRODUCT=46d/c345/5600
+INTERFACE=3/0/0
+0003:046D:C345.0003 authorized bAlternateSetting bInterfaceClass bInterfaceNumber bInterfaceProtocol bInterfaceSubClass bNumEndpoints driver ep_82 modalias power subsystem supports_autosuspend uevent 
+## /sys/bus/usb/devices/1-1.2:1.2/
+DEVTYPE=usb_interface
+DRIVER=usbhid
+PRODUCT=46d/c345/5600
+INTERFACE=3/0/0
+0003:046D:C345.0004 authorized bAlternateSetting bInterfaceClass bInterfaceNumber bInterfaceProtocol bInterfaceSubClass bNumEndpoints driver ep_83 modalias power subsystem supports_autosuspend uevent 
+---INPUT-DEVICES---
+input0: name=gpio-keys phys=gpio-keys/input0
+input1: name=pmic_pwrkey phys=pmic_pwrkey/input0
+input2: name=pmic_resin phys=pmic_resin/input0
+input3: name=SiGmaMicro Lenovo C3 USB Optical Mouse phys=usb-xhci-hcd.1.auto-1.1/input0
+input4: name=Logitech Logi TKL Mechanical Keyboard phys=usb-xhci-hcd.1.auto-1.2/input0
+input5: name=Logitech Logi TKL Mechanical Keyboard phys=usb-xhci-hcd.1.auto-1.2/input1
+input6: name=QCS6490-RB3Gen2 Headset Jack phys=ALSA
+input7: name=QCS6490-RB3Gen2 DP0 Jack phys=ALSA
+event_nodes:
+/sys/class/input/event0 -> /sys/devices/platform/gpio-keys/input/input0/event0
+/sys/class/input/event1 -> /sys/devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@1300/c440000.spmi:pmic@0:pon@1300:pwrkey/input/input1/event1
+/sys/class/input/event2 -> /sys/devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@1300/c440000.spmi:pmic@0:pon@1300:resin/input/input2/event2
+/sys/class/input/event3 -> /sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.1.auto/usb1/1-1/1-1.1/1-1.1:1.0/0003:17EF:61AC.0001/input/input3/event3
+/sys/class/input/event4 -> /sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.1.auto/usb1/1-1/1-1.2/1-1.2:1.0/0003:046D:C345.0002/input/input4/event4
+/sys/class/input/event5 -> /sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.1.auto/usb1/1-1/1-1.2/1-1.2:1.1/0003:046D:C345.0003/input/input5/event5
+/sys/class/input/event6 -> /sys/devices/platform/sound/sound/card0/input6/event6
+/sys/class/input/event7 -> /sys/devices/platform/sound/sound/card0/input7/event7
+total 0
+lrwxrwxrwx 1 root root 9 Dec 18 12:36 usb-Logitech_Logi_TKL_Mechanical_Keyboard-event-if01 -> ../event5
+lrwxrwxrwx 1 root root 9 Dec 18 12:36 usb-Logitech_Logi_TKL_Mechanical_Keyboard-event-kbd -> ../event4
+lrwxrwxrwx 1 root root 9 Dec 18 12:36 usb-SiGmaMicro_Lenovo_C3_USB_Optical_Mouse-event-mouse -> ../event3
+---TOOLS---
+crw------- 1 root root 10, 223 Dec 18 12:36 /dev/uinput
+---IRQS---
+ 137:          0          0          0          0          0          0          0          0  PDC                       14 Edge      dp_hs_phy_irq
+ 138:          0          0          0          0          0          0          0          0  PDC                       15 Edge      dm_hs_phy_irq
+ 144:          0          0          0          0          0          0          0          0  pmic_arb                1302628 Edge      pmic_pwrkey
+ 146:          2          1          0          1          0          0          0          0  pmic_arb                6430823 Edge      pm8xxx_rtc_alarm
+ 162:          3          0          0          0          0          0          0          0  PDC                       12 Edge      dp_hs_phy_irq
+ 163:          0          0          0          0          0          0          0          0  PDC                       13 Edge      dm_hs_phy_irq
+ 164:        258          0          0          0          0          0          0          0  GICv3                    274 Level     xhci-hcd:usb1
+ 165:       1795          0          0          0          0          0          0          0  GICv3                    165 Level     dwc3
+---TRACE-STATE---
+4	4	1	7
+0
+0
+nop
+---TRACE-FUNCS---
+hub_resume
+usb_port_resume
+xhci_resume
+qcom_dwc3_resume_irq [dwc3_qcom]
+---KBD-ATTRS---
+## 1-1.2 bmAttributes=a0 bMaxPower=100mA wakeup=enabled control=on
+## 1-1 bmAttributes=e0 bMaxPower=100mA wakeup=enabled control=auto
+## 1-1.1 bmAttributes=a0 bMaxPower=100mA wakeup=enabled control=on
+---KBD-CAP---
+120013
+1000000000007 ff9f207ac14057ff febeffdfffefffff fffffffffffffffe
+---KBD-ID---
+0003
+c345
+046d
+0111
+---SERIAL-PROMPT-LAST---

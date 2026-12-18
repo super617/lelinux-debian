@@ -1,0 +1,1 @@
+ef2511da9d334655056c5aa25cce2651  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf

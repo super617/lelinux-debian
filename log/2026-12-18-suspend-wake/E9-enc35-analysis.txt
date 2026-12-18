@@ -174,3 +174,31 @@ intf:-1  wb:2  vsync:       0     underrun:       0    frame_done_cnt:0mode: INT
 2026-12-18T12:26:00+07:00 debian runuser[5856]: pam_unix(runuser:session): session closed for user p
 2026-12-18T12:26:02+07:00 debian runuser[5860]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
 2026-12-18T12:26:02+07:00 debian runuser[5860]: pam_unix(runuser:session): session closed for user p
+/usr/bin/python3
+counts 2 3 4 0
+encoders [35, 37, 40, 42]
+crtcs [72, 73]
+connectors [36, 38, 41]
+conn 36 ioctl err [Errno 13] Permission denied
+conn 38 ioctl err [Errno 13] Permission denied
+conn 41 ioctl err [Errno 13] Permission denied
+
+## Conclusion (no patch)
+- Exact text (4 lines): `[drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending` at
+  kernel monotonic 303.433379, 311.583033, 315.665251, 319.763810.
+- Code: drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c:1420-1428 in
+  dpu_encoder_phys_disable(); `atomic_xchg(&dpu_enc->frame_done_timeout_ms, 0)`
+  nonzero => frame-done timeout timer had fired for encoder 35 at disable.
+- Encoder 35 identity: first DPU encoder created in dpu_kms.c (DSI encoder,
+  `DRM_MODE_ENCODER_DSI`), which drives the LT9611 -> HDMI-A-1 path. Confirmed
+  from DRM_IOCTL_MODE_GETRESOURCES ids: encoders [35,37,40,42], connectors
+  [36,38,41]; debugfs encoder-0 bridges = dsi_mgr_bridge + lt9611uxc +
+  display_connector HDMI-A-1, status intf:1 mode INTF_MODE_VIDEO. So enc35 is
+  the active HDMI/DSI path (not DP-1/DP-2 or writeback).
+- Wall-time mapping: board `date` 12:30:25 +0700 with uptime 722.41 s => boot
+  ~12:18:22.6; 303.43s -> 12:23:26.0, 311.58 -> 12:23:34.2,
+  315.67 -> 12:23:38.3, 319.76 -> 12:23:42.4 (+0700). That falls inside the
+  lead's PowerSaveMode blank/unblank cycles window (12:20-12:26 board time;
+  journal shows runuser p loop lines 12:25:25-12:26:02). So they coincide with
+  the leak-check blank cycles (timeout on disable during rapid blank/unblank),
+  not the suspend cycles; no -119; no patch made.

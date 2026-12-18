@@ -1,0 +1,18 @@
+New image deployed to 44afa12f:
+- stale 16:26 UKI in out/quectel-pi-h1/linux-quectel-pi-h1.efi contained old DTB (md5 b671..., model QCM6490-IDP, hog).
+  Rebuilt UKI from new kernel deb DTB (md5 a11eb..., model Quectel-Pi-H1, aw8010 simple-audio-amplifier) -> new UKI md5 93d8fbfed71669a313251b439bd473f2.
+  IMPORTANT: rootfs-x still held old DTB (15:55); copied new vmlinuz+DTB from 16:25 kernel deb before make-uki.
+- Board boot_id changed 19a1a31d-... -> 9f46a89c-98a1-4a8c-a9f4-a935dad22993
+- /sys/firmware/fdt md5 changed c73ac8fc... -> a256a09ff557a934d1cfa5a5a02ebe80
+- sound.model = Quectel-Pi-H1; audio-amplifier node compatible simple-audio-amplifier; no hog node.
+- Restored stock /usr/share/alsa/ucm2/conf.d/qcm6490/QCM6490-IDP.conf from /root backup (md5 2edaa95a...)
+- Installed temp UCM: conf.d/qcm6490/Quectel-Pi-H1.conf (4c9fbefb...), Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf (4ac03f3b...), tplg symlink -> QCM6490-IDP-tplg.bin.
+
+T1 idle result (after headset jack detected at uptime ~132s):
+- /proc/asound/cards: 0 [QuectelPiH1] qcm6490 - Quectel-Pi-H1
+- gpio142 = out low func0 2mA pull down (simple-audio-amplifier idle low)
+- wpctl: default sink Built-in Audio Headphones playback (id 50), source Headset microphone (id 56); no Dummy Output
+- Headphone Jack=on, Mic Jack=on; MBHC cross connection found Plug type 4 at t=132.88s, z~33-34 ohm.
+- devices_deferred: only 17a10040.wifi (ath11k failed to get rproc)
+- dmesg: boot-only qcom-apm CMD timeout [1001021] at 16.74s; no q6apm graph errors; soundwire port mismatch warnings; missing mbhc-buttons-vthreshold warning.
+- NOTE transient before MBHC jack detection: WirePlumber profile available=no for Headphones/HeadsetMic, so it selected "HiFi (Headset Mic, Line Out)" default sink and gpio142 was HIGH at idle (Line Out sink open). After jack detection it switched to Headphones sink and gpio142 became LOW. Potential idle-PA risk when no headset plugged and Line Out profile is selected by default.

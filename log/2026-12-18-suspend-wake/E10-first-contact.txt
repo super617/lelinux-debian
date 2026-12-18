@@ -1,0 +1,423 @@
+===CAPTURE_TIME===
+12:36:58
+ 12:36:58 up 0 min,  0 users,  load average: 4.16, 1.01, 0.33
+===DMESG_PM===
+[   12.563399] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000052
+[   12.563456] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000231d
+[   12.563546] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000051
+[   12.563575] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x000004a9
+[   12.563604] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000057
+[   12.563631] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000274c
+[   12.563659] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00c
+[   12.563687] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000070
+[   12.563714] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00d
+[   12.563742] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[   12.563769] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00e
+[   12.563797] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00002600
+[   12.563901] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000027
+[   12.563957] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000a812
+[   12.563959] fxgmac_dismiss_all_int callin
+[   12.563998] fxgmac hw init call in
+[   12.564002] fxgmac_flush_tx_queues, reg=0x0000000066da7e78, val=0x001f0009
+[   12.564064] fxgmac_flush_tx_queues wait... reg=0x0000000066da7e78, val=0x00000000
+[   12.564159] enable_rss callout, rss ctrl reg=0x80001807
+[   12.564284] config_wol callout
+[   12.566504] need to map TXq(0) to TC
+[   12.566552] yt6801 0000:01:00.0 eth0: 1 Tx hardware queues, 8192 byte fifo per queue
+[   12.566567] yt6801 0000:01:00.0 eth0: 4 Rx hardware queues, 8192 byte fifo per queue
+[   12.566716] fxgmac_write_ephy_reg id 4 ok, ctrl=0x08040204, data=0x00001de1
+[   12.566773] fxgmac_write_ephy_reg id 0 ok, ctrl=0x08000204, data=0x00009140
+[   12.566780] fxgmac enable rx checksum.
+[   12.566787] fxgmac_update_vlan_hash_tabl done, hash tbl=00000000.
+[   12.566797] fxgmac enable MAC rx vlan stripping.
+[   12.566864] fxgmac_write_ephy_reg id 18 ok, ctrl=0x08120204, data=0x00000c00
+[   12.566865] fxgmac hw init callout
+[   12.567017] fxgmac_open callout
+[   12.696042] ol_download_firmware: chip_id:0x5020001 board_id:0x0
+[   12.702699] ar6k_wlan mmc1:0001:1: Direct firmware load for bdwlan0000 failed with error -2
+[   12.702707] __ol_transfer_bin_file: Failed to get bdwlan0000:-2
+[   12.714440] __ol_transfer_bin_file: Trying to load default bdwlan30.bin
+[   12.715560] Board extended Data download address: 0x0
+[   12.729552] __ol_transfer_bin_file: Loading setup file qsetup30.bin
+[   12.729694] ar6k_wlan mmc1:0001:1: Direct firmware load for qsetup30.bin failed with error -2
+[   12.729706] __ol_transfer_bin_file: Failed to get qsetup30.bin:-2
+[   13.136198] R0: wlan: [658:E :SAP] dfs_init_radar_filters[217]: Unknown dfs domain 0 
+[   13.140556] Target Ready! : transmit resources : 3 size:1792, MaxMsgsPerHTCBundle = 32
+[   13.159854] target uses HTT version 3.60; host uses 3.28
+[   13.159875] *** Warning: host/target HTT versions are different, though compatible!
+[   13.169593] DEBUGFS PEER MAC = 0x0:0xa:0xf5:0x89:0x89:0x81
+[   13.171410] Host SW:4.5.25.62, FW:0.0.0.157, HW:QCA93x7_REV1_1
+[   13.171421] [CLD-REGDB-DEBUG]: freq 2412 flags 0x801a0
+[   13.171423] [CLD-REGDB-DEBUG]: freq 2417 flags 0x801a0
+[   13.171425] [CLD-REGDB-DEBUG]: freq 2422 flags 0x801a0
+[   13.171427] [CLD-REGDB-DEBUG]: freq 2427 flags 0x801a0
+[   13.171428] [CLD-REGDB-DEBUG]: freq 2432 flags 0x80180
+[   13.171430] [CLD-REGDB-DEBUG]: freq 2437 flags 0x80180
+[   13.171432] [CLD-REGDB-DEBUG]: freq 2442 flags 0x80180
+[   13.171433] [CLD-REGDB-DEBUG]: freq 2447 flags 0x80190
+[   13.171435] [CLD-REGDB-DEBUG]: freq 2452 flags 0x80190
+[   13.171436] [CLD-REGDB-DEBUG]: freq 2457 flags 0x80190
+[   13.171438] [CLD-REGDB-DEBUG]: freq 2462 flags 0x80190
+[   13.171439] [CLD-REGDB-DEBUG]: freq 2467 flags 0x31
+[   13.171441] [CLD-REGDB-DEBUG]: freq 2472 flags 0x31
+[   13.171443] [CLD-REGDB-DEBUG]: freq 2484 flags 0x31
+[   13.171445] [CLD-REGDB-DEBUG]: freq 5180 flags 0x80120
+[   13.171446] [CLD-REGDB-DEBUG]: freq 5200 flags 0x80100
+[   13.171448] [CLD-REGDB-DEBUG]: freq 5220 flags 0x80100
+[   13.171449] [CLD-REGDB-DEBUG]: freq 5240 flags 0x80100
+[   13.171451] [CLD-REGDB-DEBUG]: freq 5260 flags 0x80108
+[   13.171453] [CLD-REGDB-DEBUG]: freq 5280 flags 0x80108
+[   13.171455] [CLD-REGDB-DEBUG]: freq 5300 flags 0x80108
+[   13.171456] [CLD-REGDB-DEBUG]: freq 5320 flags 0x80118
+[   13.171458] [CLD-REGDB-DEBUG]: freq 5500 flags 0x80028
+[   13.171459] [CLD-REGDB-DEBUG]: freq 5520 flags 0x80008
+[   13.171461] [CLD-REGDB-DEBUG]: freq 5540 flags 0x80008
+[   13.171463] [CLD-REGDB-DEBUG]: freq 5560 flags 0x80008
+[   13.171464] [CLD-REGDB-DEBUG]: freq 5580 flags 0x80008
+[   13.171466] [CLD-REGDB-DEBUG]: freq 5600 flags 0x80008
+[   13.171467] [CLD-REGDB-DEBUG]: freq 5620 flags 0x80008
+[   13.171469] [CLD-REGDB-DEBUG]: freq 5640 flags 0x80008
+[   13.171471] [CLD-REGDB-DEBUG]: freq 5660 flags 0x80008
+[   13.171472] [CLD-REGDB-DEBUG]: freq 5680 flags 0x80008
+[   13.171474] [CLD-REGDB-DEBUG]: freq 5700 flags 0x80008
+[   13.171475] [CLD-REGDB-DEBUG]: freq 5720 flags 0x80018
+[   13.171476] [CLD-REGDB-DEBUG]: freq 5745 flags 0x80120
+[   13.171478] [CLD-REGDB-DEBUG]: freq 5765 flags 0x80100
+[   13.171479] [CLD-REGDB-DEBUG]: freq 5785 flags 0x80100
+[   13.171481] [CLD-REGDB-DEBUG]: freq 5805 flags 0x80100
+[   13.171483] [CLD-REGDB-DEBUG]: freq 5825 flags 0x80110
+[   13.171484] [CLD-REGDB-DEBUG]: freq 5845 flags 0x31
+[   13.171485] [CLD-REGDB-DEBUG]: freq 5865 flags 0x0
+[   13.171693] sysctl table check failed: ath_pktlog/cld/(null) procname is null
+[   13.179516] sysctl table check failed: ath_pktlog/cld/(null) No proc_handler
+[   13.187297] sysctl table check failed: ath_pktlog/cld/(null) procname is null
+[   13.194682] sysctl table check failed: ath_pktlog/cld/(null) No proc_handler
+[   13.201976] sysctl table check failed: ath_pktlog/cld/(null) procname is null
+[   13.209341] sysctl table check failed: ath_pktlog/cld/(null) No proc_handler
+[   13.216634] sysctl table check failed: ath_pktlog/cld/(null) procname is null
+[   13.223996] sysctl table check failed: ath_pktlog/cld/(null) No proc_handler
+[   13.231262] sysctl table check failed: ath_pktlog/cld/(null) procname is null
+[   13.238611] sysctl table check failed: ath_pktlog/cld/(null) No proc_handler
+[   13.245884] cld: failed to register sysctls!
+[   13.245887] ATH_PKTLOGpktlog_attach: sysctl register failed for cld
+[   13.245898] ol_pktlog_init: pktlogmod_init failed ret:-1
+[   13.251393] ENTER sme_set_btc_coex_dutycycle = 30
+[   13.251395] ENTER sme_set_btc_coex_dutycycle =30
+[   13.256336] ath_hif_sdio: HIF (Atheros/multi-bss)
+[   13.261099] wlan: driver loaded in 728000
+[   13.773877] Console: switching to colour frame buffer device 240x67
+[   13.773899] fb0: sys_imageblit: framebuffer is not in virtual address space.
+[   13.807317] fb0: sys_fillrect: framebuffer is not in virtual address space.
+[   13.811583] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[   13.817151] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   14.850649] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00c
+[   14.850776] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00002600
+[   14.850831] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00d
+[   14.850879] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[   14.850925] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00e
+[   14.850971] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000040
+[   14.850989] fxgmac led cfg (speed 1000): led0=0x2600 led2=0x0040
+[   14.851069] yt6801 now is link up, mac_speed=1000.
+[   15.950144] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+[   16.485652] qcom-apm gprsvc:service:2:1: CMD timeout for [1001021] opcode
+[   16.493342] platform 3700000.remoteproc:glink-edge:gpr:service@1:dais: Adding to iommu group 31
+[   16.497893] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   16.505842] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   16.525874] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   16.533746] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   16.544589] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   16.548290] wsa_macro 3240000.codec: Driver needs fixing: Unsorted reg_defaults, sorting the copy
+[   16.550626] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   16.553497] wsa_macro 3240000.codec: using zero-initialized flat cache, this may cause unexpected behavior
+[   16.553553] qcom-soundwire 3250000.soundwire: din-ports (2) mismatch with controller (3)
+[   16.672169] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   16.678113] snd-sc8280xp sound: ASoC: Parent card not yet available, widget card binding deferred
+[   16.678212] va_macro 3370000.codec: supply vdd-micb not found, using dummy regulator
+[   16.678690] hdmi-audio-codec hdmi-audio-codec.3.auto: ASoC: sink widget TX overwritten
+[   16.684619] ALSA: Control name 'stream0.vol_ctrl0 MultiMedia1 Playback Volume' truncated to 'stream0.vol_ctrl0 MultiMedia1 Playback Volu'
+[   16.684746] ALSA: Control name 'stream2.vol_ctrl2 MultiMedia3 Playback Volume' truncated to 'stream2.vol_ctrl2 MultiMedia3 Playback Volu'
+[   16.684775] ALSA: Control name 'stream3.vol_ctrl3 MultiMedia4 Playback Volume' truncated to 'stream3.vol_ctrl3 MultiMedia4 Playback Volu'
+[   16.692959] input: QCS6490-RB3Gen2 Headset Jack as /devices/platform/sound/sound/card0/input6
+[   16.693224] input: QCS6490-RB3Gen2 DP0 Jack as /devices/platform/sound/sound/card0/input7
+[   16.698506] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   16.889239]  MultiMedia3 Playback: ASoC: no backend DAIs enabled for MultiMedia3 Playback, possibly missing ALSA mixer-based routing or UCM profile
+[   17.729221] rfkill: input handler disabled
+[   19.778490] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[   19.923599] file system registered
+[   19.994640] read descriptors
+[   19.994657] bcdVersion must be 0x0100, stored in Little Endian order. Userspace driver should be fixed, accepting 0x0001 for compatibility.
+[   19.994662] bcdVersion must be 0x0100, stored in Little Endian order. Userspace driver should be fixed, accepting 0x0001 for compatibility.
+[   19.994668] read strings
+[   20.031076] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   20.455435] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[   20.456768] Bridge firewalling registered
+[   20.597403] Initializing XFRM netlink socket
+===TRACE===
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 0/0   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+===JOURNAL_CURRENT===
+[   17.801478] debian NetworkManager[708]: <info>  [1797572215.5651] device (eth0): state change: secondaries -> activated (reason 'none', managed-type: 'full')
+[   17.801766] debian NetworkManager[708]: <info>  [1797572215.5654] manager: NetworkManager state is now CONNECTED_SITE
+[   17.801965] debian NetworkManager[708]: <info>  [1797572215.5656] device (eth0): Activation: successful, device activated.
+[   17.802308] debian NetworkManager[708]: <info>  [1797572215.5660] manager: NetworkManager state is now CONNECTED_GLOBAL
+[   17.859869] debian gnome-shell[896]: Failed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)
+[   17.877393] debian org.gnome.Shell.desktop[1236]: The XKEYBOARD keymap compiler (xkbcomp) reports:
+[   17.879799] debian org.gnome.Shell.desktop[1236]: > Warning:          Unsupported maximum keycode 708, clipping.
+[   17.879799] debian org.gnome.Shell.desktop[1236]: >                   X11 cannot support keycodes above 255.
+[   17.879799] debian org.gnome.Shell.desktop[1236]: > Warning:          Could not resolve keysym XF86KbdInputAssistPrevgrou
+[   17.879799] debian org.gnome.Shell.desktop[1236]: > Warning:          Could not resolve keysym XF86KbdInputAssistNextgrou
+[   17.879799] debian org.gnome.Shell.desktop[1236]: Errors from xkbcomp are not fatal to the X server
+[   17.929080] debian gnome-session-binary[875]: Entering running state
+[   18.002931] debian /usr/libexec/gdm-wayland-session[874]: dbus-daemon[874]: [session uid=108 pid=874 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.31' (uid=108 pid=1231 comm="/usr/libexec/mutter-x11-frames")
+[   18.040968] debian /usr/libexec/gdm-wayland-session[874]: dbus-daemon[874]: [session uid=108 pid=874 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.32' (uid=108 pid=1258 comm="/usr/libexec/xdg-desktop-portal")
+[   18.055737] debian systemd[1]: systemd-rfkill.service: Deactivated successfully.
+[   18.062317] debian /usr/libexec/gdm-wayland-session[874]: dbus-daemon[874]: [session uid=108 pid=874 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+[   18.073856] debian /usr/libexec/gdm-wayland-session[874]: dbus-daemon[874]: [session uid=108 pid=874 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gnome' requested by ':1.32' (uid=108 pid=1258 comm="/usr/libexec/xdg-desktop-portal")
+[   18.226569] debian /usr/libexec/gdm-wayland-session[874]: dbus-daemon[874]: [session uid=108 pid=874 pidfd=5] Activating service name='org.gnome.ScreenSaver' requested by ':1.23' (uid=108 pid=1127 comm="/usr/libexec/gsd-power")
+[   18.240603] debian gsd-media-keys[1095]: Failed to grab accelerator for keybinding settings:playback-repeat
+[   18.240622] debian gsd-media-keys[1095]: Failed to grab accelerator for keybinding settings:hibernate
+[   18.301941] debian /usr/libexec/gdm-wayland-session[874]: dbus-daemon[874]: [session uid=108 pid=874 pidfd=5] Successfully activated service 'org.gnome.ScreenSaver'
+[   18.457242] debian urm[605]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /proc/1302/environ, Error: No such process
+[   18.482743] debian /usr/libexec/gdm-wayland-session[874]: dbus-daemon[874]: [session uid=108 pid=874 pidfd=5] Successfully activated service 'org.gnome.Shell.Screencast'
+[   18.632411] debian /usr/libexec/gdm-wayland-session[874]: dbus-daemon[874]: [session uid=108 pid=874 pidfd=5] Activating service name='org.gnome.Settings.GlobalShortcutsProvider' requested by ':1.34' (uid=108 pid=1276 comm="/usr/libexec/xdg-desktop-portal-gnome")
+[   18.711379] debian /usr/libexec/gdm-wayland-session[874]: dbus-daemon[874]: [session uid=108 pid=874 pidfd=5] Successfully activated service 'org.gnome.Settings.GlobalShortcutsProvider'
+[   18.722731] debian gnome-shell[896]: Registering session with GDM
+[   18.771350] debian /usr/libexec/gdm-wayland-session[874]: dbus-daemon[874]: [session uid=108 pid=874 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gnome'
+[   18.844089] debian rtkit-daemon[855]: Supervising 7 threads of 4 processes of 1 users.
+[   18.845360] debian rtkit-daemon[855]: Supervising 7 threads of 4 processes of 1 users.
+[   18.846569] debian rtkit-daemon[855]: Supervising 7 threads of 4 processes of 1 users.
+[   18.852207] debian /usr/libexec/gdm-wayland-session[874]: dbus-daemon[874]: [session uid=108 pid=874 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.32' (uid=108 pid=1258 comm="/usr/libexec/xdg-desktop-portal")
+[   19.002736] debian /usr/libexec/gdm-wayland-session[874]: dbus-daemon[874]: [session uid=108 pid=874 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'
+[   19.065019] debian rtkit-daemon[855]: Supervising 7 threads of 4 processes of 1 users.
+[   19.067743] debian rtkit-daemon[855]: Supervising 7 threads of 4 processes of 1 users.
+[   19.070203] debian rtkit-daemon[855]: Supervising 7 threads of 4 processes of 1 users.
+[   19.131669] debian /usr/libexec/gdm-wayland-session[874]: dbus-daemon[874]: [session uid=108 pid=874 pidfd=5] Activating service name='org.freedesktop.secrets' requested by ':1.32' (uid=108 pid=1258 comm="/usr/libexec/xdg-desktop-portal")
+[   19.156525] debian systemd[811]: Started gnome-keyring-daemon.service - GNOME Keyring daemon.
+[   19.187494] debian gnome-keyring-daemon[1337]: GNOME_KEYRING_CONTROL=/run/user/108/keyring
+[   19.197390] debian gnome-keyring-daemon[1337]: The Secret Service was already initialized
+[   19.197413] debian gnome-keyring-d[1337]: The Secret Service was already initialized
+[   19.198024] debian /usr/libexec/gdm-wayland-session[1336]: GNOME_KEYRING_CONTROL=/run/user/108/keyring
+[   19.197560] debian gnome-keyring-daemon[1336]: discover_other_daemon: 1
+[   19.644105] debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[   19.741536] debian NetworkManager[708]: <info>  [1797572217.5051] manager: startup complete
+[   19.751725] debian systemd[1]: Finished NetworkManager-wait-online.service - Network Manager Wait Online.
+[   19.753977] debian systemd[1]: Reached target network-online.target - Network is Online.
+[   19.758311] debian systemd[1]: Starting adbd.service - Android Debug Bridge (ADB) daemon...
+[   19.767437] debian systemd[1]: Starting docker.service - Docker Application Container Engine...
+[   19.785192] debian (dockerd)[1348]: docker.service: Referenced but unset environment variable evaluates to an empty string: DOCKER_OPTS
+[   19.788056] debian kernel: file system registered
+[   19.791657] debian urm[605]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /proc/1361/environ, Error: No such file or directory
+[   19.856681] debian adbd[1363]: 12-18 12:36:57.620  1363  1363 E adbd    : auth.cpp:204 Failed to get adbd socket: Success
+[   19.856681] debian adbd[1363]: 12-18 12:36:57.620  1363  1363 E adbd    : adbd_auth.cpp:98 adbd_auth: failed to get adbd authentication socket: Success
+[   19.857558] debian adbd[1363]: 12-18 12:36:57.620  1363  1363 I adbd    : main.cpp:306 adbd started
+[   19.857558] debian adbd[1363]: 12-18 12:36:57.620  1363  1365 E adbd    : adbd_auth.cpp:300 adbd_auth: socket unavailable, disabling user prompts
+[   19.857558] debian adbd[1363]: 12-18 12:36:57.620  1363  1366 I adbd    : usb_ffs.cpp:275 opening control endpoint /dev/usb-ffs/adb/ep0
+[   19.857558] debian adbd[1363]: 12-18 12:36:57.621  1363  1366 I adbd    : usb.cpp:154 UsbFfsConnection constructed
+[   19.857951] debian adbd[1363]: 12-18 12:36:57.621  1363  1368 I adbd    : usb.cpp:261 UsbFfs-monitor thread spawned
+[   19.860316] debian kernel: read descriptors
+[   19.860412] debian kernel: bcdVersion must be 0x0100, stored in Little Endian order. Userspace driver should be fixed, accepting 0x0001 for compatibility.
+[   19.860460] debian kernel: bcdVersion must be 0x0100, stored in Little Endian order. Userspace driver should be fixed, accepting 0x0001 for compatibility.
+[   19.860503] debian kernel: read strings
+[   19.885492] debian adbd[1363]: 12-18 12:36:57.649  1363  1368 I adbd    : usb.cpp:300 USB event: FUNCTIONFS_BIND
+[   19.890347] debian systemd[1]: Started adbd.service - Android Debug Bridge (ADB) daemon.
+[   19.894601] debian kernel: ath11k 17a10040.wifi: wcn6750 hw1.0
+[   20.111174] debian adbd[1363]: 12-18 12:36:57.874  1363  1368 I adbd    : usb.cpp:300 USB event: FUNCTIONFS_ENABLE
+[   20.111482] debian adbd[1363]: 12-18 12:36:57.875  1363  1387 I adbd    : usb.cpp:407 UsbFfs-worker thread spawned
+[   20.167539] debian dockerd[1348]: time="2026-12-18T12:36:57.931068140+07:00" level=info msg="Starting up"
+[   20.303070] debian dockerd[1348]: time="2026-12-18T12:36:58.066636317+07:00" level=info msg="[graphdriver] using prior storage driver: overlay2"
+[   20.306500] debian dockerd[1348]: time="2026-12-18T12:36:58.069510588+07:00" level=info msg="Loading containers: start."
+[   20.318579] debian kernel: bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[   20.320170] debian kernel: Bridge firewalling registered
+[   20.427031] debian urm[605]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /proc/1427/environ, Error: No such process
+[   20.461389] debian kernel: Initializing XFRM netlink socket
+[   20.494005] debian NetworkManager[708]: <info>  [1797572218.2576] manager: (docker0): new Bridge device (/org/freedesktop/NetworkManager/Devices/6)
+[   20.503653] debian (udev-worker)[390]: Network interface NamePolicy= disabled on kernel command line.
+[   20.519355] debian adbd[1363]: 12-18 12:36:58.282  1363  1363 I adbd    : adb.cpp:173 UsbFfs: already offline
+[   20.519355] debian adbd[1363]: 12-18 12:36:58.283  1363  1363 I adbd    : adb.cpp:395 authentication not required
+[   20.575985] debian avahi-daemon[559]: Joining mDNS multicast group on interface docker0.IPv4 with address 172.17.0.1.
+[   20.576105] debian avahi-daemon[559]: New relevant interface docker0.IPv4 for mDNS.
+[   20.576171] debian avahi-daemon[559]: Registering new address record for 172.17.0.1 on docker0.IPv4.
+[   20.584288] debian NetworkManager[708]: <info>  [1797572218.3479] device (docker0): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+[   20.585847] debian NetworkManager[708]: <info>  [1797572218.3495] device (docker0): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+[   20.588124] debian NetworkManager[708]: <info>  [1797572218.3517] device (docker0): Activation: starting connection 'docker0' (18be21a5-4a55-409d-a016-2ba949d4e975)
+[   20.588674] debian NetworkManager[708]: <info>  [1797572218.3523] device (docker0): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+[   20.589501] debian NetworkManager[708]: <info>  [1797572218.3531] device (docker0): state change: prepare -> config (reason 'none', managed-type: 'external')
+[   20.590088] debian NetworkManager[708]: <info>  [1797572218.3537] device (docker0): state change: config -> ip-config (reason 'none', managed-type: 'external')
+[   20.590767] debian NetworkManager[708]: <info>  [1797572218.3544] device (docker0): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+[   20.621689] debian NetworkManager[708]: <info>  [1797572218.3853] device (docker0): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+[   20.622056] debian NetworkManager[708]: <info>  [1797572218.3857] device (docker0): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+[   20.623070] debian NetworkManager[708]: <info>  [1797572218.3867] device (docker0): Activation: successful, device activated.
+[   20.660093] debian dockerd[1348]: time="2026-12-18T12:36:58.419982307+07:00" level=info msg="Default bridge (docker0) is assigned with an IP address 172.17.0.0/16. Daemon option --bip can be used to set a preferred IP address"
+[   20.660944] debian urm[605]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /proc/1492/environ, Error: No such process
+[   20.738890] debian dockerd[1348]: time="2026-12-18T12:36:58.502349286+07:00" level=info msg="Loading containers: done."
+[   20.772477] debian systemd[1]: var-lib-docker-overlay2-opaque\x2dbug\x2dcheck2756694955-merged.mount: Deactivated successfully.
+[   20.793628] debian dockerd[1348]: time="2026-12-18T12:36:58.556985849+07:00" level=info msg="Docker daemon" commit=411e817 containerd-snapshotter=false storage-driver=overlay2 version=26.1.5+dfsg1
+[   20.795886] debian dockerd[1348]: time="2026-12-18T12:36:58.559248921+07:00" level=info msg="Daemon has completed initialization"
+[   20.799312] debian kernel: NOTICE: Automounting of tracing to debugfs is deprecated and will be removed in 2030
+[   20.820620] debian urm[605]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /proc/1550/stat, Error: No such file or directory
+[   20.820677] debian urm[605]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /proc/1550/environ, Error: No such file or directory
+===PREV_JOURNAL===
+[  827.844057] debian kernel: fxgmac_close callout
+[  827.848588] debian NetworkManager[782]: <info>  [1797572094.7278] manager: NetworkManager state is now CONNECTED_LOCAL
+[  827.848790] debian NetworkManager[782]: <info>  [1797572094.7280] device (wlan0): state change: disconnected -> unmanaged (reason 'unmanaged-sleeping', managed-type: 'full')
+[  827.855994] debian NetworkManager[782]: <info>  [1797572094.7352] device (eth0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[  827.859342] debian dbus-daemon[665]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.10' (uid=0 pid=782 comm="/usr/sbin/NetworkManager --no-daemon")
+[  827.863192] debian systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+[  827.866598] debian kernel: fxgmac_open callin
+[  827.866708] debian kernel: alloc_channels, channel_head=00000000d8f0b270, size=4*1344
+[  827.873047] debian kernel: alloc_channels, tx_ring=00000000867e040e, size=1*192
+[  827.873196] debian kernel: alloc_channels, rx_ring=00000000836e1fce, size=4*192
+[  827.873242] debian kernel: alloc_channels callout ok
+[  827.873270] debian kernel: fxgmac_alloc_ring..ch=0, tx_desc_cnt=1024, rx_desc_cnt=1024
+[  827.891715] debian dbus-daemon[665]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+[  827.891964] debian systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+[  827.896785] debian kernel: fxgmac_alloc_ring..ch=1, tx_desc_cnt=1024, rx_desc_cnt=1024
+[  827.903751] debian kernel: fxgmac_alloc_ring..ch=2, tx_desc_cnt=1024, rx_desc_cnt=1024
+[  827.903919] debian kernel: fxgmac_alloc_ring..ch=3, tx_desc_cnt=1024, rx_desc_cnt=1024
+[  827.910610] debian kernel: alloc_rings callout ok
+[  827.914141] debian kernel: fxgmac start callin here.
+[  827.921335] debian kernel: CHIP_RESET 0x80000001
+[  827.947850] debian kernel: fxgmac_write_ephy_reg id 16 ok, ctrl=0x08100204, data=0x0000006a
+[  827.948108] debian kernel: fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000052
+[  827.948178] debian kernel: fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000231d
+[  827.962466] debian kernel: fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000051
+[  827.962551] debian kernel: fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x000004a9
+[  827.977006] debian kernel: fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000057
+[  827.977132] debian kernel: fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000274c
+[  827.984280] debian kernel: fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00c
+[  827.991555] debian kernel: fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000070
+[  828.006071] debian kernel: fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00d
+[  828.006316] debian kernel: fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[  828.020624] debian kernel: fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00e
+[  828.020851] debian kernel: fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00002600
+[  828.035224] debian kernel: fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000027
+[  828.035409] debian kernel: fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000a812
+[  828.042519] debian kernel: fxgmac_dismiss_all_int callin
+[  828.050180] debian kernel: fxgmac hw init call in
+[  828.050315] debian kernel: fxgmac_flush_tx_queues, reg=0x00000000f6fac68f, val=0x001f0009
+[  828.064971] debian kernel: fxgmac_flush_tx_queues wait... reg=0x00000000f6fac68f, val=0x00000000
+[  828.065161] debian kernel: enable_rss callout, rss ctrl reg=0x80001807
+[  828.076049] debian kernel: config_wol callout
+[  828.076260] debian kernel: need to map TXq(0) to TC
+[  828.087859] debian kernel: yt6801 0000:01:00.0 eth0: 1 Tx hardware queues, 8192 byte fifo per queue
+[  828.089476] debian kernel: yt6801 0000:01:00.0 eth0: 4 Rx hardware queues, 8192 byte fifo per queue
+[  828.103126] debian kernel: fxgmac_write_ephy_reg id 4 ok, ctrl=0x08040204, data=0x00001de1
+[  828.103311] debian kernel: fxgmac_write_ephy_reg id 0 ok, ctrl=0x08000204, data=0x00009140
+[  828.110330] debian kernel: fxgmac enable rx checksum.
+[  828.114193] debian kernel: fxgmac_update_vlan_hash_tabl done, hash tbl=00000000.
+[  828.120458] debian kernel: fxgmac enable MAC rx vlan stripping.
+[  828.132519] debian kernel: fxgmac_write_ephy_reg id 18 ok, ctrl=0x08120204, data=0x00000c00
+[  828.132662] debian kernel: fxgmac hw init callout
+[  828.139844] debian wpa_supplicant[786]: wlan0: Do not deauthenticate as part of interface deinit since WoWLAN is enabled
+[  828.141400] debian kernel: fxgmac_open callout
+[  828.143868] debian NetworkManager[782]: <info>  [1797572095.0231] device (wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[  828.147515] debian NetworkManager[782]: <info>  [1797572095.0267] device (p2p-dev-wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[  828.150182] debian wpa_supplicant[786]: wlan0: CTRL-EVENT-DSCP-POLICY clear_all
+[  828.150251] debian wpa_supplicant[786]: nl80211: deinit ifname=wlan0 disabled_11b_rates=0
+[  828.154450] debian wpa_supplicant[786]: nl80211: kernel reports: Unsupported attribute
+[  828.154466] debian wpa_supplicant[786]: nl80211: Set scan default IEs failed: ret=-22 (Invalid argument)
+[  828.161231] debian NetworkManager[782]: <info>  [1797572095.0404] device (wlan0): supplicant interface state: internal-starting -> disconnected
+[  828.161262] debian NetworkManager[782]: <info>  [1797572095.0405] device (p2p-dev-wlan0): state change: unavailable -> unmanaged (reason 'unmanaged-link-not-init', managed-type: 'removed')
+[  828.161628] debian NetworkManager[782]: <info>  [1797572095.0408] Wi-Fi P2P device controlled by interface wlan0 created
+[  828.161797] debian NetworkManager[782]: <info>  [1797572095.0410] manager: (p2p-dev-wlan0): new 802.11 Wi-Fi P2P device (/org/freedesktop/NetworkManager/Devices/13)
+[  828.161942] debian NetworkManager[782]: <info>  [1797572095.0412] device (p2p-dev-wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[  828.162207] debian NetworkManager[782]: <info>  [1797572095.0414] device (wlan0): state change: unavailable -> disconnected (reason 'supplicant-available', managed-type: 'full')
+[  828.162599] debian NetworkManager[782]: <info>  [1797572095.0418] device (p2p-dev-wlan0): state change: unavailable -> disconnected (reason 'none', managed-type: 'full')
+[  828.906483] debian fstrim[7072]: /var/persist: 0 B (0 bytes) trimmed on /dev/sda2
+[  828.906483] debian fstrim[7072]: /: 108.4 GiB (116394033152 bytes) trimmed on /dev/disk/by-partlabel/system
+[  828.913987] debian systemd[1]: fstrim.service: Deactivated successfully.
+[  828.915674] debian systemd[1]: Finished fstrim.service - Discard unused blocks on filesystems from /etc/fstab.
+[  830.124631] debian kernel: fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00c
+[  830.125001] debian kernel: fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00002600
+[  830.131973] debian kernel: fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00d
+[  830.146599] debian kernel: fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[  830.146731] debian kernel: fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00e
+[  830.161232] debian kernel: fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000040
+[  830.161439] debian kernel: fxgmac led cfg (speed 1000): led0=0x2600 led2=0x0040
+[  830.172455] debian kernel: yt6801 now is link up, mac_speed=1000.
+[  830.173348] debian NetworkManager[782]: <info>  [1797572097.0525] device (eth0): carrier: link connected
+[  830.173670] debian NetworkManager[782]: <info>  [1797572097.0529] device (eth0): state change: unavailable -> disconnected (reason 'carrier-changed', managed-type: 'full')
+[  830.174160] debian NetworkManager[782]: <info>  [1797572097.0534] policy: auto-activating connection 'Wired connection 1' (f95cd11c-c532-3e60-9de7-36e5a14d60a3)
+[  830.174552] debian NetworkManager[782]: <info>  [1797572097.0538] device (eth0): Activation: starting connection 'Wired connection 1' (f95cd11c-c532-3e60-9de7-36e5a14d60a3)
+[  830.174609] debian NetworkManager[782]: <info>  [1797572097.0538] device (eth0): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+[  830.174759] debian NetworkManager[782]: <info>  [1797572097.0540] manager: NetworkManager state is now CONNECTING
+[  830.174870] debian NetworkManager[782]: <info>  [1797572097.0541] device (eth0): state change: prepare -> config (reason 'none', managed-type: 'full')
+[  830.176725] debian avahi-daemon[648]: Joining mDNS multicast group on interface eth0.IPv6 with address fe80::b61f:deb7:17ec:eef0.
+[  830.175324] debian NetworkManager[782]: <info>  [1797572097.0545] device (eth0): state change: config -> ip-config (reason 'none', managed-type: 'full')
+[  830.176773] debian avahi-daemon[648]: New relevant interface eth0.IPv6 for mDNS.
+[  830.175665] debian NetworkManager[782]: <info>  [1797572097.0549] dhcp4 (eth0): activation: beginning transaction (timeout in 45 seconds)
+[  830.176812] debian avahi-daemon[648]: Registering new address record for fe80::b61f:deb7:17ec:eef0 on eth0.*.
+[  830.808088] debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  831.196462] debian NetworkManager[782]: <info>  [1797572098.0756] device (wlan0): supplicant interface state: disconnected -> scanning
+[  831.196510] debian NetworkManager[782]: <info>  [1797572098.0757] device (p2p-dev-wlan0): supplicant management interface state: disconnected -> scanning
+[  831.198347] debian wpa_supplicant[786]: wlan0: Reject scan trigger since one is already pending
+[  831.817154] debian ModemManager[802]: <msg> [base-manager] couldn't check support for device '/sys/devices/platform/soc@0/1c00000.pcie/pci0000:00/0000:00:00.0/0000:01:00.0': not supported by any plugin
+[  831.817259] debian ModemManager[802]: <msg> [base-manager] couldn't check support for device '/sys/devices/platform/soc@0/7c4000.mmc/mmc_host/mmc1/mmc1:0001/mmc1:0001:1': not supported by any plugin
+[  832.181985] debian NetworkManager[782]: <info>  [1797572099.0611] dhcp4 (eth0): state changed new lease, address=192.168.3.114, acd pending
+[  832.308403] debian NetworkManager[782]: <info>  [1797572099.1876] dhcp4 (eth0): state changed new lease, address=192.168.3.114
+[  832.310347] debian avahi-daemon[648]: Joining mDNS multicast group on interface eth0.IPv4 with address 192.168.3.114.
+[  832.311947] debian avahi-daemon[648]: New relevant interface eth0.IPv4 for mDNS.
+[  832.312145] debian avahi-daemon[648]: Registering new address record for 192.168.3.114 on eth0.IPv4.
+[  832.316172] debian NetworkManager[782]: <info>  [1797572099.1953] policy: set 'Wired connection 1' (eth0) as default for IPv4 routing and DNS
+[  832.340554] debian NetworkManager[782]: <info>  [1797572099.2197] device (eth0): state change: ip-config -> ip-check (reason 'none', managed-type: 'full')
+[  832.347806] debian NetworkManager[782]: <info>  [1797572099.2270] device (eth0): state change: ip-check -> secondaries (reason 'none', managed-type: 'full')
+[  832.348317] debian NetworkManager[782]: <info>  [1797572099.2275] device (eth0): state change: secondaries -> activated (reason 'none', managed-type: 'full')
+[  832.349170] debian NetworkManager[782]: <info>  [1797572099.2284] manager: NetworkManager state is now CONNECTED_SITE
+[  832.349858] debian NetworkManager[782]: <info>  [1797572099.2291] device (eth0): Activation: successful, device activated.
+[  832.351193] debian NetworkManager[782]: <info>  [1797572099.2304] manager: NetworkManager state is now CONNECTED_GLOBAL
+[  832.375360] debian geoclue[1354]: Failed to query location: No WiFi networks found
+[  833.840917] debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  833.841266] debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+[  833.857909] debian NetworkManager[782]: <info>  [1797572100.7371] device (wlan0): supplicant interface state: scanning -> disconnected
+[  833.857982] debian NetworkManager[782]: <info>  [1797572100.7372] device (p2p-dev-wlan0): supplicant management interface state: scanning -> disconnected
+[  834.379232] debian NetworkManager[782]: <info>  [1797572101.2584] device (wlan0): supplicant interface state: disconnected -> scanning
+[  834.379292] debian NetworkManager[782]: <info>  [1797572101.2585] device (p2p-dev-wlan0): supplicant management interface state: disconnected -> scanning
+[  836.003539] debian wpa_supplicant[786]: wlan0: Reject scan trigger since one is already pending
+[  837.020142] debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  837.029144] debian NetworkManager[782]: <info>  [1797572103.9083] device (wlan0): supplicant interface state: scanning -> disconnected
+[  837.029219] debian NetworkManager[782]: <info>  [1797572103.9084] device (p2p-dev-wlan0): supplicant management interface state: scanning -> disconnected
+[  837.907098] debian systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+[  845.657140] debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  845.657410] debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+[  855.654280] debian pipewire-pulse[2263]: mod.protocol-pulse: 0xaaaaea471c90: [PulseAudio Volume Control] underrun read:314640 avail:0
+[  855.656567] debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  855.672190] debian pipewire-pulse[2263]: mod.protocol-pulse: 0xaaaaea4718c0: [PulseAudio Volume Control] underrun read:314064 avail:0
+[  869.656294] debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+[  889.664289] debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  889.664921] debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+[  911.351040] debian systemd[1]: Starting systemd-tmpfiles-clean.service - Cleanup of Temporary Directories...
+[  911.378556] debian systemd-tmpfiles[7197]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+[  911.421344] debian systemd-tmpfiles[7197]: Opening file "/tmp/.ICE-unix/930" failed, proceeding without lock: No such device or address
+[  911.427077] debian systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
+[  911.428732] debian systemd[1]: Finished systemd-tmpfiles-clean.service - Cleanup of Temporary Directories.
+[  918.664296] debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  943.880127] debian systemd-logind[696]: Power key pressed short.
+[  943.965593] debian systemd-logind[696]: The system will suspend now!
+[  943.981679] debian ModemManager[802]: <msg> [sleep-monitor-systemd] system is about to suspend
+[  943.981936] debian NetworkManager[782]: <info>  [1797572210.8611] manager: sleep: sleep requested (sleeping: no  enabled: yes)
+[  943.988748] debian NetworkManager[782]: <info>  [1797572210.8679] device (p2p-dev-wlan0): state change: disconnected -> unmanaged (reason 'unmanaged-sleeping', managed-type: 'full')
+[  943.990729] debian NetworkManager[782]: <info>  [1797572210.8699] manager: NetworkManager state is now ASLEEP
+[  943.991551] debian kernel: fxmac, get_wol, 0x20, 0x20
+[  944.081686] debian systemd[1]: Reached target sleep.target - Sleep.
+[  944.086955] debian systemd[1]: Starting systemd-suspend.service - System Suspend...
+[  944.116914] debian systemd[1]: user@1000.service: Unit now frozen-by-parent.
+[  944.117002] debian systemd[1]: user.slice: Unit now frozen.
+[  944.117100] debian systemd[1]: user-1000.slice: Unit now frozen-by-parent.
+[  944.117161] debian systemd[1]: session-2.scope: Unit now frozen-by-parent.
+[  944.117354] debian systemd-sleep[7218]: Successfully froze unit 'user.slice'.
+[  944.124489] debian systemd-sleep[7218]: Performing sleep operation 'suspend'...
+[  944.132060] debian kernel: PM: suspend entry (deep)
+===PSTORE===
+total 0
+drwxr-x--- 2 root root 0 Dec 18 12:36 .
+drwxr-xr-x 9 root root 0 Jan  1  1970 ..
