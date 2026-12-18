@@ -1,0 +1,74 @@
+# task#12 LT9611 UXC detection -- build verification, approach 2 (2026-12-16)
+# approach 1 (i2c_smbus_read_byte presence helpers) was built at 17:28-17:31 and REJECTED;
+# its debs were deleted and rebuilt, see 8-kernel-uxc2.log.
+
+## change applied: uxc probe no longer gated on lcd_info.detected == 3
+ .../recipes-quectel/gpu-drm/files/ADAPTATIONS.md   | 75 +++++++++++++++++-----
+ .../gpu-drm/files/lontium-lt9611uxc-quectel.c      |  5 --
+ 2 files changed, 58 insertions(+), 22 deletions(-)
+diff --git a/le2.1/meta-quectel/recipes-quectel/gpu-drm/files/lontium-lt9611uxc-quectel.c b/le2.1/meta-quectel/recipes-quectel/gpu-drm/files/lontium-lt9611uxc-quectel.c
+index 4869477..8a38edc 100644
+--- a/le2.1/meta-quectel/recipes-quectel/gpu-drm/files/lontium-lt9611uxc-quectel.c
++++ b/le2.1/meta-quectel/recipes-quectel/gpu-drm/files/lontium-lt9611uxc-quectel.c
+@@ -1203,11 +1203,6 @@ static int lt9611uxc_probe(struct i2c_client *client)
+ 			dev_err(dev, "LCD panel detect quit probe\n");
+ 			return -ENODEV;
+ 		}
+-
+-		if (lcd_info.detected != 3) {
+-			dev_err(dev, "Waiting for LT9611UXD probe\n");
+-			return -EPROBE_DEFER;
+-		}
+ 	}
+ 
+ 	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C)) {
+
+## built source tree (out/quectel-pi-h1/kernel/src): no gate, no presence helper
+(no match in either file)
+
+## kernel debs
+-rw-r--r-- 1 igni igni 10081444 Dec 16 17:34 out/quectel-pi-h1/local-repo/linux-headers-7.2.0-qcom-next-20260826_7.2.0-qcom-next-20260826-2quecpih1_arm64.deb
+-rw-r--r-- 1 igni igni 32733676 Dec 16 17:34 out/quectel-pi-h1/local-repo/linux-image-7.2.0-qcom-next-20260826_7.2.0-qcom-next-20260826-2quecpih1_arm64.deb
+
+## modules in linux-image
+-rw-r--r-- root/root    101432 2026-12-16 17:33 ./lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/bridge/lontium-lt9611uxc.ko
+-rw-r--r-- root/root    109624 2026-12-16 17:33 ./lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/bridge/lontium-lt9611uxd.ko
+
+## extracted module names, vermagic, unresolved lcd_info
+lontium-lt9611uxc: name=lontium_lt9611uxc vermagic=7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+lontium-lt9611uxd: name=lontium_lt9611uxd vermagic=7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+                 U lcd_info
+(uxc keeps the lcd_info reference, so it does not need the removed gate)
+
+## kernel build sanity lines
+[+] 3/6 adding board DTBs
+  kernelrelease: 7.2.0-qcom-next-20260826
+  board DTB qcom/qcs6490-quectel-pi-h1.dtb                1 hit(s)
+  msm.ko vermagic                              7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+  msm.ko dsi_bind symbols                      2
+
+## vendor deb
+-rw-r--r-- 1 igni igni 26932 Dec 16 17:36 out/quectel-pi-h1/local-repo/quectel-pi-h1-vendor_2+7.2.0-qcom-next-20260826-2quecpih1_arm64.deb
+Package: quectel-pi-h1-vendor
+Version: 2+7.2.0-qcom-next-20260826-2quecpih1
+Depends: linux-image-7.2.0-qcom-next-20260826 (= 7.2.0-qcom-next-20260826-2quecpih1)
+drwxr-xr-x root/root         0 2026-12-16 17:28 ./etc/modules-load.d/
+-rw-r--r-- root/root       198 2026-12-16 17:28 ./etc/modules-load.d/lt9611.conf
+
+## repo Packages (one kernel revision only)
+Package: linux-headers-7.2.0-qcom-next-20260826
+Version: 7.2.0-qcom-next-20260826-2quecpih1
+Package: linux-image-7.2.0-qcom-next-20260826
+Version: 7.2.0-qcom-next-20260826-2quecpih1
+Package: quectel-pi-h1-kmod-yt6801
+Version: 7.2.0-qcom-next-20260826-2quecpih1
+Package: quectel-pi-h1-vendor
+Version: 2+7.2.0-qcom-next-20260826-2quecpih1
+
+## final tracked diff (doc edits after the build do not affect the debs: ADAPTATIONS.md is not a KERNEL_FILES entry)
+ AGENTS.md                                          | 74 +++++++++++++++++++++
+ boards/quectel-pi-h1/board.env                     |  2 +-
+ debian/recipes/rootfs.yaml                         |  6 +-
+ .../recipes-quectel/gpu-drm/files/ADAPTATIONS.md   | 77 +++++++++++++++++-----
+ .../gpu-drm/files/lontium-lt9611uxc-quectel.c      |  5 --
+ 5 files changed, 138 insertions(+), 26 deletions(-)

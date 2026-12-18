@@ -1,0 +1,73 @@
+# Task #13 — flash image rebuilt from the final 2quecpih1 debs
+
+Build log: log/2026-12-16-board-refactor/build/9-image-uxc2.log (lead's run; my
+first run 9-image-uxc.log died after 2/6 and was not restarted by me).
+Command: ./build-firmware.sh quectel-pi-h1   -> "[+] all done"
+Finished: 2026-12-16 18:19:59 +0800
+
+## Stage facts from the log
+    [+] 1/6 kernel deb (7.2.0-qcom-next-20260826-2quecpih1)
+    [+]      reusing linux-image-...-2quecpih1_arm64.deb   (kernel NOT rebuilt)
+    [+] 2/6 out-of-tree driver debs
+    [+] building yt6801 in qcs6490-kmod:4                  (rebuilt, Depends -> 2quecpih1)
+    [+] 3/6 vendor deb (quectel-pi-h1-vendor 2)
+    [+] 4/6 indexing out/quectel-pi-h1/local-repo
+    [+] 5/6 Debian rootfs (debos, variant gnome)
+    [+] 6/6 UKI and flash images
+    [+] building efi.img (512MiB FAT32 with the DTB-carrying UKI)
+    [+] all done
+
+## PASS/FAIL
+
+1. flash artifacts are new — PASS
+   -rw-rw-r-- 536870912 2026-12-16 18:19:59.147605803 out/quectel-pi-h1/flash/efi.img
+   -rw-rw-r-- 8589934592 2026-12-16 18:19:59.039606463 out/quectel-pi-h1/flash/system-small.img
+   -rw-rw-r--        613 2026-12-16 18:19:59.154605761 out/quectel-pi-h1/flash/rawprogram0.xml
+   (previous generation was 16:26)
+
+2. modules-load.d/lt9611.conf exists — PASS
+   $ tar tf out/quectel-pi-h1/rootfs.tar | grep modules-load.d/lt9611.conf
+   ./etc/modules-load.d/lt9611.conf
+   content: lontium_lt9611uxd + lontium_lt9611uxc
+
+3. /etc/modprobe.d/lt9611-uxd-only.conf — PASS
+   $ tar xOf out/quectel-pi-h1/rootfs.tar ./etc/modprobe.d/lt9611-uxd-only.conf
+   blacklist lontium_lt9611c
+   grep -c lontium_lt9611c      = 1     (required present)
+   grep -c lontium_lt9611uxc    = 0     (required absent)
+   NOTE (observation, not a failure): the file is named "uxd-only" but its single
+   line blacklists lontium_lt9611c, a different module from lontium_lt9611uxc.
+   Semantics should be re-checked by whoever owns the panel task.
+
+4. dpkg status for quectel-pi-h1-kmod-yt6801 — PASS
+   Package: quectel-pi-h1-kmod-yt6801
+   Status: install ok installed
+   Version: 7.2.0-qcom-next-20260826-2quecpih1
+   Depends: linux-image-7.2.0-qcom-next-20260826 (= 7.2.0-qcom-next-20260826-2quecpih1)
+   (Depends really moved to 2quecpih1, which is why the kmod had to be rebuilt)
+
+   All four local debs as installed in the rootfs:
+   linux-image-7.2.0-qcom-next-20260826   7.2.0-qcom-next-20260826-2quecpih1
+   linux-headers-7.2.0-qcom-next-20260826 7.2.0-qcom-next-20260826-2quecpih1
+   quectel-pi-h1-kmod-yt6801              7.2.0-qcom-next-20260826-2quecpih1
+   quectel-pi-h1-vendor                   2+7.2.0-qcom-next-20260826-2quecpih1
+
+5. UKI is fresh and present inside efi.img — PASS
+   -rw-r--r-- root root 32971264 2026-12-16 18:19:33.841759990 out/quectel-pi-h1/linux-quectel-pi-h1.efi
+   file: PE32+ executable (EFI application) Aarch64
+   $ mdir -i out/quectel-pi-h1/flash/efi.img ::/EFI/LINUX
+     LINUX-~1 EFI  32971264 2026-12-16 18:19  linux-qcm6490-idp.efi
+   $ mcopy -i efi.img ::/EFI/Linux/linux-qcm6490-idp.efi /tmp/efichk/x.efi; md5sum both
+   13f1e9b44b5b08392da27fea466f251e  /tmp/efichk/x.efi
+   13f1e9b44b5b08392da27fea466f251e  out/quectel-pi-h1/linux-quectel-pi-h1.efi
+   $ cmp ... -> identical (byte-for-byte, so the UKI inside efi.img is this build's)
+   /boot/loader/entries/boot.conf: linux /EFI/Linux/linux-qcm6490-idp.efi
+
+## Scope
+No tracked file was edited; no kernel build was run; nothing was flashed.
+git status after the run differs from the pre-run snapshot only by the lead's own
+edits (skills/README.md, skills/known-issues/SKILL.md, skills/kernel-driver-debug/).
+
+## Not verified
+The image was not flashed and not booted, so runtime behaviour (module load order,
+panel output) is unverified here. Out of scope for this task.
