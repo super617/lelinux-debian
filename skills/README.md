@@ -24,6 +24,7 @@ renaming one.
 | move to a newer Qualcomm Linux release (`升级LE`) | [upgrade-qli](upgrade-qli/SKILL.md) |
 | flash the board, enter EDL, or recover a board that does not boot | [flash](flash/SKILL.md) |
 | debug display: black screen, no `/dev/dri`, LT9611 | [display](display/SKILL.md) |
+| audio: no sound, `No UCM verb is valid`, Dummy Output, WCD9370/AW8010 line out | [audio-wcd9370](audio-wcd9370/SKILL.md) |
 | modify a tracked file without breaking it | [surgical-edits](surgical-edits/SKILL.md) |
 | add or edit a skill | [skill-authoring](skill-authoring/SKILL.md) |
 

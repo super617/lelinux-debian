@@ -190,6 +190,7 @@ English and follow [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKIL
 | [skills/upgrade-qli/SKILL.md](skills/upgrade-qli/SKILL.md) | Moving to a newer LE/QLI release, in dependency order |
 | [skills/flash/SKILL.md](skills/flash/SKILL.md) | EDL entry, `qdl`, what is and is not written, verification, iteration cost, rollback, symptom→cause table |
 | [skills/display/SKILL.md](skills/display/SKILL.md) | Display bring-up: three independent black-screen causes, why out-of-tree DRM modules break |
+| [skills/audio-wcd9370/SKILL.md](skills/audio-wcd9370/SKILL.md) | Audio bring-up: WCD9370 headset/headset mic, AW8010 line out, board UCM, q6apm topology alias, rootfs repack |
 | [skills/surgical-edits/SKILL.md](skills/surgical-edits/SKILL.md) | How to modify a tracked file: `edit` tool, English-only, ≤2-line comments |
 | [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKILL.md) | How to add a skill here: required path, English-only, frontmatter contract, body structure. **Read before writing another skill.** |
 
@@ -308,7 +309,8 @@ which is safer and board-independent.
 | On-board gigabit Ethernet (PCIe0) | working, incl. factory MAC and TCP data path |
 | GNOME desktop + `gnome-initial-setup` | installed, `gdm` active |
 | **Display output** | **working.** `card0-HDMI-A-1` connected, 2560x1440, GNOME on Wayland, image visible. The LT9611UXD driver is built in-tree, its MCU firmware is vendored, and DSI reaches the bridge via the tlmm6 mux; **no Qualcomm driver is modified** - see [skills/display/SKILL.md](skills/display/SKILL.md) |
-| Audio / HDMI audio / 40-pin / fan | untested |
+| Audio | working: WCD9370 headset, headset mic and AW8010 line out - see [skills/audio-wcd9370/SKILL.md](skills/audio-wcd9370/SKILL.md); HDMI audio is untested |
+| 40-pin / fan | untested |
 | WLAN | disabled — the pinned kernel crash-loops on the older `wpss` firmware |
 
 ---

@@ -24,6 +24,7 @@ also read `skills/known-issues/SKILL.md`: open defects, unverified paths, work o
 | move to a newer LE/QLI release | `skills/upgrade-qli/SKILL.md` |
 | flash, EDL, recovery | `skills/flash/SKILL.md` |
 | display / LT9611 / no `/dev/dri` | `skills/display/SKILL.md` |
+| audio / WCD9370 / AW8010 line out / UCM / q6apm topology | `skills/audio-wcd9370/SKILL.md` |
 | editing any tracked file | `skills/surgical-edits/SKILL.md` |
 | writing a new skill | `skills/skill-authoring/SKILL.md` |
 | inside `debian/qcom-deb-images/` (its flash board list, boot binaries, ptool/metadata pins) | upstream `debian/qcom-deb-images/skills/qcom-deb-*/SKILL.md` and its `AGENTS.md`; do not copy them here |
