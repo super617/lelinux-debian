@@ -1,0 +1,46 @@
+Cold boot WITH Goodix panel present -- 44afa12f (reported by team-lead, 2026-12-18)
+
+Reboot: /usr/bin/systemctl reboot on 44afa12f succeeded; new boot_id 97c8aefb...
+
+Observed after reboot:
+- card0-DSI-1 appeared; udev started quectel-touch-load.service, result rc=0.
+- Panel driver: panel detected at 8.89 s.
+- Goodix reads ID 9271 at 10.95 s (controller answered after the DSI panel
+  connector/panel probe readiness signal; no early no-controller timeout).
+- goodix_ts module loaded; input event3 present.
+- No /etc/modules-load.d/goodix_ts.conf (forced modules-load file removed).
+- udev MODALIAS shown only from live query; module was loaded by the
+  card0-DSI-1-triggered service, not by generic DT modalias autoload.
+- User confirms touch interaction works.
+- Rootfs systemd is degraded because of the pre-existing tee-supplicant.service
+  failure; this is unrelated and was present before the touch change.
+
+Packages installed for this boot:
+- quectel-pi-h1-kmod-goodix-ts 7.2.0-qcom-next-20260826-11quecpih1
+- quectel-pi-h1-vendor 6+7.2.0-qcom-next-20260826-11quecpih1
+
+Pending (not yet run): touch-only-disconnected cold boot and runtime
+detach/replug checks. See absent-panel-checklist.txt.
+
+---
+SECOND COLD BOOT WITH FIXED 14:56 RULE (panel reattached) -- PASS
+
+Setup: fixed 14:56 vendor deb (sha256 02d8f3e1...) on 44afa12f, panel reattached,
+cold boot. New boot_id 0c175125...
+
+Observed (reported by team-lead, 2026-12-18):
+- card0-DSI-1 appeared; quectel-touch-load.service started once, rc=0 at 05:12:50.
+- Panel detected at 8.80 s.
+- Goodix reads ID 9271 at 12.05 s.
+- goodix_ts module loaded; input event3 present.
+- User touched the panel and confirms normal touch interaction.
+- This is the present-panel PASS with the corrected modalias rule matching
+  of:Ngoodix-tsT(null)Cgoodix,gt911 (Case A absent-panel with the same deb also
+  passed: OK_NO_GOODIX_MODULE).
+
+Reminder: udevadm info still displays computed live E: MODALIAS; do not cite it
+as suppression proof. Cold-boot module/service/dmesg/input evidence is the proof.
+
+Pending: touch-FPC-only disconnect/replug while powered (user attempting now;
+lead collecting dmesg), touch-only-disconnected cold boot (Case B), and
+suspend/resume no-spam check if feasible.

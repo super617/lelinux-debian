@@ -1,0 +1,90 @@
+ABSENT-PANEL / ABSENT-TOUCH COLD-BOOT VALIDATION CHECKLIST (44afa12f only)
+
+Before starting: the board currently runs the validated WITH-panel cold boot
+(boot_id 97c8aefb...). Do not touch the board until team-lead gives GO.
+Power-cycle is physical (user disconnects and power-cycles); no EDL, no flashing,
+no serial if shared, and every adb command must include `-s 44afa12f`.
+
+Two cases to validate separately:
+
+CASE A -- whole DSI panel / touch module disconnected
+  User disconnects the panel (no panel at i2c 0x45, no touch controller) and
+  power-cycles the board.
+
+CASE B -- DSI display panel connected, touch FPC/cable disconnected
+  Display/DSI panel stays connected (0x45 answers, card0-DSI-1 exists), but the
+  touch controller is unreachable at 0x14 (unplug touch FPC/cable) and the user
+  power-cycles the board.
+
+After the board comes back, run these checks with the serial fixed:
+
+1. Prove this is a new boot and confirm adb returned:
+     adb -s 44afa12f get-state
+     adb -s 44afa12f shell 'cat /proc/sys/kernel/random/boot_id; uptime; uname -r'
+   Expect boot_id != 97c8aefb..., kernel 7.2.0-qcom-next-20260826.
+
+2. Forced modules-load file must be absent:
+     adb -s 44afa12f shell 'ls -l /etc/modules-load.d/; test ! -e /etc/modules-load.d/goodix_ts.conf && echo ABSENT'
+   Expect: no goodix_ts.conf, prints ABSENT.
+     adb -s 44afa12f shell 'dpkg -L quectel-pi-h1-kmod-goodix-ts'
+   Expect only lib/modules/7.2.0-qcom-next-20260826/updates/goodix_ts.ko.
+
+3. Module must NOT be resident/loaded (both cases):
+     adb -s 44afa12f shell 'test ! -e /sys/module/goodix_ts && echo MODULE_ABSENT; lsmod | grep goodix_ts || echo NOT_IN_LSMOD'
+   Expect MODULE_ABSENT and NOT_IN_LSMOD.
+     adb -s 44afa12f shell 'grep -c goodix_ts /proc/kallsyms'
+   Expect 0.
+
+4. No input device and no timer/work:
+     adb -s 44afa12f shell 'grep -i goodix /proc/bus/input/devices || echo NO_GOODIX_INPUT'
+   Expect NO_GOODIX_INPUT.
+     adb -s 44afa12f shell 'ls /sys/class/input/input*/name 2>/dev/null | xargs -r grep -il goodix || echo NO_GOODIX_INPUT_NAME'
+   Expect NO_GOODIX_INPUT_NAME.
+     adb -s 44afa12f shell 'test -r /proc/timer_list && grep -c goodix /proc/timer_list || echo NO_TIMER_LIST'
+   Expect 0 (or NO_TIMER_LIST if kernel hides it).
+     adb -s 44afa12f shell 'cat /sys/kernel/debug/devices_deferred 2>/dev/null | grep -i -E "goodix|3-0014" || echo NO_GOODIX_DEFERRED'
+   Expect NO_GOODIX_DEFERRED (no deferred-probe entry for Goodix).
+   No polling/timer/kworker is possible with the module not loaded; the above
+   kallsyms/timer_list/input checks are the zero-activity evidence.
+
+5. DSI connector + service result (distinguishes the two cases):
+     adb -s 44afa12f shell 'ls -l /sys/class/drm/ | grep -E "DSI|HDMI|card0" || true'
+     adb -s 44afa12f shell 'systemctl show quectel-touch-load.service -p LoadState -p ActiveState -p SubState -p Result -p ExecMainStatus -p ExecMainStartTimestamp -p ExecMainExitTimestamp'
+     adb -s 44afa12f shell 'journalctl -b -u quectel-touch-load.service --no-pager; journalctl -b -t quectel-touch-load --no-pager'
+   EXPECT CASE A: no card0-DSI-1 in /sys/class/drm; quectel-touch-load.service
+     was NOT started this boot (no starting/finished journal entries; unit
+     inactive/dead, Result=success). Because no DSI connector exists, the udev
+     rule on card0-DSI-1 never pulls the service.
+   EXPECT CASE B: card0-DSI-1 exists; service DID start, ran bounded retries
+     (~10 x 0.1 s, well under TimeoutStartSec=5), logged one line
+     "quectel-touch-load: no Goodix ID at 3-0014; not loading", exited 0:
+     ActiveState=inactive, SubState=dead, Result=success, ExecMainStatus=0
+     (not failed). Check start/exit timestamps differ by <= ~1.5 s.
+
+6. No Goodix probe/error spam in kernel logs (both cases; module never loads):
+     adb -s 44afa12f shell 'dmesg | grep -i -E "goodix|Goodix-TS" || echo NO_GOODIX_DMESG'
+     adb -s 44afa12f shell 'journalctl -b -k --no-pager | grep -i goodix || echo NO_GOODIX_KERNEL_JOURNAL'
+   Expect no Goodix lines: in particular no
+   "no touch controller at 0x14, not present" and no "-6"/ENXIO errors, since
+   the service gate prevents loading goodix_ts when no ID answers.
+
+7. I2C client / modalias check (both cases; DT node stays enabled):
+     adb -s 44afa12f shell 'ls -l /sys/bus/i2c/devices/3-0014/; readlink /sys/bus/i2c/devices/3-0014/driver || echo UNBOUND'
+   Expect 3-0014 exists and UNBOUND (no Goodix driver).
+   CAVEAT: `udevadm info --query=all --path=/sys/bus/i2c/devices/3-0014` still
+   displays the computed live E: MODALIAS=of:Ngoodix-tsT(null)Cgoodix,gt911;
+   do NOT cite that query as proof of suppression. Cite cold-boot absence of the
+   module (/sys/module/goodix_ts, lsmod, kallsyms), service/dmesg/input instead.
+
+8. Service/system baseline:
+     adb -s 44afa12f shell 'systemctl --failed --no-pager'
+   Expect only tee-supplicant.service failed (pre-existing rootfs degradation);
+   quectel-touch-load.service must NOT appear failed in either case.
+
+Capture all outputs to:
+  log/2026-12-18-touch-detach/absent-panel-caseA.txt (whole panel removed)
+  log/2026-12-18-touch-detach/absent-panel-caseB.txt (touch FPC only removed)
+
+Do not attempt touch simulation in these absent cases. Report results to
+team-lead before any reboot/recovery; if adb does not return, stop and report
+without resetting/recovering.

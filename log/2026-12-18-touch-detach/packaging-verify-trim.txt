@@ -1,0 +1,29 @@
+== artifact ==
+-rw-r--r-- 1 igni igni 228832 Dec 18 15:05 out/quectel-pi-h1/local-repo/quectel-pi-h1-kmod-goodix-ts_7.2.0-qcom-next-20260826-11quecpih1_arm64.deb
+98a4ff461c748e677a32111142c7693f8ce1c5f2afb28c0900c5d6b4f6ba3523  out/quectel-pi-h1/local-repo/quectel-pi-h1-kmod-goodix-ts_7.2.0-qcom-next-20260826-11quecpih1_arm64.deb
+
+== deb contents/owners ==
+drwxr-xr-x root/root         0 2026-12-18 15:05 ./
+drwxr-xr-x root/root         0 2026-12-18 15:05 ./lib/
+drwxr-xr-x root/root         0 2026-12-18 15:05 ./lib/modules/
+drwxr-xr-x root/root         0 2026-12-18 15:05 ./lib/modules/7.2.0-qcom-next-20260826/
+drwxr-xr-x root/root         0 2026-12-18 15:05 ./lib/modules/7.2.0-qcom-next-20260826/updates/
+-rw-r--r-- root/root    854576 2026-12-18 15:05 ./lib/modules/7.2.0-qcom-next-20260826/updates/goodix_ts.ko
+
+== deb control ==
+Package: quectel-pi-h1-kmod-goodix-ts
+Version: 7.2.0-qcom-next-20260826-11quecpih1
+Architecture: arm64
+Depends: linux-image-7.2.0-qcom-next-20260826 (= 7.2.0-qcom-next-20260826-11quecpih1)
+
+== module ==
+7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+goodix_ts
+2026-12-18 15:05:25.137443604 +0800 854576 out/quectel-pi-h1/kmod-build/goodix/goodix_ts.ko
+
+== trimmed strings check ==
+no touch controller at 0x%02x, not present
+
+== version unchanged ==
+BOARD_KERNEL_REV=11quecpih1
+VENDOR_VER=6

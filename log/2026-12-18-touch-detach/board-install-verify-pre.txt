@@ -1,0 +1,30 @@
++ ls -l /etc/modules-load.d/
+total 8
+-rw-r--r-- 1 root root 198 Dec 16  2026 lt9611.conf
+lrwxrwxrwx 1 root root  10 Apr 14 04:38 modules.conf -> ../modules
+-rw-r--r-- 1 root root   7 Dec 18  2026 yt6801.conf
++ test ! -e /etc/modules-load.d/goodix_ts.conf
++ echo modules-load goodix_ts.conf ABSENT
+modules-load goodix_ts.conf ABSENT
++ uname -r
++ ls -l /etc/udev/rules.d/70-quectel-touch-load.rules /etc/systemd/system/quectel-touch-load.service /usr/libexec/quectel-touch-load /lib/modules/7.2.0-qcom-next-20260826/updates/goodix_ts.ko
+-rw-r--r-- 1 root root    226 Dec 18  2026 /etc/systemd/system/quectel-touch-load.service
+-rw-r--r-- 1 root root    353 Dec 18  2026 /etc/udev/rules.d/70-quectel-touch-load.rules
+-rw-r--r-- 1 root root 864072 Dec 18  2026 /lib/modules/7.2.0-qcom-next-20260826/updates/goodix_ts.ko
+-rwxr-xr-x 1 root root   1487 Dec 18  2026 /usr/libexec/quectel-touch-load
++ uname -r
++ sha256sum /etc/udev/rules.d/70-quectel-touch-load.rules /etc/systemd/system/quectel-touch-load.service /usr/libexec/quectel-touch-load /lib/modules/7.2.0-qcom-next-20260826/updates/goodix_ts.ko
+0e78bf9b59eaa2f9d446070f423490ca29654a7be79ff91307bc27cf80df394e  /etc/udev/rules.d/70-quectel-touch-load.rules
+0004d6d305a5d04346bb50e3355b8859b7a566b78edbdcf02a9a253245a6fdd0  /etc/systemd/system/quectel-touch-load.service
+08788f014ef3fd2aca713aa590b317bd370bfe66a412bfd21d7b3f72cca7d31a  /usr/libexec/quectel-touch-load
+4cf1f3b2e909558d45231b24c6b8163e8629abfda8a3055129b16617b570c5c9  /lib/modules/7.2.0-qcom-next-20260826/updates/goodix_ts.ko
++ tail -2
++ dpkg -l quectel-pi-h1-kmod-goodix-ts quectel-pi-h1-vendor
+ii  quectel-pi-h1-kmod-goodix-ts 7.2.0-qcom-next-20260826-11quecpih1   arm64        goodix out-of-tree driver for Quectel Pi H1
+ii  quectel-pi-h1-vendor         6+7.2.0-qcom-next-20260826-11quecpih1 arm64        Quectel Pi H1 chip firmware and system files
++ systemctl daemon-reload
+daemon_reload_rc=0
++ echo daemon_reload_rc=0
++ udevadm control --reload
+udev_reload_rc=0
++ echo udev_reload_rc=0

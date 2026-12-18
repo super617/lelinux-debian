@@ -1,0 +1,45 @@
+== artifacts ==
+-rw-r--r-- 1 igni igni 230822 Dec 18 14:45 out/quectel-pi-h1/local-repo/quectel-pi-h1-kmod-goodix-ts_7.2.0-qcom-next-20260826-11quecpih1_arm64.deb
+-rw-r--r-- 1 igni igni 545916 Dec 18 14:45 out/quectel-pi-h1/local-repo/quectel-pi-h1-vendor_6+7.2.0-qcom-next-20260826-11quecpih1_arm64.deb
+9ca6fbbc77183ff0da9046ebee5d3f6a4ca8795f1860f5df053031ae27d12ff2  out/quectel-pi-h1/local-repo/quectel-pi-h1-kmod-goodix-ts_7.2.0-qcom-next-20260826-11quecpih1_arm64.deb
+0b5476f5fb22c08e60bcaf702416052523d53b4585eda31504be32d995f94263  out/quectel-pi-h1/local-repo/quectel-pi-h1-vendor_6+7.2.0-qcom-next-20260826-11quecpih1_arm64.deb
+
+== goodix deb contents/owners ==
+drwxr-xr-x root/root         0 2026-12-18 14:45 ./
+drwxr-xr-x root/root         0 2026-12-18 14:45 ./lib/
+drwxr-xr-x root/root         0 2026-12-18 14:45 ./lib/modules/
+drwxr-xr-x root/root         0 2026-12-18 14:45 ./lib/modules/7.2.0-qcom-next-20260826/
+drwxr-xr-x root/root         0 2026-12-18 14:45 ./lib/modules/7.2.0-qcom-next-20260826/updates/
+-rw-r--r-- root/root    864072 2026-12-18 14:45 ./lib/modules/7.2.0-qcom-next-20260826/updates/goodix_ts.ko
+
+== goodix deb control ==
+Package: quectel-pi-h1-kmod-goodix-ts
+Version: 7.2.0-qcom-next-20260826-11quecpih1
+Architecture: arm64
+Depends: linux-image-7.2.0-qcom-next-20260826 (= 7.2.0-qcom-next-20260826-11quecpih1)
+
+== goodix module/vermagic ==
+7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+goodix_ts
+2026-12-18 14:45:20.902160412 +0800 864072 out/quectel-pi-h1/kmod-build/goodix/goodix_ts.ko
+
+== module-load omission check ==
+-rw-r--r-- root/root    864072 2026-12-18 14:45 ./lib/modules/7.2.0-qcom-next-20260826/updates/goodix_ts.ko
+
+== vendor deb control ==
+Package: quectel-pi-h1-vendor
+Version: 6+7.2.0-qcom-next-20260826-11quecpih1
+Architecture: arm64
+Depends: linux-image-7.2.0-qcom-next-20260826 (= 7.2.0-qcom-next-20260826-11quecpih1)
+
+== vendor touch files (owners/modes) ==
+-rw-r--r-- root/root       226 2026-12-18 14:40 ./etc/systemd/system/quectel-touch-load.service
+-rw-r--r-- root/root       353 2026-12-18 14:40 ./etc/udev/rules.d/70-quectel-touch-load.rules
+-rwxr-xr-x root/root      1487 2026-12-18 14:45 ./usr/libexec/quectel-touch-load
+
+== vendor deb has no goodix_ts modules-load ==
+absent (expected)
+
+== version check (no bump) ==
+BOARD_KERNEL_REV=11quecpih1
+VENDOR_VER=6

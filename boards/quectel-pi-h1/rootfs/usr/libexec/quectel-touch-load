@@ -1,0 +1,68 @@
+#!/bin/sh
+# Load goodix_ts only after the DSI panel is up and the controller answers its ID.
+set -eu
+
+PROG=quectel-touch-load
+DT_NODE=/sys/firmware/devicetree/base/soc@0/geniqup@9c0000/i2c@98c000/goodix-ts@14
+I2C_TRANSFER=/usr/sbin/i2ctransfer
+MODPROBE=/sbin/modprobe
+WANT_ID_HEX=39323731	# ASCII "9271", the GT9271 on the Waveshare 8" panel
+TRIES=10
+RETRY_DELAY=0.1
+
+log() {
+	logger -t "$PROG" "$*" 2>/dev/null || true
+}
+
+if [ -e /sys/module/goodix_ts ]; then
+	exit 0
+fi
+
+if ! tr '\0' '\n' < "$DT_NODE/compatible" 2>/dev/null | grep -qx 'goodix,gt911'; then
+	exit 0
+fi
+
+dev=
+for d in /sys/bus/i2c/devices/*-0014; do
+	[ -L "$d/of_node" ] || continue
+	[ "$(readlink -f "$d/of_node")" = "$DT_NODE" ] || continue
+	dev=${d##*/}
+	break
+done
+if [ -z "$dev" ]; then
+	log "no i2c device for $DT_NODE"
+	exit 0
+fi
+if [ -e "/sys/bus/i2c/devices/$dev/driver" ]; then
+	exit 0
+fi
+
+bus=${dev%-*}
+case $bus in
+''|*[!0-9]*)
+	log "unexpected i2c device name $dev"
+	exit 0
+	;;
+esac
+if [ ! -e "/dev/i2c-$bus" ]; then
+	log "no /dev/i2c-$bus for $dev"
+	exit 0
+fi
+
+tries=0
+while [ "$tries" -lt "$TRIES" ]; do
+	if id=$("$I2C_TRANSFER" -y "$bus" w2@0x14 0x81 0x40 r4 2>/dev/null); then
+		hex=$(printf '%s' "$id" | tr -d ' \n' | sed 's/0x//g')
+		if [ "$hex" = "$WANT_ID_HEX" ]; then
+			if "$MODPROBE" goodix_ts; then
+				exit 0
+			fi
+			log "modprobe goodix_ts failed"
+			exit 1
+		fi
+	fi
+	tries=$((tries + 1))
+	[ "$tries" -lt "$TRIES" ] && sleep "$RETRY_DELAY"
+done
+log "no Goodix ID at $dev; not loading"
+exit 0

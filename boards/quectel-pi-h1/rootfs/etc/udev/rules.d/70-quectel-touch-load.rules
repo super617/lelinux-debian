@@ -1,0 +1,4 @@
+# Suppress generic modalias autoload for the Goodix GT9271; load it only after
+# the DSI panel connector appears and the driver validates the chip ID.
+SUBSYSTEM=="i2c", ENV{MODALIAS}=="of:Ngoodix-tsT(null)Cgoodix,gt911", ENV{MODALIAS}=""
+ACTION=="add", SUBSYSTEM=="drm", KERNEL=="card0-DSI-1", TAG+="systemd", ENV{SYSTEMD_WANTS}+="quectel-touch-load.service"

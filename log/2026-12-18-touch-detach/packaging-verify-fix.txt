@@ -1,0 +1,32 @@
+== artifact ==
+-rw-r--r-- 1 igni igni 545928 Dec 18 14:56 out/quectel-pi-h1/local-repo/quectel-pi-h1-vendor_6+7.2.0-qcom-next-20260826-11quecpih1_arm64.deb
+02d8f3e10aa65c08e5a2d7c8df7f2091206bf88f665b918f6e794b514fd70519  out/quectel-pi-h1/local-repo/quectel-pi-h1-vendor_6+7.2.0-qcom-next-20260826-11quecpih1_arm64.deb
+
+== control ==
+Package: quectel-pi-h1-vendor
+Version: 6+7.2.0-qcom-next-20260826-11quecpih1
+Architecture: arm64
+Depends: linux-image-7.2.0-qcom-next-20260826 (= 7.2.0-qcom-next-20260826-11quecpih1)
+
+== our files ==
+-rw-r--r-- root/root       226 2026-12-18 14:40 ./etc/systemd/system/quectel-touch-load.service
+-rw-r--r-- root/root       359 2026-12-18 14:56 ./etc/udev/rules.d/70-quectel-touch-load.rules
+-rwxr-xr-x root/root      1487 2026-12-18 14:45 ./usr/libexec/quectel-touch-load
+
+== rule content in deb ==
+# Suppress generic modalias autoload for the Goodix GT9271; load it only after
+# the DSI panel connector appears and the driver validates the chip ID.
+SUBSYSTEM=="i2c", ENV{MODALIAS}=="of:Ngoodix-tsT(null)Cgoodix,gt911", ENV{MODALIAS}=""
+ACTION=="add", SUBSYSTEM=="drm", KERNEL=="card0-DSI-1", TAG+="systemd", ENV{SYSTEMD_WANTS}+="quectel-touch-load.service"
+
+== host source rule ==
+# Suppress generic modalias autoload for the Goodix GT9271; load it only after
+# the DSI panel connector appears and the driver validates the chip ID.
+SUBSYSTEM=="i2c", ENV{MODALIAS}=="of:Ngoodix-tsT(null)Cgoodix,gt911", ENV{MODALIAS}=""
+ACTION=="add", SUBSYSTEM=="drm", KERNEL=="card0-DSI-1", TAG+="systemd", ENV{SYSTEMD_WANTS}+="quectel-touch-load.service"
+
+== no version bump ==
+BOARD_KERNEL_REV=11quecpih1
+VENDOR_VER=6
+
+== git diff ==

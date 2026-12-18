@@ -1,0 +1,27 @@
+Cold boot WITHOUT panel (whole DSI panel / touch disconnected) -- 44afa12f
+Result: PASS (OK_NO_GOODIX_MODULE)
+
+Setup: fixed 14:56 vendor deb (sha256 02d8f3e1...) applied by team-lead to
+44afa12f; rebooted via systemctl; new boot_id 0bccf493...; panel fully detached.
+
+Observed:
+- OK_NO_GOODIX_MODULE.
+- /sys/module/goodix_ts absent (module not loaded).
+- card0-DSI-1 absent.
+- quectel-touch-load.service ActiveState=inactive, no journal entries (never
+  pulled in because no DSI connector appeared).
+- No Goodix input device.
+- No Goodix lines in dmesg; only the panel driver's expected
+  "panel not connected" (-6) message.
+- No /etc/modules-load.d/goodix_ts.conf / no forced config.
+
+Caveat on udevadm info:
+- udevadm info --query=all still displays the computed `E: MODALIAS=...` from
+  the live device; do NOT use that query as proof of modalias suppression.
+- Proof for this case is the cold-boot absence of the module, the service not
+  starting, and no Goodix dmesg/input. The 70-quectel-touch-load.rules modalias
+  clear line was verified against the live string of:Ngoodix-tsT(null)Cgoodix,gt911
+  and prevented 80-drivers.rules kmod autoload on this boot.
+
+Status: Case A (whole panel removed) PASS. Case B (DSI display present, touch
+FPC disconnected) still to run.

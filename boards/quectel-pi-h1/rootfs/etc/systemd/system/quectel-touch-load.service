@@ -1,0 +1,9 @@
+[Unit]
+Description=Load the Goodix touch driver once the DSI panel is ready
+ConditionPathExists=/sys/class/drm/card0-DSI-1
+
+[Service]
+Type=oneshot
+StandardInput=null
+TimeoutStartSec=5
+ExecStart=/usr/libexec/quectel-touch-load

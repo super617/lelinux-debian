@@ -52,10 +52,8 @@
 
 #define GOODIX_POLL_INTERVAL_MS		17	/* 17ms = 60fps */
 
-/* Cold boot: the panel powers this controller and finishes ~150 ms after our
- * probe, so wait for it instead of failing the bind for good.
- */
-#define GOODIX_PROBE_RETRIES		40
+/* Panel is detachable: bound probe detection; an absent chip returns -ENODEV. */
+#define GOODIX_PROBE_TIMEOUT_MS		1000
 #define GOODIX_PROBE_RETRY_MS		50
 
 /* Our special handling for GPIO accesses through ACPI is x86 specific */
@@ -168,6 +166,13 @@ static const struct dmi_system_id inverted_x_screen[] = {
 	{}
 };
 
+static bool goodix_i2c_quiet(struct i2c_client *client)
+{
+	struct goodix_ts_data *ts = i2c_get_clientdata(client);
+
+	return ts && ts->i2c_quiet;
+}
+
 /**
  * goodix_i2c_read - read data from a register of the i2c slave device.
  *
@@ -196,8 +201,9 @@ int goodix_i2c_read(struct i2c_client *client, u16 reg, u8 *buf, int len)
 	if (ret >= 0)
 		ret = (ret == ARRAY_SIZE(msgs) ? 0 : -EIO);
 
-	if (ret)
-		dev_err(&client->dev, "Error reading %d bytes from 0x%04x: %d\n",
+	if (ret && !goodix_i2c_quiet(client))
+		dev_err_ratelimited(&client->dev,
+			"Error reading %d bytes from 0x%04x: %d\n",
 			len, reg, ret);
 	return ret;
 }
@@ -235,8 +241,9 @@ int goodix_i2c_write(struct i2c_client *client, u16 reg, const u8 *buf, int len)
 
 	kfree(addr_buf);
 
-	if (ret)
-		dev_err(&client->dev, "Error writing %d bytes to 0x%04x: %d\n",
+	if (ret && !goodix_i2c_quiet(client))
+		dev_err_ratelimited(&client->dev,
+			"Error writing %d bytes to 0x%04x: %d\n",
 			len, reg, ret);
 	return ret;
 }
@@ -1333,8 +1340,8 @@ static int goodix_ts_probe(struct i2c_client *client)
 {
 	struct goodix_ts_data *ts;
 	const char *cfg_name;
+	unsigned long probe_deadline;
 	int error;
-	int i;
 
 	dev_dbg(&client->dev, "I2C Address: 0x%02x\n", client->addr);
 
@@ -1379,6 +1386,8 @@ static int goodix_ts_probe(struct i2c_client *client)
 	if (error)
 		return error;
 
+	probe_deadline = jiffies + msecs_to_jiffies(GOODIX_PROBE_TIMEOUT_MS);
+
 reset:
 	if (ts->reset_controller_at_probe) {
 		/* reset the controller */
@@ -1387,6 +1396,7 @@ reset:
 			return error;
 	}
 
+	ts->i2c_quiet = true;
 	error = goodix_i2c_test(client);
 	if (error) {
 		if (!ts->reset_controller_at_probe &&
@@ -1395,14 +1405,17 @@ reset:
 			ts->reset_controller_at_probe = true;
 			goto reset;
 		}
-		for (i = 0; i < GOODIX_PROBE_RETRIES && error; i++) {
+		while (error && time_before(jiffies, probe_deadline)) {
 			msleep(GOODIX_PROBE_RETRY_MS);
 			error = goodix_i2c_test(client);
 		}
-		if (error) {
-			dev_err(&client->dev, "I2C communication failure: %d\n", error);
-			return -EPROBE_DEFER;
-		}
+	}
+	ts->i2c_quiet = false;
+	if (error) {
+		dev_info(&client->dev,
+			 "no touch controller at 0x%02x, not present\n",
+			 client->addr);
+		return -ENODEV;
 	}
 
 	error = goodix_firmware_check(ts);
