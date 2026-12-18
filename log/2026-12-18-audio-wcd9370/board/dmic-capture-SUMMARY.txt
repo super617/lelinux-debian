@@ -1,0 +1,10 @@
+DMIC acceptance on 44afa12f (kernel #13quecpih1 with DMIC DTS, temporary UCM matching committed c9ca891...).
+
+- arecord -D hw:0,1 -f S16_LE -r 48000 -c 2 opened and recorded.
+- Quiet 3 s control (discard first 0.5 s): ch0/ch1 RMS 307.7, peaks 3451/3462 (LSB).
+- User speech, 4 x 8 s captures (discard first 0.5 s), per 0.25 s windows:
+  - quiet baseline in speech file: ~170-200 RMS
+  - clear speech window in dmic-stim-2.wav (around 4.5-5.8 s): 707-983 RMS, peak 3680/3686
+  - channels matched; one mono microphone appears on both capture channels.
+- PipeWire listed source: "On-board digital microphone (LPI_DMIC1)".
+- Committed with DTS + UCM in fa50c54; files dmic-quiet-check.wav and dmic-stim-2.wav are the analyzed captures.
