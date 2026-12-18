@@ -463,6 +463,12 @@
 	status = "okay";
 };
 
+&lpass_va_macro {
+	status = "okay";
+	/* DMIC power is PMIC LDO17B; board wires only LPI_DMIC1 (gpio6/7). */
+	pinctrl-0 = <&lpass_dmic01_clk>, <&lpass_dmic01_data>;
+};
+
 &lpass_wsa_macro {
 	status = "disabled";
 };
@@ -513,12 +519,30 @@
 			"Line Out", "Line Out PA OUTL",
 			"Line Out", "Line Out PA OUTR",
 			"AMIC2", "MIC BIAS2",
-			"TX SWR_ADC1", "ADC2_OUTPUT";
+			"TX SWR_ADC1", "ADC2_OUTPUT",
+			"VA DMIC0", "vdd-micb",
+			"VA DMIC1", "vdd-micb";
 
 	/delete-node/ wsa-dai-link;
 	/delete-node/ va-dai-link;
 	/delete-node/ mi2s1-playback-dai-link;
 	/delete-node/ dp-dai-link;
+
+	va-dai-link {
+		link-name = "VA Capture";
+
+		codec {
+			sound-dai = <&lpass_va_macro 0>;
+		};
+
+		cpu {
+			sound-dai = <&q6apmbedai VA_CODEC_DMA_TX_0>;
+		};
+
+		platform {
+			sound-dai = <&q6apm>;
+		};
+	};
 
 	wcd-playback-dai-link {
 		link-name = "WCD Playback";
