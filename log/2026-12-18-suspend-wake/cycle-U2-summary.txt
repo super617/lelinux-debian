@@ -1,0 +1,58 @@
+adb disconnected at poll 4 (02:38:25)
+adb back at poll 18 (02:38:42)
+== U2 IRQ deltas ==
+  irq 11: +4897 GICv3                     27 Level     arch_timer
+  irq 13: +24 GICv3                    261 Level     ipcc_0
+  irq 14: +911 GICv3                     37 Level     18200000.rsc
+  irq 112: +1028 GICv3                     38 Level     arch_mem_timer
+  irq 116: +344 GICv3                    633 Level     980000.i2c
+  irq 118: +156 GICv3                    636 Level     98c000.i2c
+  irq 119: +4 GICv3                    638 Level     qcom_geni_serial_uart0
+  irq 120: +9 GICv3                    640 Level     qcom_geni_serial_uart1
+  irq 122: +127 GICv3                    297 Level     ufshcd
+  irq 125: +1 msmgpio                   91 Edge      8804000.mmc cd
+  irq 137: +283 GICv3                    274 Level     xhci-hcd:usb1
+  irq 142: +42 GICv3                    113 Level     9091000.pmu
+  irq 143: +33 GICv3                    613 Level     90b6400.pmu
+  irq 150: +132 GICv3                    165 Level     dwc3
+  irq 164: +568 GICv3                    684 Level     mmc1
+  irq 176: +1 pmic_arb                6430823 Edge      pm8xxx_rtc_alarm
+  irq 184: +29 DW-PCI-MSI-0000:01:00.0    0 Edge      eth0
+  irq 231: +2 ipcc                    393216 Edge      glink-smem
+  irq 232: +31 ipcc                    196608 Edge      glink-smem
+  irq 234: +1 pmic_arb                137429166 Edge      pm-adc5
+  irq 236: +4 pmic_arb                3211365 Edge      pm-adc5
+  irq 241: +119 GICv3                    332 Level     gpu-irq
+== U2 wakeup_source deltas ==
+  1-1.1: active 0->1 event 0->1 wake 0->0
+  c440000.spmi:pmic@0:rtc@6100: active 14->15 event 14->15 wake 0->0
+  mmc2: active 4->5 event 4->5 wake 0->0
+== U2 trace skeleton ==
+     systemd-sleep-3672    [000] .....   538.599441: suspend_resume: machine_suspend[1] begin
+     systemd-sleep-3672    [000] .....   538.600462: suspend_resume: machine_suspend[1] end
+     systemd-sleep-3672    [000] .....   538.600465: suspend_resume: dpm_resume_noirq[16] begin
+     systemd-sleep-3672    [000] .....   538.925598: suspend_resume: dpm_resume_noirq[16] end
+   irq/125-8804000-144     [000] d..1.   538.925788: wakeup_source_activate: mmc2 state=0x1d0001
+       ksoftirqd/0-14      [000] d.s..   538.925944: irq_handler_entry: irq=176 name=pm8xxx_rtc_alarm
+       ksoftirqd/0-14      [000] d.s2.   538.925947: wakeup_source_activate: c440000.spmi:pmic@0:rtc@6100 state=0x1d0002
+       kworker/0:3-504     [000] d..2.   538.926062: wakeup_source_deactivate: c440000.spmi:pmic@0:rtc@6100 state=0x1e0001
+            <idle>-0       [000] d.h1.   538.984127: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   539.044167: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   539.044517: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   539.044870: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   539.045140: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   539.045406: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   539.045672: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   539.045931: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   539.046211: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+     kworker/u32:4-81      [002] d..2.   539.046269: wakeup_source_activate: 1-1.1 state=0x1e0002
+     kworker/u32:4-81      [002] d..2.   539.046273: wakeup_source_deactivate: 1-1.1 state=0x1f0001
+            <idle>-0       [000] d.h1.   539.046491: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   539.060491: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   539.061084: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   539.068084: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   539.088079: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   539.088413: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.H1.   539.099904: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   539.104358: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   539.104966: irq_handler_entry: irq=137 name=xhci-hcd:usb1

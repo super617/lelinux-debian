@@ -1,0 +1,5 @@
+#!/bin/sh
+# The gadget is bound to the UDC once at boot; after a resume it is not re-bound
+# and adb reports "offline" forever, so re-run the unit's own setup/activate.
+[ "$1" = "post" ] || exit 0
+systemctl restart adbd.service

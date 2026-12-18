@@ -1,0 +1,25 @@
+before_idle=uint32 300
+
+(process:3528): dconf-WARNING **: 12:19:33.217: failed to commit changes to dconf: Could not connect: Permission denied
+t=1 enabled=enabled dpms=On
+t=2 enabled=enabled dpms=On
+t=3 enabled=enabled dpms=On
+t=4 enabled=enabled dpms=On
+t=5 enabled=enabled dpms=On
+t=6 enabled=enabled dpms=On
+t=7 enabled=enabled dpms=On
+t=8 enabled=enabled dpms=On
+t=9 enabled=enabled dpms=On
+t=10 enabled=enabled dpms=On
+t=11 enabled=enabled dpms=On
+t=12 enabled=enabled dpms=On
+t=13 enabled=enabled dpms=On
+t=14 enabled=enabled dpms=On
+t=15 enabled=enabled dpms=On
+t=16 enabled=enabled dpms=On
+t=17 enabled=enabled dpms=On
+t=18 enabled=enabled dpms=On
+---dmesg---
+restore
+
+(process:4102): dconf-WARNING **: 12:19:52.129: failed to commit changes to dconf: Could not connect: Permission denied

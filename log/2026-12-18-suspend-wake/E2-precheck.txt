@@ -1,0 +1,22 @@
+rtc0
+rtc-pm8xxx c440000.spmi:pmic@0:rtc@6100
+DRIVER=pm8941-pwrkey
+OF_NAME=pwrkey
+OF_FULLNAME=/soc@0/spmi@c440000/pmic@0/pon@1300/pwrkey
+OF_COMPATIBLE_0=qcom,pmk8350-pwrkey
+OF_COMPATIBLE_N=1
+MODALIAS=of:NpwrkeyT(null)Cqcom,pmk8350-pwrkey
+active_count
+active_time_ms
+device
+event_count
+expire_count
+last_change_ms
+max_time_ms
+name
+prevent_suspend_time_ms
+relax_count
+subsystem
+total_time_ms
+uevent
+wakeup_count

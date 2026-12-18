@@ -1,0 +1,422 @@
+===WAKEUP_ATTRS===
+/sys/bus/usb/devices/1-1.1/power/wakeup=disabled
+/sys/bus/usb/devices/1-1.2/power/wakeup=enabled
+/sys/bus/usb/devices/1-1/power/wakeup=disabled
+/sys/bus/usb/devices/usb1/power/wakeup=disabled
+/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/power/wakeup=disabled
+/sys/devices/platform/soc@0/8c00000.usb/power/wakeup=cat: /sys/devices/platform/soc@0/8c00000.usb/power/wakeup: No such file or directory
+===WAKEUP_SRC===
+name		active_count	event_count	wakeup_count	expire_count	active_since	total_time	max_time	last_change	prevent_suspend_time
+sap_dfs_wakelock	0		0		0		0		0		0		0		0		0
+qcom_sap_wakelock	0		0		0		0		0		0		0		0		0
+qcom_rx_wakelock	0		0		0		0		0		0		0		0		0
+wlan_auto_shutdown_wl	0		0		0		0		0		0		0		0		0
+wlan_ap_assoc_lost_wl	0		0		0		0		0		0		0		0		0
+wlan_disassoc_rec_wl	0		0		0		0		0		0		0		0		0
+wlan_deauth_rec_wl	0		0		0		0		0		0		0		0		0
+wlan_assoc_req_wl	0		0		0		0		0		0		0		0		0
+wlan_auth_req_wl	0		0		0		0		0		0		0		0		0
+wlan_wow_wl 	0		0		0		0		0		0		0		0		0
+wlan_extscan_wl	0		0		0		0		0		0		0		0		0
+wlan_pno_wl 	0		0		0		0		0		0		0		0		0
+0000:01:00.0	0		0		0		0		0		0		0		0		0
+wlan        	1		1		0		0		0		812		812		15769		0
+ucsi-source-psy-pmic_glink.ucsi.01	3		5		0		0		0		0		0		11069		0
+a300000.remoteproc	0		0		0		0		0		0		0		0		0
+3700000.remoteproc	0		0		0		0		0		0		0		0		0
+4080000.remoteproc	0		0		0		0		0		0		0		0		0
+1-1.2       	1		1		0		0		0		0		0		91805		0
+pmic_glink.ucsi.0	2		17		0		2		0		155		99		12148		0
+qcom-battmgr-wls	1		1		0		0		0		0		0		6228		0
+qcom-battmgr-usb	1		1		0		0		0		0		0		6228		0
+qcom-battmgr-bat	2		3		0		0		0		1		1		40522		0
+alarmtimer.1.auto	0		0		0		0		0		0		0		0		0
+c440000.spmi:pmic@0:rtc@6100	10		10		0		0		0		5		4		425882		0
+c440000.spmi:pmic@0:pon@1300:pwrkey	0		0		0		0		0		0		0		0		0
+mmc1        	0		0		0		0		0		0		0		0		0
+a600000.usb 	0		0		0		0		0		0		0		0		0
+mmc2        	3		3		0		2		2619		12819		5154		425882		0
+99c000.serial	0		0		0		0		0		0		0		0		0
+c265000.thermal-sensor	0		0		0		0		0		0		0		0		0
+c263000.thermal-sensor	0		0		0		0		0		0		0		0		0
+autosleep   	0		0		0		0		0		0		0		0		0
+deleted     	0		0		0		0		0		0		0		0		0
+===STATS===
+fail=0
+failed_freeze=0
+failed_prepare=0
+failed_resume=0
+failed_resume_early=0
+failed_resume_noirq=0
+failed_suspend=0
+failed_suspend_late=0
+failed_suspend_noirq=0
+last_failed_dev=
+last_failed_errno=0
+last_failed_step=
+success=3
+===WAKEUP_COUNT===
+24
+===INTERRUPTS===
+            CPU0       CPU1       CPU2       CPU3       CPU4       CPU5       CPU6       CPU7       
+  11:      13583      16291      11411      11259       5453       4831       4270       8349  GICv3                     27 Level     arch_timer
+  13:       1341          0          0          0          0          0          0          0  GICv3                    261 Level     ipcc_0
+  14:      15499          0          0          0          0          0          0          0  GICv3                     37 Level     18200000.rsc
+  15:          0          0          0          0          0          0          0          0  GICv3                    962 Edge      qcom-scm
+  16:        196          0          0          0          0          0          0          0  ipcc                       0 Edge      aoss-qmp
+  17:          4          0          0          0          0          0          0          0  ipcc                    196610 Edge      smp2p-adsp
+  18:          5          0          0          0          0          0          0          0  ipcc                    393218 Edge      smp2p-cdsp
+  19:          0          0          0          0          0          0          0          0  ipcc                    131074 Edge      smp2p-mpss
+  20:          0          0          0          0          0          0          0          0  ipcc                    1572866 Edge      smp2p-wpss
+  21:          0          0          0          0          0          0          0          0  GICv3                     97 Level     arm-smmu global fault
+  22:          0          0          0          0          0          0          0          0  GICv3                    128 Level     arm-smmu-context-fault
+  23:          0          0          0          0          0          0          0          0  GICv3                    129 Level     arm-smmu-context-fault
+  24:          0          0          0          0          0          0          0          0  GICv3                    130 Level     arm-smmu-context-fault
+  25:          0          0          0          0          0          0          0          0  GICv3                    131 Level     arm-smmu-context-fault
+  26:          0          0          0          0          0          0          0          0  GICv3                    132 Level     arm-smmu-context-fault
+  27:          0          0          0          0          0          0          0          0  GICv3                    133 Level     arm-smmu-context-fault
+  28:          0          0          0          0          0          0          0          0  GICv3                    134 Level     arm-smmu-context-fault
+  29:          0          0          0          0          0          0          0          0  GICv3                    135 Level     arm-smmu-context-fault
+  30:          0          0          0          0          0          0          0          0  GICv3                    136 Level     arm-smmu-context-fault
+  31:          0          0          0          0          0          0          0          0  GICv3                    137 Level     arm-smmu-context-fault
+  32:          0          0          0          0          0          0          0          0  GICv3                    138 Level     arm-smmu-context-fault
+  33:          0          0          0          0          0          0          0          0  GICv3                    139 Level     arm-smmu-context-fault
+  34:          0          0          0          0          0          0          0          0  GICv3                    140 Level     arm-smmu-context-fault
+  35:          0          0          0          0          0          0          0          0  GICv3                    141 Level     arm-smmu-context-fault
+  36:          0          0          0          0          0          0          0          0  GICv3                    142 Level     arm-smmu-context-fault
+  37:          0          0          0          0          0          0          0          0  GICv3                    143 Level     arm-smmu-context-fault
+  38:          0          0          0          0          0          0          0          0  GICv3                    144 Level     arm-smmu-context-fault
+  39:          0          0          0          0          0          0          0          0  GICv3                    145 Level     arm-smmu-context-fault
+  40:          0          0          0          0          0          0          0          0  GICv3                    146 Level     arm-smmu-context-fault
+  41:          0          0          0          0          0          0          0          0  GICv3                    147 Level     arm-smmu-context-fault
+  42:          0          0          0          0          0          0          0          0  GICv3                    148 Level     arm-smmu-context-fault
+  43:          0          0          0          0          0          0          0          0  GICv3                    149 Level     arm-smmu-context-fault
+  44:          0          0          0          0          0          0          0          0  GICv3                    150 Level     arm-smmu-context-fault
+  45:          0          0          0          0          0          0          0          0  GICv3                    213 Level     arm-smmu-context-fault
+  46:          0          0          0          0          0          0          0          0  GICv3                    214 Level     arm-smmu-context-fault
+  47:          0          0          0          0          0          0          0          0  GICv3                    215 Level     arm-smmu-context-fault
+  48:          0          0          0          0          0          0          0          0  GICv3                    216 Level     arm-smmu-context-fault
+  49:          0          0          0          0          0          0          0          0  GICv3                    217 Level     arm-smmu-context-fault
+  50:          0          0          0          0          0          0          0          0  GICv3                    218 Level     arm-smmu-context-fault
+  51:          0          0          0          0          0          0          0          0  GICv3                    219 Level     arm-smmu-context-fault
+ 103:          0          0          0          0          0          0          0          0  pmic_arb                136118444 Edge      max-min
+ 104:          0          0          0          0          0          0          0          0  pmic_arb                136126636 Edge      critical
+ 105:          0          0          0          0          0          0          0          0  pmic_arb                38207626 Edge      max-min
+ 106:          0          0          0          0          0          0          0          0  pmic_arb                38215818 Edge      critical
+ 107:          0          0          0          0          0          0          0          0  GICv3                    538 Level     c263000.thermal-sensor
+ 108:          0          0          0          0          0          0          0          0  GICv3                    540 Level     c263000.thermal-sensor
+ 109:          0          0          0          0          0          0          0          0  GICv3                    539 Level     c265000.thermal-sensor
+ 110:          0          0          0          0          0          0          0          0  GICv3                    541 Level     c265000.thermal-sensor
+ 112:       5843       4763       5886       5329        763        671        559        714  GICv3                     38 Level     arch_mem_timer
+ 113:          0          0          0          0          0          0          0          0  GICv3                     23 Level     arm-pmu
+ 115:          0          0          0          0          0          0          0          0  GICv3                    304 Level     bam_dma
+ 116:       4916          0          0          0          0          0          0          0  GICv3                    633 Level     980000.i2c
+ 117:         36          0          0          0          0          0          0          0  GICv3                    634 Level     984000.i2c
+ 118:       1634          0          0          0          0          0          0          0  GICv3                    636 Level     98c000.i2c
+ 119:        720          0          0          0          0          0          0          0  GICv3                    638 Level     qcom_geni_serial_uart0
+ 120:        836          0          0          0          0          0          0          0  GICv3                    640 Level     qcom_geni_serial_uart1
+ 121:          0          0          0          0          0          0          0          0  msmgpio                   31 Edge      99c000.serial:wakeup
+ 122:      17418          0          0          0          0          0          0          0  GICv3                    297 Level     ufshcd
+ 123:          0          0          0          0          0          0          0          0  GICv3                    239 Level     mmc2
+ 124:          2          0          0          0          0          0          0          0  GICv3                    255 Level     8804000.mmc
+ 125:          3          0          0          0          0          0          0          0  msmgpio                   91 Edge      8804000.mmc cd
+ 126:          0          0          0          0          0          0          0          0  spmi-gpio                  5 Edge      Volume Up
+ 134:          0          0          0          0          0          0          0          0  GICv3                    614 Level     llcc_ecc
+ 135:          0          0          0          0          0          0          0          0  PDC                       12 Edge      dp_hs_phy_irq
+ 136:          0          0          0          0          0          0          0          0  PDC                       13 Edge      dm_hs_phy_irq
+ 137:        658          0          0          0          0          0          0          0  GICv3                    274 Level     xhci-hcd:usb1
+ 142:        806          0          0          0          0          0          0          0  GICv3                    113 Level     9091000.pmu
+ 143:        623          0          0          0          0          0          0          0  GICv3                    613 Level     90b6400.pmu
+ 144:          0          0          0          0          0          0          0          0  GICv3                     62 Level     dcvsh-irq-0
+ 145:          0          0          0          0          0          0          0          0  GICv3                     63 Level     dcvsh-irq-4
+ 146:          0          0          0          0          0          0          0          0  GICv3                     51 Level     dcvsh-irq-7
+ 147:          0          0          0          0          0          0          0          0  PDC                       14 Edge      dp_hs_phy_irq
+ 148:          0          0          0          0          0          0          0          0  PDC                       15 Edge      dm_hs_phy_irq
+ 149:          0          0          0          0          0          0          0          0  PDC                       17 Level     ss_phy_irq
+ 150:       1714          0          0          0          0          0          0          0  GICv3                    165 Level     dwc3
+ 151:          0          0          0          0          0          0          0          0  GICv3                    705 Level     arm-smmu global fault
+ 152:          0          0          0          0          0          0          0          0  GICv3                    707 Level     arm-smmu global fault
+ 153:          0          0          0          0          0          0          0          0  GICv3                    710 Level     arm-smmu-context-fault
+ 154:          0          0          0          0          0          0          0          0  GICv3                    711 Level     arm-smmu-context-fault
+ 163:          0          0          0          0          0          0          0          0  PDC                       11 Level     88e0000.eud
+ 164:      21965          0          0          0          0          0          0          0  GICv3                    684 Level     mmc1
+ 165:          2          0          0          0          0          0          0          0  GICv3                    688 Level     7c4000.mmc
+ 174:          0          0          0          0          0          0          0          0  GICv3                    181 Level     PCIe PME, aerdrv, pciehp, PCIe bwctrl
+ 175:          0          0          0          1          0          0          0          0  pmic_arb                1302628 Edge      pmic_pwrkey
+ 176:          1          0          0          1          0          0          0          0  pmic_arb                6430823 Edge      pm8xxx_rtc_alarm
+ 177:          0          0          0          0          0          0          0          0  pmic_arb                1294436 Edge      pmic_resin
+ 179:        657          0          0          0          0          0          0          0  msm_mdss                   0 Edge      msm
+ 180:          0          0          0          0          0          0          0          0  msm_mdss                   4 Edge      dsi_isr
+ 181:          0          0          0          0          0          0          0          0  msm_mdss                  12 Edge      dp_display_isr
+ 182:          0          0          0          0          0          0          0          0  msm_mdss                  14 Edge      dp_display_isr
+ 183:          0          0          0          0          0          0          0          0  msmgpio                   60 Edge      HPD
+ 184:       1753          0          0          0          0          0          0          0  DW-PCI-MSI-0000:01:00.0    0 Edge      eth0
+ 185:          0          0          0          0          0          0          0          0  GICv3                    296 Edge      q6v5 wdog
+ 186:          0          0          0          0          0          0          0          0  smp2p-mpss    0 Edge      q6v5 fatal
+ 187:          0          0          0          0          0          0          0          0  smp2p-mpss    1 Edge      q6v5 ready
+ 188:          0          0          0          0          0          0          0          0  smp2p-mpss    2 Edge      q6v5 handover
+ 189:          0          0          0          0          0          0          0          0  smp2p-mpss    3 Edge      q6v5 stop
+ 190:          0          0          0          0          0          0          0          0  smp2p-mpss    7 Edge      q6v5 shutdown-ack
+ 191:          0          0          0          0          0          0          0          0  PDC                        6 Edge      q6v5 wdog
+ 192:          0          0          0          0          0          0          0          0  smp2p-adsp    0 Edge      q6v5 fatal
+ 193:          0          0          0          0          0          0          0          3  smp2p-adsp    1 Edge      q6v5 ready
+ 194:          0          0          0          0          0          0          0          3  smp2p-adsp    2 Edge      q6v5 handover
+ 195:          0          0          0          0          0          0          0          0  smp2p-adsp    3 Edge      q6v5 stop
+ 196:          0          0          0          0          0          0          0          0  smp2p-adsp    7 Edge      q6v5 shutdown-ack
+ 197:          0          0          0          0          0          0          0          0  GICv3                    610 Edge      q6v5 wdog
+ 198:          0          0          0          0          0          0          0          0  smp2p-cdsp    0 Edge      q6v5 fatal
+ 199:          0          0          0          0          0          0          0          1  smp2p-cdsp    1 Edge      q6v5 ready
+ 200:          0          0          0          0          0          0          0          3  smp2p-cdsp    2 Edge      q6v5 handover
+ 201:          0          0          0          0          0          0          0          0  smp2p-cdsp    3 Edge      q6v5 stop
+ 202:          0          0          0          0          0          0          0          0  smp2p-cdsp    7 Edge      q6v5 shutdown-ack
+ 231:         95          0          0          0          0          0          0          0  ipcc                    393216 Edge      glink-smem
+ 232:       1295          0          0          0          0          0          1          0  ipcc                    196608 Edge      glink-smem
+ 233:         12          0          0          0          0          0          0          0  msmgpio                   44 Edge      lt9611uxc
+ 234:          4          0          0          0          0          0          0          0  pmic_arb                137429166 Edge      pm-adc5
+ 235:          0          0          0          0          0          0          0          0  pmic_arb                3407974 Edge      pm-adc-tm5-gen2
+ 236:         16          0          0          0          0          0          0          0  pmic_arb                3211365 Edge      pm-adc5
+ 237:          0          0          0          0          0          0          0          0  pmic_arb                136577197 Edge      temp-alarm
+ 238:          0          0          0          0          0          0          0          0  pmic_arb                17432706 Edge      temp-alarm
+ 239:          0          0          0          0          0          0          0          0  pmic_arb                34209929 Edge      temp-alarm
+ 240:          7          0          0          0          0          0          0          0  GICv3                    206 Level     iris
+ 241:        635          0          0          0          0          0          0          0  GICv3                    332 Level     gpu-irq
+ 242:         10          0          0          0          0          0          0          0  GICv3                    336 Level     hfi
+ 243:          0          0          0          0          0          0          0          0  GICv3                    337 Level     gmu
+ 244:         18          0          0          0          0          0          0          0  GICv3                    202 Edge      soundwire
+IPI0:       2818       3676       4222       5904       3114       1717       1535       3023  Rescheduling interrupts
+IPI1:      28150      28013      38645      32575      18920      14805      14474      16249  Function call interrupts
+IPI2:          0          0          0          0          0          0          0          0  CPU stop interrupts
+IPI3:          0          0          0          0          0          0          0          0  CPU stop NMIs
+IPI4:       1055       1755       1946       1839        593        720        793        723  Timer broadcast interrupts
+IPI5:       1895       2017       1666       1442       1221       1022        808       2113  IRQ work interrupts
+IPI6:          0          0          0          0          0          0          0          0  CPU backtrace interrupts
+IPI7:          0          0          0          0          0          0          0          0  KGDB roundup interrupts
+ Err:          0
+===DMESG===
+[   92.000618] Restarting tasks: Done
+[   92.056478] PM: suspend exit
+[  341.439220] PM: suspend entry (s2idle)
+[  345.084722] Restarting tasks: Starting
+[  345.102271] Restarting tasks: Done
+[  345.133934] PM: suspend exit
+[  423.058806] PM: suspend entry (s2idle)
+[  426.722359] Restarting tasks: Starting
+[  426.735281] Restarting tasks: Done
+[  426.787003] PM: suspend exit
+===JOURNAL===
+[  428.361209] debian adbd[3196]: 12-18 11:36:21.138  3196  3196 I adbd    : adb.cpp:173 UsbFfs: already offline
+[  428.361209] debian adbd[3196]: 12-18 11:36:21.138  3196  3196 I adbd    : adb.cpp:395 authentication not required
+===TRACE===
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 201/201   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+   UsbFfs-worker-2992    [000] d.h..   422.826673: irq_handler_entry: irq=150 name=dwc3
+   UsbFfs-worker-2992    [000] d.h..   422.826775: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   422.826834: irq_handler_entry: irq=150 name=dwc3
+   UsbFfs-worker-2992    [000] d.h..   422.826908: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   422.826958: irq_handler_entry: irq=150 name=dwc3
+   UsbFfs-worker-2992    [000] d.h..   422.827151: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   422.829683: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   422.833907: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   422.834076: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   422.835069: irq_handler_entry: irq=150 name=dwc3
+   UsbFfs-worker-2992    [000] d.h1.   422.898597: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   422.898662: irq_handler_entry: irq=150 name=dwc3
+   UsbFfs-worker-2992    [000] d.h..   422.898712: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   422.898787: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   422.898837: irq_handler_entry: irq=150 name=dwc3
+   UsbFfs-worker-2992    [000] d.h1.   422.899032: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   422.902102: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   422.902170: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   422.905711: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   422.906104: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   422.906173: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   422.906574: irq_handler_entry: irq=150 name=dwc3
+   UsbFfs-worker-2992    [000] d.h1.   422.920433: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   422.920490: irq_handler_entry: irq=150 name=dwc3
+            date-3132    [000] d.h2.   422.920569: irq_handler_entry: irq=150 name=dwc3
+   UsbFfs-worker-2992    [000] d.h1.   422.921215: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   422.921281: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   422.921304: irq_handler_entry: irq=150 name=dwc3
+   UsbFfs-worker-2992    [000] d.h..   422.921394: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   422.921453: irq_handler_entry: irq=150 name=dwc3
+   UsbFfs-worker-2992    [000] d.h..   422.921621: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   422.924405: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   422.924473: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   422.928336: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   422.928498: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   422.928546: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   422.929286: irq_handler_entry: irq=150 name=dwc3
+   UsbFfs-worker-2992    [000] d.h..   422.965197: irq_handler_entry: irq=150 name=dwc3
+   UsbFfs-worker-2992    [000] d.h1.   422.965327: irq_handler_entry: irq=150 name=dwc3
+   UsbFfs-worker-2992    [000] d.h1.   422.965404: irq_handler_entry: irq=150 name=dwc3
+           gdbus-1919    [000] dnh..   422.965525: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   422.965596: irq_handler_entry: irq=150 name=dwc3
+           gdbus-1919    [000] d.h1.   422.969689: irq_handler_entry: irq=150 name=dwc3
+   systemd-sleep-3147    [007] .....   423.062691: suspend_resume: suspend_enter[1] begin
+   systemd-sleep-3147    [007] .....   423.062693: suspend_resume: sync_filesystems[0] begin
+   systemd-sleep-3147    [001] .....   423.097845: suspend_resume: sync_filesystems[0] end
+   systemd-sleep-3147    [001] .....   423.106750: suspend_resume: freeze_processes[0] begin
+   systemd-sleep-3147    [003] .....   423.139061: suspend_resume: freeze_processes[0] end
+   systemd-sleep-3147    [003] .....   423.139063: suspend_resume: suspend_enter[1] end
+   systemd-sleep-3147    [003] .....   423.160825: suspend_resume: dpm_prepare[2] begin
+   systemd-sleep-3147    [003] .....   423.163800: suspend_resume: dpm_prepare[2] end
+   systemd-sleep-3147    [003] .....   423.163802: suspend_resume: dpm_suspend[2] begin
+          <idle>-0       [000] d.h1.   423.169495: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   423.169818: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H2.   423.169874: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   423.170191: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   423.170461: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   423.170922: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   423.171202: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   423.184339: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   423.184603: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   423.184980: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+   systemd-sleep-3147    [003] .....   425.684176: suspend_resume: dpm_suspend[2] end
+   systemd-sleep-3147    [003] .....   425.684180: suspend_resume: dpm_suspend_late[2] begin
+   systemd-sleep-3147    [003] .....   425.689250: suspend_resume: dpm_suspend_late[2] end
+   systemd-sleep-3147    [003] .....   425.689796: suspend_resume: dpm_suspend_noirq[2] begin
+   systemd-sleep-3147    [003] .....   425.713396: suspend_resume: dpm_suspend_noirq[2] end
+   systemd-sleep-3147    [003] .....   425.713399: suspend_resume: machine_suspend[1] begin
+          <idle>-0       [004] d..2.   425.714207: suspend_resume: timekeeping_freeze[4] begin
+          <idle>-0       [000] dN.2.   425.714218: suspend_resume: timekeeping_freeze[0] end
+   systemd-sleep-3147    [003] .....   425.714517: suspend_resume: machine_suspend[1] end
+   systemd-sleep-3147    [003] .....   425.714520: suspend_resume: dpm_resume_noirq[16] begin
+   systemd-sleep-3147    [003] .....   426.042069: suspend_resume: dpm_resume_noirq[16] end
+ irq/125-8804000-144     [000] d..1.   426.042369: wakeup_source_activate: mmc2 state=0x160001
+     ksoftirqd/3-36      [003] d.s..   426.042517: irq_handler_entry: irq=176 name=pm8xxx_rtc_alarm
+     ksoftirqd/3-36      [003] d.s2.   426.042522: wakeup_source_activate: c440000.spmi:pmic@0:rtc@6100 state=0x160002
+     kworker/3:2-197     [003] d..2.   426.042646: wakeup_source_deactivate: c440000.spmi:pmic@0:rtc@6100 state=0x170001
+   systemd-sleep-3147    [003] .....   426.042904: suspend_resume: dpm_resume_early[16] begin
+   systemd-sleep-3147    [003] .....   426.045068: suspend_resume: dpm_resume_early[16] end
+   systemd-sleep-3147    [003] .....   426.045070: suspend_resume: dpm_resume[16] begin
+          <idle>-0       [000] d.h1.   426.074633: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.078937: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.108403: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   426.168512: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   426.168907: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   426.169287: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   426.169666: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   426.170045: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   426.170477: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   426.170823: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   426.170891: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   426.184931: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   426.212641: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   426.213004: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   426.229154: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   426.229753: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+   systemd-sleep-3147    [003] .....   426.230869: suspend_resume: dpm_resume[16] end
+   systemd-sleep-3147    [003] .....   426.230872: suspend_resume: dpm_complete[16] begin
+          <idle>-0       [000] d.h1.   426.231772: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+   systemd-sleep-3147    [003] .....   426.234288: suspend_resume: dpm_complete[16] end
+   systemd-sleep-3147    [003] .....   426.234291: suspend_resume: console_resume_all[1] begin
+          <idle>-0       [000] d.h1.   426.259246: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.326054: irq_handler_entry: irq=150 name=dwc3
+     kworker/0:3-504     [000] d.h1.   426.326095: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338038: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338091: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338126: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338153: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338180: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   426.338200: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338226: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338255: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338313: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338350: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338381: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338437: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338471: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338502: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   426.338522: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338550: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338580: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   426.338600: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338625: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338653: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   426.338671: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338729: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338765: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   426.338785: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338812: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338840: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   426.338861: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338888: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338916: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   426.338936: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338962: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.338991: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   426.339419: irq_handler_entry: irq=150 name=dwc3
+     kworker/0:3-504     [000] d.h1.   426.339507: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-2955    [000] D.h1.   426.339528: irq_handler_entry: irq=150 name=dwc3
+     kworker/0:3-504     [000] d.h1.   426.339553: irq_handler_entry: irq=150 name=dwc3
+     kworker/0:3-504     [000] d.h1.   426.339580: irq_handler_entry: irq=150 name=dwc3
+     kworker/0:3-504     [000] d.h1.   426.339606: irq_handler_entry: irq=150 name=dwc3
+     kworker/0:3-504     [000] d.h1.   426.339634: irq_handler_entry: irq=150 name=dwc3
+     kworker/0:3-504     [000] d.h1.   426.339660: irq_handler_entry: irq=150 name=dwc3
+   systemd-sleep-3147    [001] .....   426.718108: suspend_resume: console_resume_all[1] end
+   systemd-sleep-3147    [001] .....   426.718111: suspend_resume: thaw_processes[0] begin
+   systemd-sleep-3147    [001] .....   426.743483: suspend_resume: thaw_processes[0] end
+          <idle>-0       [000] d.h1.   427.042086: irq_handler_entry: irq=150 name=dwc3
+       systemctl-3164    [000] d.h..   427.046394: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.174883: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.241955: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-3206    [000] D.h1.   427.241994: irq_handler_entry: irq=150 name=dwc3
+     kworker/0:3-504     [000] d.h1.   427.242020: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.253934: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.253993: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254028: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254056: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254078: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-3206    [000] D.h1.   427.254097: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254120: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254145: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254170: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254199: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254224: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-3206    [000] D.h1.   427.254244: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254265: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254290: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-3206    [000] D.h1.   427.254310: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254335: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254364: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-3206    [000] D.h1.   427.254384: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254406: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254431: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-3206    [000] D.h1.   427.254449: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254475: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254502: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254524: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254553: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254579: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254601: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254628: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.254652: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.257925: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.257953: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.257979: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.258267: irq_handler_entry: irq=150 name=dwc3
+     kworker/0:3-504     [000] d.h1.   427.258359: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-3206    [000] D.h1.   427.258380: irq_handler_entry: irq=150 name=dwc3
+     kworker/0:3-504     [000] d.h1.   427.258403: irq_handler_entry: irq=150 name=dwc3
+     kworker/0:3-504     [000] d.h1.   427.258429: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.258478: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.258507: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   427.258532: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   428.519638: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   428.521653: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.h1.   428.647140: irq_handler_entry: irq=150 name=dwc3
+              sh-3239    [000] d.h1.   428.651712: irq_handler_entry: irq=150 name=dwc3
+              sh-3239    [000] d.h..   428.651908: irq_handler_entry: irq=150 name=dwc3
+    irq/150-dwc3-3206    [000] D.h1.   428.651957: irq_handler_entry: irq=150 name=dwc3
+              sh-3239    [000] d.h..   428.652219: irq_handler_entry: irq=150 name=dwc3
+          <idle>-0       [000] d.s2.   431.228326: wakeup_source_deactivate: mmc2 state=0x180000

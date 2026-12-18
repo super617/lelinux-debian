@@ -1,0 +1,541 @@
+===WAKEUP_ATTRS===
+/sys/bus/usb/devices/1-1.1/power/wakeup=enabled
+/sys/bus/usb/devices/1-1.2/power/wakeup=enabled
+/sys/bus/usb/devices/1-1/power/wakeup=enabled
+/sys/bus/usb/devices/usb1/power/wakeup=disabled
+/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/power/wakeup=disabled
+/sys/devices/platform/soc@0/8c00000.usb/power/wakeup=cat: /sys/devices/platform/soc@0/8c00000.usb/power/wakeup: No such file or directory
+===WAKEUP_SRC===
+name		active_count	event_count	wakeup_count	expire_count	active_since	total_time	max_time	last_change	prevent_suspend_time
+1-1         	0		0		0		0		0		0		0		0		0
+1-1.1       	1		1		0		0		0		0		0		538886		0
+sap_dfs_wakelock	0		0		0		0		0		0		0		0		0
+qcom_sap_wakelock	0		0		0		0		0		0		0		0		0
+qcom_rx_wakelock	0		0		0		0		0		0		0		0		0
+wlan_auto_shutdown_wl	0		0		0		0		0		0		0		0		0
+wlan_ap_assoc_lost_wl	0		0		0		0		0		0		0		0		0
+wlan_disassoc_rec_wl	0		0		0		0		0		0		0		0		0
+wlan_deauth_rec_wl	0		0		0		0		0		0		0		0		0
+wlan_assoc_req_wl	0		0		0		0		0		0		0		0		0
+wlan_auth_req_wl	0		0		0		0		0		0		0		0		0
+wlan_wow_wl 	0		0		0		0		0		0		0		0		0
+wlan_extscan_wl	0		0		0		0		0		0		0		0		0
+wlan_pno_wl 	0		0		0		0		0		0		0		0		0
+0000:01:00.0	0		0		0		0		0		0		0		0		0
+wlan        	1		1		0		0		0		812		812		15769		0
+ucsi-source-psy-pmic_glink.ucsi.01	3		5		0		0		0		0		0		11069		0
+a300000.remoteproc	0		0		0		0		0		0		0		0		0
+3700000.remoteproc	0		0		0		0		0		0		0		0		0
+4080000.remoteproc	0		0		0		0		0		0		0		0		0
+1-1.2       	1		1		0		0		0		0		0		91805		0
+pmic_glink.ucsi.0	2		17		0		2		0		155		99		12148		0
+qcom-battmgr-wls	1		1		0		0		0		0		0		6228		0
+qcom-battmgr-usb	1		1		0		0		0		0		0		6228		0
+qcom-battmgr-bat	2		3		0		0		0		1		1		40522		0
+alarmtimer.1.auto	0		0		0		0		0		0		0		0		0
+c440000.spmi:pmic@0:rtc@6100	15		15		0		0		0		6		4		538766		0
+c440000.spmi:pmic@0:pon@1300:pwrkey	0		0		0		0		0		0		0		0		0
+mmc1        	0		0		0		0		0		0		0		0		0
+a600000.usb 	0		0		0		0		0		0		0		0		0
+mmc2        	5		5		0		4		2996		23503		5185		538766		0
+99c000.serial	0		0		0		0		0		0		0		0		0
+c265000.thermal-sensor	0		0		0		0		0		0		0		0		0
+c263000.thermal-sensor	0		0		0		0		0		0		0		0		0
+autosleep   	0		0		0		0		0		0		0		0		0
+deleted     	0		0		0		0		0		0		0		0		0
+===STATS===
+fail=0
+failed_freeze=0
+failed_prepare=0
+failed_resume=0
+failed_resume_early=0
+failed_resume_noirq=0
+failed_suspend=0
+failed_suspend_late=0
+failed_suspend_noirq=0
+last_failed_dev=
+last_failed_errno=0
+last_failed_step=
+success=5
+===WAKEUP_COUNT===
+32
+===INTERRUPTS===
+            CPU0       CPU1       CPU2       CPU3       CPU4       CPU5       CPU6       CPU7       
+  11:      17907      19483      17854      14213       6505       5839       4956       9653  GICv3                     27 Level     arch_timer
+  13:       1474          0          0          0          0          0          0          0  GICv3                    261 Level     ipcc_0
+  14:      19608          0          0          0          0          0          0          0  GICv3                     37 Level     18200000.rsc
+  15:          0          0          0          0          0          0          0          0  GICv3                    962 Edge      qcom-scm
+  16:        196          0          0          0          0          0          0          0  ipcc                       0 Edge      aoss-qmp
+  17:          4          0          0          0          0          0          0          0  ipcc                    196610 Edge      smp2p-adsp
+  18:          5          0          0          0          0          0          0          0  ipcc                    393218 Edge      smp2p-cdsp
+  19:          0          0          0          0          0          0          0          0  ipcc                    131074 Edge      smp2p-mpss
+  20:          0          0          0          0          0          0          0          0  ipcc                    1572866 Edge      smp2p-wpss
+  21:          0          0          0          0          0          0          0          0  GICv3                     97 Level     arm-smmu global fault
+  22:          0          0          0          0          0          0          0          0  GICv3                    128 Level     arm-smmu-context-fault
+  23:          0          0          0          0          0          0          0          0  GICv3                    129 Level     arm-smmu-context-fault
+  24:          0          0          0          0          0          0          0          0  GICv3                    130 Level     arm-smmu-context-fault
+  25:          0          0          0          0          0          0          0          0  GICv3                    131 Level     arm-smmu-context-fault
+  26:          0          0          0          0          0          0          0          0  GICv3                    132 Level     arm-smmu-context-fault
+  27:          0          0          0          0          0          0          0          0  GICv3                    133 Level     arm-smmu-context-fault
+  28:          0          0          0          0          0          0          0          0  GICv3                    134 Level     arm-smmu-context-fault
+  29:          0          0          0          0          0          0          0          0  GICv3                    135 Level     arm-smmu-context-fault
+  30:          0          0          0          0          0          0          0          0  GICv3                    136 Level     arm-smmu-context-fault
+  31:          0          0          0          0          0          0          0          0  GICv3                    137 Level     arm-smmu-context-fault
+  32:          0          0          0          0          0          0          0          0  GICv3                    138 Level     arm-smmu-context-fault
+  33:          0          0          0          0          0          0          0          0  GICv3                    139 Level     arm-smmu-context-fault
+  34:          0          0          0          0          0          0          0          0  GICv3                    140 Level     arm-smmu-context-fault
+  35:          0          0          0          0          0          0          0          0  GICv3                    141 Level     arm-smmu-context-fault
+  36:          0          0          0          0          0          0          0          0  GICv3                    142 Level     arm-smmu-context-fault
+  37:          0          0          0          0          0          0          0          0  GICv3                    143 Level     arm-smmu-context-fault
+  38:          0          0          0          0          0          0          0          0  GICv3                    144 Level     arm-smmu-context-fault
+  39:          0          0          0          0          0          0          0          0  GICv3                    145 Level     arm-smmu-context-fault
+  40:          0          0          0          0          0          0          0          0  GICv3                    146 Level     arm-smmu-context-fault
+  41:          0          0          0          0          0          0          0          0  GICv3                    147 Level     arm-smmu-context-fault
+  42:          0          0          0          0          0          0          0          0  GICv3                    148 Level     arm-smmu-context-fault
+  43:          0          0          0          0          0          0          0          0  GICv3                    149 Level     arm-smmu-context-fault
+  44:          0          0          0          0          0          0          0          0  GICv3                    150 Level     arm-smmu-context-fault
+  45:          0          0          0          0          0          0          0          0  GICv3                    213 Level     arm-smmu-context-fault
+  46:          0          0          0          0          0          0          0          0  GICv3                    214 Level     arm-smmu-context-fault
+  47:          0          0          0          0          0          0          0          0  GICv3                    215 Level     arm-smmu-context-fault
+  48:          0          0          0          0          0          0          0          0  GICv3                    216 Level     arm-smmu-context-fault
+  49:          0          0          0          0          0          0          0          0  GICv3                    217 Level     arm-smmu-context-fault
+  50:          0          0          0          0          0          0          0          0  GICv3                    218 Level     arm-smmu-context-fault
+  51:          0          0          0          0          0          0          0          0  GICv3                    219 Level     arm-smmu-context-fault
+ 103:          0          0          0          0          0          0          0          0  pmic_arb                136118444 Edge      max-min
+ 104:          0          0          0          0          0          0          0          0  pmic_arb                136126636 Edge      critical
+ 105:          0          0          0          0          0          0          0          0  pmic_arb                38207626 Edge      max-min
+ 106:          0          0          0          0          0          0          0          0  pmic_arb                38215818 Edge      critical
+ 107:          0          0          0          0          0          0          0          0  GICv3                    538 Level     c263000.thermal-sensor
+ 108:          0          0          0          0          0          0          0          0  GICv3                    540 Level     c263000.thermal-sensor
+ 109:          0          0          0          0          0          0          0          0  GICv3                    539 Level     c265000.thermal-sensor
+ 110:          0          0          0          0          0          0          0          0  GICv3                    541 Level     c265000.thermal-sensor
+ 112:       8298       6398       7519       6650        990        915        720        947  GICv3                     38 Level     arch_mem_timer
+ 113:          0          0          0          0          0          0          0          0  GICv3                     23 Level     arm-pmu
+ 115:          0          0          0          0          0          0          0          0  GICv3                    304 Level     bam_dma
+ 116:       6292          0          0          0          0          0          0          0  GICv3                    633 Level     980000.i2c
+ 117:         36          0          0          0          0          0          0          0  GICv3                    634 Level     984000.i2c
+ 118:       2290          0          0          0          0          0          0          0  GICv3                    636 Level     98c000.i2c
+ 119:        727          0          0          0          0          0          0          0  GICv3                    638 Level     qcom_geni_serial_uart0
+ 120:        854          0          0          0          0          0          0          0  GICv3                    640 Level     qcom_geni_serial_uart1
+ 121:          0          0          0          0          0          0          0          0  msmgpio                   31 Edge      99c000.serial:wakeup
+ 122:      20628          0          0          0          0          0          0          0  GICv3                    297 Level     ufshcd
+ 123:          0          0          0          0          0          0          0          0  GICv3                    239 Level     mmc2
+ 124:          2          0          0          0          0          0          0          0  GICv3                    255 Level     8804000.mmc
+ 125:          5          0          0          0          0          0          0          0  msmgpio                   91 Edge      8804000.mmc cd
+ 126:          0          0          0          0          0          0          0          0  spmi-gpio                  5 Edge      Volume Up
+ 134:          0          0          0          0          0          0          0          0  GICv3                    614 Level     llcc_ecc
+ 135:          0          0          0          0          0          0          0          0  PDC                       12 Edge      dp_hs_phy_irq
+ 136:          0          0          0          0          0          0          0          0  PDC                       13 Edge      dm_hs_phy_irq
+ 137:       1264          0          0          0          0          0          0          0  GICv3                    274 Level     xhci-hcd:usb1
+ 142:       1004          0          0          0          0          0          0          0  GICv3                    113 Level     9091000.pmu
+ 143:        782          0          0          0          0          0          0          0  GICv3                    613 Level     90b6400.pmu
+ 144:          0          0          0          0          0          0          0          0  GICv3                     62 Level     dcvsh-irq-0
+ 145:          0          0          0          0          0          0          0          0  GICv3                     63 Level     dcvsh-irq-4
+ 146:          0          0          0          0          0          0          0          0  GICv3                     51 Level     dcvsh-irq-7
+ 147:          0          0          0          0          0          0          0          0  PDC                       14 Edge      dp_hs_phy_irq
+ 148:          0          0          0          0          0          0          0          0  PDC                       15 Edge      dm_hs_phy_irq
+ 149:          0          0          0          0          0          0          0          0  PDC                       17 Level     ss_phy_irq
+ 150:       2181          0          0          0          0          0          0          0  GICv3                    165 Level     dwc3
+ 151:          0          0          0          0          0          0          0          0  GICv3                    705 Level     arm-smmu global fault
+ 152:          0          0          0          0          0          0          0          0  GICv3                    707 Level     arm-smmu global fault
+ 153:          0          0          0          0          0          0          0          0  GICv3                    710 Level     arm-smmu-context-fault
+ 154:          0          0          0          0          0          0          0          0  GICv3                    711 Level     arm-smmu-context-fault
+ 163:          0          0          0          0          0          0          0          0  PDC                       11 Level     88e0000.eud
+ 164:      26341          0          0          0          0          0          0          0  GICv3                    684 Level     mmc1
+ 165:          2          0          0          0          0          0          0          0  GICv3                    688 Level     7c4000.mmc
+ 174:          0          0          0          0          0          0          0          0  GICv3                    181 Level     PCIe PME, aerdrv, pciehp, PCIe bwctrl
+ 175:          0          0          0          1          0          0          0          0  pmic_arb                1302628 Edge      pmic_pwrkey
+ 176:          2          1          0          1          0          0          0          0  pmic_arb                6430823 Edge      pm8xxx_rtc_alarm
+ 177:          0          0          0          0          0          0          0          0  pmic_arb                1294436 Edge      pmic_resin
+ 179:        657          0          0          0          0          0          0          0  msm_mdss                   0 Edge      msm
+ 180:          0          0          0          0          0          0          0          0  msm_mdss                   4 Edge      dsi_isr
+ 181:          0          0          0          0          0          0          0          0  msm_mdss                  12 Edge      dp_display_isr
+ 182:          0          0          0          0          0          0          0          0  msm_mdss                  14 Edge      dp_display_isr
+ 183:          0          0          0          0          0          0          0          0  msmgpio                   60 Edge      HPD
+ 184:       3325          0          0          0          0          0          0          0  DW-PCI-MSI-0000:01:00.0    0 Edge      eth0
+ 185:          0          0          0          0          0          0          0          0  GICv3                    296 Edge      q6v5 wdog
+ 186:          0          0          0          0          0          0          0          0  smp2p-mpss    0 Edge      q6v5 fatal
+ 187:          0          0          0          0          0          0          0          0  smp2p-mpss    1 Edge      q6v5 ready
+ 188:          0          0          0          0          0          0          0          0  smp2p-mpss    2 Edge      q6v5 handover
+ 189:          0          0          0          0          0          0          0          0  smp2p-mpss    3 Edge      q6v5 stop
+ 190:          0          0          0          0          0          0          0          0  smp2p-mpss    7 Edge      q6v5 shutdown-ack
+ 191:          0          0          0          0          0          0          0          0  PDC                        6 Edge      q6v5 wdog
+ 192:          0          0          0          0          0          0          0          0  smp2p-adsp    0 Edge      q6v5 fatal
+ 193:          0          0          0          0          0          0          0          3  smp2p-adsp    1 Edge      q6v5 ready
+ 194:          0          0          0          0          0          0          0          3  smp2p-adsp    2 Edge      q6v5 handover
+ 195:          0          0          0          0          0          0          0          0  smp2p-adsp    3 Edge      q6v5 stop
+ 196:          0          0          0          0          0          0          0          0  smp2p-adsp    7 Edge      q6v5 shutdown-ack
+ 197:          0          0          0          0          0          0          0          0  GICv3                    610 Edge      q6v5 wdog
+ 198:          0          0          0          0          0          0          0          0  smp2p-cdsp    0 Edge      q6v5 fatal
+ 199:          0          0          0          0          0          0          0          1  smp2p-cdsp    1 Edge      q6v5 ready
+ 200:          0          0          0          0          0          0          0          3  smp2p-cdsp    2 Edge      q6v5 handover
+ 201:          0          0          0          0          0          0          0          0  smp2p-cdsp    3 Edge      q6v5 stop
+ 202:          0          0          0          0          0          0          0          0  smp2p-cdsp    7 Edge      q6v5 shutdown-ack
+ 231:         99          0          0          0          0          0          0          0  ipcc                    393216 Edge      glink-smem
+ 232:       1449          0          0          0          0          0          1          0  ipcc                    196608 Edge      glink-smem
+ 233:         12          0          0          0          0          0          0          0  msmgpio                   44 Edge      lt9611uxc
+ 234:          6          0          0          0          0          0          0          0  pmic_arb                137429166 Edge      pm-adc5
+ 235:          0          0          0          0          0          0          0          0  pmic_arb                3407974 Edge      pm-adc-tm5-gen2
+ 236:         24          0          0          0          0          0          0          0  pmic_arb                3211365 Edge      pm-adc5
+ 237:          0          0          0          0          0          0          0          0  pmic_arb                136577197 Edge      temp-alarm
+ 238:          0          0          0          0          0          0          0          0  pmic_arb                17432706 Edge      temp-alarm
+ 239:          0          0          0          0          0          0          0          0  pmic_arb                34209929 Edge      temp-alarm
+ 240:          7          0          0          0          0          0          0          0  GICv3                    206 Level     iris
+ 241:        833          0          0          0          0          0          0          0  GICv3                    332 Level     gpu-irq
+ 242:         13          0          0          0          0          0          0          0  GICv3                    336 Level     hfi
+ 243:          0          0          0          0          0          0          0          0  GICv3                    337 Level     gmu
+ 244:         18          0          0          0          0          0          0          0  GICv3                    202 Edge      soundwire
+IPI0:       3597       4405       5410       7570       3736       1861       1690       3412  Rescheduling interrupts
+IPI1:      37811      37027      51063      42836      23099      17805      16728      20152  Function call interrupts
+IPI2:          0          0          0          0          0          0          0          0  CPU stop interrupts
+IPI3:          0          0          0          0          0          0          0          0  CPU stop NMIs
+IPI4:       1435       2218       2442       2352        791        951       1052       1007  Timer broadcast interrupts
+IPI5:       2403       2560       2141       1892       1625       1322        991       2536  IRQ work interrupts
+IPI6:          0          0          0          0          0          0          0          0  CPU backtrace interrupts
+IPI7:          0          0          0          0          0          0          0          0  KGDB roundup interrupts
+ Err:          0
+===DMESG===
+[  426.735281] Restarting tasks: Done
+[  426.787003] PM: suspend exit
+[  503.027175] PM: suspend entry (s2idle)
+[  506.658017] Restarting tasks: Starting
+[  506.671096] Restarting tasks: Done
+[  506.713599] PM: suspend exit
+[  535.970815] PM: suspend entry (s2idle)
+[  539.603399] Restarting tasks: Starting
+[  539.621015] Restarting tasks: Done
+[  539.707720] PM: suspend exit
+===JOURNAL===
+===TRACE===
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 320/320   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+   systemd-sleep-3672    [000] .....   535.974725: suspend_resume: suspend_enter[1] begin
+   systemd-sleep-3672    [000] .....   535.974729: suspend_resume: sync_filesystems[0] begin
+   systemd-sleep-3672    [000] .....   536.032261: suspend_resume: sync_filesystems[0] end
+   systemd-sleep-3672    [000] .....   536.042430: suspend_resume: freeze_processes[0] begin
+   systemd-sleep-3672    [001] .....   536.075237: suspend_resume: freeze_processes[0] end
+   systemd-sleep-3672    [001] .....   536.075241: suspend_resume: suspend_enter[1] end
+   systemd-sleep-3672    [000] .....   536.087664: suspend_resume: dpm_prepare[2] begin
+   systemd-sleep-3672    [000] .....   536.090092: suspend_resume: dpm_prepare[2] end
+   systemd-sleep-3672    [000] .....   536.090094: suspend_resume: dpm_suspend[2] begin
+   systemd-sleep-3672    [000] d.h1.   536.092233: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+   systemd-sleep-3672    [000] dNh1.   536.092284: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+   systemd-sleep-3672    [000] d.h..   536.092343: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+   systemd-sleep-3672    [000] d.h..   536.092390: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+  kworker/u32:12-2349    [000] d.h1.   536.092438: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   536.092486: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+  kworker/u32:12-2349    [000] d.h1.   536.092605: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   536.092671: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   536.092725: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   536.092783: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   536.107659: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   536.107708: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   536.107785: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   536.107840: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+   systemd-sleep-3672    [000] .....   538.570851: suspend_resume: dpm_suspend[2] end
+   systemd-sleep-3672    [000] .....   538.570855: suspend_resume: dpm_suspend_late[2] begin
+   systemd-sleep-3672    [000] .....   538.576268: suspend_resume: dpm_suspend_late[2] end
+   systemd-sleep-3672    [000] .....   538.576748: suspend_resume: dpm_suspend_noirq[2] begin
+   systemd-sleep-3672    [000] .....   538.599438: suspend_resume: dpm_suspend_noirq[2] end
+   systemd-sleep-3672    [000] .....   538.599441: suspend_resume: machine_suspend[1] begin
+          <idle>-0       [005] d..2.   538.600228: suspend_resume: timekeeping_freeze[5] begin
+          <idle>-0       [000] dN.2.   538.600238: suspend_resume: timekeeping_freeze[0] end
+   systemd-sleep-3672    [000] .....   538.600462: suspend_resume: machine_suspend[1] end
+   systemd-sleep-3672    [000] .....   538.600465: suspend_resume: dpm_resume_noirq[16] begin
+   systemd-sleep-3672    [000] .....   538.925598: suspend_resume: dpm_resume_noirq[16] end
+ irq/125-8804000-144     [000] d..1.   538.925788: wakeup_source_activate: mmc2 state=0x1d0001
+     ksoftirqd/0-14      [000] d.s..   538.925944: irq_handler_entry: irq=176 name=pm8xxx_rtc_alarm
+     ksoftirqd/0-14      [000] d.s2.   538.925947: wakeup_source_activate: c440000.spmi:pmic@0:rtc@6100 state=0x1d0002
+     kworker/0:3-504     [000] d..2.   538.926062: wakeup_source_deactivate: c440000.spmi:pmic@0:rtc@6100 state=0x1e0001
+   systemd-sleep-3672    [000] .....   538.926290: suspend_resume: dpm_resume_early[16] begin
+   systemd-sleep-3672    [000] .....   538.927889: suspend_resume: dpm_resume_early[16] end
+   systemd-sleep-3672    [000] .....   538.927891: suspend_resume: dpm_resume[16] begin
+          <idle>-0       [000] d.h1.   538.984127: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.044167: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.044517: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.044870: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.045140: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.045406: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.045672: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.045931: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.046211: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+   kworker/u32:4-81      [002] d..2.   539.046269: wakeup_source_activate: 1-1.1 state=0x1e0002
+   kworker/u32:4-81      [002] d..2.   539.046273: wakeup_source_deactivate: 1-1.1 state=0x1f0001
+          <idle>-0       [000] d.h1.   539.046491: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.060491: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.061084: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.068084: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.088079: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.088413: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   539.099904: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.104358: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.104966: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+   systemd-sleep-3672    [002] .....   539.105855: suspend_resume: dpm_resume[16] end
+   systemd-sleep-3672    [002] .....   539.105857: suspend_resume: dpm_complete[16] begin
+          <idle>-0       [000] d.h1.   539.106728: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.108077: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+   systemd-sleep-3672    [002] .....   539.110458: suspend_resume: dpm_complete[16] end
+   systemd-sleep-3672    [002] .....   539.110461: suspend_resume: console_resume_all[1] begin
+     kworker/0:3-504     [000] d.h1.   539.115890: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.124086: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.132086: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.140060: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.172022: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.188021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.196020: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.204020: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.212020: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.220021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.228021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.236021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.244022: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.252022: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.260021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.268021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.276021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.284021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.292020: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.332021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.340021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.348021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.356022: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.364021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.372020: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.380020: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.388021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.396020: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.404021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.412022: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   539.443948: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.452021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.460020: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.468021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.476020: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.484021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.492021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.500021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.508020: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.516020: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.524020: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.532021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.540021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.548022: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.556020: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+   systemd-sleep-3672    [002] .....   539.599106: suspend_resume: console_resume_all[1] end
+   systemd-sleep-3672    [002] .....   539.599109: suspend_resume: thaw_processes[0] begin
+ systemd-timesyn-375     [000] d.h..   539.615189: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+     kworker/0:3-504     [000] dNh1.   539.619892: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+   systemd-sleep-3672    [002] .....   539.624569: suspend_resume: thaw_processes[0] end
+          <idle>-0       [000] d.h1.   539.628170: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   539.636010: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   539.644021: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.652200: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.660067: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   539.668081: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.676100: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   539.684124: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+     ksoftirqd/0-14      [000] d.h1.   539.691890: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.700211: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.708156: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.715889: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.723890: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+         systemd-1       [000] d.h..   539.731888: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+         systemd-1       [000] d.h..   539.739892: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.747889: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.756137: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.764065: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.772166: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.779922: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.788179: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.795925: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] dNH3.   539.803910: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+     ksoftirqd/0-14      [000] d.H..   539.811893: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+           rmdir-3696    [000] d.h1.   539.819891: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+ systemd-journal-337     [000] d.h..   539.827890: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+     rcu_preempt-15      [000] d.h..   539.835891: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+     rcu_preempt-15      [000] d.h1.   539.843890: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] dNH1.   539.851891: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.859889: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+     dbus-daemon-611     [000] d.h..   539.875891: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+ adbd-usb-gadget-3720    [000] d.h..   539.899890: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+ adbd-usb-gadget-3720    [000] d.h..   539.907891: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.915889: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+ adbd-usb-gadget-3720    [000] d.h..   539.926225: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] dNh1.   539.932185: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+ adbd-usb-gadget-3720    [000] d.h1.   539.939890: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.947891: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   539.955890: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+ systemd-journal-337     [000] d.h..   539.963890: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+ systemd-journal-337     [000] d.h..   539.971890: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+ systemd-journal-337     [000] d.h..   539.979890: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.188073: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.196041: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   540.204041: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.212059: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.220054: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.228044: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.236041: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.244134: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.252163: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.260278: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.316086: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.331930: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   540.339897: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.348116: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] dNh1.   540.356058: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.364159: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.372140: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.404159: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.412103: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+ systemd-journal-337     [000] d.h..   540.419892: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+     gnome-shell-1698    [000] d.h..   540.427892: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+     gnome-shell-1698    [000] d.H..   540.435896: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.507921: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.523889: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.531914: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.540109: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.547891: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.555889: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H2.   540.563917: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+  gnome-sh:gdrv0-1746    [000] d.h..   540.595897: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.603892: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.611942: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.619893: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.627892: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.636189: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.644094: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.651894: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.659992: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.667895: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.715946: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.732103: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.740103: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.747943: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   540.755921: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.764145: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   540.771901: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.780138: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+  gnome-sh:gdrv0-1746    [000] d.H1.   540.787895: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.795894: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+  gnome-sh:gdrv0-1746    [000] d.h..   540.803891: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   540.812164: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.819918: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.827895: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.835891: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.843891: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   540.851917: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   540.860089: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.867977: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.875892: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.883893: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.891890: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.899891: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.907948: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.915890: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.939892: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.947891: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.955892: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   540.963890: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.971933: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   540.980230: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   540.987937: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   540.995896: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.003895: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.011918: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.019897: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.027916: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] dNH1.   541.035894: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.043960: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H2.   541.051907: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.059928: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.068100: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.076100: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.083936: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.091892: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.099938: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+     dbus-daemon-1576    [000] d.h..   541.107954: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.115945: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.124169: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.139938: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.148106: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.156132: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.163888: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.172173: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.179934: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.188227: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.195901: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.203920: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.212211: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.220189: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.228127: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.235905: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.244106: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.251950: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.260166: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.268162: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.276143: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.283892: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.292111: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.299896: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.307901: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.372912: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+  gnome-sh:gdrv0-1746    [000] d.H..   541.379920: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.388188: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.444152: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.484208: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.531910: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.628199: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.635913: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.644156: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.667904: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.699922: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.708145: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.715919: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] dNH1.   541.724197: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.731921: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.740167: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.748159: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.755969: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.763923: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.772199: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.779950: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.788083: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+  gnome-sh:gdrv0-1746    [000] d.H..   541.795936: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.804205: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.812144: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.820093: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.828146: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.836192: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.844145: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.852279: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.860145: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+  gnome-sh:gdrv0-1746    [000] d.h..   541.867897: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.876155: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.883902: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   541.892147: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   541.995897: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   542.003890: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   542.011892: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   542.020220: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   542.027894: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H1.   542.092155: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   542.252104: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   542.260086: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   542.268105: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] dNh1.   542.276114: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   542.292116: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   542.332105: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   542.340081: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.h1.   542.356106: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.H2.   542.412854: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+          <idle>-0       [000] d.s2.   544.124276: wakeup_source_deactivate: mmc2 state=0x200000

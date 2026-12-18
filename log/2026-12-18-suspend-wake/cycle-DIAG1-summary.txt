@@ -1,0 +1,21 @@
+irq filter: irq == 142 || irq == 143 || irq == 144 || irq == 147 || irq == 160 || irq == 162 || irq == 163
+adb disconnected at poll 4 (03:32:18)
+adb back at poll 10 (03:32:27)
+== DIAG1 IRQ deltas (wake-relevant names) ==
+  irq 11: +4191 GICv3                     27 Level     arch_timer
+  irq 142: +1 PDC                       12 Edge      dp_hs_phy_irq
+  irq 144: +28 GICv3                    274 Level     xhci-hcd:usb1
+  irq 147: +1 pmic_arb                6430823 Edge      pm8xxx_rtc_alarm
+  irq 165: +133 GICv3                    165 Level     dwc3
+== DIAG1 wakeup_source deltas ==
+  c440000.spmi:pmic@0:rtc@6100: active 9->10 event 9->10
+  mmc2: active 1->2 event 1->2
+== DIAG1 trace skeleton ==
+     systemd-sleep-4582    [003] .....   539.102402: suspend_resume: machine_suspend[1] begin
+     systemd-sleep-4582    [003] .....   539.103509: suspend_resume: machine_suspend[1] end
+     systemd-sleep-4582    [003] .....   539.103512: suspend_resume: dpm_resume_noirq[16] begin
+     systemd-sleep-4582    [003] .....   539.431431: suspend_resume: dpm_resume_noirq[16] end
+       ksoftirqd/3-36      [003] d.s..   539.431699: irq_handler_entry: irq=147 name=pm8xxx_rtc_alarm
+       ksoftirqd/3-36      [003] d.s2.   539.431703: wakeup_source_activate: c440000.spmi:pmic@0:rtc@6100 state=0x140001
+   irq/125-8804000-145     [000] d..1.   539.431757: wakeup_source_activate: mmc2 state=0x140002
+       kworker/3:1-98      [003] d..2.   539.431818: wakeup_source_deactivate: c440000.spmi:pmic@0:rtc@6100 state=0x150001

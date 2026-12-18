@@ -1,0 +1,176 @@
+---time-map---
+2026-12-18 12:30:25 +0700
+722.41 5122.27
+---dmesg-enc35---
+[  303.433379] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+[  311.583033] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+[  315.665251] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+[  319.763810] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+---journal-wall---
+2026-12-18T12:20:02+07:00 debian systemd[1]: Stopping user@107.service - User Manager for UID 107...
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Activating special unit exit.target...
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopped target default.target - Main User Target.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopping filter-chain.service - PipeWire filter chain daemon...
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopping pipewire-pulse.service - PipeWire PulseAudio...
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopped filter-chain.service - PipeWire filter chain daemon.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopped pipewire-pulse.service - PipeWire PulseAudio.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopping wireplumber.service - Multimedia Service Session Manager...
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopped wireplumber.service - Multimedia Service Session Manager.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopping dbus.service - D-Bus User Message Bus...
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopping pipewire.service - PipeWire Multimedia Service...
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopped pipewire.service - PipeWire Multimedia Service.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopped dbus.service - D-Bus User Message Bus.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Removed slice session.slice - User Core Session Slice.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopped target basic.target - Basic System.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopped target paths.target - Paths.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopped target sockets.target - Sockets.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopped target timers.target - Timers.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Closed dbus.socket - D-Bus User Message Bus Socket.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Closed dirmngr.socket - GnuPG network certificate management daemon.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Closed gcr-ssh-agent.socket - GCR ssh-agent wrapper.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Closed gnome-keyring-daemon.socket - GNOME Keyring daemon.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Closed gpg-agent-browser.socket - GnuPG cryptographic agent and passphrase cache (access for web browsers).
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Closed gpg-agent-extra.socket - GnuPG cryptographic agent and passphrase cache (restricted).
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopping gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation)...
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopping gpg-agent.socket - GnuPG cryptographic agent and passphrase cache...
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Closed keyboxd.socket - GnuPG public key management service.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Closed pipewire-pulse.socket - PipeWire PulseAudio.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Closed pipewire.socket - PipeWire Multimedia System Sockets.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Closed pk-debconf-helper.socket - debconf communication socket.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Closed speech-dispatcher.socket - Speech Dispatcher Socket.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Stopping ssh-agent.socket - OpenSSH Agent socket...
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Closed ssh-agent.socket - OpenSSH Agent socket.
+2026-12-18T12:20:02+07:00 debian urm[720]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to read from file: /proc/4288/environ, Error: No such file or directory
+2026-12-18T12:20:02+07:00 debian urm[720]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /proc/4293/environ, Error: No such process
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Closed gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Closed gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Removed slice app.slice - User Application Slice.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Reached target shutdown.target - Shutdown.
+2026-12-18T12:20:02+07:00 debian systemd[4060]: Finished systemd-exit.service - Exit the Session.
+---encoders---
+/sys/kernel/debug/dri/0/encoder-0:
+total 0
+-r--r--r-- 1 root root 0 Apr 14  2026 bridges
+-rw------- 1 root root 0 Apr 14  2026 status
+
+/sys/kernel/debug/dri/0/encoder-1:
+total 0
+-r--r--r-- 1 root root 0 Apr 14  2026 bridges
+-rw------- 1 root root 0 Apr 14  2026 status
+
+/sys/kernel/debug/dri/0/encoder-2:
+total 0
+-r--r--r-- 1 root root 0 Apr 14  2026 bridges
+-rw------- 1 root root 0 Apr 14  2026 status
+
+/sys/kernel/debug/dri/0/encoder-3:
+total 0
+-r--r--r-- 1 root root 0 Apr 14  2026 bridges
+-rw------- 1 root root 0 Apr 14  2026 status
+---drivers-drm---
+connected
+enabled
+On
+---encoders-debugfs---
+## /sys/kernel/debug/dri/0/encoder-0
+bridges:
+bridge[0]: dsi_mgr_bridge_funcs [msm]
+	refcount: 3
+	type: [0] Unknown
+	ops: [0x0]
+bridge[1]: lt9611uxc_bridge_funcs [lontium_lt9611uxc]
+	refcount: 7
+	type: [11] HDMI-A
+	OF: /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b:lontium,lt9611uxc
+	ops: [0x27] detect edid hpd
+bridge[2]: display_connector_bridge_funcs [display_connector]
+	refcount: 4
+	type: [11] HDMI-A
+	OF: /hdmi-connector:hdmi-connector
+	ops: [0x0]
+status:
+intf:1  wb:-1  vsync:    3341     underrun:       0    frame_done_cnt:0mode: INTF_MODE_VIDEO
+## /sys/kernel/debug/dri/0/encoder-1
+bridges:
+bridge[0]: msm_dp_bridge_ops [msm]
+	refcount: 6
+	type: [10] DP
+	ops: [0x4d] detect hpd modes
+bridge[1]: drm_aux_bridge_funcs [aux_bridge]
+	refcount: 3
+	type: [0] Unknown
+	OF: /soc@0/phy@88e8000:qcom,sc7280-qmp-usb3-dp-phy
+	ops: [0x0]
+bridge[2]: drm_aux_bridge_funcs [aux_bridge]
+	refcount: 3
+	type: [0] Unknown
+	OF: /soc@0/geniqup@9c0000/i2c@984000/typec-mux@1c:onnn,nb7vpq904m
+	ops: [0x0]
+bridge[3]: drm_aux_hpd_bridge_funcs [aux_hpd_bridge]
+	refcount: 4
+	type: [10] DP
+	OF: /pmic-glink/connector@0:usb-c-connector
+	ops: [0x4] hpd
+status:
+intf:0  wb:-1  vsync:       0     underrun:       0    frame_done_cnt:0mode: INTF_MODE_VIDEO
+## /sys/kernel/debug/dri/0/encoder-2
+bridges:
+bridge[0]: msm_dp_bridge_ops [msm]
+	refcount: 6
+	type: [10] DP
+	ops: [0x4d] detect hpd modes
+bridge[1]: display_connector_bridge_funcs [display_connector]
+	refcount: 4
+	type: [10] DP
+	OF: /dp-connector:dp-connector
+	ops: [0x4] hpd
+status:
+intf:5  wb:-1  vsync:       0     underrun:       0    frame_done_cnt:0mode: INTF_MODE_VIDEO
+## /sys/kernel/debug/dri/0/encoder-3
+bridges:
+status:
+intf:-1  wb:2  vsync:       0     underrun:       0    frame_done_cnt:0mode: INTF_MODE_WB_LINE
+---wall-map---
+1797571834
+731.91 5196.66
+---journal-12:23---
+2026-12-18T12:25:25+07:00 debian runuser[5787]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:25:25+07:00 debian runuser[5787]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:25:27+07:00 debian runuser[5791]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:25:27+07:00 debian runuser[5791]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:25:29+07:00 debian runuser[5795]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:25:29+07:00 debian runuser[5795]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:25:31+07:00 debian runuser[5799]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:25:31+07:00 debian runuser[5799]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:25:33+07:00 debian runuser[5803]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:25:33+07:00 debian runuser[5803]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:25:35+07:00 debian runuser[5807]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:25:35+07:00 debian runuser[5807]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:25:37+07:00 debian runuser[5811]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:25:37+07:00 debian runuser[5811]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:25:39+07:00 debian runuser[5816]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:25:39+07:00 debian runuser[5816]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:25:41+07:00 debian runuser[5820]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:25:41+07:00 debian runuser[5820]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:25:43+07:00 debian runuser[5824]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:25:43+07:00 debian runuser[5824]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:25:45+07:00 debian runuser[5828]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:25:45+07:00 debian runuser[5828]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:25:47+07:00 debian runuser[5832]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:25:48+07:00 debian runuser[5832]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:25:48+07:00 debian gnome-shell[2398]: Cursor update failed: drmModeAtomicCommit: Invalid argument
+2026-12-18T12:25:48+07:00 debian gnome-shell[2398]: Cursor update failed: drmModeAtomicCommit: Invalid argument
+2026-12-18T12:25:50+07:00 debian runuser[5836]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:25:50+07:00 debian runuser[5836]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:25:52+07:00 debian runuser[5840]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:25:52+07:00 debian runuser[5840]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:25:54+07:00 debian runuser[5844]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:25:54+07:00 debian runuser[5844]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:25:56+07:00 debian runuser[5848]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:25:56+07:00 debian runuser[5848]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:25:58+07:00 debian runuser[5852]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:25:58+07:00 debian runuser[5852]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:26:00+07:00 debian runuser[5856]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:26:00+07:00 debian runuser[5856]: pam_unix(runuser:session): session closed for user p
+2026-12-18T12:26:02+07:00 debian runuser[5860]: pam_unix(runuser:session): session opened for user p(uid=1000) by (uid=0)
+2026-12-18T12:26:02+07:00 debian runuser[5860]: pam_unix(runuser:session): session closed for user p

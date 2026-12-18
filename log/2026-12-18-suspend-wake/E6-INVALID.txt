@@ -1,0 +1,13 @@
+E6 note: the earlier "board runs old kernel" concern was RETRACTED by the lead.
+Proof: board md5 of /lib/modules/.../msm.ko and /boot/vmlinuz matched the 12:58
+10quecpih1 deb; build3 log showed apt reinstalled from local repo and the UKI
+was built from that rootfs vmlinuz. `uname -v` date was stale in the incremental
+kernel object tree (UTS timestamp not regenerated), not evidence.
+
+E6 blank/display checks were on the new 10quecpih1 kernel; however the first
+ScreenSaver D-Bus attempt used the wrong bus (/run/user/107/bus instead of the
+session's private /tmp/dbus-rMWwVE7fWY), so it returned
+`GDBus.Error:org.freedesktop.DBus.Error.NoReply` on activation; see
+E6-gnome-crash-check.txt for journal/coredump evidence.
+Build4 (11quecpih1 landing bump) continues; flash it and verify msm.ko md5
+against the 11quecpih1 deb (not uname -v).

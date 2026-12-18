@@ -1,0 +1,236 @@
+---time---
+12:29:12
+ 12:29:12 up 10 min,  1 user,  load average: 0.72, 0.85, 0.68
+---wlan---
+wlan0            DOWN           
+down
+eth0:ethernet:connected:Wired connection 1
+lo:loopback:connected (externally):lo
+docker0:bridge:connected (externally):docker0
+wlan0:wifi:disconnected:
+p2p-dev-wlan0:wifi-p2p:disconnected:
+p2p0:wifi:unmanaged:
+/bin/sh: 1: iw: not found
+---bt---
+hci0:	Type: Primary  Bus: UART
+	BD Address: 00:00:00:00:5A:AD  ACL MTU: 1024:7  SCO MTU: 60:8
+	UP RUNNING 
+	RX bytes:2034 acl:0 sco:0 events:166 errors:0
+	TX bytes:80286 acl:0 sco:0 commands:418 errors:0
+
+Controller 00:00:00:00:5A:AD (public)
+	Manufacturer: 0x001d (29)
+	Version: 0x07 (7)
+	Name: debian
+	Alias: debian
+	Class: 0x007c0000 (8126464)
+	Powered: yes
+	PowerState: on
+	Discoverable: no
+	DiscoverableTimeout: 0x000000b4 (180)
+	Pairable: yes
+	UUID: Message Notification Se.. (00001133-0000-1000-8000-00805f9b34fb)
+0: hci0: Bluetooth
+	Soft blocked: no
+	Hard blocked: no
+1: phy0: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+---touch---
+/sys/class/input/input0 gpio-keys
+/sys/class/input/input1 pmic_pwrkey
+/sys/class/input/input2 pmic_resin
+/sys/class/input/input3 SiGmaMicro Lenovo C3 USB Optical Mouse
+/sys/class/input/input4 Logitech Logi TKL Mechanical Keyboard
+/sys/class/input/input5 Logitech Logi TKL Mechanical Keyboard
+/sys/class/input/input6 QCS6490-RB3Gen2 Headset Jack
+/sys/class/input/input7 QCS6490-RB3Gen2 DP0 Jack
+[    9.147607] goodix_ts: loading out-of-tree module taints kernel.
+[    9.181105] Goodix-TS 3-0014: supply AVDD28 not found, using dummy regulator
+[   10.201686] Goodix-TS 3-0014: no touch controller at 0x14, not present
+[   10.291573] ws_touchscreen 3-0045: I2C read failed: -6
+---display---
+card0-DP-1 status=disconnected enabled=disabled dpms=On
+card0-DP-2 status=disconnected enabled=disabled dpms=On
+card0-HDMI-A-1 status=connected enabled=enabled dpms=On
+card0-Writeback-1 status=unknown enabled=disabled dpms=On
+---dpu-err---
+[  303.433379] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+[  311.583033] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+[  315.665251] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+[  319.763810] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+---dmesg-tail---
+[  567.153692] enable_rss callout, rss ctrl reg=0x80001807
+[  567.160459] config_wol callout
+[  567.166394] need to map TXq(0) to TC
+[  567.170167] yt6801 0000:01:00.0 eth0: 1 Tx hardware queues, 8192 byte fifo per queue
+[  567.178175] yt6801 0000:01:00.0 eth0: 4 Rx hardware queues, 8192 byte fifo per queue
+[  567.186311] fxgmac_write_ephy_reg id 4 ok, ctrl=0x08040204, data=0x00001de1
+[  567.193535] fxgmac_write_ephy_reg id 0 ok, ctrl=0x08000204, data=0x00009140
+[  567.200709] fxgmac enable rx checksum.
+[  567.204574] fxgmac_update_vlan_hash_tabl done, hash tbl=00000000.
+[  567.210845] fxgmac enable MAC rx vlan stripping.
+[  567.215661] fxgmac_write_ephy_reg id 18 ok, ctrl=0x08120204, data=0x00000c00
+[  567.222900] fxgmac hw init callout
+[  567.226608] fxgmac_open callout
+[  569.345729] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00c
+[  569.353100] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00002600
+[  569.360484] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00d
+[  569.367806] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[  569.375108] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00e
+[  569.382485] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000040
+[  569.389783] fxgmac led cfg (speed 1000): led0=0x2600 led2=0x0040
+[  569.396043] yt6801 now is link up, mac_speed=1000.
+[  569.904441] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  572.547785] FAT-fs (sda1): logical sector size too small for device (logical sector size = 512)
+[  572.650242] FAT-fs (sda1): logical sector size too small for device (logical sector size = 512)
+[  572.914005] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  576.247318] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  576.255209] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+[  584.734499] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  594.788362] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  594.796300] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+---wlan-driver-dmesg---
+[   10.762439] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   10.765380] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   10.902246] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.094797] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.124886] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.142336] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.159913] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.186717] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.212477] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.247894] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.273293] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.295731] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.305533] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.317506] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.334310] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.375769] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.399017] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.469170] Bluetooth: HCI UART protocol QCA registered
+[   11.512133] Bluetooth: hci0: setting up ROME/QCA6390
+[   11.522833] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.537636] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.566106] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.613841] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.661042] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.705141] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.755435] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.776542] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.832913] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.842453] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   12.007749] Bluetooth: hci0: QCA Product ID   :0x00000008
+[   12.018355] Bluetooth: hci0: QCA SOC Version  :0x00000023
+[   12.028888] Bluetooth: hci0: QCA ROM Version  :0x00000302
+[   12.039402] Bluetooth: hci0: QCA Patch Version:0x00000111
+[   12.050028] Bluetooth: hci0: QCA controller version 0x00230302
+[   12.060376] Bluetooth: hci0: QCA Downloading qca/rampatch_00230302.bin
+[   12.338588] Bluetooth: hci0: QCA Downloading qca/nvm_00230302.bin
+[   12.537805] Bluetooth: hci0: QCA setup on UART is completed
+[   12.789186] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   14.313185] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   15.269390] wlan: loading driver v4.5.25.62
+[   15.269834] hifDeviceInserted: Dumping clocks (50000000,384000000)
+[   15.320324] Bluetooth: hci0: setting up ROME/QCA6390
+[   15.472017] ar6k_wlan mmc1:0001:1: Direct firmware load for bdwlan0000 failed with error -2
+[   15.472031] __ol_transfer_bin_file: Failed to get bdwlan0000:-2
+[   15.478240] __ol_transfer_bin_file: Trying to load default bdwlan30.bin
+[   15.493844] ar6k_wlan mmc1:0001:1: Direct firmware load for qsetup30.bin failed with error -2
+[   15.782017] Bluetooth: hci0: QCA Product ID   :0x00000008
+[   15.782024] Bluetooth: hci0: QCA SOC Version  :0x00000023
+[   15.782025] Bluetooth: hci0: QCA ROM Version  :0x00000302
+[   15.782027] Bluetooth: hci0: QCA Patch Version:0x00000111
+[   15.782030] Bluetooth: hci0: QCA controller version 0x00230302
+[   15.782032] Bluetooth: hci0: QCA Downloading qca/rampatch_00230302.bin
+[   15.972411] R0: wlan: [676:E :SAP] dfs_init_radar_filters[217]: Unknown dfs domain 0 
+[   16.008487] Host SW:4.5.25.62, FW:0.0.0.157, HW:QCA93x7_REV1_1
+[   16.041494] Bluetooth: hci0: QCA Downloading qca/nvm_00230302.bin
+[   16.096303] ath_hif_sdio: HIF (Atheros/multi-bss)
+[   16.101093] wlan: driver loaded in 832000
+[   16.102589] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   16.263519] Bluetooth: hci0: QCA setup on UART is completed
+[   16.753586] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   16.766673] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   16.773082] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   16.886943] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   16.894457] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   23.007138] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   38.248496] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   38.253495] platform 17a10040.wifi: deferred probe pending: ath11k: failed to get rproc
+[  182.169535] hifDeviceSuspend: enter
+[  185.154513] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  185.468182] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  194.736105] hifDeviceSuspend: enter
+[  197.717505] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  198.042902] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  215.104752] hifDeviceSuspend: enter
+[  215.104759] hifDeviceSuspend: Scan in progress, wait for completion
+[  218.085468] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  218.372192] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  562.812713] hifDeviceSuspend: enter
+[  565.824684] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  566.842472] ath11k 17a10040.wifi: wcn6750 hw1.0
+---wlan-sysfs---
+docker0
+eth0
+lo
+p2p0
+wlan0
+down
+0
+---wpa---
+Selected interface 'wlan0'
+wpa_state=INACTIVE
+p2p_device_address=38:55:14:33:22:66
+address=38:55:14:33:22:66
+uuid=ef45ead1-292e-535c-a066-fbfdfecb749a
+---rfkill---
+0: hci0: Bluetooth
+	Soft blocked: no
+	Hard blocked: no
+1: phy0: Wireless LAN
+	Soft blocked: no
+	Hard blocked: no
+---mmc1---
+MMC_TYPE=SDIO
+SDIO_ID=0271:0701
+SDIO_REVISION=0.0
+---wifi-scan---
+Quectel:100:2412 MHz
+Quectel-Internal:100:2412 MHz
+Quectel_Pi:100:2422 MHz
+:100:2422 MHz
+:100:2422 MHz
+Quectel:100:2437 MHz
+Netcore:100:2437 MHz
+ASUS:100:2457 MHz
+xiupax:100:2462 MHz
+Quectel_Pi:100:5180 MHz
+:100:5180 MHz
+xiupax_5g:100:5745 MHz
+---wpa-scan---
+OK
+bssid / frequency / signal level / flags / ssid
+54:a7:03:0e:ad:cc	5745	-37	[WPA-PSK-CCMP+TKIP][WPA2-PSK-CCMP+TKIP][ESS]	xiupax_5g
+50:fe:39:eb:62:27	5180	-40	[WPA2-PSK-CCMP][WPS][ESS]	Quectel_Pi
+64:09:80:76:42:bf	5745	-53	[WPA2-PSK-CCMP][WPS][ESS]	w2_5G
+a4:00:e2:ef:f8:54	5180	-64	[WPA-EAP-CCMP][WPA2-EAP-CCMP][ESS]	Quectel
+a4:00:e2:ef:f8:52	5180	-64	[WPA-PSK-CCMP+TKIP][WPA2-PSK-CCMP+TKIP][ESS]	sta111
+b4:2f:03:da:23:b5	2452	-51	[WPA-PSK-CCMP][WPA2-PSK-CCMP][WPS][ESS]	FELIX
+a4:00:e2:ef:f7:94	5220	-68	[WPA-EAP-CCMP][WPA2-EAP-CCMP][ESS]	Quectel
+---dmesg-new-errors---
+[  569.904441] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  572.914005] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  576.247318] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  576.255209] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+[  584.734499] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  594.788362] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  594.796300] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+[  608.816307] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  611.679047] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  615.809452] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  615.819430] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+[  620.813070] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  627.824479] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  637.824369] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed

@@ -1,0 +1,211 @@
+---date/uptime---
+2026-12-18 11:27:40
+ 11:27:40 up 4 min,  1 user,  load average: 0.43, 0.92, 0.49
+---mem---
+[s2idle] deep
+---pm---
+---journal---
+[    8.829294] debian kernel: input: pmic_pwrkey as /devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@1300/c440000.spmi:pmic@0:pon@1300:pwrkey/input/input1
+[   10.364828] debian kernel: PMT Remote Wake-up Packet Enable            : YES
+[   12.387293] debian systemd-logind[619]: Watching system buttons on /dev/input/event1 (pmic_pwrkey)
+[   12.508912] debian urm[665]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /sys/class/kgsl/kgsl-3d0/touch_wake, Error: No such file or directory
+[  157.358791] debian blueman.desktop[3530]: blueman-applet 11.25.44 WARNING  PluginManager:93 load_plugin: Failed to start plugin GameControllerWakelock: Only X11 platform is supported
+---irq---
+ 136:        972          0          0          0          0          0          0          0  GICv3                    613 Level     90b6400.pmu
+ 137:          0          0          0          0          0          0          0          0  GICv3                     62 Level     dcvsh-irq-0
+ 150:          0          0          0          0          0          0          0          0  GICv3                    710 Level     arm-smmu-context-fault
+---wakeup_src---
+name		active_count	event_count	wakeup_count	expire_count	active_since	total_time	max_time	last_change	prevent_suspend_time
+sap_dfs_wakelock	0		0		0		0		0		0		0		0		0
+qcom_sap_wakelock	0		0		0		0		0		0		0		0		0
+qcom_rx_wakelock	0		0		0		0		0		0		0		0		0
+wlan_auto_shutdown_wl	0		0		0		0		0		0		0		0		0
+wlan_ap_assoc_lost_wl	0		0		0		0		0		0		0		0		0
+wlan_disassoc_rec_wl	0		0		0		0		0		0		0		0		0
+wlan_deauth_rec_wl	0		0		0		0		0		0		0		0		0
+wlan_assoc_req_wl	0		0		0		0		0		0		0		0		0
+wlan_auth_req_wl	0		0		0		0		0		0		0		0		0
+wlan_wow_wl 	0		0		0		0		0		0		0		0		0
+wlan_extscan_wl	0		0		0		0		0		0		0		0		0
+wlan_pno_wl 	0		0		0		0		0		0		0		0		0
+0000:01:00.0	0		0		0		0		0		0		0		0		0
+wlan        	1		1		0		0		0		836		836		13442		0
+ucsi-source-psy-pmic_glink.ucsi.01	3		5		0		0		0		0		0		11203		0
+a300000.remoteproc	0		0		0		0		0		0		0		0		0
+3700000.remoteproc	0		0		0		0		0		0		0		0		0
+4080000.remoteproc	0		0		0		0		0		0		0		0		0
+1-1.2       	0		0		0		0		0		0		0		0		0
+1-1.1       	0		0		0		0		0		0		0		0		0
+1-1         	0		0		0		0		0		0		0		0		0
+mmc1        	0		0		0		0		0		0		0		0		0
+usb1        	0		0		0		0		0		0		0		0		0
+pmic_glink.ucsi.0	2		17		0		2		0		178		122		12276		0
+xhci-hcd.0.auto	0		0		0		0		0		0		0		0		0
+a600000.usb 	0		0		0		0		0		0		0		0		0
+c440000.spmi:pmic@0:pon@1300:pwrkey	0		0		0		0		0		0		0		0		0
+8c00000.usb 	0		0		0		0		0		0		0		0		0
+qcom-battmgr-wls	1		1		0		0		0		0		0		5200		0
+qcom-battmgr-usb	1		1		0		0		0		0		0		5200		0
+qcom-battmgr-bat	2		3		0		0		0		11		11		40703		0
+alarmtimer.1.auto	0		0		0		0		0		0		0		0		0
+c440000.spmi:pmic@0:rtc@6100	5		5		0		0		0		0		0		264756		0
+mmc2        	0		0		0		0		0		0		0		0		0
+99c000.serial	0		0		0		0		0		0		0		0		0
+c265000.thermal-sensor	0		0		0		0		0		0		0		0		0
+c263000.thermal-sensor	0		0		0		0		0		0		0		0		0
+autosleep   	0		0		0		0		0		0		0		0		0
+deleted     	0		0		0		0		0		0		0		0		0
+---chain---
+/sys/devices/platform/soc@0/8c00000.usb/power/wakeup=enabled
+/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/power/wakeup=enabled
+/sys/bus/usb/devices/usb1/power/wakeup=enabled
+/sys/bus/usb/devices/1-1/power/wakeup=enabled
+/sys/bus/usb/devices/1-1.1/power/wakeup=enabled
+/sys/bus/usb/devices/1-1.2/power/wakeup=enabled
+[  168.036291] debian systemd[815]: Closed gpg-agent-browser.socket - GnuPG cryptographic agent and passphrase cache (access for web browsers).
+[  168.036544] debian systemd[815]: Closed gpg-agent-extra.socket - GnuPG cryptographic agent and passphrase cache (restricted).
+[  168.037883] debian systemd[815]: Stopping gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation)...
+[  168.039925] debian systemd[815]: Stopping gpg-agent.socket - GnuPG cryptographic agent and passphrase cache...
+[  168.041368] debian systemd[815]: Closed keyboxd.socket - GnuPG public key management service.
+[  168.041707] debian systemd[815]: Closed pipewire-pulse.socket - PipeWire PulseAudio.
+[  168.041979] debian systemd[815]: Closed pipewire.socket - PipeWire Multimedia System Sockets.
+[  168.043677] debian PackageKit[1182]: refresh-cache transaction /1_bdcebdcb from uid 1000 finished with success after 6875ms
+[  168.042237] debian systemd[815]: Closed pk-debconf-helper.socket - debconf communication socket.
+[  168.042486] debian systemd[815]: Closed speech-dispatcher.socket - Speech Dispatcher Socket.
+[  168.052530] debian systemd[815]: Stopping ssh-agent.socket - OpenSSH Agent socket...
+[  168.059780] debian systemd[815]: Closed gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+[  168.069727] debian systemd[815]: Closed gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+[  168.074058] debian systemd[815]: Closed ssh-agent.socket - OpenSSH Agent socket.
+[  168.079944] debian systemd[815]: Removed slice app.slice - User Application Slice.
+[  168.080269] debian systemd[815]: Reached target shutdown.target - Shutdown.
+[  168.080743] debian systemd[815]: Finished systemd-exit.service - Exit the Session.
+[  168.080849] debian systemd[815]: Reached target exit.target - Exit the Session.
+[  168.091446] debian (sd-pam)[817]: pam_unix(systemd-user:session): session closed for user gnome-initial-setup
+[  168.091827] debian systemd-logind[619]: Removed session 1.
+[  168.097348] debian systemd[1]: user@107.service: Deactivated successfully.
+[  168.098827] debian systemd[1]: Stopped user@107.service - User Manager for UID 107.
+[  168.099490] debian systemd[1]: user@107.service: Consumed 1.820s CPU time, 38.6M memory peak.
+[  168.107429] debian systemd[1]: Stopping user-runtime-dir@107.service - User Runtime Directory /run/user/107...
+[  168.123614] debian systemd[1]: run-user-107.mount: Deactivated successfully.
+[  168.126403] debian systemd[1]: user-runtime-dir@107.service: Deactivated successfully.
+[  168.127330] debian systemd[1]: Stopped user-runtime-dir@107.service - User Runtime Directory /run/user/107.
+[  168.132592] debian systemd[1]: Removed slice user-107.slice - User Slice of UID 107.
+[  168.132923] debian systemd[1]: user-107.slice: Consumed 27.267s CPU time, 853.9M memory peak.
+[  169.570416] debian gnome-software[3553]: Only 0 apps for recent list, hiding
+[  169.570895] debian gnome-software[3553]: Only 0 apps for curated list, hiding
+[  171.031317] debian PackageKit[1182]: resolve transaction /2_ebbbdeca from uid 1000 finished with success after 1421ms
+[  171.130641] debian gnome-software[3553]: failed to get featured apps: no apps to show
+[  171.541397] debian PackageKit[1182]: resolve transaction /3_ecbecdba from uid 1000 finished with success after 461ms
+[  172.013526] debian PackageKit[1182]: resolve transaction /4_ddddcbdd from uid 1000 finished with success after 464ms
+[  172.485815] debian PackageKit[1182]: resolve transaction /5_caacbbee from uid 1000 finished with success after 459ms
+[  172.973240] debian PackageKit[1182]: resolve transaction /6_eacdcaba from uid 1000 finished with success after 472ms
+[  172.996270] debian urm[665]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /proc/4008/environ, Error: No such process
+[  173.218474] debian localsearch-3[4010]: Could not get landlock supported ABI: Function not implemented
+[  173.218510] debian localsearch-3[4010]: Refusing to extract file data since Landlock could not be enabled. Update your kernel to fix this warning.
+[  173.383176] debian systemd[1]: systemd-timedated.service: Deactivated successfully.
+[  173.456350] debian PackageKit[1182]: resolve transaction /7_badecbbb from uid 1000 finished with success after 470ms
+[  173.946962] debian PackageKit[1182]: resolve transaction /8_bbacaade from uid 1000 finished with success after 476ms
+[  174.443258] debian PackageKit[1182]: resolve transaction /9_eabdebad from uid 1000 finished with success after 480ms
+[  174.948471] debian PackageKit[1182]: resolve transaction /10_ebdeeecd from uid 1000 finished with success after 489ms
+[  175.444256] debian PackageKit[1182]: resolve transaction /11_edbaeade from uid 1000 finished with success after 480ms
+[  176.374417] debian PackageKit[1182]: get-updates transaction /12_ceedbaed from uid 1000 finished with success after 820ms
+[  177.199887] debian PackageKit[1182]: get-updates transaction /13_ecabbcae from uid 1000 finished with success after 813ms
+[  177.672758] debian PackageKit[1182]: resolve transaction /14_adbdbaec from uid 1000 finished with success after 460ms
+[  187.223791] debian systemd[1]: systemd-localed.service: Deactivated successfully.
+[  187.272512] debian systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+[  212.664289] debian kernel: regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  221.155498] debian PackageKit[1182]: uid 1000 is trying to obtain org.freedesktop.packagekit.system-sources-refresh auth (only_trusted:0)
+[  221.181156] debian PackageKit[1182]: uid 1000 obtained auth for org.freedesktop.packagekit.system-sources-refresh
+[  224.037286] debian urm[665]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /proc/4071/environ, Error: No such process
+[  224.039329] debian urm[665]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /proc/4072/environ, Error: No such process
+[  224.131759] debian PackageKit[1182]: refresh-cache transaction /15_eabecdab from uid 1000 finished with success after 2943ms
+[  225.906926] debian PackageKit[1182]: get-updates transaction /16_beaadbbe from uid 1000 finished with success after 1705ms
+[  229.793308] debian PackageKit[1182]: get-updates transaction /17_aaeddebb from uid 1000 finished with success after 811ms
+[  230.613767] debian PackageKit[1182]: get-updates transaction /18_cabbccbe from uid 1000 finished with success after 808ms
+---power---
+[    9.166700] debian kernel: synth uevent: /devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-wls: failed to send uevent
+[    9.201141] debian udevadm[335]: qcom-battmgr-wls: Failed to write 'add' to '/sys/devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-wls/uevent': Resource temporarily unavailable
+[    9.204026] debian kernel: power_supply qcom-battmgr-wls: uevent: failed to send synthetic uevent: -11
+[   10.392298] debian kernel: remoteproc remoteproc2: powering up cdsp
+[   10.400209] debian kernel: remoteproc remoteproc1: powering up adsp
+[   12.200796] debian systemd[1]: getty-static.service - getty on tty2-tty6 if dbus and logind are not available skipped, unmet condition check ConditionPathExists=!/usr/bin/dbus-daemon
+[   12.306532] debian kernel: remoteproc remoteproc0: powering up modem
+[   12.317201] debian systemd[1]: Starting systemd-logind.service - User Login Management...
+[   12.380422] debian systemd-logind[619]: New seat seat0.
+[   12.387221] debian systemd-logind[619]: Watching system buttons on /dev/input/event4 (Logitech Logi TKL Mechanical Keyboard)
+[   12.387269] debian systemd-logind[619]: Watching system buttons on /dev/input/event5 (Logitech Logi TKL Mechanical Keyboard)
+[   12.387293] debian systemd-logind[619]: Watching system buttons on /dev/input/event1 (pmic_pwrkey)
+[   12.431903] debian systemd[1]: Started systemd-logind.service - User Login Management.
+[   12.508777] debian urm[665]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /sys/class/kgsl/kgsl-3d0/idle_timer, Error: No such file or directory
+[   13.268550] debian containerd[761]: time="2026-04-13T19:38:11.152612601Z" level=info msg="Start cri plugin with config {PluginConfig:{ContainerdConfig:{Snapshotter:overlayfs DefaultRuntimeName:runc DefaultRuntime:{Type: Path: Engine: PodAnnotations:[] ContainerAnnotations:[] Root: Options:map[] PrivilegedWithoutHostDevices:false PrivilegedWithoutHostDevicesAllDevicesAllowed:false BaseRuntimeSpec: NetworkPluginConfDir: NetworkPluginMaxConfNum:0 Snapshotter: SandboxMode:} UntrustedWorkloadRuntime:{Type: Path: Engine: PodAnnotations:[] ContainerAnnotations:[] Root: Options:map[] PrivilegedWithoutHostDevices:false PrivilegedWithoutHostDevicesAllDevicesAllowed:false BaseRuntimeSpec: NetworkPluginConfDir: NetworkPluginMaxConfNum:0 Snapshotter: SandboxMode:} Runtimes:map[runc:{Type:io.containerd.runc.v2 Path: Engine: PodAnnotations:[] ContainerAnnotations:[] Root: Options:map[BinaryName: CriuImagePath: CriuPath: CriuWorkPath: IoGid:0 IoUid:0 NoNewKeyring:false NoPivotRoot:false Root: ShimCgroup: SystemdCgroup:false] PrivilegedWithoutHostDevices:false PrivilegedWithoutHostDevicesAllDevicesAllowed:false BaseRuntimeSpec: NetworkPluginConfDir: NetworkPluginMaxConfNum:0 Snapshotter: SandboxMode:podsandbox}] NoPivot:false DisableSnapshotAnnotations:true DiscardUnpackedLayers:false IgnoreBlockIONotEnabledErrors:false IgnoreRdtNotEnabledErrors:false} CniConfig:{NetworkPluginBinDir:/usr/lib/cni NetworkPluginConfDir:/etc/cni/net.d NetworkPluginMaxConfNum:1 NetworkPluginSetupSerially:false NetworkPluginConfTemplate: IPPreference:} Registry:{ConfigPath: Mirrors:map[] Configs:map[] Auths:map[] Headers:map[]} ImageDecryption:{KeyModel:node} DisableTCPService:true StreamServerAddress:127.0.0.1 StreamServerPort:0 StreamIdleTimeout:4h0m0s EnableSelinux:false SelinuxCategoryRange:1024 SandboxImage:registry.k8s.io/pause:3.8 StatsCollectPeriod:10 SystemdCgroup:false EnableTLSStreaming:false X509KeyPairStreaming:{TLSCertFile: TLSKeyFile:} MaxContainerLogLineSize:16384 DisableCgroup:false DisableApparmor:false RestrictOOMScoreAdj:false MaxConcurrentDownloads:3 DisableProcMount:false UnsetSeccompProfile: TolerateMissingHugetlbController:true DisableHugetlbController:true DeviceOwnershipFromSecurityContext:false IgnoreImageDefinedVolumes:false NetNSMountsUnderStateDir:false EnableUnprivilegedPorts:false EnableUnprivilegedICMP:false EnableCDI:false CDISpecDirs:[/etc/cdi /var/run/cdi] ImagePullProgressTimeout:5m0s DrainExecSyncIOTimeout:0s ImagePullWithSyncFs:false IgnoreDeprecationWarnings:[]} ContainerdRootDir:/var/lib/containerd ContainerdEndpoint:/run/containerd/containerd.sock RootDir:/var/lib/containerd/io.containerd.grpc.v1.cri StateDir:/run/containerd/io.containerd.grpc.v1.cri}"
+[   13.326340] debian systemd-logind[619]: New session c1 of user gnome-initial-setup.
+[   13.529075] debian systemd-logind[619]: New session 1 of user gnome-initial-setup.
+[   14.331830] debian wireplumber[841]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+[   19.565878] debian gnome-shell[882]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+[   19.683271] debian dbus-daemon[581]: [system] Activating via systemd: service name='org.freedesktop.UPower' unit='upower.service' requested by ':1.33' (uid=107 pid=882 comm="/usr/bin/gnome-shell")
+[   19.704794] debian systemd[1]: Starting upower.service - Daemon for power management...
+[   19.892278] debian upowerd[1183]: g_udev_device_get_sysfs_path: assertion 'G_UDEV_IS_DEVICE (device)' failed
+[   19.892289] debian upowerd[1183]: g_udev_client_query_by_sysfs_path: assertion 'sysfs_path != NULL' failed
+[   19.892646] debian upowerd[1183]: did not recognize type Wireless, please report
+[   19.917009] debian upowerd[1183]: g_udev_device_get_sysfs_path: assertion 'G_UDEV_IS_DEVICE (device)' failed
+[   19.917053] debian upowerd[1183]: g_udev_client_query_by_sysfs_path: assertion 'sysfs_path != NULL' failed
+[   19.917067] debian upowerd[1183]: g_udev_device_get_sysfs_path: assertion 'G_UDEV_IS_DEVICE (device)' failed
+[   19.917076] debian upowerd[1183]: g_udev_client_query_by_sysfs_path: assertion 'sysfs_path != NULL' failed
+[   19.943414] debian dbus-daemon[581]: [system] Successfully activated service 'org.freedesktop.UPower'
+[   19.944137] debian systemd[1]: Started upower.service - Daemon for power management.
+[   33.003546] debian kernel: qcom-rpmhpd 18200000.rsc:power-controller: sync_state() pending due to 98c000.spi
+[  152.417617] debian systemd-logind[619]: New session 2 of user p.
+[  152.469587] debian systemd-logind[619]: New session 3 of user p.
+[  155.933280] debian gnome-shell[3379]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+[  156.176249] debian systemd[3225]: Starting org.gnome.SettingsDaemon.Power.service - GNOME power management service...
+[  157.236446] debian systemd[3225]: Started org.gnome.SettingsDaemon.Power.service - GNOME power management service.
+[  157.243063] debian systemd[3225]: Reached target org.gnome.SettingsDaemon.Power.target - GNOME power management target.
+[  157.711820] debian systemd-logind[619]: Session c1 logged out. Waiting for processes to exit.
+[  157.717827] debian systemd-logind[619]: Removed session c1.
+[  168.091827] debian systemd-logind[619]: Removed session 1.
+---irq-usb-pwr---
+  11:      15476      18635      18024      17569      10344       6070       4801      14758  GICv3                     27 Level     arch_timer
+  19:          0          0          0          0          0          0          0          0  ipcc                    131074 Edge      smp2p-mpss
+  24:          0          0          0          0          0          0          0          0  GICv3                    130 Level     arm-smmu-context-fault
+  25:          0          0          0          0          0          0          0          0  GICv3                    131 Level     arm-smmu-context-fault
+  26:          0          0          0          0          0          0          0          0  GICv3                    132 Level     arm-smmu-context-fault
+  27:          0          0          0          0          0          0          0          0  GICv3                    133 Level     arm-smmu-context-fault
+  29:          0          0          0          0          0          0          0          0  GICv3                    135 Level     arm-smmu-context-fault
+  30:          0          0          0          0          0          0          0          0  GICv3                    136 Level     arm-smmu-context-fault
+  31:          0          0          0          0          0          0          0          0  GICv3                    137 Level     arm-smmu-context-fault
+  32:          0          0          0          0          0          0          0          0  GICv3                    138 Level     arm-smmu-context-fault
+  33:          0          0          0          0          0          0          0          0  GICv3                    139 Level     arm-smmu-context-fault
+  34:          0          0          0          0          0          0          0          0  GICv3                    140 Level     arm-smmu-context-fault
+  35:          0          0          0          0          0          0          0          0  GICv3                    141 Level     arm-smmu-context-fault
+  36:          0          0          0          0          0          0          0          0  GICv3                    142 Level     arm-smmu-context-fault
+  37:          0          0          0          0          0          0          0          0  GICv3                    143 Level     arm-smmu-context-fault
+  38:          0          0          0          0          0          0          0          0  GICv3                    144 Level     arm-smmu-context-fault
+  39:          0          0          0          0          0          0          0          0  GICv3                    145 Level     arm-smmu-context-fault
+  40:          0          0          0          0          0          0          0          0  GICv3                    146 Level     arm-smmu-context-fault
+  41:          0          0          0          0          0          0          0          0  GICv3                    147 Level     arm-smmu-context-fault
+  42:          0          0          0          0          0          0          0          0  GICv3                    148 Level     arm-smmu-context-fault
+  43:          0          0          0          0          0          0          0          0  GICv3                    149 Level     arm-smmu-context-fault
+  44:          0          0          0          0          0          0          0          0  GICv3                    150 Level     arm-smmu-context-fault
+ 103:          0          0          0          0          0          0          0          0  pmic_arb                136118444 Edge      max-min
+ 104:          0          0          0          0          0          0          0          0  pmic_arb                136126636 Edge      critical
+ 136:        974          0          0          0          0          0          0          0  GICv3                    613 Level     90b6400.pmu
+ 137:          0          0          0          0          0          0          0          0  GICv3                     62 Level     dcvsh-irq-0
+ 142:          0          0          0          0          0          0          0          0  PDC                       12 Edge      dp_hs_phy_irq
+ 143:          0          0          0          0          0          0          0          0  PDC                       13 Edge      dm_hs_phy_irq
+ 144:        975          0          0          0          0          0          0          0  GICv3                    274 Level     xhci-hcd:usb1
+ 145:          0          0          0          0          0          0          0          0  GICv3                     63 Level     dcvsh-irq-4
+ 146:          0          0          0          0          0          0          0          0  GICv3                     51 Level     dcvsh-irq-7
+ 147:          0          0          0          0          0          0          0          0  pmic_arb                6430823 Edge      pm8xxx_rtc_alarm
+ 148:          0          0          0          0          0          0          0          0  GICv3                    705 Level     arm-smmu global fault
+ 149:          0          0          0          0          0          0          0          0  GICv3                    707 Level     arm-smmu global fault
+ 150:          0          0          0          0          0          0          0          0  GICv3                    710 Level     arm-smmu-context-fault
+ 160:          0          0          0          0          0          0          0          0  pmic_arb                1302628 Edge      pmic_pwrkey
+ 162:          0          0          0          0          0          0          0          0  PDC                       14 Edge      dp_hs_phy_irq
+ 163:          0          0          0          0          0          0          0          0  PDC                       15 Edge      dm_hs_phy_irq
+ 165:        307          0          0          0          0          0          0          0  GICv3                    165 Level     dwc3
+ 167:       1767          0          0          0          0          0          0          0  msm_mdss                   0 Edge      msm
+ 169:      13284          0          0          0          0          0          0          0  GICv3                    684 Level     mmc1
+ 233:          1          0          0          0          0          0          0          0  pmic_arb                137429166 Edge      pm-adc5
+ 234:       1175          0          0          0          0          0          0          0  ipcc                    196608 Edge      glink-smem
+ 235:          4          0          0          0          0          0          0          0  pmic_arb                3211365 Edge      pm-adc5
+ 237:          0          0          0          0          0          0          0          0  pmic_arb                136577197 Edge      temp-alarm

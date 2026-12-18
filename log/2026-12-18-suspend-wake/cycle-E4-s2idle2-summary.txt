@@ -1,0 +1,20 @@
+irq filter: irq == 142 || irq == 143 || irq == 144 || irq == 147 || irq == 160 || irq == 162 || irq == 163
+adb disconnected at poll 4 (04:33:33)
+adb back at poll 4 (04:33:36)
+== E4-s2idle2 IRQ deltas (wake-relevant names) ==
+  irq 11: +4243 GICv3                     27 Level     arch_timer
+  irq 142: +1 PDC                       12 Edge      dp_hs_phy_irq
+  irq 144: +67 GICv3                    274 Level     xhci-hcd:usb1
+  irq 165: +128 GICv3                    165 Level     dwc3
+== E4-s2idle2 wakeup_source deltas ==
+  1-1: active 1->2 event 1->2
+  1-1.1: active 1->2 event 1->2
+  mmc2: active 3->4 event 3->4
+  usb1: active 2->3 event 2->3
+== E4-s2idle2 trace skeleton ==
+     systemd-sleep-5158    [001] .....  2973.553187: suspend_resume: machine_suspend[1] begin
+     systemd-sleep-5158    [001] .....  2973.554302: suspend_resume: machine_suspend[1] end
+     systemd-sleep-5158    [001] .....  2973.554306: suspend_resume: dpm_resume_noirq[16] begin
+     systemd-sleep-5158    [001] .....  2973.882347: suspend_resume: dpm_resume_noirq[16] end
+            <idle>-0       [000] d.h1.  2973.882692: irq_handler_entry: irq=142 name=dp_hs_phy_irq
+   irq/125-8804000-145     [000] d..1.  2973.882750: wakeup_source_activate: mmc2 state=0x230001

@@ -1,0 +1,39 @@
+---greeter-settings---
+uint32 300
+true
+900
+true
+uint32 300
+---active-vt---
+tty2
+/dev/fb0
+---active-vt---
+tty2
+---dconf-dir---
+ls: cannot access '/run/user/107/dconf': No such file or directory
+/run/gnome-initial-setup:
+total 4
+drwx------  5 p    p    120 Dec 18 12:19 .
+drwxr-xr-x 30 root root 800 Dec 18 12:19 ..
+drwx------  5 p    p    100 Apr 14  2026 .cache
+drwx------  6 p    p    160 Dec 18 12:19 .config
+-rw-r--r--  1 p    p      4 Dec 18 12:19 gnome-initial-setup-uid
+drwx------  4 p    p     80 Apr 14  2026 .local
+---id---
+uid=107(gnome-initial-setup) gid=65534(nogroup) groups=65534(nogroup)
+---test-gsettings---
+uid=107(gnome-initial-setup) gid=65534(nogroup) groups=65534(nogroup)
+uint32 300
+
+(process:4579): dconf-WARNING **: 12:20:19.173: failed to commit changes to dconf: Could not connect: Permission denied
+set_rc=0
+uint32 300
+X=
+xset:  unable to open display ":1024"
+---dpms-test---
+xset:  unable to open display ":1024"
+off_rc=1
+enabled=enabled dpms=On
+xset:  unable to open display ":1024"
+on_rc=1
+enabled=enabled dpms=On

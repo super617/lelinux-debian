@@ -1,0 +1,103 @@
+---pm_wakeup_irq---
+cat: /sys/power/pm_wakeup_irq: No such file or directory
+---wakeup_sources---
+name		active_count	event_count	wakeup_count	expire_count	active_since	total_time	max_time	last_change	prevent_suspend_time
+sap_dfs_wakelock	0		0		0		0		0		0		0		0		0
+qcom_sap_wakelock	0		0		0		0		0		0		0		0		0
+qcom_rx_wakelock	0		0		0		0		0		0		0		0		0
+wlan_auto_shutdown_wl	0		0		0		0		0		0		0		0		0
+wlan_ap_assoc_lost_wl	0		0		0		0		0		0		0		0		0
+wlan_disassoc_rec_wl	0		0		0		0		0		0		0		0		0
+wlan_deauth_rec_wl	0		0		0		0		0		0		0		0		0
+wlan_assoc_req_wl	0		0		0		0		0		0		0		0		0
+wlan_auth_req_wl	0		0		0		0		0		0		0		0		0
+wlan_wow_wl 	0		0		0		0		0		0		0		0		0
+wlan_extscan_wl	0		0		0		0		0		0		0		0		0
+wlan_pno_wl 	0		0		0		0		0		0		0		0		0
+0000:01:00.0	0		0		0		0		0		0		0		0		0
+wlan        	1		1		0		0		0		812		812		15769		0
+ucsi-source-psy-pmic_glink.ucsi.01	3		5		0		0		0		0		0		11069		0
+a300000.remoteproc	0		0		0		0		0		0		0		0		0
+3700000.remoteproc	0		0		0		0		0		0		0		0		0
+4080000.remoteproc	0		0		0		0		0		0		0		0		0
+1-1.2       	1		1		0		0		0		0		0		91805		0
+pmic_glink.ucsi.0	2		17		0		2		0		155		99		12148		0
+qcom-battmgr-wls	1		1		0		0		0		0		0		6228		0
+qcom-battmgr-usb	1		1		0		0		0		0		0		6228		0
+qcom-battmgr-bat	2		3		0		0		0		1		1		40522		0
+alarmtimer.1.auto	0		0		0		0		0		0		0		0		0
+c440000.spmi:pmic@0:rtc@6100	2		2		0		0		0		0		0		73105		0
+c440000.spmi:pmic@0:pon@1300:pwrkey	0		0		0		0		0		0		0		0		0
+mmc1        	0		0		0		0		0		0		0		0		0
+a600000.usb 	0		0		0		0		0		0		0		0		0
+mmc2        	1		1		0		1		0		5045		5045		96732		0
+99c000.serial	0		0		0		0		0		0		0		0		0
+c265000.thermal-sensor	0		0		0		0		0		0		0		0		0
+c263000.thermal-sensor	0		0		0		0		0		0		0		0		0
+autosleep   	0		0		0		0		0		0		0		0		0
+deleted     	0		0		0		0		0		0		0		0		0
+---dmesg-tail---
+[   98.036746] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   98.121509] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   98.151787] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   98.236629] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   98.264857] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   98.347804] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   98.380294] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   98.464693] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   98.492410] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   98.576262] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   98.604708] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   98.693010] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   98.724816] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   98.785400] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[   98.808355] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   98.848462] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   98.932321] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   98.964530] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   99.049168] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   99.080177] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   99.169562] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   99.200615] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   99.285017] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   99.312537] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   99.396828] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   99.424634] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   99.508165] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   99.536771] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   99.621303] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   99.652172] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   99.744681] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   99.772536] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   99.856573] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   99.884341] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   99.969849] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  100.000155] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  100.088914] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  100.116377] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  100.200250] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  100.229104] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  100.312198] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  100.344706] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  100.433988] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  100.464915] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  100.552395] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  100.584422] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  100.668420] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  100.696473] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  100.780228] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  100.808812] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  100.892737] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  100.920885] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  101.004717] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  101.032984] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  101.120848] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  101.152828] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  101.241073] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  101.269051] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  101.296246] Goodix-TS 3-0014: I2C communication failure: -6
+[  102.270587] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+---printk---
+4	4	1	7
+---mem---
+s2idle [deep]

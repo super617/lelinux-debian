@@ -1,0 +1,360 @@
+===MEM===
+s2idle [deep]
+===INTERRUPTS===
+            CPU0       CPU1       CPU2       CPU3       CPU4       CPU5       CPU6       CPU7       
+  11:      57745      47211     152966      39497      14595      30294      23307      27777  GICv3                     27 Level     arch_timer
+  13:      70645          0          0          0          0          0          0          0  GICv3                    261 Level     ipcc_0
+  14:      37489          0          0          0          0          0          0          0  GICv3                     37 Level     18200000.rsc
+  15:          0          0          0          0          0          0          0          0  GICv3                    962 Edge      qcom-scm
+  16:        203          0          0          0          0          0          0          0  ipcc                       0 Edge      aoss-qmp
+  17:          6          0          0          0          0          0          0          0  ipcc                    196610 Edge      smp2p-adsp
+  18:          3          0          0          0          0          0          0          0  ipcc                    393218 Edge      smp2p-cdsp
+  19:          0          0          0          0          0          0          0          0  ipcc                    131074 Edge      smp2p-mpss
+  20:          0          0          0          0          0          0          0          0  ipcc                    1572866 Edge      smp2p-wpss
+  21:          0          0          0          0          0          0          0          0  GICv3                     97 Level     arm-smmu global fault
+  22:          0          0          0          0          0          0          0          0  GICv3                    128 Level     arm-smmu-context-fault
+  23:          0          0          0          0          0          0          0          0  GICv3                    129 Level     arm-smmu-context-fault
+  24:          0          0          0          0          0          0          0          0  GICv3                    130 Level     arm-smmu-context-fault
+  25:          0          0          0          0          0          0          0          0  GICv3                    131 Level     arm-smmu-context-fault
+  26:          0          0          0          0          0          0          0          0  GICv3                    132 Level     arm-smmu-context-fault
+  27:          0          0          0          0          0          0          0          0  GICv3                    133 Level     arm-smmu-context-fault
+  28:          0          0          0          0          0          0          0          0  GICv3                    134 Level     arm-smmu-context-fault
+  29:          0          0          0          0          0          0          0          0  GICv3                    135 Level     arm-smmu-context-fault
+  30:          0          0          0          0          0          0          0          0  GICv3                    136 Level     arm-smmu-context-fault
+  31:          0          0          0          0          0          0          0          0  GICv3                    137 Level     arm-smmu-context-fault
+  32:          0          0          0          0          0          0          0          0  GICv3                    138 Level     arm-smmu-context-fault
+  33:          0          0          0          0          0          0          0          0  GICv3                    139 Level     arm-smmu-context-fault
+  34:          0          0          0          0          0          0          0          0  GICv3                    140 Level     arm-smmu-context-fault
+  35:          0          0          0          0          0          0          0          0  GICv3                    141 Level     arm-smmu-context-fault
+  36:          0          0          0          0          0          0          0          0  GICv3                    142 Level     arm-smmu-context-fault
+  37:          0          0          0          0          0          0          0          0  GICv3                    143 Level     arm-smmu-context-fault
+  38:          0          0          0          0          0          0          0          0  GICv3                    144 Level     arm-smmu-context-fault
+  39:          0          0          0          0          0          0          0          0  GICv3                    145 Level     arm-smmu-context-fault
+  40:          0          0          0          0          0          0          0          0  GICv3                    146 Level     arm-smmu-context-fault
+  41:          0          0          0          0          0          0          0          0  GICv3                    147 Level     arm-smmu-context-fault
+  42:          0          0          0          0          0          0          0          0  GICv3                    148 Level     arm-smmu-context-fault
+  43:          0          0          0          0          0          0          0          0  GICv3                    149 Level     arm-smmu-context-fault
+  44:          0          0          0          0          0          0          0          0  GICv3                    150 Level     arm-smmu-context-fault
+  45:          0          0          0          0          0          0          0          0  GICv3                    213 Level     arm-smmu-context-fault
+  46:          0          0          0          0          0          0          0          0  GICv3                    214 Level     arm-smmu-context-fault
+  47:          0          0          0          0          0          0          0          0  GICv3                    215 Level     arm-smmu-context-fault
+  48:          0          0          0          0          0          0          0          0  GICv3                    216 Level     arm-smmu-context-fault
+  49:          0          0          0          0          0          0          0          0  GICv3                    217 Level     arm-smmu-context-fault
+  50:          0          0          0          0          0          0          0          0  GICv3                    218 Level     arm-smmu-context-fault
+  51:          0          0          0          0          0          0          0          0  GICv3                    219 Level     arm-smmu-context-fault
+ 103:          0          0          0          0          0          0          0          0  pmic_arb                136118444 Edge      max-min
+ 104:          0          0          0          0          0          0          0          0  pmic_arb                136126636 Edge      critical
+ 105:          0          0          0          0          0          0          0          0  pmic_arb                38207626 Edge      max-min
+ 106:          0          0          0          0          0          0          0          0  pmic_arb                38215818 Edge      critical
+ 107:          0          0          0          0          0          0          0          0  GICv3                    538 Level     c263000.thermal-sensor
+ 108:          0          0          0          0          0          0          0          0  GICv3                    540 Level     c263000.thermal-sensor
+ 109:          0          0          0          0          0          0          0          0  GICv3                    539 Level     c265000.thermal-sensor
+ 110:          0          0          0          0          0          0          0          0  GICv3                    541 Level     c265000.thermal-sensor
+ 112:      23066      14787      11854      11177       2246       4752       2117       2827  GICv3                     38 Level     arch_mem_timer
+ 113:          0          0          0          0          0          0          0          0  GICv3                     23 Level     arm-pmu
+ 115:          0          0          0          0          0          0          0          0  GICv3                    304 Level     bam_dma
+ 116:      11937          0          0          0          0          0          0          0  GICv3                    633 Level     980000.i2c
+ 117:         36          0          0          0          0          0          0          0  GICv3                    634 Level     984000.i2c
+ 118:         42          0          0          0          0          0          0          0  GICv3                    636 Level     98c000.i2c
+ 119:        719          0          0          0          0          0          0          0  GICv3                    638 Level     qcom_geni_serial_uart0
+ 120:        785          0          0          0          0          0          0          0  GICv3                    640 Level     qcom_geni_serial_uart1
+ 121:          0          0          0          0          0          0          0          0  msmgpio                   31 Edge      99c000.serial:wakeup
+ 122:      36235          0          0          0          0          0          0          0  GICv3                    297 Level     ufshcd
+ 123:          0          0          0          0          0          0          0          0  GICv3                    239 Level     mmc2
+ 124:          2          0          0          0          0          0          0          0  GICv3                    255 Level     8804000.mmc
+ 125:          4          0          0          0          0          0          0          0  msmgpio                   91 Edge      8804000.mmc cd
+ 126:          0          0          0          0          0          0          0          0  spmi-gpio                  5 Edge      Volume Up
+ 127:       1879          0          0          0          0          0          0          0  GICv3                    113 Level     9091000.pmu
+ 128:       1397          0          0          0          0          0          0          0  GICv3                    613 Level     90b6400.pmu
+ 136:          4          0          0          0          0          0          0          0  PDC                       12 Edge      dp_hs_phy_irq
+ 137:          0          0          0          0          0          0          0          0  GICv3                    614 Level     llcc_ecc
+ 138:          0          0          0          0          0          0          0          0  PDC                       13 Edge      dm_hs_phy_irq
+ 139:       2670          0          0          0          0          0          0          0  GICv3                    274 Level     xhci-hcd:usb1
+ 144:          0          0          0          0          0          0          0          0  pmic_arb                6430823 Edge      pm8xxx_rtc_alarm
+ 145:          0          0          0          0          0          0          0          0  pmic_arb                1302628 Edge      pmic_pwrkey
+ 146:          0          0          0          0          0          0          0          0  pmic_arb                1294436 Edge      pmic_resin
+ 147:          0          0          0          0          0          0          0          0  GICv3                     62 Level     dcvsh-irq-0
+ 148:          0          0          0          0          0          0          0          0  PDC                       14 Edge      dp_hs_phy_irq
+ 149:          0          0          0          0          0          0          0          0  PDC                       15 Edge      dm_hs_phy_irq
+ 150:          0          0          0          0          0          0          0          0  PDC                       17 Level     ss_phy_irq
+ 151:       1395          0          0          0          0          0          0          0  GICv3                    165 Level     dwc3
+ 152:          0          0          0          0          0          0          0          0  GICv3                     63 Level     dcvsh-irq-4
+ 153:          0          0          0          0          0          0          0          0  GICv3                     51 Level     dcvsh-irq-7
+ 154:          0          0          0          0          0          0          0          0  GICv3                    705 Level     arm-smmu global fault
+ 155:          0          0          0          0          0          0          0          0  GICv3                    707 Level     arm-smmu global fault
+ 156:          0          0          0          0          0          0          0          0  GICv3                    710 Level     arm-smmu-context-fault
+ 157:          0          0          0          0          0          0          0          0  GICv3                    711 Level     arm-smmu-context-fault
+ 166:      24702          0          0          0          0          0          0          0  GICv3                    684 Level     mmc1
+ 167:          0          0          0          0          0          0          0          0  PDC                       11 Level     88e0000.eud
+ 168:          2          0          0          0          0          0          0          0  GICv3                    688 Level     7c4000.mmc
+ 177:          0          0          0          0          0          0          0          0  GICv3                    181 Level     PCIe PME, aerdrv, pciehp, PCIe bwctrl
+ 179:       3179          0          0          0          0          0          0          0  msm_mdss                   0 Edge      msm
+ 180:          0          0          0          0          0          0          0          0  msm_mdss                   4 Edge      dsi_isr
+ 181:          0          0          0          0          0          0          0          0  msm_mdss                  12 Edge      dp_display_isr
+ 182:          0          0          0          0          0          0          0          0  msm_mdss                  14 Edge      dp_display_isr
+ 183:         11          0          0          0          0          0          0          0  msmgpio                   44 Edge      lt9611uxc
+ 184:          0          0          0          0          0          0          0          0  msmgpio                   60 Edge      HPD
+ 185:       5217          0          0          0          0          0          0          0  DW-PCI-MSI-0000:01:00.0    0 Edge      eth0
+ 186:          0          0          0          0          0          0          0          0  GICv3                    296 Edge      q6v5 wdog
+ 187:          0          0          0          0          0          0          0          0  smp2p-mpss    0 Edge      q6v5 fatal
+ 188:          0          0          0          0          0          0          0          0  smp2p-mpss    1 Edge      q6v5 ready
+ 189:          0          0          0          0          0          0          0          0  smp2p-mpss    2 Edge      q6v5 handover
+ 190:          0          0          0          0          0          0          0          0  smp2p-mpss    3 Edge      q6v5 stop
+ 191:          0          0          0          0          0          0          0          0  smp2p-mpss    7 Edge      q6v5 shutdown-ack
+ 192:          0          0          0          0          0          0          0          0  PDC                        6 Edge      q6v5 wdog
+ 193:          0          0          0          0          0          0          0          0  smp2p-adsp    0 Edge      q6v5 fatal
+ 194:          0          0          0          0          0          0          0          2  smp2p-adsp    1 Edge      q6v5 ready
+ 195:          0          0          0          0          0          0          0          4  smp2p-adsp    2 Edge      q6v5 handover
+ 196:          0          0          0          0          0          0          0          0  smp2p-adsp    3 Edge      q6v5 stop
+ 197:          0          0          0          0          0          0          0          0  smp2p-adsp    7 Edge      q6v5 shutdown-ack
+ 198:          0          0          0          0          0          0          0          0  GICv3                    610 Edge      q6v5 wdog
+ 199:          0          0          0          0          0          0          0          0  smp2p-cdsp    0 Edge      q6v5 fatal
+ 200:          0          0          0          0          0          0          0          1  smp2p-cdsp    1 Edge      q6v5 ready
+ 201:          0          0          0          0          0          0          0          1  smp2p-cdsp    2 Edge      q6v5 handover
+ 202:          0          0          0          0          0          0          0          0  smp2p-cdsp    3 Edge      q6v5 stop
+ 203:          0          0          0          0          0          0          0          0  smp2p-cdsp    7 Edge      q6v5 shutdown-ack
+ 232:         97          0          0          0          0          0          0          0  ipcc                    393216 Edge      glink-smem
+ 233:      71232          0          0          0          0          0          1          0  ipcc                    196608 Edge      glink-smem
+ 234:          5          0          0          0          0          0          0          0  pmic_arb                137429166 Edge      pm-adc5
+ 235:         20          0          0          0          0          0          0          0  pmic_arb                3211365 Edge      pm-adc5
+ 236:          0          0          0          0          0          0          0          0  pmic_arb                3407974 Edge      pm-adc-tm5-gen2
+ 237:          0          0          0          0          0          0          0          0  pmic_arb                136577197 Edge      temp-alarm
+ 238:          0          0          0          0          0          0          0          0  pmic_arb                17432706 Edge      temp-alarm
+ 239:          0          0          0          0          0          0          0          0  pmic_arb                34209929 Edge      temp-alarm
+ 240:          5          0          0          0          0          0          0          0  GICv3                    206 Level     iris
+ 241:       1669          0          0          0          0          0          0          0  GICv3                    332 Level     gpu-irq
+ 242:         13          0          0          0          0          0          0          0  GICv3                    336 Level     hfi
+ 243:          0          0          0          0          0          0          0          0  GICv3                    337 Level     gmu
+ 244:         20          0          0          0          0          0          0          0  GICv3                    202 Edge      soundwire
+IPI0:       4796       5692       9244      12655       8113       3400       2507       5985  Rescheduling interrupts
+IPI1:     113555      97940     165248      88358      35909     127225      32854      36546  Function call interrupts
+IPI2:          0          0          0          0          0          0          0          0  CPU stop interrupts
+IPI3:          0          0          0          0          0          0          0          0  CPU stop NMIs
+IPI4:       2678       5224       4431       4066       1391       2415       1797       2714  Timer broadcast interrupts
+IPI5:       3384       4668       4659       3561       3618       2719       1906       5285  IRQ work interrupts
+IPI6:          0          0          0          0          0          0          0          0  CPU backtrace interrupts
+IPI7:          0          0          0          0          0          0          0          0  KGDB roundup interrupts
+ Err:          0
+===WAKEUP_SRC===
+name		active_count	event_count	wakeup_count	expire_count	active_since	total_time	max_time	last_change	prevent_suspend_time
+sap_dfs_wakelock	0		0		0		0		0		0		0		0		0
+qcom_sap_wakelock	0		0		0		0		0		0		0		0		0
+qcom_rx_wakelock	0		0		0		0		0		0		0		0		0
+wlan_auto_shutdown_wl	0		0		0		0		0		0		0		0		0
+wlan_ap_assoc_lost_wl	0		0		0		0		0		0		0		0		0
+wlan_disassoc_rec_wl	0		0		0		0		0		0		0		0		0
+wlan_deauth_rec_wl	0		0		0		0		0		0		0		0		0
+wlan_assoc_req_wl	0		0		0		0		0		0		0		0		0
+wlan_auth_req_wl	0		0		0		0		0		0		0		0		0
+wlan_wow_wl 	0		0		0		0		0		0		0		0		0
+wlan_extscan_wl	0		0		0		0		0		0		0		0		0
+wlan_pno_wl 	0		0		0		0		0		0		0		0		0
+0000:01:00.0	0		0		0		0		0		0		0		0		0
+wlan        	1		1		0		0		0		831		831		15963		0
+ucsi-source-psy-pmic_glink.ucsi.01	3		5		0		0		0		0		0		11491		0
+a300000.remoteproc	0		0		0		0		0		0		0		0		0
+3700000.remoteproc	0		0		0		0		0		0		0		0		0
+4080000.remoteproc	0		0		0		0		0		0		0		0		0
+1-1.1       	2		2		0		0		0		0		0		565697		0
+1-1         	4		4		0		0		0		0		0		565636		0
+1-1.2       	3		3		0		0		0		0		0		565696		0
+usb1        	7		7		0		0		0		0		0		565636		0
+pmic_glink.ucsi.0	2		17		0		2		0		184		128		12564		0
+xhci-hcd.0.auto	0		0		0		0		0		0		0		0		0
+mmc1        	0		0		0		0		0		0		0		0		0
+a600000.usb 	0		0		0		0		0		0		0		0		0
+8c00000.usb 	0		0		0		0		0		0		0		0		0
+qcom-battmgr-wls	1		1		0		0		0		0		0		5173		0
+qcom-battmgr-usb	1		1		0		0		0		0		0		5173		0
+c440000.spmi:pmic@0:pon@1300:pwrkey	0		0		0		0		0		0		0		0		0
+alarmtimer.1.auto	0		0		0		0		0		0		0		0		0
+qcom-battmgr-bat	2		3		0		0		0		12		12		41144		0
+c440000.spmi:pmic@0:rtc@6100	8		8		0		0		0		0		0		398595		0
+mmc2        	4		4		0		4		0		20430		5217		570844		0
+99c000.serial	0		0		0		0		0		0		0		0		0
+c265000.thermal-sensor	0		0		0		0		0		0		0		0		0
+c263000.thermal-sensor	0		0		0		0		0		0		0		0		0
+autosleep   	0		0		0		0		0		0		0		0		0
+deleted     	0		0		0		0		0		0		0		0		0
+===DISPLAY===
+card0-DP-1 status=disconnected enabled=disabled dpms=On
+card0-DP-2 status=disconnected enabled=disabled dpms=On
+card0-HDMI-A-1 status=connected enabled=enabled dpms=On
+card0-Writeback-1 status=unknown enabled=disabled dpms=On
+===DPUERR===
+[  303.433379] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+[  311.583033] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+[  315.665251] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+[  319.763810] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+===DMESG_PM===
+[  197.727979] Restarting tasks: Done
+[  197.784847] PM: suspend exit
+[  215.056958] PM: suspend entry (deep)
+[  218.086986] Restarting tasks: Starting
+[  218.089487] Restarting tasks: Done
+[  218.142607] PM: suspend exit
+[  562.662729] PM: suspend entry (deep)
+[  566.484551] Restarting tasks: Starting
+[  566.490411] Restarting tasks: Done
+[  566.543872] PM: suspend exit
+===DMESG_TAIL===
+[  565.824684] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  566.481307] OOM killer enabled.
+[  566.484551] Restarting tasks: Starting
+[  566.490411] Restarting tasks: Done
+[  566.493987] efivarfs: resyncing variable state
+[  566.534269] efivarfs: finished resyncing variable state
+[  566.543872] PM: suspend exit
+[  566.653986] dwc3-qcom a600000.usb: request 0000000054699465 was not queued to ep0out
+[  566.701471] ffs_data_put(): freeing
+[  566.711384] unloading
+[  566.760495] file system registered
+[  566.796682] read descriptors
+[  566.799746] bcdVersion must be 0x0100, stored in Little Endian order. Userspace driver should be fixed, accepting 0x0001 for compatibility.
+[  566.812667] bcdVersion must be 0x0100, stored in Little Endian order. Userspace driver should be fixed, accepting 0x0001 for compatibility.
+[  566.825596] read strings
+[  566.842472] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  566.878594] fxmac, get_wol, 0x20, 0x20
+[  566.903116] fxgmac_close callin
+[  566.914929] free_channels, tx_ring=00000000d9c93b57
+[  566.919965] free_channels, rx_ring=000000006efefdd8
+[  566.925078] free_channels, channel=00000000999c6469
+[  566.931611] fxgmac_close callout
+[  566.944102] fxgmac_open callin
+[  566.947442] alloc_channels, channel_head=00000000999c6469, size=4*1344
+[  566.954247] alloc_channels, tx_ring=00000000c841099a, size=1*192
+[  566.960437] alloc_channels, rx_ring=000000008f9635b1, size=4*192
+[  566.966653] alloc_channels callout ok
+[  566.970495] fxgmac_alloc_ring..ch=0, tx_desc_cnt=1024, rx_desc_cnt=1024
+[  566.977373] fxgmac_alloc_ring..ch=1, tx_desc_cnt=1024, rx_desc_cnt=1024
+[  566.984262] fxgmac_alloc_ring..ch=2, tx_desc_cnt=1024, rx_desc_cnt=1024
+[  566.991079] fxgmac_alloc_ring..ch=3, tx_desc_cnt=1024, rx_desc_cnt=1024
+[  566.997892] alloc_rings callout ok
+[  567.001402] fxgmac start callin here.
+[  567.005185] CHIP_RESET 0x80000001
+[  567.020809] fxgmac_write_ephy_reg id 16 ok, ctrl=0x08100204, data=0x0000006a
+[  567.028099] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000052
+[  567.035410] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000231d
+[  567.042744] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000051
+[  567.050059] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x000004a9
+[  567.057350] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000057
+[  567.064619] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000274c
+[  567.072684] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00c
+[  567.080021] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000070
+[  567.087318] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00d
+[  567.094598] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[  567.101870] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00e
+[  567.109137] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00002600
+[  567.116480] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000027
+[  567.123782] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000a812
+[  567.131029] fxgmac_dismiss_all_int callin
+[  567.135190] fxgmac hw init call in
+[  567.138702] fxgmac_flush_tx_queues, reg=0x00000000f6fac68f, val=0x001f0009
+[  567.145837] fxgmac_flush_tx_queues wait... reg=0x00000000f6fac68f, val=0x00000000
+[  567.153692] enable_rss callout, rss ctrl reg=0x80001807
+[  567.160459] config_wol callout
+[  567.166394] need to map TXq(0) to TC
+[  567.170167] yt6801 0000:01:00.0 eth0: 1 Tx hardware queues, 8192 byte fifo per queue
+[  567.178175] yt6801 0000:01:00.0 eth0: 4 Rx hardware queues, 8192 byte fifo per queue
+[  567.186311] fxgmac_write_ephy_reg id 4 ok, ctrl=0x08040204, data=0x00001de1
+[  567.193535] fxgmac_write_ephy_reg id 0 ok, ctrl=0x08000204, data=0x00009140
+[  567.200709] fxgmac enable rx checksum.
+[  567.204574] fxgmac_update_vlan_hash_tabl done, hash tbl=00000000.
+[  567.210845] fxgmac enable MAC rx vlan stripping.
+[  567.215661] fxgmac_write_ephy_reg id 18 ok, ctrl=0x08120204, data=0x00000c00
+[  567.222900] fxgmac hw init callout
+[  567.226608] fxgmac_open callout
+[  569.345729] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00c
+[  569.353100] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00002600
+[  569.360484] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00d
+[  569.367806] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[  569.375108] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00e
+[  569.382485] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000040
+[  569.389783] fxgmac led cfg (speed 1000): led0=0x2600 led2=0x0040
+[  569.396043] yt6801 now is link up, mac_speed=1000.
+[  569.904441] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  572.547785] FAT-fs (sda1): logical sector size too small for device (logical sector size = 512)
+[  572.650242] FAT-fs (sda1): logical sector size too small for device (logical sector size = 512)
+[  572.914005] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  576.247318] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  576.255209] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+===JOURNAL===
+[  566.789030] debian avahi-daemon[648]: Interface eth0.IPv6 no longer relevant for mDNS.
+[  566.840466] debian NetworkManager[782]: <info>  [1797571711.9509] device (wlan0): state change: disconnected -> unmanaged (reason 'unmanaged-sleeping', managed-type: 'full')
+[  566.846799] debian NetworkManager[782]: <info>  [1797571711.9572] device (eth0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[  567.020810] debian adbd[6111]: 12-18 12:28:32.131  6111  6117 I adbd    : usb.cpp:300 USB event: FUNCTIONFS_ENABLE
+[  567.021153] debian adbd[6111]: 12-18 12:28:32.131  6111  6154 I adbd    : usb.cpp:407 UsbFfs-worker thread spawned
+[  567.081782] debian kernel: yt6801 0000:01:00.0 eth0: 1 Tx hardware queues, 8192 byte fifo per queue
+[  567.083139] debian kernel: yt6801 0000:01:00.0 eth0: 4 Rx hardware queues, 8192 byte fifo per queue
+[  567.134042] debian wpa_supplicant[786]: wlan0: Do not deauthenticate as part of interface deinit since WoWLAN is enabled
+[  567.137586] debian NetworkManager[782]: <info>  [1797571712.2480] device (wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[  567.138860] debian wpa_supplicant[786]: wlan0: CTRL-EVENT-DSCP-POLICY clear_all
+[  567.138921] debian wpa_supplicant[786]: nl80211: deinit ifname=wlan0 disabled_11b_rates=0
+[  567.146780] debian NetworkManager[782]: <info>  [1797571712.2572] device (p2p-dev-wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[  567.162194] debian NetworkManager[782]: <info>  [1797571712.2726] device (wlan0): supplicant interface state: internal-starting -> disconnected
+[  567.162236] debian NetworkManager[782]: <info>  [1797571712.2727] device (p2p-dev-wlan0): state change: unavailable -> unmanaged (reason 'unmanaged-link-not-init', managed-type: 'removed')
+[  567.162690] debian NetworkManager[782]: <info>  [1797571712.2731] Wi-Fi P2P device controlled by interface wlan0 created
+[  567.162915] debian NetworkManager[782]: <info>  [1797571712.2734] manager: (p2p-dev-wlan0): new 802.11 Wi-Fi P2P device (/org/freedesktop/NetworkManager/Devices/10)
+[  567.163087] debian NetworkManager[782]: <info>  [1797571712.2735] device (p2p-dev-wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[  567.163395] debian NetworkManager[782]: <info>  [1797571712.2738] device (wlan0): state change: unavailable -> disconnected (reason 'supplicant-available', managed-type: 'full')
+[  567.163819] debian NetworkManager[782]: <info>  [1797571712.2743] device (p2p-dev-wlan0): state change: unavailable -> disconnected (reason 'none', managed-type: 'full')
+[  567.388969] debian adbd[6111]: 12-18 12:28:32.499  6111  6111 I adbd    : adb.cpp:173 UsbFfs: already offline
+[  567.388969] debian adbd[6111]: 12-18 12:28:32.499  6111  6111 I adbd    : adb.cpp:395 authentication not required
+[  569.307371] debian NetworkManager[782]: <info>  [1797571714.4178] device (eth0): carrier: link connected
+[  569.307694] debian NetworkManager[782]: <info>  [1797571714.4181] device (eth0): state change: unavailable -> disconnected (reason 'carrier-changed', managed-type: 'full')
+[  569.308644] debian NetworkManager[782]: <info>  [1797571714.4191] device (eth0): Activation: starting connection 'Wired connection 1' (f95cd11c-c532-3e60-9de7-36e5a14d60a3)
+[  569.308699] debian NetworkManager[782]: <info>  [1797571714.4191] device (eth0): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+[  569.308945] debian NetworkManager[782]: <info>  [1797571714.4194] device (eth0): state change: prepare -> config (reason 'none', managed-type: 'full')
+[  569.309375] debian NetworkManager[782]: <info>  [1797571714.4198] device (eth0): state change: config -> ip-config (reason 'none', managed-type: 'full')
+[  569.309694] debian NetworkManager[782]: <info>  [1797571714.4201] dhcp4 (eth0): activation: beginning transaction (timeout in 45 seconds)
+[  569.315115] debian avahi-daemon[648]: Joining mDNS multicast group on interface eth0.IPv6 with address fe80::b61f:deb7:17ec:eef0.
+[  569.315193] debian avahi-daemon[648]: New relevant interface eth0.IPv6 for mDNS.
+[  569.315232] debian avahi-daemon[648]: Registering new address record for fe80::b61f:deb7:17ec:eef0 on eth0.*.
+[  570.198685] debian NetworkManager[782]: <info>  [1797571715.3091] device (wlan0): supplicant interface state: disconnected -> scanning
+[  570.198733] debian NetworkManager[782]: <info>  [1797571715.3092] device (p2p-dev-wlan0): supplicant management interface state: disconnected -> scanning
+[  570.205565] debian wpa_supplicant[786]: wlan0: Reject scan trigger since one is already pending
+[  571.319190] debian NetworkManager[782]: <info>  [1797571716.4296] dhcp4 (eth0): state changed new lease, address=192.168.3.114, acd pending
+[  571.454421] debian NetworkManager[782]: <info>  [1797571716.5648] dhcp4 (eth0): state changed new lease, address=192.168.3.114
+[  571.457580] debian avahi-daemon[648]: Joining mDNS multicast group on interface eth0.IPv4 with address 192.168.3.114.
+[  571.458977] debian NetworkManager[782]: <info>  [1797571716.5694] policy: set 'Wired connection 1' (eth0) as default for IPv4 routing and DNS
+[  571.461764] debian avahi-daemon[648]: New relevant interface eth0.IPv4 for mDNS.
+[  571.461843] debian avahi-daemon[648]: Registering new address record for 192.168.3.114 on eth0.IPv4.
+[  571.484871] debian NetworkManager[782]: <info>  [1797571716.5953] device (eth0): state change: ip-config -> ip-check (reason 'none', managed-type: 'full')
+[  571.492267] debian NetworkManager[782]: <info>  [1797571716.6027] device (eth0): state change: ip-check -> secondaries (reason 'none', managed-type: 'full')
+[  571.493032] debian NetworkManager[782]: <info>  [1797571716.6035] device (eth0): state change: secondaries -> activated (reason 'none', managed-type: 'full')
+[  571.494820] debian NetworkManager[782]: <info>  [1797571716.6052] device (eth0): Activation: successful, device activated.
+[  572.831376] debian NetworkManager[782]: <info>  [1797571717.9418] device (wlan0): supplicant interface state: scanning -> disconnected
+[  572.831852] debian NetworkManager[782]: <info>  [1797571717.9423] device (p2p-dev-wlan0): supplicant management interface state: scanning -> disconnected
+[  573.525464] debian NetworkManager[782]: <info>  [1797571718.6358] device (wlan0): supplicant interface state: disconnected -> scanning
+[  573.525526] debian NetworkManager[782]: <info>  [1797571718.6360] device (p2p-dev-wlan0): supplicant management interface state: disconnected -> scanning
+[  575.002132] debian wpa_supplicant[786]: wlan0: Reject scan trigger since one is already pending
+[  576.181126] debian NetworkManager[782]: <info>  [1797571721.2915] device (wlan0): supplicant interface state: scanning -> disconnected
+[  576.181213] debian NetworkManager[782]: <info>  [1797571721.2916] device (p2p-dev-wlan0): supplicant management interface state: scanning -> disconnected
+===SERVICES===
+active
+active
+active
+===NET===
+down
+wlan0            DOWN           
+===BT===
+hci0
+hci0:	Type: Primary  Bus: UART
+	BD Address: 00:00:00:00:5A:AD  ACL MTU: 1024:7  SCO MTU: 60:8
+	UP RUNNING 
+	RX bytes:2034 acl:0 sco:0 events:166 errors:0
+	TX bytes:80286 acl:0 sco:0 commands:418 errors:0
+
+===INPUT===
+/sys/class/input/input0 gpio-keys
+/sys/class/input/input1 pmic_pwrkey
+/sys/class/input/input2 pmic_resin
+/sys/class/input/input3 SiGmaMicro Lenovo C3 USB Optical Mouse
+/sys/class/input/input4 Logitech Logi TKL Mechanical Keyboard
+/sys/class/input/input5 Logitech Logi TKL Mechanical Keyboard
+/sys/class/input/input6 QCS6490-RB3Gen2 Headset Jack
+/sys/class/input/input7 QCS6490-RB3Gen2 DP0 Jack
+===GOODIX===
+[    9.147607] goodix_ts: loading out-of-tree module taints kernel.
+[    9.181105] Goodix-TS 3-0014: supply AVDD28 not found, using dummy regulator
+[   10.201686] Goodix-TS 3-0014: no touch controller at 0x14, not present

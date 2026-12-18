@@ -1,0 +1,4 @@
+[s2idle] deep
+11:25:13
+rtcwake: assuming RTC uses UTC ...
+rtcwake: wakeup from "mem" using /dev/rtc0 at Thu Jan  1 00:04:02 1970

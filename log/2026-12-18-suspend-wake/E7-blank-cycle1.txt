@@ -1,0 +1,3 @@
+idle=uint32 300 lock=true
+lock_set_rc=0
+lock_now=false

@@ -1,0 +1,8 @@
+E7 read-only memory-leak check (lead, on 11quecpih1 board ebaf82c6):
+- Mutter PowerSaveMode 3/0 toggled via busctl as user p; 43 blank/unblank
+  cycles; every off=disabled, every on=enabled; 0 x -119.
+- Cycles 4-23 grew GEM +159 objects / Shmem +25.8 MB once.
+- Cycles 24-43 grew nothing (GEM 1225, Shmem 186436 kB, SUnreclaim ~94.7 MB
+  flat, gnome-shell RSS ~225 MB flat) -> one-time warm-up, no per-cycle leak.
+- Harness scripts /tmp/snap.sh and /tmp/cyc.sh are on the board; use
+  /tmp/cyc.sh for blank/unblank cycles instead of ScreenSaver SetActive.

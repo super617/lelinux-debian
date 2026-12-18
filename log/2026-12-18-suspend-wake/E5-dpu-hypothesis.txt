@@ -1,0 +1,58 @@
+# E5 DPU -119 / dark display analysis (NO PATCH MADE)
+
+## Observed symptoms (from E4/E5 logs)
+- After E4-s2idle2 USB wake PASS (irq142 dp_hs_phy), adb came back, but display stayed dark.
+- dmesg at 2940 s (before the 2973 s suspend, i.e. on blank/unblank) and again at
+  2974.9 s / 2980.6 s (after resume):
+  `[drm:_dpu_rm_check_lm_and_get_connected_blks] [dpu error]LM_2, invalid DSPP_-1`
+  `[drm:_dpu_rm_check_lm_and_get_connected_blks] [dpu error]LM_3, invalid DSPP_-1`
+  `[drm:_dpu_rm_make_reservation] [dpu error]unable to find appropriate mixers`
+  `[drm:dpu_rm_reserve] [dpu error]failed to reserve hw resources: -119` (-ENAVAIL)
+- gnome-shell: `Page flip failed: drmModeAtomicCommit: Invalid argument` /
+  `No XENIX semaphores available`; connector state:
+  `card0-HDMI-A-1 status=connected enabled=disabled dpms=Off`.
+- Debugfs `/sys/kernel/debug/dri/0/state` after failure: crtc-0 `enable=0 active=0`,
+  `lm[0]=2 lm[1]=3 ctl[0]=0 ctl[1]=0`; resource mapping shows all mixers free (`#`).
+- `dpu_rm_reserve` calls with 2 LMs and num_dspp>0 log exactly LM_2/LM_3 invalid
+  DSPP_-1 (LM_0 has DSPP, LM_2/LM_3 do not).
+
+## Code / catalog evidence (kernel 7.2.0-qcom-next-20260826)
+- `drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c` lines 1377, 1419-1427:
+  `#define MAX_HDISPLAY_SPLIT 1080`; if `mode->hdisplay > 1080` (1920 > 1080) and
+  has_3d_merge, `topology.num_lm = 2`; and
+  `if (crtc_state->ctm || crtc_state->gamma_lut) topology.num_dspp = topology.num_lm;`
+  => any 2-LM mode with CTM or gamma_lut asks for 2 DSPPs.
+- `catalog/dpu_7_2_sc7280.h`:
+  `sc7280_lm[]`: `lm_0` (`.id=LM_0`, `.pingpong=PINGPONG_0`, `.dspp=DSPP_0`, NO
+  `.lm_pair`), `lm_2` (`.lm_pair=LM_3`, `.pingpong=PINGPONG_2`, NO `.dspp`),
+  `lm_3` (`.lm_pair=LM_2`, `.pingpong=PINGPONG_3`, NO `.dspp`).
+  `sc7280_dspp[]` has only `dspp_0` (id DSPP_0).
+  LM_0 = 1, so missing `.dspp` = 0 -> `idx = 0 - DSPP_0 = -1` -> invalid DSPP_-1.
+- `dpu_rm.c` `_dpu_rm_check_lm_and_get_connected_blks()` lines 335-342 rejects
+  LM when `topology->num_dspp` and LM has no DSPP; `_dpu_rm_reserve_lms()` tries
+  LM_0 (passes DSPP, but `_dpu_rm_get_lm_peer()` returns -EINVAL because lm_0
+  has no lm_pair -> lm_count reset), then LM_2 and LM_3 (both fail DSPP) ->
+  `return -ENAVAIL` (-119).
+- Hardware topology: only LM_0 has a DSPP; the 2-LM split pair is LM_2+LM_3,
+  which have no DSPP. So a request for 2 LMs + any DSPP (CTM/gamma_lut) can
+  never be satisfied by this catalog.
+
+## Hypothesis
+1. Boot modeset succeeds because GNOME first commits without `ctm`/`gamma_lut`.
+2. Later (blank/unblank or GNOME color-management/gamma update) userspace commits
+   a gamma_lut or CTM on the 1920x1080 CRTC -> topology.num_lm=2, num_dspp=2 ->
+   DPU RM returns -ENAVAIL -> atomic commit fails -> connector stays disabled
+   (dark screen). This recurs after suspend resume for the same reason.
+3. USB input does reach the kernel (and wakes s2idle), but cannot restore display
+   while that commit keeps failing.
+
+## Open items / needed evidence after power cycle
+- Reproduce one blank/unblank cycle with `drm.debug=0x1e` captured to a file on
+  the board (dmesg ring wrapped last attempt) to confirm `num_lm: 2 ...` and
+  whether ctm/gamma_lut is present; inspect `/sys/kernel/debug/dri/0/state`
+  during failure for gamma/ctm flags.
+- Check what sets gamma_lut/ctm (gnome-shell/colord/gamma on DPMS unblank).
+- Board dropped off USB and serial after `org.gnome.ScreenSaver.SetActive
+  true/false` test (state was enabled=On right before disappearance); no
+  response to serial newline; needs power cycle.
+- Deep-mode USB wake retest still pending after this.

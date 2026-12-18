@@ -1,0 +1,46 @@
+# DPU backport (062db350 + 1ef6b3a4 + e5746062) — dependencies, no version bump
+
+Applied in this order by boards/quectel-pi-h1/board.env KERNEL_PATCH_DIRS
+(sorted filenames; all after existing 0001..0003):
+
+1. `0004-drm-dpu-split-modes-single-lm-clock.patch`
+   upstream `1ef6b3a4ae5395914f6eb79c501121da04cd7723` (Mahadevan P, FROMLIST)
+   - Adds `dpu_crtc_num_lm_for_mode()` and calls it from
+     `dpu_crtc_get_topology()`; keeps `MAX_HDISPLAY_SPLIT` for this step.
+   - Depends on already-present 7.2 symbols:
+     `dpu_core_perf_adjusted_mode_clk()`, `dpu_kms->perf.perf_cfg`,
+     `dpu_kms->perf.max_core_clk_rate`, `catalog->caps->has_3d_merge`.
+     No extra patch needed.
+
+2. `0005-drm-dpu-no-assume-merged-datapath.patch`
+   upstream `e5746062b3ea814b4a0f0e52a5a2643ea98ae5d3` (Mahadevan P, FROMLIST)
+   - `dpu_crtc_mode_valid()` divides adjusted clock by
+     `dpu_crtc_num_lm_for_mode()` instead of blindly `/2` when has_3d_merge.
+   - Depends on 0004 (helper must exist). No other deps.
+
+3. `0006-drm-dpu-check-mode-pingpong-dsc-width.patch`
+   upstream `062db35048b9a05358d14e4ed53071789766178c` (Jessica Zhang, FROMLIST)
+   - Removes `MAX_HDISPLAY_SPLIT 1080`; adds
+     `msm_display_get_max_pingpong_width()` (4096 for DPU<6, 5120 for DPU>=6)
+     and feeds it as `max_hdisplay_split` to `dpu_crtc_num_lm_for_mode()`.
+   - Uses it in `_dpu_crtc_check_and_setup_lm_bounds()` and `dpu_crtc_mode_valid()`
+     replacing `catalog->caps->max_mixer_width` checks in dpu_crtc.c only.
+   - Adds DPU_*_MAX_PINGPONG_WIDTH / DPU_*_MAX_DSC_ENCODER_WIDTH constants in
+     dpu_hw_catalog.h.
+   - Depends on 0004+0005 (helper signature/hunks), and already-present
+     `dpu_kms->catalog->mdss_ver->core_major_ver`, `min()`,
+     `topology.num_dsc`, `has_3d_merge`.
+   - Does NOT require dropping `.max_mixer_width` from platform catalogs (other
+     drivers/uses keep it); no catalog churn.
+
+Omitted from the upstream 5-patch series:
+- `7a4f94ca071ef46432a75c5c13bdf5b5a00f284b` (limit mode width to a pipe if LM
+  has no source split): source-split/pipe width validation, not needed for the
+  LM/DSPP reservation failure.
+- `37340b8345d718f124e72edd908d2a2e06565a3d` (program source split order for
+  split planes): plane split programming, unrelated.
+
+Effect on our board: SC7280 is DPU 7.2 (`core_major_ver >= 6`) => pingpong max
+width 5120; 1920x1080 (<5120, clock <= max_core_clk) selects 1 LM; CTM/gamma_lut
+then asks for 1 DSPP, satisfied by LM_0 + DSPP_0 instead of trying LM_2+LM_3
+(no DSPP) and failing -ENAVAIL (-119).

@@ -1,0 +1,161 @@
+---dmesg-tail---
+[  352.008921] Restarting tasks: Starting
+[  352.013545] Restarting tasks: Done
+[  352.017150] efivarfs: resyncing variable state
+[  352.053736] efivarfs: finished resyncing variable state
+[  352.063067] PM: suspend exit
+[  352.146660] dwc3-qcom a600000.usb: request 00000000a5e6c787 was not queued to ep0out
+[  352.182942] ffs_data_put(): freeing
+[  352.194089] unloading
+[  352.231146] file system registered
+[  352.264532] read descriptors
+[  352.267504] bcdVersion must be 0x0100, stored in Little Endian order. Userspace driver should be fixed, accepting 0x0001 for compatibility.
+[  352.280402] bcdVersion must be 0x0100, stored in Little Endian order. Userspace driver should be fixed, accepting 0x0001 for compatibility.
+[  352.293270] read strings
+[  352.309566] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  352.340076] fxmac, get_wol, 0x20, 0x20
+[  352.369797] fxgmac_close callin
+[  352.381282] free_channels, tx_ring=00000000d042ab7e
+[  352.386378] free_channels, rx_ring=0000000060164170
+[  352.391417] free_channels, channel=0000000090408a67
+[  352.397996] fxgmac_close callout
+[  352.411509] fxgmac_open callin
+[  352.416028] alloc_channels, channel_head=0000000090408a67, size=4*1344
+[  352.423116] alloc_channels, tx_ring=00000000d042ab7e, size=1*192
+[  352.429321] alloc_channels, rx_ring=0000000060164170, size=4*192
+[  352.435526] alloc_channels callout ok
+[  352.435591] fxgmac_alloc_ring..ch=0, tx_desc_cnt=1024, rx_desc_cnt=1024
+[  352.446144] fxgmac_alloc_ring..ch=1, tx_desc_cnt=1024, rx_desc_cnt=1024
+[  352.452974] fxgmac_alloc_ring..ch=2, tx_desc_cnt=1024, rx_desc_cnt=1024
+[  352.459799] fxgmac_alloc_ring..ch=3, tx_desc_cnt=1024, rx_desc_cnt=1024
+[  352.466658] alloc_rings callout ok
+[  352.470179] fxgmac start callin here.
+[  352.473968] CHIP_RESET 0x80000001
+[  352.489430] fxgmac_write_ephy_reg id 16 ok, ctrl=0x08100204, data=0x0000006a
+[  352.496708] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000052
+[  352.504006] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000231d
+[  352.511331] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000051
+[  352.518603] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x000004a9
+[  352.525867] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000057
+[  352.533133] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000274c
+[  352.540412] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00c
+[  352.547687] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000070
+[  352.554958] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00d
+[  352.556494] [drm:_dpu_rm_check_lm_and_get_connected_blks] [dpu error]LM_2, invalid DSPP_-1
+[  352.562219] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[  352.562246] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00e
+[  352.562273] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00002600
+[  352.562376] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000027
+[  352.570932] [drm:_dpu_rm_check_lm_and_get_connected_blks] [dpu error]LM_3, invalid DSPP_-1
+[  352.578086] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000a812
+[  352.578087] fxgmac_dismiss_all_int callin
+[  352.578126] fxgmac hw init call in
+[  352.585399] [drm:_dpu_rm_make_reservation] [dpu error]unable to find appropriate mixers
+[  352.592632] fxgmac_flush_tx_queues, reg=0x000000000010f33c, val=0x001f0009
+[  352.592693] fxgmac_flush_tx_queues wait... reg=0x000000000010f33c, val=0x00000000
+[  352.599928] [drm:dpu_rm_reserve] [dpu error]failed to reserve hw resources: -119
+[  352.608471] enable_rss callout, rss ctrl reg=0x80001807
+[  352.661102] config_wol callout
+[  352.665824] need to map TXq(0) to TC
+[  352.669566] yt6801 0000:01:00.0 eth0: 1 Tx hardware queues, 8192 byte fifo per queue
+[  352.677539] yt6801 0000:01:00.0 eth0: 4 Rx hardware queues, 8192 byte fifo per queue
+[  352.685638] fxgmac_write_ephy_reg id 4 ok, ctrl=0x08040204, data=0x00001de1
+[  352.692847] fxgmac_write_ephy_reg id 0 ok, ctrl=0x08000204, data=0x00009140
+[  352.700020] fxgmac enable rx checksum.
+[  352.703885] fxgmac_update_vlan_hash_tabl done, hash tbl=00000000.
+[  352.710153] fxgmac enable MAC rx vlan stripping.
+[  352.714962] fxgmac_write_ephy_reg id 18 ok, ctrl=0x08120204, data=0x00000c00
+[  352.722206] fxgmac hw init callout
+[  352.725905] fxgmac_open callout
+[  354.667131] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00c
+[  354.674510] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00002600
+[  354.681855] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00d
+[  354.689170] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[  354.696481] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00e
+[  354.703794] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000040
+[  354.711079] fxgmac led cfg (speed 1000): led0=0x2600 led2=0x0040
+[  354.717408] yt6801 now is link up, mac_speed=1000.
+[  355.449084] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  358.458236] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  363.790201] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  370.790146] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+---usb-power---
+## /sys/bus/usb/devices/1-1:1.0
+## /sys/bus/usb/devices/1-1
+  power/control=auto
+  power/runtime_status=active
+  power/runtime_suspended_time=0
+  power/wakeup=enabled
+  power/autosuspend_delay_ms=0
+## /sys/bus/usb/devices/1-1.1
+  power/control=on
+  power/runtime_status=active
+  power/runtime_suspended_time=0
+  power/wakeup=enabled
+  power/autosuspend_delay_ms=2000
+## /sys/bus/usb/devices/1-1.2
+  power/control=on
+  power/runtime_status=active
+  power/runtime_suspended_time=0
+  power/wakeup=enabled
+  power/autosuspend_delay_ms=2000
+## /sys/bus/usb/devices/usb1
+  power/control=auto
+  power/runtime_status=active
+  power/runtime_suspended_time=0
+  power/wakeup=enabled
+  power/autosuspend_delay_ms=0
+## /sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto
+  power/control=on
+  power/runtime_status=active
+  power/runtime_suspended_time=0
+  power/wakeup=enabled
+  power/autosuspend_delay_ms=0
+## /sys/devices/platform/soc@0/8c00000.usb
+  power/control=on
+  power/runtime_status=active
+  power/runtime_suspended_time=0
+  power/wakeup=enabled
+  power/autosuspend_delay_ms=5000
+---irqs---
+ 142:          0          0          0          0          0          0          0          0  PDC                       12 Edge      dp_hs_phy_irq
+ 143:          0          0          0          0          0          0          0          0  PDC                       13 Edge      dm_hs_phy_irq
+ 144:       1007          0          0          0          0          0          0          0  GICv3                    274 Level     xhci-hcd:usb1
+ 147:          0          0          0          1          0          0          0          0  pmic_arb                6430823 Edge      pm8xxx_rtc_alarm
+ 160:          0          0          0          0          0          0          0          0  pmic_arb                1302628 Edge      pmic_pwrkey
+ 162:          0          0          0          0          0          0          0          0  PDC                       14 Edge      dp_hs_phy_irq
+ 163:          0          0          0          0          0          0          0          0  PDC                       15 Edge      dm_hs_phy_irq
+ 165:        619          0          0          0          0          0          0          0  GICv3                    165 Level     dwc3
+---remotewake-config---
+1-1 bmAttributes= 86
+1-1.1 bmAttributes= ef
+1-1.2 bmAttributes= 6d
+---bmAttributes---
+1-1 bmAttr= 40
+1-1.1 bmAttr= 08
+1-1.2 bmAttr= 08
+---dmesg-suspend-all---
+[    5.230677] xhci-hcd xhci-hcd.0.auto: xHCI Host Controller
+[    5.260051] xhci-hcd xhci-hcd.0.auto: new USB bus registered, assigned bus number 1
+[    5.280965] xhci-hcd xhci-hcd.0.auto: USB0 root hub has no ports
+[    5.287200] xhci-hcd xhci-hcd.0.auto: hcc params 0x0220fe65 hci version 0x110 quirks 0x000080a000000010
+[    5.301502] xhci-hcd xhci-hcd.0.auto: irq 144, io mem 0x08c00000
+[    5.573679] usb 1-1: new high-speed USB device number 2 using xhci-hcd
+[    6.161682] usb 1-1.1: new low-speed USB device number 3 using xhci-hcd
+[    6.334678] input: SiGmaMicro Lenovo C3 USB Optical Mouse as /devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.1/1-1.1:1.0/0003:17EF:61AC.0001/input/input3
+[    6.345558] hid-generic 0003:17EF:61AC.0001: input,hidraw0: USB HID v1.11 Mouse [SiGmaMicro Lenovo C3 USB Optical Mouse] on usb-xhci-hcd.0.auto-1.1/input0
+[    6.433263] usb 1-1.2: new full-speed USB device number 4 using xhci-hcd
+[    6.654723] input: Logitech Logi TKL Mechanical Keyboard as /devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.2/1-1.2:1.0/0003:046D:C345.0002/input/input4
+[    6.756095] hid-generic 0003:046D:C345.0002: input,hidraw1: USB HID v1.11 Keyboard [Logitech Logi TKL Mechanical Keyboard] on usb-xhci-hcd.0.auto-1.2/input0
+[    6.778122] input: Logitech Logi TKL Mechanical Keyboard as /devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.2/1-1.2:1.1/0003:046D:C345.0003/input/input5
+[    6.849780] hid-generic 0003:046D:C345.0003: input,hidraw2: USB HID v1.11 Keyboard [Logitech Logi TKL Mechanical Keyboard] on usb-xhci-hcd.0.auto-1.2/input1
+[    6.871823] hid-generic 0003:046D:C345.0004: hidraw3: USB HID v1.11 Device [Logitech Logi TKL Mechanical Keyboard] on usb-xhci-hcd.0.auto-1.2/input2
+[  348.432688] PM: suspend entry (s2idle)
+[  350.963827] dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[  352.008921] Restarting tasks: Starting
+[  352.013545] Restarting tasks: Done
+[  352.063067] PM: suspend exit
+[  352.146660] dwc3-qcom a600000.usb: request 00000000a5e6c787 was not queued to ep0out
+---xhci-params---
+0
+0

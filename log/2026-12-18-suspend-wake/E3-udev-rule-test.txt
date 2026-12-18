@@ -1,0 +1,17 @@
+BEFORE xhci=disabled usb1=disabled hub=disabled mouse=disabled
+Reading rules file: /etc/udev/rules.d/70-quectel-usb2-wakeup.rules
+xhci-hcd.0.auto: /etc/udev/rules.d/70-quectel-usb2-wakeup.rules:3 Running in test mode, skipping writing ATTR{/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/power/wakeup}="enabled".
+  DEVPATH=/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto
+  ACTION=add
+TEST1xHCI=disabled
+Reading rules file: /etc/udev/rules.d/70-quectel-usb2-wakeup.rules
+1-1.1: /etc/udev/rules.d/70-quectel-usb2-wakeup.rules:4 Running in test mode, skipping writing ATTR{/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.1/power/wakeup}="enabled".
+  DEVPATH=/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.1
+  DEVTYPE=usb_device
+  ACTION=add
+TEST2mouse=disabled
+xhci=enabled
+usb1=enabled
+hub=enabled
+mouse=enabled
+kbd=enabled

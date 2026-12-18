@@ -1,0 +1,40 @@
+---scripts---
+U=$(id -u p); export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$U/bus
+for i in $(seq $1); do
+ runuser -u p -- env DBUS_SESSION_BUS_ADDRESS=$DBUS_SESSION_BUS_ADDRESS busctl --user set-property org.gnome.Mutter.DisplayConfig /org/gnome/Mutter/DisplayConfig org.gnome.Mutter.DisplayConfig PowerSaveMode i 3; sleep 2
+ a=$(cat /sys/class/drm/card0-HDMI-A-1/enabled)
+ runuser -u p -- env DBUS_SESSION_BUS_ADDRESS=$DBUS_SESSION_BUS_ADDRESS busctl --user set-property org.gnome.Mutter.DisplayConfig /org/gnome/Mutter/DisplayConfig org.gnome.Mutter.DisplayConfig PowerSaveMode i 0; sleep 2
+ echo "cycle $i off=$a on=$(cat /sys/class/drm/card0-HDMI-A-1/enabled)"
+done
+---snap---
+D=/sys/kernel/debug/dri/0
+echo "Mem $(awk '/MemAvailable|^Slab|SUnreclaim|Shmem:/{printf "%s%s ",$1,$2}' /proc/meminfo)"
+echo "gem_objs $(grep -c '^ *[0-9a-f]\{8,\}' $D/gem 2>/dev/null) gem_tail $(tail -1 $D/gem)"
+echo "fbs $(grep -c '^framebuffer' $D/framebuffer)"
+echo "shell_rss $(ps -o rss= -C gnome-shell | tr '\n' ' ') xwl $(ps -o rss= -C Xwayland | tr '\n' ' ')"
+echo "kmalloc $(awk '/^kmalloc-(64|128|256|1k|4k|8k) /{printf "%s=%s ",$1,$2}' /proc/slabinfo)"
+---state---
+card0-DP-1: status=disconnected enabled=disabled dpms=On
+card0-DP-2: status=disconnected enabled=disabled dpms=On
+card0-HDMI-A-1: status=connected enabled=enabled dpms=On
+card0-Writeback-1: status=unknown enabled=disabled dpms=On
+---dpu-err---
+4
+---mem_sleep---
+s2idle [deep]
+---chain---
+/sys/devices/platform/soc@0/8c00000.usb/power/wakeup=enabled
+/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/power/wakeup=enabled
+/sys/bus/usb/devices/usb1/power/wakeup=enabled
+/sys/bus/usb/devices/1-1/power/wakeup=enabled
+/sys/bus/usb/devices/1-1.1/power/wakeup=enabled
+/sys/bus/usb/devices/1-1.2/power/wakeup=enabled
+[   17.058443]  MultiMedia3 Playback: ASoC: no backend DAIs enabled for MultiMedia3 Playback, possibly missing ALSA mixer-based routing or UCM profile
+[  303.433379] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+[  311.583033] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+[  315.665251] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+[  319.763810] [drm:dpu_encoder_phys_disable:1426] [dpu error]enc35 timeout pending
+---uptime---
+ 12:26:43 up 8 min,  1 user,  load average: 0.46, 1.00, 0.70
+---uname---
+#11quecpih1 SMP PREEMPT Fri Dec 18 05:08:21 UTC 2026

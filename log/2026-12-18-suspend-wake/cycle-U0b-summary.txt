@@ -1,0 +1,202 @@
+adb disconnected at poll 4 (02:36:10)
+adb back at poll 12 (02:36:21)
+== U0b IRQ deltas ==
+  irq 11: +466 11259       5453       4831       4270       8349  GICv3                     27 Level     arch_timer
+  irq 13: +29 0          0          0          0          0  GICv3                    261 Level     ipcc_0
+  irq 14: +768 0          0          0          0          0  GICv3                     37 Level     18200000.rsc
+  irq 112: +82 5329        763        671        559        714  GICv3                     38 Level     arch_mem_timer
+  irq 116: +344 0          0          0          0          0  GICv3                    633 Level     980000.i2c
+  irq 118: +156 0          0          0          0          0  GICv3                    636 Level     98c000.i2c
+  irq 119: +3 0          0          0          0          0  GICv3                    638 Level     qcom_geni_serial_uart0
+  irq 120: +9 0          0          0          0          0  GICv3                    640 Level     qcom_geni_serial_uart1
+  irq 122: +134 0          0          0          0          0  GICv3                    297 Level     ufshcd
+  irq 125: +1 0          0          0          0          0  msmgpio                   91 Edge      8804000.mmc cd
+  irq 137: +25 0          0          0          0          0  GICv3                    274 Level     xhci-hcd:usb1
+  irq 142: +34 0          0          0          0          0  GICv3                    113 Level     9091000.pmu
+  irq 143: +31 0          0          0          0          0  GICv3                    613 Level     90b6400.pmu
+  irq 150: +131 0          0          0          0          0  GICv3                    165 Level     dwc3
+  irq 164: +616 0          0          0          0          0  GICv3                    684 Level     mmc1
+  irq 184: +27 0          0          0          0          0  DW-PCI-MSI-0000:01:00.0    0 Edge      eth0
+  irq 231: +2 0          0          0          0          0  ipcc                    393216 Edge      glink-smem
+  irq 232: +40 0          0          0          1          0  ipcc                    196608 Edge      glink-smem
+  irq 234: +1 0          0          0          0          0  pmic_arb                137429166 Edge      pm-adc5
+  irq 236: +4 0          0          0          0          0  pmic_arb                3211365 Edge      pm-adc5
+  irq 241: +7 0          0          0          0          0  GICv3                    332 Level     gpu-irq
+== U0b wakeup_source deltas ==
+  c440000.spmi:pmic@0:rtc@6100: active 9->10 event -> wake 9->10
+  mmc2: active 2->3 event -> wake 2->3
+== U0b trace skeleton ==
+     UsbFfs-worker-2992    [000] d.h..   422.826673: irq_handler_entry: irq=150 name=dwc3
+     UsbFfs-worker-2992    [000] d.h..   422.826775: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   422.826834: irq_handler_entry: irq=150 name=dwc3
+     UsbFfs-worker-2992    [000] d.h..   422.826908: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   422.826958: irq_handler_entry: irq=150 name=dwc3
+     UsbFfs-worker-2992    [000] d.h..   422.827151: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   422.829683: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   422.833907: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   422.834076: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   422.835069: irq_handler_entry: irq=150 name=dwc3
+     UsbFfs-worker-2992    [000] d.h1.   422.898597: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   422.898662: irq_handler_entry: irq=150 name=dwc3
+     UsbFfs-worker-2992    [000] d.h..   422.898712: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   422.898787: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   422.898837: irq_handler_entry: irq=150 name=dwc3
+     UsbFfs-worker-2992    [000] d.h1.   422.899032: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   422.902102: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   422.902170: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   422.905711: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   422.906104: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   422.906173: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   422.906574: irq_handler_entry: irq=150 name=dwc3
+     UsbFfs-worker-2992    [000] d.h1.   422.920433: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   422.920490: irq_handler_entry: irq=150 name=dwc3
+              date-3132    [000] d.h2.   422.920569: irq_handler_entry: irq=150 name=dwc3
+     UsbFfs-worker-2992    [000] d.h1.   422.921215: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   422.921281: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   422.921304: irq_handler_entry: irq=150 name=dwc3
+     UsbFfs-worker-2992    [000] d.h..   422.921394: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   422.921453: irq_handler_entry: irq=150 name=dwc3
+     UsbFfs-worker-2992    [000] d.h..   422.921621: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   422.924405: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   422.924473: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   422.928336: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   422.928498: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   422.928546: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   422.929286: irq_handler_entry: irq=150 name=dwc3
+     UsbFfs-worker-2992    [000] d.h..   422.965197: irq_handler_entry: irq=150 name=dwc3
+     UsbFfs-worker-2992    [000] d.h1.   422.965327: irq_handler_entry: irq=150 name=dwc3
+     UsbFfs-worker-2992    [000] d.h1.   422.965404: irq_handler_entry: irq=150 name=dwc3
+             gdbus-1919    [000] dnh..   422.965525: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   422.965596: irq_handler_entry: irq=150 name=dwc3
+             gdbus-1919    [000] d.h1.   422.969689: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   423.169495: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   423.169818: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.H2.   423.169874: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   423.170191: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   423.170461: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   423.170922: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   423.171202: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   423.184339: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   423.184603: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   423.184980: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+     systemd-sleep-3147    [003] .....   425.713399: suspend_resume: machine_suspend[1] begin
+     systemd-sleep-3147    [003] .....   425.714517: suspend_resume: machine_suspend[1] end
+     systemd-sleep-3147    [003] .....   425.714520: suspend_resume: dpm_resume_noirq[16] begin
+   irq/125-8804000-144     [000] d..1.   426.042369: wakeup_source_activate: mmc2 state=0x160001
+       ksoftirqd/3-36      [003] d.s..   426.042517: irq_handler_entry: irq=176 name=pm8xxx_rtc_alarm
+       ksoftirqd/3-36      [003] d.s2.   426.042522: wakeup_source_activate: c440000.spmi:pmic@0:rtc@6100 state=0x160002
+       kworker/3:2-197     [003] d..2.   426.042646: wakeup_source_deactivate: c440000.spmi:pmic@0:rtc@6100 state=0x170001
+            <idle>-0       [000] d.h1.   426.074633: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.078937: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.108403: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   426.168512: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   426.168907: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   426.169287: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   426.169666: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   426.170045: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   426.170477: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   426.170823: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   426.170891: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   426.184931: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   426.212641: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   426.213004: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   426.229154: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   426.229753: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   426.231772: irq_handler_entry: irq=137 name=xhci-hcd:usb1
+            <idle>-0       [000] d.h1.   426.259246: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.326054: irq_handler_entry: irq=150 name=dwc3
+       kworker/0:3-504     [000] d.h1.   426.326095: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338038: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338091: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338126: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338153: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338180: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   426.338200: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338226: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338255: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338313: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338350: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338381: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338437: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338471: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338502: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   426.338522: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338550: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338580: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   426.338600: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338625: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338653: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   426.338671: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338729: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338765: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   426.338785: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338812: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338840: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   426.338861: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338888: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338916: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   426.338936: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338962: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.338991: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   426.339419: irq_handler_entry: irq=150 name=dwc3
+       kworker/0:3-504     [000] d.h1.   426.339507: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-2955    [000] D.h1.   426.339528: irq_handler_entry: irq=150 name=dwc3
+       kworker/0:3-504     [000] d.h1.   426.339553: irq_handler_entry: irq=150 name=dwc3
+       kworker/0:3-504     [000] d.h1.   426.339580: irq_handler_entry: irq=150 name=dwc3
+       kworker/0:3-504     [000] d.h1.   426.339606: irq_handler_entry: irq=150 name=dwc3
+       kworker/0:3-504     [000] d.h1.   426.339634: irq_handler_entry: irq=150 name=dwc3
+       kworker/0:3-504     [000] d.h1.   426.339660: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.042086: irq_handler_entry: irq=150 name=dwc3
+         systemctl-3164    [000] d.h..   427.046394: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.174883: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.241955: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-3206    [000] D.h1.   427.241994: irq_handler_entry: irq=150 name=dwc3
+       kworker/0:3-504     [000] d.h1.   427.242020: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.253934: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.253993: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254028: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254056: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254078: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-3206    [000] D.h1.   427.254097: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254120: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254145: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254170: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254199: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254224: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-3206    [000] D.h1.   427.254244: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254265: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254290: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-3206    [000] D.h1.   427.254310: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254335: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254364: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-3206    [000] D.h1.   427.254384: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254406: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254431: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-3206    [000] D.h1.   427.254449: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254475: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254502: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254524: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254553: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254579: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254601: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254628: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.254652: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.257925: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.257953: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.257979: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.258267: irq_handler_entry: irq=150 name=dwc3
+       kworker/0:3-504     [000] d.h1.   427.258359: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-3206    [000] D.h1.   427.258380: irq_handler_entry: irq=150 name=dwc3
+       kworker/0:3-504     [000] d.h1.   427.258403: irq_handler_entry: irq=150 name=dwc3
+       kworker/0:3-504     [000] d.h1.   427.258429: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.258478: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.258507: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   427.258532: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   428.519638: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   428.521653: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.h1.   428.647140: irq_handler_entry: irq=150 name=dwc3
+                sh-3239    [000] d.h1.   428.651712: irq_handler_entry: irq=150 name=dwc3
+                sh-3239    [000] d.h..   428.651908: irq_handler_entry: irq=150 name=dwc3
+      irq/150-dwc3-3206    [000] D.h1.   428.651957: irq_handler_entry: irq=150 name=dwc3
+                sh-3239    [000] d.h..   428.652219: irq_handler_entry: irq=150 name=dwc3
+            <idle>-0       [000] d.s2.   431.228326: wakeup_source_deactivate: mmc2 state=0x180000

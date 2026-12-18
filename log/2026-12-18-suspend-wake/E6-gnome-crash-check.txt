@@ -1,0 +1,42 @@
+---journal-gnome---
+[    8.707741] debian kernel: pstore: Using crash dump compression: deflate
+[   16.535725] debian /usr/libexec/gdm-wayland-session[899]: dbus-daemon[899]: [session uid=107 pid=899 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.10' (uid=107 pid=931 comm="/usr/bin/gnome-shell")
+[   16.622630] debian gnome-shell[931]: Running GNOME Shell (using mutter 48.7) as a Wayland display server
+[   16.652338] debian gnome-shell[931]: Enabling experimental feature 'scale-monitor-framebuffer'
+[   16.652373] debian gnome-shell[931]: Enabling experimental feature 'xwayland-native-scaling'
+[   17.271957] debian gnome-shell[931]: Thread 'KMS thread' will be using high priority scheduling
+[   18.568947] debian gnome-shell[931]: Added device '/dev/dri/card0' (msm) using atomic mode setting.
+[   18.594367] debian gnome-shell[931]: Created gbm renderer for '/dev/dri/card0'
+[   18.594404] debian gnome-shell[931]: Integrated GPU /dev/dri/card0 selected as primary
+[   18.615737] debian gnome-shell[931]: Obtained a high priority EGL context
+[   18.995975] debian /usr/libexec/gdm-wayland-session[899]: dbus-daemon[899]: [session uid=107 pid=899 pidfd=5] Activating service name='org.a11y.Bus' requested by ':1.13' (uid=107 pid=931 comm="/usr/bin/gnome-shell")
+[   19.031680] debian gnome-shell[931]: Using public X11 display :1024, (using :1025 for managed services)
+[   19.031931] debian gnome-shell[931]: Using Wayland display name 'wayland-0'
+[   19.327772] debian /usr/libexec/gdm-wayland-session[1009]: dbus-daemon[1009]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=107 pid=931 comm="/usr/bin/gnome-shell")
+[   19.333507] debian dbus-daemon[631]: [system] Activating via systemd: service name='org.freedesktop.ColorManager' unit='colord.service' requested by ':1.33' (uid=107 pid=931 comm="/usr/bin/gnome-shell")
+[   19.799517] debian gnome-shell[931]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+[   19.835926] debian /usr/libexec/gdm-wayland-session[899]: dbus-daemon[899]: [session uid=107 pid=899 pidfd=5] Activating service name='org.gnome.Shell.Screencast' requested by ':1.10' (uid=107 pid=931 comm="/usr/bin/gnome-shell")
+[   19.904727] debian dbus-daemon[631]: [system] Activating via systemd: service name='org.freedesktop.PackageKit' unit='packagekit.service' requested by ':1.33' (uid=107 pid=931 comm="/usr/bin/gnome-shell")
+[   19.906566] debian dbus-daemon[631]: [system] Activating via systemd: service name='org.freedesktop.UPower' unit='upower.service' requested by ':1.33' (uid=107 pid=931 comm="/usr/bin/gnome-shell")
+[   19.913576] debian /usr/libexec/gdm-wayland-session[899]: dbus-daemon[899]: [session uid=107 pid=899 pidfd=5] Activating service name='org.gnome.Shell.Notifications' requested by ':1.10' (uid=107 pid=931 comm="/usr/bin/gnome-shell")
+[   19.916907] debian gnome-shell[931]: Failed to parse saved session file: Failed to open file “/run/gnome-initial-setup/.config/mutter/sessions/10d78e0e4e891e0172177610909415025000000009020000.ms”: No such file or directory
+[   19.924927] debian gnome-shell[931]: Failed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)
+[   19.974326] debian gnome-shell[931]: Will monitor session c1
+[   20.183903] debian /usr/libexec/gdm-wayland-session[899]: dbus-daemon[899]: [session uid=107 pid=899 pidfd=5] Activating service name='org.gnome.ScreenSaver' requested by ':1.24' (uid=107 pid=1157 comm="/usr/libexec/gsd-usb-protection")
+[   20.219712] debian dbus-daemon[631]: [system] Activating via systemd: service name='org.freedesktop.GeoClue2' unit='geoclue.service' requested by ':1.33' (uid=107 pid=931 comm="/usr/bin/gnome-shell")
+[   20.220433] debian /usr/libexec/gdm-wayland-session[899]: dbus-daemon[899]: [session uid=107 pid=899 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.10' (uid=107 pid=931 comm="/usr/bin/gnome-shell")
+[   20.287620] debian /usr/libexec/gdm-wayland-session[899]: dbus-daemon[899]: [session uid=107 pid=899 pidfd=5] Successfully activated service 'org.gnome.ScreenSaver'
+[   20.992777] debian gnome-shell[931]: Failed to launch ibus-daemon: Failed to execute child process “ibus-daemon” (No such file or directory)
+[   21.022255] debian gnome-shell[931]: Registering session with GDM
+[   52.228473] debian dbus-daemon[882]: [session uid=107 pid=882 pidfd=5] Activating service name='org.gnome.ScreenSaver' requested by ':1.9' (uid=107 pid=1968 comm="gdbus call --session --dest org.gnome.ScreenSaver")
+[   52.255703] debian dbus-daemon[882]: [session uid=107 pid=882 pidfd=5] Activating via systemd: service name='org.gtk.vfs.Daemon' unit='gvfs-daemon.service' requested by ':1.10' (uid=107 pid=1974 comm="/usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.S")
+[   52.369355] debian dbus-daemon[882]: [session uid=107 pid=882 pidfd=5] Successfully activated service 'org.gnome.ScreenSaver'
+[   79.789832] debian /usr/libexec/gdm-wayland-session[899]: dbus-daemon[899]: [session uid=107 pid=899 pidfd=5] Activating service name='org.gtk.vfs.Metadata' requested by ':1.10' (uid=107 pid=931 comm="/usr/bin/gnome-shell")
+[  397.218191] debian gnome-shell[931]: Gio.DBusError: GDBus.Error:org.freedesktop.DBus.Error.NotSupported: Session does not support lock screen.
+                                          asyncCallback@resource:///org/gnome/gjs/modules/core/overrides/Gio.js:114:23
+---coredumpctl---
+/bin/sh: 1: coredumpctl: not found
+---ps-now---
+gnome-i+     931     902  2 05:05 tty1     00:00:16 /usr/bin/gnome-shell
+gnome-i+    1100       1  0 05:05 tty1     00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+gnome-i+    1282       1  0 05:05 tty1     00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver

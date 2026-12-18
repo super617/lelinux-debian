@@ -1,0 +1,11 @@
+shell=952 bus=unix:path=/tmp/dbus-93O6QfpM5Y,guid=0994f3a3002063e8ba47b19769dd4626 wl= disp=
+before: (false,)
+-- SetActive true
+()
+blank_state: enabled=enabled dpms=On
+active: (false,)
+-- SetActive false
+()
+unblank_state: enabled=enabled dpms=On
+active: (false,)
+-- dmesg new dpu/drm --

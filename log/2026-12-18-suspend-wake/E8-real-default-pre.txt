@@ -1,0 +1,1 @@
+MEM_SLEEP_BEFORE=s2idle [deep]

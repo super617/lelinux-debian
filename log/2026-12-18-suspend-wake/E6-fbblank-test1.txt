@@ -1,0 +1,8 @@
+before_blank=4
+after_blank_val=1
+enabled
+On
+after_unblank_val=0
+enabled
+On
+---dmesg-new---

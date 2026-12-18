@@ -1,0 +1,31 @@
+---date---
+2026-12-18_11:30:45
+ 11:30:45 up 2 min,  1 user,  load average: 3.00, 1.56, 0.61
+---pm---
+[    6.285174] input: pmic_pwrkey as /devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@1300/c440000.spmi:pmic@0:pon@1300:pwrkey/input/input1
+[   88.896799] PM: suspend entry (deep)
+[   91.998608] Restarting tasks: Starting
+[   92.000618] Restarting tasks: Done
+[   92.056478] PM: suspend exit
+---input---
+total 0
+lrwxrwxrwx 1 root root 0 Jan  1  1970 event0 -> ../../devices/platform/gpio-keys/input/input0/event0
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 event1 -> ../../devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@1300/c440000.spmi:pmic@0:pon@1300:pwrkey/input/input1/event1
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 event2 -> ../../devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@1300/c440000.spmi:pmic@0:pon@1300:resin/input/input2/event2
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 event3 -> ../../devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.1/1-1.1:1.0/0003:17EF:61AC.0001/input/input3/event3
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 event4 -> ../../devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.2/1-1.2:1.0/0003:046D:C345.0002/input/input4/event4
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 event5 -> ../../devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.2/1-1.2:1.1/0003:046D:C345.0003/input/input5/event5
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 event6 -> ../../devices/platform/sound/sound/card0/input6/event6
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 event7 -> ../../devices/platform/sound/sound/card0/input7/event7
+lrwxrwxrwx 1 root root 0 Jan  1  1970 input0 -> ../../devices/platform/gpio-keys/input/input0
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 input1 -> ../../devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@1300/c440000.spmi:pmic@0:pon@1300:pwrkey/input/input1
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 input2 -> ../../devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@1300/c440000.spmi:pmic@0:pon@1300:resin/input/input2
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 input3 -> ../../devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.1/1-1.1:1.0/0003:17EF:61AC.0001/input/input3
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 input4 -> ../../devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.2/1-1.2:1.0/0003:046D:C345.0002/input/input4
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 input5 -> ../../devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.2/1-1.2:1.1/0003:046D:C345.0003/input/input5
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 input6 -> ../../devices/platform/sound/sound/card0/input6
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 input7 -> ../../devices/platform/sound/sound/card0/input7
+---wakeupcount---
+15
+---mem---
+s2idle [deep]

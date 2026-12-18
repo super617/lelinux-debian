@@ -1,0 +1,44 @@
+-r--r--r-- 1 root root 4096 Dec 18 12:34 /sys/class/drm/card0-HDMI-A-1/dpms
+---session-bus---
+node /org/gnome/ScreenSaver {
+  interface org.freedesktop.DBus.Properties {
+    methods:
+      Get(in  s interface_name,
+          in  s property_name,
+          out v value);
+      GetAll(in  s interface_name,
+             out a{sv} properties);
+      Set(in  s interface_name,
+          in  s property_name,
+          in  v value);
+    signals:
+      PropertiesChanged(s interface_name,
+                        a{sv} changed_properties,
+                        as invalidated_properties);
+    properties:
+  };
+  interface org.freedesktop.DBus.Introspectable {
+    methods:
+      Introspect(out s xml_data);
+    signals:
+    properties:
+  };
+  interface org.freedesktop.DBus.Peer {
+    methods:
+      Ping();
+      GetMachineId(out s machine_uuid);
+    signals:
+    properties:
+  };
+  interface org.gnome.ScreenSaver {
+    methods:
+      Lock();
+      GetActive(out b active);
+      SetActive(in  b value);
+      GetActiveTime(out u value);
+    signals:
+      ActiveChanged(b new_value);
+      WakeUpScreen();
+    properties:
+  };
+};

@@ -1,0 +1,220 @@
+[  104.730030] PM: suspend entry (deep)
+[  104.737646] Filesystems sync: 0.003 seconds
+[  104.760108] Freezing user space processes
+[  104.769782] Freezing user space processes completed (elapsed 0.005 seconds)
+[  104.777000] OOM killer disabled.
+[  104.780325] Freezing remaining freezable tasks
+[  104.786580] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  104.794230] printk: Suspending console(s) (use no_console_suspend to debug)
+[  104.838307] fxpm, fxgmac_suspend callin
+[  104.838314] fxpm,_fxgmac_shutdown, callin
+[  104.838317] fxgmac_net_powerdown callin here.
+[  104.838320] fxgmac_net_powerdown continue with down process.
+[  104.838440] hifDeviceSuspend: enter
+[  104.838950] fxgmac_config_powerdown, phy and mac status update
+[  104.839011] fxgmac_write_ephy_reg id 0 ok, ctrl=0x08000204, data=0x00001140
+[  104.839072] fxgmac_write_ephy_reg id 9 ok, ctrl=0x08090204, data=0x00000000
+[  104.839131] fxgmac_write_ephy_reg id 4 ok, ctrl=0x08040204, data=0x00001c61
+[  104.839191] fxgmac_write_ephy_reg id 0 ok, ctrl=0x08000204, data=0x00009140
+[  107.222668] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00c
+[  107.222704] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[  107.222735] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00d
+[  107.222766] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[  107.222798] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00e
+[  107.222830] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[  107.223300] config_wol callout
+[  107.223305] fxgmac_get_netdev_ip4addr, netdev eth0 IPv4 address 192.168.3.114, mask: 255.255.255.0
+[  107.223314] fxgmac_update_aoe_ipv4addr, Get net device binary IP ok, 0xc0a80372
+[  107.223321] fxgmac_update_aoe_ipv4addr, update arp ipaddr reg from 0x00000000 to 0xc0a80372
+[  107.223331] fxgmac_get_netdev_ip6addr FXGMAC_NS_IFA_GLOBAL_UNICAST is set, 2
+[  107.223336] fxgmac_get_netdev_ip6addr get ipv6 addr failed, use default.
+[  107.223339] fxgmac_update_ns_offload_ipv6addr, get net device ipv6 addr with err and ignore NS offload.
+[  107.223343] fxgmac_get_netdev_ip6addr FXGMAC_NS_IFA_LOCAL_LINK is set, 1
+[  107.223347] fxgmac_update_ns_offload_ipv6addr, Get net device binary IPv6 ok, local-link=fe80:0000:0000:0000:bd64:b90e:0e73:cf96
+[  107.223352] fxgmac_update_ns_offload_ipv6addr, Get net device binary IPv6 ok, solicited =ff02:0000:0000:0000:0000:0001:ff73:cf96
+[  107.223356] fxgmac_update_ns_offload_ipv6addr, Get net device MAC addr ok, ns_tab idx=1, 84:58:44:33:34:55
+[  107.223395] fxgmac_config_powerdown callout, reg=0x0000800f
+[  107.238021] fxgmac_net_powerdown callout, powerstate=1.
+[  107.238421] fxpm,_fxgmac_shutdown, save pci state done.
+[  107.238466] fxpm,_fxgmac_shutdown callout, enable wake=1.
+[  107.250772] fxpm, fxgmac_suspend callout to sleep
+[  107.255626] dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[  107.256863] dwc3-qcom 8c00000.usb: port-1 HS-PHY not in L2
+[  107.293341] Disabling non-boot CPUs ...
+[  107.295329] psci: CPU7 killed (polled 0 ms)
+[  107.299800] psci: CPU6 killed (polled 0 ms)
+[  107.303484] psci: CPU5 killed (polled 0 ms)
+[  107.306932] psci: CPU4 killed (polled 0 ms)
+[  107.310147] psci: CPU3 killed (polled 0 ms)
+[  107.312581] psci: CPU2 killed (polled 0 ms)
+[  107.315024] psci: CPU1 killed (polled 0 ms)
+[  107.317783] Enabling non-boot CPUs ...
+[  107.318171] Detected VIPT I-cache on CPU1
+[  107.318216] GICv3: CPU1: found redistributor 100 region 0:0x0000000017a80000
+[  107.318316] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+[  107.319151] CPU1 is up
+[  107.319485] Detected VIPT I-cache on CPU2
+[  107.319515] GICv3: CPU2: found redistributor 200 region 0:0x0000000017aa0000
+[  107.319602] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
+[  107.320435] CPU2 is up
+[  107.320766] Detected VIPT I-cache on CPU3
+[  107.320796] GICv3: CPU3: found redistributor 300 region 0:0x0000000017ac0000
+[  107.320884] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
+[  107.321764] CPU3 is up
+[  107.322629] Detected PIPT I-cache on CPU4
+[  107.322675] GICv3: CPU4: found redistributor 400 region 0:0x0000000017ae0000
+[  107.322800] CPU4: Booted secondary processor 0x0000000400 [0x411fd411]
+[  107.323892] CPU4 is up
+[  107.324317] Detected PIPT I-cache on CPU5
+[  107.324370] GICv3: CPU5: found redistributor 500 region 0:0x0000000017b00000
+[  107.324498] CPU5: Booted secondary processor 0x0000000500 [0x411fd411]
+[  107.325632] CPU5 is up
+[  107.326054] Detected PIPT I-cache on CPU6
+[  107.326110] GICv3: CPU6: found redistributor 600 region 0:0x0000000017b20000
+[  107.326232] CPU6: Booted secondary processor 0x0000000600 [0x411fd411]
+[  107.327435] CPU6 is up
+[  107.327864] Detected PIPT I-cache on CPU7
+[  107.327916] GICv3: CPU7: found redistributor 700 region 0:0x0000000017b40000
+[  107.328025] CPU7: Booted secondary processor 0x0000000700 [0x411fd411]
+[  107.329227] CPU7 is up
+[  107.652328] qcom-pcie 1c00000.pcie: PCIe Gen.1 x1 link up
+[  107.655468] geni_i2c 980000.i2c: Unbalanced pm_runtime_enable!
+[  107.655486] geni_i2c 984000.i2c: Unbalanced pm_runtime_enable!
+[  107.655496] geni_i2c 98c000.i2c: Unbalanced pm_runtime_enable!
+[  107.674650] fxpm, fxgmac_resume callin
+[  107.675638] fxgmac_net_powerup callin
+[  107.675641] fxgmac start callin here.
+[  107.675656] CHIP_RESET 0x80000001
+[  107.687946] fxgmac_write_ephy_reg id 16 ok, ctrl=0x08100204, data=0x0000006a
+[  107.687981] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000052
+[  107.688041] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000231d
+[  107.688146] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000051
+[  107.688179] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x000004a9
+[  107.688211] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000057
+[  107.688242] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000274c
+[  107.688273] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00c
+[  107.688304] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000070
+[  107.688335] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00d
+[  107.688366] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[  107.688397] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00e
+[  107.688428] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00002600
+[  107.688538] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000027
+[  107.688597] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000a812
+[  107.688602] fxgmac_dismiss_all_int callin
+[  107.688644] fxgmac hw init call in
+[  107.688649] fxgmac_flush_tx_queues, reg=0x00000000f5e1f409, val=0x001f0009
+[  107.688729] fxgmac_flush_tx_queues wait... reg=0x00000000f5e1f409, val=0x00000000
+[  107.688831] enable_rss callout, rss ctrl reg=0x80001807
+[  107.689299] config_wol callout
+[  107.695425] need to map TXq(0) to TC
+[  107.695483] yt6801 0000:01:00.0 eth0: 1 Tx hardware queues, 8192 byte fifo per queue
+[  107.695504] yt6801 0000:01:00.0 eth0: 4 Rx hardware queues, 8192 byte fifo per queue
+[  107.695674] fxgmac_write_ephy_reg id 4 ok, ctrl=0x08040204, data=0x00001de1
+[  107.695736] fxgmac_write_ephy_reg id 0 ok, ctrl=0x08000204, data=0x00009140
+[  107.695747] fxgmac enable rx checksum.
+[  107.695757] fxgmac_update_vlan_hash_tabl done, hash tbl=00000000.
+[  107.695769] fxgmac enable MAC rx vlan stripping.
+[  107.695837] fxgmac_write_ephy_reg id 18 ok, ctrl=0x08120204, data=0x00000c00
+[  107.695841] fxgmac hw init callout
+[  107.696104] fxgmac_net_powerup callout, powerstate=2.
+[  107.696152] fxpm, fxgmac_resume callout
+[  107.945490] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  108.610085] OOM killer enabled.
+[  108.611051] Goodix-TS 3-0014: supply AVDD28 not found, using dummy regulator
+[  108.613359] Restarting tasks: Starting
+[  108.621306] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  108.631835] Restarting tasks: Done
+[  108.635384] efivarfs: resyncing variable state
+[  108.656216] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  108.674970] efivarfs: finished resyncing variable state
+[  108.684447] PM: suspend exit
+[  108.740212] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  108.768691] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  108.856739] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  108.884595] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  108.969196] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  108.996669] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  109.084524] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  109.112952] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  109.197002] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  109.225012] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  109.309379] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  109.337401] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  109.424760] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  109.457298] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  109.541181] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  109.572869] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  109.656139] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  109.666598] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00c
+[  109.673944] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00002600
+[  109.681298] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00d
+[  109.688615] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[  109.695967] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00e
+[  109.696119] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  109.703335] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000040
+[  109.716977] fxgmac led cfg (speed 1000): led0=0x2600 led2=0x0040
+[  109.723230] yt6801 now is link up, mac_speed=1000.
+[  109.792918] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  109.821062] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  109.904975] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  109.936784] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.020584] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.048857] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.132488] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.160598] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.248533] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.276351] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.360662] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.388815] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.472666] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.500584] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.584987] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.612520] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.701059] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.728693] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.816605] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.848738] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.936266] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  110.968763] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  111.056951] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  111.084543] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  111.168615] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  111.196758] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  111.269762] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  111.286730] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  111.324436] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  111.416171] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  111.444697] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  111.528988] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  111.556934] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  111.640764] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  111.668564] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  111.752671] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  111.785106] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  111.872498] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  111.900407] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  111.989055] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  112.020564] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  112.104552] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  112.144100] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  112.232074] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  112.260027] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  112.344973] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  112.373223] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  112.456987] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  112.484663] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  112.568959] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  112.596839] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  112.680502] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  112.708656] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  112.792314] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  112.824289] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  112.912953] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  112.941157] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  113.025264] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  113.057109] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  113.145810] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  113.177112] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  113.265181] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  113.292993] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[  113.320279] Goodix-TS 3-0014: I2C communication failure: -6

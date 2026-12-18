@@ -1,0 +1,295 @@
+---8c-tree---
+total 0
+drwxr-xr-x   4 root root    0 Dec 18 11:31 .
+drwxr-xr-x 124 root root    0 Jan  1  1970 ..
+lrwxrwxrwx   1 root root    0 Dec 18 11:27 driver -> ../../../../bus/platform/drivers/dwc3-qcom
+-rw-r--r--   1 root root 4096 Dec 18 11:31 driver_override
+lrwxrwxrwx   1 root root    0 Dec 18 11:31 iommu -> ../15000000.iommu/iommu/smmu.0x0000000015000000
+lrwxrwxrwx   1 root root    0 Dec 18 11:31 iommu_group -> ../../../../kernel/iommu_groups/9
+-r--r--r--   1 root root 4096 Dec 18 11:31 modalias
+lrwxrwxrwx   1 root root    0 Dec 18 11:31 of_node -> ../../../../firmware/devicetree/base/soc@0/usb@8c00000
+-r--r--r--   1 root root 4096 Dec 18 11:31 pools
+drwxr-xr-x   2 root root    0 Dec 18 11:31 power
+lrwxrwxrwx   1 root root    0 Dec 18 11:31 software_node -> ../../../../kernel/software_nodes/node1
+lrwxrwxrwx   1 root root    0 Jan  1  1970 subsystem -> ../../../../bus/platform
+lrwxrwxrwx   1 root root    0 Dec 18 11:31 supplier:phy:phy-88e4000.phy.3 -> ../../../virtual/devlink/phy:phy-88e4000.phy.3--platform:8c00000.usb
+lrwxrwxrwx   1 root root    0 Dec 18 11:31 supplier:platform:100000.clock-controller -> ../../../virtual/devlink/platform:100000.clock-controller--platform:8c00000.usb
+lrwxrwxrwx   1 root root    0 Dec 18 11:31 supplier:platform:15000000.iommu -> ../../../virtual/devlink/platform:15000000.iommu--platform:8c00000.usb
+lrwxrwxrwx   1 root root    0 Dec 18 11:31 supplier:platform:1500000.interconnect -> ../../../virtual/devlink/platform:1500000.interconnect--platform:8c00000.usb
+lrwxrwxrwx   1 root root    0 Dec 18 11:31 supplier:platform:1580000.interconnect -> ../../../virtual/devlink/platform:1580000.interconnect--platform:8c00000.usb
+lrwxrwxrwx   1 root root    0 Dec 18 11:31 supplier:platform:16e0000.interconnect -> ../../../virtual/devlink/platform:16e0000.interconnect--platform:8c00000.usb
+lrwxrwxrwx   1 root root    0 Dec 18 11:31 supplier:platform:88e4000.phy -> ../../../virtual/devlink/platform:88e4000.phy--platform:8c00000.usb
+lrwxrwxrwx   1 root root    0 Dec 18 11:31 supplier:platform:9100000.interconnect -> ../../../virtual/devlink/platform:9100000.interconnect--platform:8c00000.usb
+lrwxrwxrwx   1 root root    0 Dec 18 11:31 supplier:platform:b220000.interrupt-controller -> ../../../virtual/devlink/platform:b220000.interrupt-controller--platform:8c00000.usb
+-rw-r--r--   1 root root 4096 Jan  1  1970 uevent
+drwxr-xr-x   4 root root    0 Jan  1  1970 xhci-hcd.0.auto
+/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/power/wakeup=
+disabled
+/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/power/wakeup=
+disabled
+---8c-power-wakeup---
+/sys/devices/platform/soc@0/8c00000.usb/power/wakeup: 
+/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.86/power/wakeup: 
+/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/power/wakeup: disabled
+---usb-tree-wakeup---
+1-0:1.0 wakeup= power/control= dev=1-0:1.0
+1-1 wakeup=disabled power/control=auto dev=1-1
+1-1.1 wakeup=disabled power/control=on dev=1-1.1
+1-1.1:1.0 wakeup= power/control= dev=1-1.1:1.0
+1-1.2 wakeup=enabled power/control=on dev=1-1.2
+1-1.2:1.0 wakeup= power/control= dev=1-1.2:1.0
+1-1.2:1.1 wakeup= power/control= dev=1-1.2:1.1
+1-1.2:1.2 wakeup= power/control= dev=1-1.2:1.2
+1-1:1.0 wakeup= power/control= dev=1-1:1.0
+usb1 wakeup=disabled power/control=auto dev=usb1
+---irqs---
+ 103:          0          0          0          0          0          0          0          0  pmic_arb                136118444 Edge      max-min
+ 104:          0          0          0          0          0          0          0          0  pmic_arb                136126636 Edge      critical
+ 105:          0          0          0          0          0          0          0          0  pmic_arb                38207626 Edge      max-min
+ 106:          0          0          0          0          0          0          0          0  pmic_arb                38215818 Edge      critical
+ 126:          0          0          0          0          0          0          0          0  spmi-gpio                  5 Edge      Volume Up
+ 137:        609          0          0          0          0          0          0          0  GICv3                    274 Level     xhci-hcd:usb1
+ 150:        478          0          0          0          0          0          0          0  GICv3                    165 Level     dwc3
+ 175:          0          0          0          1          0          0          0          0  pmic_arb                1302628 Edge      pmic_pwrkey
+ 176:          0          0          0          0          0          0          0          0  pmic_arb                6430823 Edge      pm8xxx_rtc_alarm
+ 177:          0          0          0          0          0          0          0          0  pmic_arb                1294436 Edge      pmic_resin
+ 234:          2          0          0          0          0          0          0          0  pmic_arb                137429166 Edge      pm-adc5
+ 235:          0          0          0          0          0          0          0          0  pmic_arb                3407974 Edge      pm-adc-tm5-gen2
+ 236:          8          0          0          0          0          0          0          0  pmic_arb                3211365 Edge      pm-adc5
+ 237:          0          0          0          0          0          0          0          0  pmic_arb                136577197 Edge      temp-alarm
+ 238:          0          0          0          0          0          0          0          0  pmic_arb                17432706 Edge      temp-alarm
+ 239:          0          0          0          0          0          0          0          0  pmic_arb                34209929 Edge      temp-alarm
+---tracing-power---
+cpu_frequency
+cpu_frequency_limits
+cpu_idle
+cpu_idle_miss
+device_pm_callback_end
+device_pm_callback_start
+dev_pm_qos_add_request
+dev_pm_qos_remove_request
+dev_pm_qos_update_request
+enable
+filter
+guest_halt_poll_ns
+pm_qos_add_request
+pm_qos_remove_request
+pm_qos_update_flags
+pm_qos_update_request
+pm_qos_update_target
+psci_domain_idle_enter
+psci_domain_idle_exit
+pstate_sample
+suspend_resume
+wakeup_source_activate
+wakeup_source_deactivate
+---suspendstats---
+total 0
+-r--r--r-- 1 root root 4096 Dec 18 11:32 fail
+-r--r--r-- 1 root root 4096 Dec 18 11:32 failed_freeze
+-r--r--r-- 1 root root 4096 Dec 18 11:32 failed_prepare
+-r--r--r-- 1 root root 4096 Dec 18 11:32 failed_resume
+-r--r--r-- 1 root root 4096 Dec 18 11:32 failed_resume_early
+-r--r--r-- 1 root root 4096 Dec 18 11:32 failed_resume_noirq
+-r--r--r-- 1 root root 4096 Dec 18 11:32 failed_suspend
+-r--r--r-- 1 root root 4096 Dec 18 11:32 failed_suspend_late
+-r--r--r-- 1 root root 4096 Dec 18 11:32 failed_suspend_noirq
+-r--r--r-- 1 root root 4096 Dec 18 11:32 last_failed_dev
+-r--r--r-- 1 root root 4096 Dec 18 11:32 last_failed_errno
+-r--r--r-- 1 root root 4096 Dec 18 11:32 last_failed_step
+-r--r--r-- 1 root root 4096 Dec 18 11:32 success
+cat: /sys/power/suspend_stats: Is a directory
+---formats---
+## suspend_resume
+name: suspend_resume
+ID: 237
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:const char * action;	offset:8;	size:8;	signed:0;
+	field:int val;	offset:16;	size:4;	signed:1;
+	field:bool start;	offset:20;	size:1;	signed:0;
+
+print fmt: "%s[%u] %s", REC->action, (unsigned int)REC->val, (REC->start)?"begin":"end"
+## wakeup_source_activate
+name: wakeup_source_activate
+ID: 236
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:__data_loc char[] name;	offset:8;	size:4;	signed:0;
+	field:u64 state;	offset:16;	size:8;	signed:0;
+
+print fmt: "%s state=0x%lx", __get_str(name), (unsigned long)REC->state
+## wakeup_source_deactivate
+name: wakeup_source_deactivate
+ID: 235
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:__data_loc char[] name;	offset:8;	size:4;	signed:0;
+	field:u64 state;	offset:16;	size:8;	signed:0;
+
+print fmt: "%s state=0x%lx", __get_str(name), (unsigned long)REC->state
+---irq-format---
+name: irq_handler_entry
+ID: 76
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:int irq;	offset:8;	size:4;	signed:1;
+	field:__data_loc char[] name;	offset:12;	size:4;	signed:0;
+
+print fmt: "irq=%d name=%s", REC->irq, __get_str(name)
+---powerdirs---
+/sys/devices/platform/soc@0/8c00000.usb/power/:
+total 0
+-rw-r--r-- 1 root root 4096 Dec 18 11:32 autosuspend_delay_ms
+-rw-r--r-- 1 root root 4096 Dec 18 11:32 control
+-r--r--r-- 1 root root 4096 Dec 18 11:32 runtime_active_time
+-r--r--r-- 1 root root 4096 Dec 18 11:32 runtime_status
+-r--r--r-- 1 root root 4096 Dec 18 11:32 runtime_suspended_time
+
+/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/power/:
+total 0
+-rw-r--r-- 1 root root 4096 Dec 18 11:32 autosuspend_delay_ms
+-rw-r--r-- 1 root root 4096 Dec 18 11:32 control
+-r--r--r-- 1 root root 4096 Dec 18 11:32 runtime_active_time
+-r--r--r-- 1 root root 4096 Dec 18 11:32 runtime_status
+-r--r--r-- 1 root root 4096 Dec 18 11:32 runtime_suspended_time
+-rw-r--r-- 1 root root 4096 Dec 18 11:31 wakeup
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_abort_count
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_active
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_active_count
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_count
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_expire_count
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_last_time_ms
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_max_time_ms
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_prevent_sleep_time_ms
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_total_time_ms
+
+/sys/devices/platform/soc@0/a600000.usb/power/:
+total 0
+-rw-r--r-- 1 root root 4096 Dec 18 11:32 autosuspend_delay_ms
+-rw-r--r-- 1 root root 4096 Dec 18 11:32 control
+-r--r--r-- 1 root root 4096 Dec 18 11:32 runtime_active_time
+-r--r--r-- 1 root root 4096 Dec 18 11:32 runtime_status
+-r--r--r-- 1 root root 4096 Dec 18 11:32 runtime_suspended_time
+-rw-r--r-- 1 root root 4096 Dec 18 11:31 wakeup
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_abort_count
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_active
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_active_count
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_count
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_expire_count
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_last_time_ms
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_max_time_ms
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_prevent_sleep_time_ms
+-r--r--r-- 1 root root 4096 Dec 18 11:32 wakeup_total_time_ms
+---wakeup-cat---
+/sys/devices/platform/soc@0/8c00000.usb/power/wakeup = cat: /sys/devices/platform/soc@0/8c00000.usb/power/wakeup: No such file or directory
+/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/power/wakeup = disabled
+/sys/bus/usb/devices/usb1/power/wakeup = disabled
+/sys/bus/usb/devices/1-1/power/wakeup = disabled
+/sys/bus/usb/devices/1-1.1/power/wakeup = disabled
+/sys/bus/usb/devices/1-1.2/power/wakeup = enabled
+---interrupts---
+  11:       9840      10646       8487       8983       4749       4210       3772       7656  GICv3                     27 Level     arch_timer
+  13:       1172          0          0          0          0          0          0          0  GICv3                    261 Level     ipcc_0
+  14:      12233          0          0          0          0          0          0          0  GICv3                     37 Level     18200000.rsc
+  15:          0          0          0          0          0          0          0          0  GICv3                    962 Edge      qcom-scm
+  21:          0          0          0          0          0          0          0          0  GICv3                     97 Level     arm-smmu global fault
+  22:          0          0          0          0          0          0          0          0  GICv3                    128 Level     arm-smmu-context-fault
+  23:          0          0          0          0          0          0          0          0  GICv3                    129 Level     arm-smmu-context-fault
+  24:          0          0          0          0          0          0          0          0  GICv3                    130 Level     arm-smmu-context-fault
+  25:          0          0          0          0          0          0          0          0  GICv3                    131 Level     arm-smmu-context-fault
+  26:          0          0          0          0          0          0          0          0  GICv3                    132 Level     arm-smmu-context-fault
+  27:          0          0          0          0          0          0          0          0  GICv3                    133 Level     arm-smmu-context-fault
+  28:          0          0          0          0          0          0          0          0  GICv3                    134 Level     arm-smmu-context-fault
+  29:          0          0          0          0          0          0          0          0  GICv3                    135 Level     arm-smmu-context-fault
+  30:          0          0          0          0          0          0          0          0  GICv3                    136 Level     arm-smmu-context-fault
+  31:          0          0          0          0          0          0          0          0  GICv3                    137 Level     arm-smmu-context-fault
+  32:          0          0          0          0          0          0          0          0  GICv3                    138 Level     arm-smmu-context-fault
+  33:          0          0          0          0          0          0          0          0  GICv3                    139 Level     arm-smmu-context-fault
+  34:          0          0          0          0          0          0          0          0  GICv3                    140 Level     arm-smmu-context-fault
+  35:          0          0          0          0          0          0          0          0  GICv3                    141 Level     arm-smmu-context-fault
+  36:          0          0          0          0          0          0          0          0  GICv3                    142 Level     arm-smmu-context-fault
+  37:          0          0          0          0          0          0          0          0  GICv3                    143 Level     arm-smmu-context-fault
+  38:          0          0          0          0          0          0          0          0  GICv3                    144 Level     arm-smmu-context-fault
+  39:          0          0          0          0          0          0          0          0  GICv3                    145 Level     arm-smmu-context-fault
+  40:          0          0          0          0          0          0          0          0  GICv3                    146 Level     arm-smmu-context-fault
+  41:          0          0          0          0          0          0          0          0  GICv3                    147 Level     arm-smmu-context-fault
+  42:          0          0          0          0          0          0          0          0  GICv3                    148 Level     arm-smmu-context-fault
+  43:          0          0          0          0          0          0          0          0  GICv3                    149 Level     arm-smmu-context-fault
+  44:          0          0          0          0          0          0          0          0  GICv3                    150 Level     arm-smmu-context-fault
+  45:          0          0          0          0          0          0          0          0  GICv3                    213 Level     arm-smmu-context-fault
+  46:          0          0          0          0          0          0          0          0  GICv3                    214 Level     arm-smmu-context-fault
+  47:          0          0          0          0          0          0          0          0  GICv3                    215 Level     arm-smmu-context-fault
+  48:          0          0          0          0          0          0          0          0  GICv3                    216 Level     arm-smmu-context-fault
+  49:          0          0          0          0          0          0          0          0  GICv3                    217 Level     arm-smmu-context-fault
+  50:          0          0          0          0          0          0          0          0  GICv3                    218 Level     arm-smmu-context-fault
+  51:          0          0          0          0          0          0          0          0  GICv3                    219 Level     arm-smmu-context-fault
+ 107:          0          0          0          0          0          0          0          0  GICv3                    538 Level     c263000.thermal-sensor
+ 108:          0          0          0          0          0          0          0          0  GICv3                    540 Level     c263000.thermal-sensor
+ 109:          0          0          0          0          0          0          0          0  GICv3                    539 Level     c265000.thermal-sensor
+ 110:          0          0          0          0          0          0          0          0  GICv3                    541 Level     c265000.thermal-sensor
+ 112:       3333       3248       2592       3098        534        504        400        500  GICv3                     38 Level     arch_mem_timer
+ 113:          0          0          0          0          0          0          0          0  GICv3                     23 Level     arm-pmu
+ 115:          0          0          0          0          0          0          0          0  GICv3                    304 Level     bam_dma
+ 116:       3207          0          0          0          0          0          0          0  GICv3                    633 Level     980000.i2c
+ 117:         36          0          0          0          0          0          0          0  GICv3                    634 Level     984000.i2c
+ 118:       1150          0          0          0          0          0          0          0  GICv3                    636 Level     98c000.i2c
+ 119:        713          0          0          0          0          0          0          0  GICv3                    638 Level     qcom_geni_serial_uart0
+ 120:        804          0          0          0          0          0          0          0  GICv3                    640 Level     qcom_geni_serial_uart1
+ 122:      16740          0          0          0          0          0          0          0  GICv3                    297 Level     ufshcd
+ 123:          0          0          0          0          0          0          0          0  GICv3                    239 Level     mmc2
+ 124:          2          0          0          0          0          0          0          0  GICv3                    255 Level     8804000.mmc
+ 134:          0          0          0          0          0          0          0          0  GICv3                    614 Level     llcc_ecc
+ 135:          0          0          0          0          0          0          0          0  PDC                       12 Edge      dp_hs_phy_irq
+ 136:          0          0          0          0          0          0          0          0  PDC                       13 Edge      dm_hs_phy_irq
+ 137:        609          0          0          0          0          0          0          0  GICv3                    274 Level     xhci-hcd:usb1
+ 142:        669          0          0          0          0          0          0          0  GICv3                    113 Level     9091000.pmu
+ 143:        519          0          0          0          0          0          0          0  GICv3                    613 Level     90b6400.pmu
+ 144:          0          0          0          0          0          0          0          0  GICv3                     62 Level     dcvsh-irq-0
+ 145:          0          0          0          0          0          0          0          0  GICv3                     63 Level     dcvsh-irq-4
+ 146:          0          0          0          0          0          0          0          0  GICv3                     51 Level     dcvsh-irq-7
+ 147:          0          0          0          0          0          0          0          0  PDC                       14 Edge      dp_hs_phy_irq
+ 148:          0          0          0          0          0          0          0          0  PDC                       15 Edge      dm_hs_phy_irq
+ 150:        565          0          0          0          0          0          0          0  GICv3                    165 Level     dwc3
+ 151:          0          0          0          0          0          0          0          0  GICv3                    705 Level     arm-smmu global fault
+ 152:          0          0          0          0          0          0          0          0  GICv3                    707 Level     arm-smmu global fault
+ 153:          0          0          0          0          0          0          0          0  GICv3                    710 Level     arm-smmu-context-fault
+ 154:          0          0          0          0          0          0          0          0  GICv3                    711 Level     arm-smmu-context-fault
+ 164:      16357          0          0          0          0          0          0          0  GICv3                    684 Level     mmc1
+ 165:          2          0          0          0          0          0          0          0  GICv3                    688 Level     7c4000.mmc
+ 174:          0          0          0          0          0          0          0          0  GICv3                    181 Level     PCIe PME, aerdrv, pciehp, PCIe bwctrl
+ 175:          0          0          0          1          0          0          0          0  pmic_arb                1302628 Edge      pmic_pwrkey
+ 176:          0          0          0          0          0          0          0          0  pmic_arb                6430823 Edge      pm8xxx_rtc_alarm
+ 185:          0          0          0          0          0          0          0          0  GICv3                    296 Edge      q6v5 wdog
+ 197:          0          0          0          0          0          0          0          0  GICv3                    610 Edge      q6v5 wdog
+ 240:          7          0          0          0          0          0          0          0  GICv3                    206 Level     iris
+ 241:        586          0          0          0          0          0          0          0  GICv3                    332 Level     gpu-irq
+ 242:          8          0          0          0          0          0          0          0  GICv3                    336 Level     hfi
+ 243:          0          0          0          0          0          0          0          0  GICv3                    337 Level     gmu
+ 244:         18          0          0          0          0          0          0          0  GICv3                    202 Edge      soundwire
+---usb-descriptors---
+## 1-1
+USB HUB
+1a86 8091 
+## 1-1.1
+Lenovo C3 USB Optical Mouse
+17ef 61ac 
+## 1-1.2
+Logi TKL Mechanical Keyboard
+046d c345 

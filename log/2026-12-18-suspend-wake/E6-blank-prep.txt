@@ -1,0 +1,129 @@
+---procs---
+root         820       1  0 19:38 ?        00:00:00 /usr/sbin/gdm3
+root         832     820  0 19:38 ?        00:00:00 gdm-session-worker [pam/gdm-launch-environment]
+gnome-i+     887     832  0 19:38 tty1     00:00:00 /usr/libexec/gdm-wayland-session dbus-run-session -- gnome-session --autostart /usr/share/gdm/greeter/autostart  --session gnome-initial-setup
+gnome-i+     895     887  0 19:38 tty1     00:00:00 dbus-run-session -- gnome-session --autostart /usr/share/gdm/greeter/autostart --session gnome-initial-setup
+gnome-i+     902     895  0 19:38 tty1     00:00:00 /usr/libexec/gnome-session-binary --autostart /usr/share/gdm/greeter/autostart --session gnome-initial-setup
+gnome-i+     931     902 42 19:38 tty1     00:00:09 /usr/bin/gnome-shell
+gnome-i+    1010     931  0 19:38 tty1     00:00:00 /usr/bin/Xwayland :1024 -rootless -noreset -accessx -core -auth /run/user/107/.mutter-Xwaylandauth.V888M3 -listenfd 4 -listenfd 5 -displayfd 6 -initfd 7 -byteswappedclients
+gnome-i+    1100       1  0 19:38 tty1     00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+gnome-i+    1101     902  0 19:38 tty1     00:00:00 /usr/libexec/gsd-screensaver-proxy
+gnome-i+    1103     902  0 19:38 tty1     00:00:00 /usr/libexec/gsd-sound
+gnome-i+    1108     902  0 19:38 tty1     00:00:00 /usr/libexec/gsd-a11y-settings
+gnome-i+    1113     902  1 19:38 tty1     00:00:00 /usr/libexec/gsd-xsettings
+gnome-i+    1118     902  0 19:38 tty1     00:00:00 /usr/libexec/gsd-housekeeping
+gnome-i+    1131     902  0 19:38 tty1     00:00:00 /usr/libexec/gsd-power
+gnome-i+    1136     902  0 19:38 tty1     00:00:00 /usr/libexec/gsd-print-notifications
+gnome-i+    1153     902  0 19:38 tty1     00:00:00 /usr/libexec/gsd-sharing
+gnome-i+    1157     902  0 19:38 tty1     00:00:00 /usr/libexec/gsd-usb-protection
+gnome-i+    1170     902  0 19:38 tty1     00:00:00 /usr/libexec/gsd-color
+gnome-i+    1180     902  0 19:38 tty1     00:00:00 /usr/libexec/gsd-keyboard
+gnome-i+    1183     902  0 19:38 tty1     00:00:00 /usr/libexec/gsd-rfkill
+gnome-i+    1190     902  0 19:38 tty1     00:00:00 /usr/libexec/gsd-smartcard
+gnome-i+    1197     902  0 19:38 tty1     00:00:00 /usr/libexec/gsd-wacom
+gnome-i+    1218     902  0 19:38 tty1     00:00:00 /usr/libexec/gsd-datetime
+gnome-i+    1225     902  0 19:38 tty1     00:00:00 /usr/libexec/gsd-media-keys
+gnome-i+    1282       1  0 19:38 tty1     00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver
+gnome-i+    1516       1  0 19:38 tty1     00:00:00 /usr/libexec/gsd-printer
+---runuser---
+total 0
+drwxr-xr-x  3 root                root     60 Apr 13 19:38 .
+drwxr-xr-x 30 root                root    760 Apr 13 19:38 ..
+drwx------ 15 gnome-initial-setup nogroup 540 Apr 13 19:38 107
+---dbus---
+total 8
+drwx------ 15 gnome-initial-setup nogroup 540 Apr 13 19:38 .
+drwxr-xr-x  3 root                root     60 Apr 13 19:38 ..
+drwx------  2 gnome-initial-setup nogroup  60 Apr 13 19:38 at-spi
+srw-rw-rw-  1 gnome-initial-setup nogroup   0 Apr 13 19:38 bus
+drwx------  3 gnome-initial-setup nogroup  60 Apr 13 19:38 dbus-1
+drwx------  2 gnome-initial-setup nogroup  60 Apr 13 19:38 dconf
+d?????????  ? ?                   ?         ?            ? doc
+drwx------  2 gnome-initial-setup nogroup  60 Apr 13 19:38 gcr
+drwx------  3 gnome-initial-setup nogroup  60 Apr 13 19:38 gnome-shell
+-rw-r--r--  1 gnome-initial-setup nogroup   0 Apr 13 19:38 gnome-shell-disable-extensions
+drwx------  2 gnome-initial-setup nogroup 160 Apr 13 19:38 gnupg
+d?????????  ? ?                   ?         ?            ? gvfs
+drwx------  2 gnome-initial-setup nogroup  40 Apr 13 19:38 gvfsd
+-rw-------  1 gnome-initial-setup nogroup 314 Apr 13 19:38 ICEauthority
+drwx------  2 gnome-initial-setup nogroup 100 Apr 13 19:38 keyring
+-rw-------  1 gnome-initial-setup nogroup 100 Apr 13 19:38 .mutter-Xwaylandauth.V888M3
+srw-------  1 gnome-initial-setup nogroup   0 Apr 13 19:38 openssh_agent
+srw-rw-rw-  1 gnome-initial-setup nogroup   0 Apr 13 19:38 pipewire-0
+-rw-r-----  1 gnome-initial-setup nogroup   0 Apr 13 19:38 pipewire-0.lock
+srw-rw-rw-  1 gnome-initial-setup nogroup   0 Apr 13 19:38 pipewire-0-manager
+-rw-r-----  1 gnome-initial-setup nogroup   0 Apr 13 19:38 pipewire-0-manager.lock
+srw-rw-rw-  1 gnome-initial-setup nogroup   0 Apr 13 19:38 pk-debconf-socket
+drwx------  2 gnome-initial-setup nogroup  80 Apr 13 19:38 pulse
+drwxr-xr-x  2 gnome-initial-setup nogroup  60 Apr 13 19:38 speech-dispatcher
+drwxr-xr-x  6 gnome-initial-setup nogroup 160 Apr 13 19:38 systemd
+srwxr-xr-x  1 gnome-initial-setup nogroup   0 Apr 13 19:38 wayland-0
+-rw-r-----  1 gnome-initial-setup nogroup   0 Apr 13 19:38 wayland-0.lock
+---tools---
+/usr/bin/busctl
+/usr/bin/gdbus
+/usr/bin/xset
+/usr/bin/xrandr
+---gdm---
+ 1 107 gnome-initial-setup -     857 manager-early -    no -
+c1 107 gnome-initial-setup seat0 832 greeter       tty1 no -
+---screensaver-services---
+org.gnome.ScreenSaver.service
+org.gnome.Shell.Screencast.service
+[D-BUS Service]
+Name=org.gnome.ScreenSaver
+Exec=/usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver
+---fb-blank---
+-rw-r--r-- 1 root root 4096 Dec 18 05:06 /sys/class/graphics/fb0/blank
+4
+---uinput---
+crw------- 1 root root 10, 223 Apr 13  2026 /dev/uinput
+---busnames---
+(['org.freedesktop.DBus'
+ ':1.7'
+ ':1.8'
+ 'org.freedesktop.ReserveDevice1.Audio0'
+ 'org.freedesktop.systemd1'
+ ':1.11'
+ 'org.pipewire.Telephony'
+ ':1.12'
+ 'org.gtk.vfs.Daemon'
+ ':1.0'
+ 'org.pulseaudio.Server'
+ ':1.2'
+ ':1.3'
+ ':1.5'
+ ':1.6']
+)
+---shell-env---
+XDG_SESSION_TYPE=wayland
+DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-rMWwVE7fWY,guid=de38e7e1d201007d61f31a3a69dd4626
+XDG_SESSION_CLASS=greeter
+XDG_RUNTIME_DIR=/run/user/107
+XDG_CURRENT_DESKTOP=GNOME-Greeter:GNOME
+XDG_DATA_DIRS=/usr/share/gdm/greeter:/usr/share:/usr/local/share/:/usr/share/
+XDG_MENU_PREFIX=gnome-
+---gjs1282---
+UID          PID    PPID  C STIME TTY          TIME CMD
+gnome-i+    1282       1  0 05:05 tty1     00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver
+GNOME_SETUP_DISPLAY=:1025
+DBUS_STARTER_ADDRESS=unix:path=/tmp/dbus-rMWwVE7fWY,guid=de38e7e1d201007d61f31a3a69dd4626
+DISPLAY=:1024
+XDG_CURRENT_DESKTOP=GNOME-Greeter:GNOME
+XDG_RUNTIME_DIR=/run/user/107
+XDG_VTNR=1
+XDG_DATA_DIRS=/usr/share/gdm/greeter:/usr/share:/usr/local/share/:/usr/share/
+XDG_SESSION_TYPE=wayland
+XDG_SESSION_ID=c1
+DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-rMWwVE7fWY,guid=de38e7e1d201007d61f31a3a69dd4626
+XDG_SEAT=seat0
+XDG_SESSION_CLASS=greeter
+DBUS_STARTER_BUS_TYPE=session
+WAYLAND_DISPLAY=wayland-0
+XDG_MENU_PREFIX=gnome-
+---all-bus-names---
+Failed to list names: Transport endpoint is not connected
+---screensaver-list---
+Failed to get credentials: Transport endpoint is not connected
+---shell-list---
+Failed to get credentials: Transport endpoint is not connected

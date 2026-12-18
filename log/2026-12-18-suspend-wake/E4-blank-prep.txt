@@ -1,0 +1,172 @@
+---sessions---
+2 1000 p seat0 3215 user    tty2 no -
+3 1000 p -     3225 manager -    no -
+---gsettings---
+org.gnome.settings-daemon.plugins.power idle-brightness 30
+org.gnome.settings-daemon.plugins.power idle-dim true
+org.gnome.settings-daemon.plugins.power power-button-action 'suspend'
+org.gnome.settings-daemon.plugins.power sleep-inactive-ac-timeout 900
+org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'suspend'
+org.gnome.settings-daemon.plugins.power sleep-inactive-battery-timeout 900
+org.gnome.settings-daemon.plugins.power sleep-inactive-battery-type 'suspend'
+---mutter-blank-logs---
+[  156.344610] debian systemd[3225]: Starting gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor...
+[  156.344826] debian systemd[3225]: Started org.gnome.SettingsDaemon.ScreensaverProxy.service - GNOME FreeDesktop screensaver service.
+[  156.344906] debian systemd[3225]: Reached target org.gnome.SettingsDaemon.ScreensaverProxy.target - GNOME FreeDesktop screensaver target.
+[  156.400819] debian dbus-daemon[3245]: [session uid=1000 pid=3245 pidfd=5] Activating service name='org.gnome.ScreenSaver' requested by ':1.50' (uid=1000 pid=3525 comm="/usr/libexec/gsd-usb-protection")
+[  156.506028] debian dbus-daemon[3245]: [session uid=1000 pid=3245 pidfd=5] Successfully activated service 'org.gtk.vfs.UDisks2VolumeMonitor'
+[  156.506538] debian systemd[3225]: Started gvfs-udisks2-volume-monitor.service - Virtual filesystem service - disk device monitor.
+[  156.519557] debian dbus-daemon[3245]: [session uid=1000 pid=3245 pidfd=5] Activating via systemd: service name='org.gtk.vfs.GoaVolumeMonitor' unit='gvfs-goa-volume-monitor.service' requested by ':1.25' (uid=1000 pid=3379 comm="/usr/bin/gnome-shell")
+[  156.527668] debian systemd[3225]: Starting gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor...
+[  156.543065] debian dbus-daemon[3245]: [session uid=1000 pid=3245 pidfd=5] Successfully activated service 'org.gnome.ScreenSaver'
+[  156.564371] debian dbus-daemon[3245]: [session uid=1000 pid=3245 pidfd=5] Successfully activated service 'org.gtk.vfs.GoaVolumeMonitor'
+[  156.564533] debian systemd[3225]: Started gvfs-goa-volume-monitor.service - Virtual filesystem service - GNOME Online Accounts monitor.
+[  156.566709] debian dbus-daemon[3245]: [session uid=1000 pid=3245 pidfd=5] Activating via systemd: service name='org.gtk.vfs.MTPVolumeMonitor' unit='gvfs-mtp-volume-monitor.service' requested by ':1.25' (uid=1000 pid=3379 comm="/usr/bin/gnome-shell")
+[  156.569403] debian systemd[3225]: Starting gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor...
+[  156.607460] debian dbus-daemon[3245]: [session uid=1000 pid=3245 pidfd=5] Successfully activated service 'org.gtk.vfs.MTPVolumeMonitor'
+[  156.607622] debian systemd[3225]: Started gvfs-mtp-volume-monitor.service - Virtual filesystem service - Media Transfer Protocol monitor.
+[  156.610371] debian dbus-daemon[3245]: [session uid=1000 pid=3245 pidfd=5] Activating via systemd: service name='org.gtk.vfs.AfcVolumeMonitor' unit='gvfs-afc-volume-monitor.service' requested by ':1.25' (uid=1000 pid=3379 comm="/usr/bin/gnome-shell")
+[  156.612924] debian systemd[3225]: Starting gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor...
+[  156.649443] debian dbus-daemon[3245]: [session uid=1000 pid=3245 pidfd=5] Successfully activated service 'org.gtk.vfs.AfcVolumeMonitor'
+[  156.649641] debian systemd[3225]: Started gvfs-afc-volume-monitor.service - Virtual filesystem service - Apple File Conduit monitor.
+[  156.652316] debian dbus-daemon[3245]: [session uid=1000 pid=3245 pidfd=5] Activating via systemd: service name='org.gtk.vfs.GPhoto2VolumeMonitor' unit='gvfs-gphoto2-volume-monitor.service' requested by ':1.25' (uid=1000 pid=3379 comm="/usr/bin/gnome-shell")
+[  156.654923] debian systemd[3225]: Starting gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor...
+[  156.694343] debian dbus-daemon[3245]: [session uid=1000 pid=3245 pidfd=5] Successfully activated service 'org.gtk.vfs.GPhoto2VolumeMonitor'
+[  156.694955] debian systemd[3225]: Started gvfs-gphoto2-volume-monitor.service - Virtual filesystem service - digital camera monitor.
+[  157.657133] debian gsd-screensaver[1184]: Error releasing name org.freedesktop.ScreenSaver: The connection is closed
+[  347.222949] debian ModemManager[729]: <msg> [sleep-monitor-systemd] system is about to suspend
+[  348.292113] debian kernel: PM: suspend entry (s2idle)
+[  352.145732] debian adbd[4256]: 12-18 11:29:11.701  4256  4263 I adbd    : usb.cpp:261 UsbFfs-monitor thread spawned
+[  352.189645] debian ModemManager[729]: <msg> [sleep-monitor-systemd] system is resuming
+[  536.249140] debian ModemManager[729]: <msg> [sleep-monitor-systemd] system is about to suspend
+[  536.324039] debian kernel: PM: suspend entry (s2idle)
+[  540.257845] debian adbd[4626]: 12-18 11:32:26.727  4626  4632 I adbd    : usb.cpp:261 UsbFfs-monitor thread spawned
+[  540.306160] debian ModemManager[729]: <msg> [sleep-monitor-systemd] system is resuming
+[ 2929.952468] debian ModemManager[729]: <msg> [sleep-monitor-systemd] system is about to suspend
+[ 2930.068049] debian kernel: PM: suspend entry (s2idle)
+[ 2933.967827] debian adbd[5006]: 12-18 12:32:53.534  5006  5013 I adbd    : usb.cpp:261 UsbFfs-monitor thread spawned
+[ 2934.038108] debian ModemManager[729]: <msg> [sleep-monitor-systemd] system is resuming
+[ 2970.629971] debian ModemManager[729]: <msg> [sleep-monitor-systemd] system is about to suspend
+[ 2970.728056] debian kernel: PM: suspend entry (s2idle)
+[ 2974.532444] debian adbd[5200]: 12-18 12:33:34.329  5200  5206 I adbd    : usb.cpp:261 UsbFfs-monitor thread spawned
+[ 2974.593037] debian ModemManager[729]: <msg> [sleep-monitor-systemd] system is resuming
+---drm-state---
+/sys/class/drm/card0-HDMI-A-1/status=connected
+/sys/class/drm/card0-HDMI-A-1/enabled=disabled
+/sys/class/drm/card0-HDMI-A-1/dpms=Off
+/sys/class/drm/card0-HDMI-A-1/modes=1920x1080
+---libinput-tools---
+---all-connectors---
+card0-DP-1: status=disconnected enabled=disabled dpms=On
+card0-DP-2: status=disconnected enabled=disabled dpms=On
+card0-HDMI-A-1: status=connected enabled=disabled dpms=Off
+card0-Writeback-1: status=unknown enabled=disabled dpms=On
+---debugfs-dri---
+0
+128
+ae01000.display-controller
+bridges
+client-1
+client-26
+client-27
+clients
+crtc-0
+crtc-1
+debug
+devfreq
+disable_err_irq
+DP-1
+DP-2
+encoder-0
+encoder-1
+---dpu-debug---
+plane[48]: plane-0
+	crtc=(null)
+	fb=0
+	crtc-pos=1920x1080+0+0
+	src-pos=1920.000000x1080.000000+0.000000+0.000000
+	rotation=1
+	normalized-zpos=0
+	color-encoding=ITU-R BT.601 YCbCr
+	color-range=YCbCr limited range
+	color_mgmt_changed=0
+	color-pipeline=0
+	stage=1
+	sspp[0]=sspp_8
+	multirect_mode[0]=none
+	multirect_index[0]=solo
+	src[0]=1920x1080+0+0
+	dst[0]=1920x1080+0+0
+plane[54]: plane-1
+	crtc=(null)
+	fb=0
+	crtc-pos=0x0+0+0
+	src-pos=0.000000x0.000000+0.000000+0.000000
+	rotation=1
+	normalized-zpos=0
+	color-encoding=ITU-R BT.601 YCbCr
+	color-range=YCbCr limited range
+	color_mgmt_changed=0
+	color-pipeline=0
+	stage=0
+plane[60]: plane-2
+	crtc=(null)
+	fb=0
+	crtc-pos=512x512+1497+17
+	src-pos=512.000000x512.000000+0.000000+0.000000
+	rotation=1
+	normalized-zpos=1
+	color-encoding=ITU-R BT.601 YCbCr
+	color-range=YCbCr limited range
+	color_mgmt_changed=0
+	color-pipeline=0
+	stage=2
+	sspp[0]=sspp_9
+	multirect_mode[0]=none
+	multirect_index[0]=solo
+	src[0]=423x512+0+0
+	dst[0]=423x512+1497+17
+plane[66]: plane-3
+	crtc=(null)
+	fb=0
+	crtc-pos=0x0+0+0
+	src-pos=0.000000x0.000000+0.000000+0.000000
+	rotation=1
+	normalized-zpos=0
+	color-encoding=ITU-R BT.601 YCbCr
+	color-range=YCbCr limited range
+	color_mgmt_changed=0
+	color-pipeline=0
+	stage=0
+crtc[72]: crtc-0
+	enable=0
+	active=0
+	self_refresh_active=0
+	planes_changed=0
+	mode_changed=0
+	active_changed=0
+	connectors_changed=0
+	color_mgmt_changed=0
+	plane_mask=0
+	connector_mask=0
+	encoder_mask=0
+	mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+	background_color=ffff000000000000
+	lm[0]=2
+	ctl[0]=0
+	lm[1]=3
+	ctl[1]=0
+crtc[73]: crtc-1
+	enable=0
+	active=0
+	self_refresh_active=0
+---gsettings-idle---
+uint32 300
+true
+---gnome-power---
+Error: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No such method “GetActiveState”
+---mutter-crtc---
+p           3379    3225  0 11:25 ?        00:00:39 /usr/bin/gnome-shell
+p           3448    3225  0 11:25 ?        00:00:00 /usr/libexec/gnome-shell-calendar-server
+p           3477    3225  0 11:25 ?        00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+p           3635    3225  0 11:25 ?        00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver

@@ -1,0 +1,8 @@
+before_lines=1794
+dpms_rc=2
+/bin/sh: 1: cannot create /sys/class/drm/card0-HDMI-A-1/dpms: Permission denied
+after_lines=1794
+---state---
+Off
+disabled
+connected

@@ -1,0 +1,4 @@
+# Enable wakeup only on the USB-A chain under usb_2 (8c00000.usb): xHCI
+# (index varies), its root hub and all downstream hubs/HID devices.
+ACTION=="add|bind", SUBSYSTEM=="platform", DEVPATH=="/devices/platform/soc@0/8c00000.usb/xhci-hcd.*.auto", ATTR{power/wakeup}="enabled"
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", DEVPATH=="/devices/platform/soc@0/8c00000.usb/xhci-hcd.*.auto/usb1*", ATTR{power/wakeup}="enabled"

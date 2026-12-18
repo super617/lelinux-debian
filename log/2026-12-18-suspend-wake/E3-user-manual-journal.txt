@@ -1,0 +1,180 @@
+---journal-pm---
+[    8.775871] debian kernel: input: pmic_pwrkey as /devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@1300/c440000.spmi:pmic@0:pon@1300:pwrkey/input/input1
+[    8.776057] debian kernel: rtc-pm8xxx c440000.spmi:pmic@0:rtc@6100: registered as rtc0
+[    8.776209] debian kernel: rtc-pm8xxx c440000.spmi:pmic@0:rtc@6100: setting system clock to 1970-01-01T00:06:36 UTC (396)
+[   10.225335] debian kernel: PMT Remote Wake-up Packet Enable            : YES
+[   14.392596] debian systemd[1]: Starting wtmpdb-update-boot.service - Write boot and shutdown times into wtmpdb...
+[   14.802699] debian systemd-logind[643]: Watching system buttons on /dev/input/event1 (pmic_pwrkey)
+[   14.844420] debian urm[655]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /sys/class/kgsl/kgsl-3d0/touch_wake, Error: No such file or directory
+[   15.092851] debian systemd[1]: Finished wtmpdb-update-boot.service - Write boot and shutdown times into wtmpdb.
+[   21.640867] debian /usr/libexec/gdm-wayland-session[872]: dbus-daemon[872]: [session uid=108 pid=872 pidfd=5] Activating service name='org.gnome.Settings.GlobalShortcutsProvider' requested by ':1.36' (uid=108 pid=1281 comm="/usr/libexec/xdg-desktop-portal-gnome")
+[   21.702821] debian /usr/libexec/gdm-wayland-session[872]: dbus-daemon[872]: [session uid=108 pid=872 pidfd=5] Successfully activated service 'org.gnome.Settings.GlobalShortcutsProvider'
+[   22.737251] debian systemd[1]: Starting adbd.service - Android Debug Bridge (ADB) daemon...
+[   22.854937] debian adbd[1337]: 12-18 11:27:53.483  1337  1337 E adbd    : auth.cpp:204 Failed to get adbd socket: Success
+[   22.854937] debian adbd[1337]: 12-18 11:27:53.483  1337  1337 E adbd    : adbd_auth.cpp:98 adbd_auth: failed to get adbd authentication socket: Success
+[   22.855833] debian adbd[1337]: 12-18 11:27:53.483  1337  1339 E adbd    : adbd_auth.cpp:300 adbd_auth: socket unavailable, disabling user prompts
+[   22.855833] debian adbd[1337]: 12-18 11:27:53.483  1337  1337 I adbd    : main.cpp:306 adbd started
+[   22.855833] debian adbd[1337]: 12-18 11:27:53.484  1337  1340 I adbd    : usb_ffs.cpp:275 opening control endpoint /dev/usb-ffs/adb/ep0
+[   22.855833] debian adbd[1337]: 12-18 11:27:53.484  1337  1340 I adbd    : usb.cpp:154 UsbFfsConnection constructed
+[   22.856515] debian adbd[1337]: 12-18 11:27:53.484  1337  1342 I adbd    : usb.cpp:261 UsbFfs-monitor thread spawned
+[   22.880967] debian adbd[1337]: 12-18 11:27:53.509  1337  1342 I adbd    : usb.cpp:300 USB event: FUNCTIONFS_BIND
+[   22.886096] debian systemd[1]: Started adbd.service - Android Debug Bridge (ADB) daemon.
+[   23.162342] debian adbd[1337]: 12-18 11:27:53.790  1337  1342 I adbd    : usb.cpp:300 USB event: FUNCTIONFS_ENABLE
+[   23.162792] debian adbd[1337]: 12-18 11:27:53.791  1337  1359 I adbd    : usb.cpp:407 UsbFfs-worker thread spawned
+[   23.683702] debian adbd[1337]: 12-18 11:27:54.312  1337  1337 I adbd    : adb.cpp:173 UsbFfs: already offline
+[   23.683702] debian adbd[1337]: 12-18 11:27:54.312  1337  1337 I adbd    : adb.cpp:395 authentication not required
+[   30.278600] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.343864] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.407133] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.472328] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.488692] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.565122] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.628976] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.693114] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.755588] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.820467] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.902167] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.957619] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   31.012048] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   31.085361] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   31.166477] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   31.222391] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   31.297273] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   31.353820] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   31.411096] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   31.488356] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   31.545503] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   31.601813] debian kernel: wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   33.426736] debian systemd[1554]: Starting org.gnome.SettingsDaemon.MediaKeys.service - GNOME keyboard shortcuts service...
+[   33.468105] debian systemd[1554]: Starting org.gnome.SettingsDaemon.Smartcard.service - GNOME smartcard service...
+[   33.544100] debian systemd[1554]: Started org.gnome.SettingsDaemon.Smartcard.service - GNOME smartcard service.
+[   33.544200] debian systemd[1554]: Reached target org.gnome.SettingsDaemon.Smartcard.target - GNOME smartcard target.
+[   34.318815] debian systemd[1554]: Started org.gnome.SettingsDaemon.MediaKeys.service - GNOME keyboard shortcuts service.
+[   34.320733] debian systemd[1554]: Reached target org.gnome.SettingsDaemon.MediaKeys.target - GNOME keyboard shortcuts target.
+[   34.439540] debian blueman.desktop[1830]: blueman-applet 11.28.05 WARNING  PluginManager:93 load_plugin: Failed to start plugin GameControllerWakelock: Only X11 platform is supported
+[   34.700141] debian dbus-daemon[1576]: [session uid=1000 pid=1576 pidfd=5] Activating service name='org.gnome.Settings.GlobalShortcutsProvider' requested by ':1.75' (uid=1000 pid=2118 comm="/usr/libexec/xdg-desktop-portal-gnome")
+[   34.797253] debian dbus-daemon[1576]: [session uid=1000 pid=1576 pidfd=5] Successfully activated service 'org.gnome.Settings.GlobalShortcutsProvider'
+[   44.914290] debian systemd[819]: Reached target shutdown.target - Shutdown.
+[   87.743305] debian systemd-logind[643]: The system will suspend now!
+[   87.753065] debian ModemManager[743]: <msg> [sleep-monitor-systemd] system is about to suspend
+[   87.753197] debian NetworkManager[716]: <info>  [1797560970.6438] manager: sleep: sleep requested (sleeping: no  enabled: yes)
+[   87.753689] debian NetworkManager[716]: <info>  [1797560970.6443] device (p2p-dev-wlan0): state change: disconnected -> unmanaged (reason 'unmanaged-sleeping', managed-type: 'full')
+[   87.754601] debian NetworkManager[716]: <info>  [1797560970.6452] manager: NetworkManager state is now ASLEEP
+[   88.697200] debian systemd[1]: Reached target sleep.target - Sleep.
+[   88.704626] debian systemd[1]: Starting systemd-suspend.service - System Suspend...
+[   88.746329] debian systemd-sleep[2345]: Successfully froze unit 'user.slice'.
+[   88.754498] debian systemd-sleep[2345]: Performing sleep operation 'suspend'...
+[   88.756448] debian kernel: PM: suspend entry (deep)
+[   91.857144] debian kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+[   91.857237] debian kernel: hifDeviceSuspend: enter
+[   91.857352] debian kernel: fxpm, fxgmac_suspend callin
+[   91.857465] debian kernel: fxpm,_fxgmac_shutdown, callin
+[   91.860191] debian kernel: fxpm,_fxgmac_shutdown, save pci state done.
+[   91.860271] debian kernel: fxpm,_fxgmac_shutdown callout, enable wake=1.
+[   91.860330] debian kernel: fxpm, fxgmac_suspend callout to sleep
+[   91.871571] debian adbd[1337]: 12-18 11:30:23.662  1337  1342 I adbd    : usb.cpp:300 USB event: FUNCTIONFS_DISABLE
+[   91.913684] debian bluetoothd[600]: Controller resume with wake event 0x0
+[   91.913854] debian systemd-sleep[2345]: System returned from sleep operation 'suspend'.
+[   91.915013] debian kernel: PM: suspend exit
+[   91.937210] debian systemd[1]: Stopping adbd.service - Android Debug Bridge (ADB) daemon...
+[   92.016859] debian systemd[1]: adbd.service: Deactivated successfully.
+[   92.017764] debian systemd[1]: Stopped adbd.service - Android Debug Bridge (ADB) daemon.
+[   92.026607] debian systemd[1]: Starting adbd.service - Android Debug Bridge (ADB) daemon...
+[   92.076893] debian adbd[2401]: 12-18 11:30:23.881  2401  2401 E adbd    : auth.cpp:204 Failed to get adbd socket: Success
+[   92.076893] debian adbd[2401]: 12-18 11:30:23.881  2401  2401 E adbd    : adbd_auth.cpp:98 adbd_auth: failed to get adbd authentication socket: Success
+[   92.078011] debian adbd[2401]: 12-18 11:30:23.881  2401  2403 E adbd    : adbd_auth.cpp:300 adbd_auth: socket unavailable, disabling user prompts
+[   92.078011] debian adbd[2401]: 12-18 11:30:23.881  2401  2401 I adbd    : main.cpp:306 adbd started
+[   92.078011] debian adbd[2401]: 12-18 11:30:23.881  2401  2404 I adbd    : usb_ffs.cpp:275 opening control endpoint /dev/usb-ffs/adb/ep0
+[   92.078011] debian adbd[2401]: 12-18 11:30:23.881  2401  2404 I adbd    : usb.cpp:154 UsbFfsConnection constructed
+[   92.078011] debian adbd[2401]: 12-18 11:30:23.882  2401  2406 I adbd    : usb.cpp:261 UsbFfs-monitor thread spawned
+[   92.110006] debian adbd[2401]: 12-18 11:30:23.914  2401  2406 I adbd    : usb.cpp:300 USB event: FUNCTIONFS_BIND
+[   92.114928] debian systemd[1]: Started adbd.service - Android Debug Bridge (ADB) daemon.
+[   92.130531] debian systemd-sleep[2345]: Successfully thawed unit 'user.slice'.
+[   92.139435] debian systemd[1]: systemd-suspend.service: Deactivated successfully.
+[   92.140781] debian systemd[1]: Finished systemd-suspend.service - System Suspend.
+[   92.142481] debian systemd[1]: Stopped target sleep.target - Sleep.
+[   92.142822] debian systemd[1]: Reached target suspend.target - Suspend.
+[   92.143530] debian systemd[1]: Stopped target suspend.target - Suspend.
+[   92.145047] debian systemd-logind[643]: Operation 'suspend' finished.
+[   92.149658] debian ModemManager[743]: <msg> [sleep-monitor-systemd] system is resuming
+[   92.151713] debian NetworkManager[716]: <info>  [1797561023.9547] manager: sleep: wake requested (sleeping: yes  enabled: yes)
+[   92.151918] debian NetworkManager[716]: <info>  [1797561023.9564] device (eth0): state change: activated -> unmanaged (reason 'unmanaged-sleeping', managed-type: 'full')
+[   92.179638] debian NetworkManager[716]: <info>  [1797561023.9841] device (wlan0): state change: disconnected -> unmanaged (reason 'unmanaged-sleeping', managed-type: 'full')
+[   92.576128] debian adbd[2401]: 12-18 11:30:24.380  2401  2406 I adbd    : usb.cpp:300 USB event: FUNCTIONFS_ENABLE
+[   92.577201] debian adbd[2401]: 12-18 11:30:24.381  2401  2444 I adbd    : usb.cpp:407 UsbFfs-worker thread spawned
+[   92.657177] debian adbd[2401]: 12-18 11:30:24.461  2401  2401 I adbd    : adb.cpp:173 UsbFfs: already offline
+[   92.657177] debian adbd[2401]: 12-18 11:30:24.461  2401  2401 I adbd    : adb.cpp:395 authentication not required
+---sys-power---
+autosleep
+disk
+freeze_filesystems
+hibernate_compression_threads
+image_size
+mem_sleep
+pm_async
+pm_freeze_timeout
+reserved_size
+resume
+resume_offset
+state
+suspend_stats
+sync_on_suspend
+wake_lock
+wake_unlock
+wakeup_count
+---pm-debug---
+cat: /sys/power/pm_debug_messages: No such file or directory
+---wakeup-attrs---
+/sys/devices/platform/soc@0/a600000.usb/power/wakeup=enabled
+/sys/devices/platform/soc@0/8c00000.usb/power/wakeup=
+/sys/bus/usb/devices/usb1/power/wakeup=disabled
+/sys/bus/usb/devices/1-1/power/wakeup=disabled
+/sys/bus/usb/devices/1-1.2/power/wakeup=enabled
+/sys/class/input/input1/device/power/wakeup=enabled
+/sys/devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@1300/pwrkey/power/wakeup=
+---wakeup6---
+/sys/devices/platform/soc@0/c263000.thermal-sensor
+/sys/devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-bat
+/sys/devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-usb
+/sys/devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-wls
+/sys/devices/platform/pmic-glink/pmic_glink.ucsi.0
+/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.2
+/sys/devices/platform/soc@0/4080000.remoteproc
+/sys/devices/platform/soc@0/3700000.remoteproc
+/sys/devices/platform/soc@0/a300000.remoteproc
+/sys/devices/platform/pmic-glink/pmic_glink.ucsi.0/power_supply/ucsi-source-psy-pmic_glink.ucsi.01
+/sys/devices/platform/soc@0/c265000.thermal-sensor
+/sys/devices/platform/soc@0/1c00000.pcie/pci0000:00/0000:00:00.0/0000:01:00.0
+/sys/devices/platform/soc@0/9c0000.geniqup/99c000.serial
+/sys/devices/platform/soc@0/a600000.usb
+/sys/devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@1300/c440000.spmi:pmic@0:pon@1300:pwrkey
+/sys/devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:rtc@6100
+/sys/devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:rtc@6100/rtc/rtc0/alarmtimer.1.auto
+---wakeup6dev---
+enabled
+enabled
+enabled
+enabled
+enabled
+enabled
+enabled
+enabled
+enabled
+enabled
+enabled
+enabled
+enabled
+enabled
+enabled
+enabled
+enabled
+---printk---
+4	4	1	7
+---sleepconf---
+[Sleep]
+---hooks---
+#!/bin/sh
+# The gadget is bound to the UDC once at boot; after a resume it is not re-bound
+# and adb reports "offline" forever, so re-run the unit's own setup/activate.
+[ "$1" = "post" ] || exit 0
+systemctl restart adbd.service

@@ -1,0 +1,60 @@
+# DPU -119 upstream findings (host-side, no patch made)
+
+## Exact upstream/Qualcomm fixes found
+Qualcomm `kernel` repo branches `qcom-next`, `qcom-7.3`, and `qcom-6.18.y` have
+a 5-patch series from Oct 2026 (FROMLIST, Mahadevan P / Jessica Zhang; link
+https://lore.kernel.org/all/20261008-lm_fixes_final-v4-1-fa986071c3c1@oss.qualcomm.com/).
+The relevant commits on `qcom-next`:
+
+1. `1ef6b3a4ae5395914f6eb79c501121da04cd7723`
+   "FROMLIST: drm/msm/dpu: split modes a single layer mixer cannot clock"
+   Adds `dpu_crtc_num_lm_for_mode()`: if `hdisplay > threshold` OR adjusted mode
+   clock > `max_core_clk_rate`, request 2 LMs. Still uses MAX_HDISPLAY_SPLIT.
+2. `e5746062b3ea814b4a0f0e52a5a2643ea98ea5e5d3` (actual sha in repo:
+   `e5746062b3ea814b4a0f0e52a5a2643ea98ae5d3`)
+   "FROMLIST: drm/msm/dpu: do not assume a merged datapath when validating mode clock"
+3. `062db35048b9a05358d14e4ed53071789766178c`
+   "FROMLIST: drm/msm/dpu: check mode against PINGPONG or DSC max width"
+   Removes `MAX_HDISPLAY_SPLIT 1080`; introduces
+   `msm_display_get_max_pingpong_width()`:
+   - DPU core_major_ver < 6: `DPU_1_x_MAX_PINGPONG_WIDTH` = 4096
+   - DPU core_major_ver >= 6: `DPU_6_x_MAX_PINGPONG_WIDTH` = 5120
+   and feeds that as `max_hdisplay_split` into `dpu_crtc_num_lm_for_mode()`.
+   It also replaces `catalog->caps->max_mixer_width` checks in
+   `_dpu_crtc_check_and_setup_lm_bounds()` and `dpu_crtc_mode_valid()` with the
+   same pingpong-width helper.
+4. `7a4f94ca071ef46432a75c5c13bdf5b5a00f284b`
+   "FROMLIST: drm/msm/dpu: limit the mode width to a pipe if the LM has no source split"
+5. `37340b8345d718f124e72edd908d2a2e06565a3d`
+   "FROMLIST: drm/msm/dpu: program the source split order for split planes"
+
+Other: `b9699dd862760e642807a2bc226e4d127e35dcb7` "drm/msm/dpu: don't try using
+2 LMs if only one DSC is available" (already upstream, unrelated to DSPP).
+
+## Why this fixes our case
+- SC7280 = DPU 7.2 -> `core_major_ver >= 6` -> `max_hdisplay_split = 5120`.
+- 1920x1080 has `hdisplay=1920 <= 5120`; adjusted mode clock for 1080p60
+  (~148.5 MHz) is far below max_core_clk_rate -> `dpu_crtc_num_lm_for_mode()`
+  returns **1 LM** instead of 2.
+- Then `topology.num_dspp = topology.num_lm = 1`; the single LM is LM_0 which
+  has `DSPP_0` -> reservation succeeds instead of trying the LM_2+LM_3 pair
+  with no DSPP -> no `LM_2/LM_3 invalid DSPP_-1` / -119.
+- Newer catalog also dropped `.max_mixer_width` from `sc7280_dpu_caps` (uses
+  `max_linewidth = 2400` and pingpong width helper).
+
+## Status / source currency
+- `qcom-next`, `qcom-7.3`, `qcom-6.18.y` raw `dpu_crtc.c` all contain
+  `dpu_crtc_num_lm_for_mode()` + `msm_display_get_max_pingpong_width()`.
+- `qcom-7.2` raw still has `#define MAX_HDISPLAY_SPLIT 1080` and the old
+  `(mode->hdisplay > MAX_HDISPLAY_SPLIT) ? 2 : 1`.
+- `torvalds/linux` master raw still has `MAX_HDISPLAY_SPLIT` (FROMLIST series is
+  not in mainline yet), and current linux-next raw also still has it.
+- No local patch proposed yet; candidate is backporting the FROMLIST series
+  (at minimum 1ef6b3a + e574606 + 062db350), adapted to 7.2 sources, via
+  `boards/quectel-pi-h1/kernel/patches/`.
+
+## Pending
+- Board is off USB after GNOME ScreenSaver unblank test; needs power cycle.
+- After power cycle: capture drm.debug=0x1e unblank cycle to a file on board to
+  confirm exact topology numbers + ctm/gamma_lut, then decide/backport.
+- Also still pending: deep-mode USB wake retest.

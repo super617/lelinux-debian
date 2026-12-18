@@ -1,0 +1,66 @@
+2026-12-18 11:25:53
+ 11:25:52 up 1 min,  1 user,  load average: 4.09, 1.71, 0.63
+[s2idle] deep
+---restorelog---
+---ps---
+---dmesg-pm---
+[    5.229723] rtc-pm8xxx c440000.spmi:pmic@0:rtc@6100: registered as rtc0
+[    5.236783] rtc-pm8xxx c440000.spmi:pmic@0:rtc@6100: setting system clock to 1970-01-01T00:02:37 UTC (157)
+[   29.019168] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   29.083579] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   29.137445] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   29.207270] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   29.277574] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   29.361176] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   29.432642] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   29.506169] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   29.570447] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   29.641174] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   29.716622] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   29.779429] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   29.836357] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   29.916797] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   29.992372] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.065108] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.165379] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.241692] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.321367] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.421333] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.496502] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   30.570219] wsa883x-codec sdw:1:0:0217:0202:00:1: DPN_PortCtrl register write failed for port 1
+[   69.607246] PM: suspend entry (s2idle)
+[   72.806329] Restarting tasks: Starting
+[   72.811987] Restarting tasks: Done
+[   72.873986] PM: suspend exit
+---dmesg-tail---
+[   80.478049] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   80.565290] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   80.601937] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   80.694125] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   80.722177] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   80.806468] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   80.834455] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   80.918548] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   80.946211] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.029594] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.058178] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.146012] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.174596] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.262019] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.290233] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.374663] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.410086] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.494427] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.526104] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.609985] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.637975] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.722543] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.750168] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.834051] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.862549] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.946103] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   81.974034] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   82.062345] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   82.090325] Goodix-TS 3-0014: Error reading 1 bytes from 0x8140: -6
+[   82.117704] Goodix-TS 3-0014: I2C communication failure: -6
+4	4	1	7

@@ -1,0 +1,27 @@
+19:38:19
+7.2.0-qcom-next-20260826
+ 19:38:19 up 0 min,  0 users,  load average: 6.56, 1.53, 0.51
+---connectors---
+card0-DP-1: status=disconnected enabled=disabled dpms=On
+card0-DP-2: status=disconnected enabled=disabled dpms=On
+card0-HDMI-A-1: status=connected enabled=enabled dpms=On
+card0-Writeback-1: status=unknown enabled=disabled dpms=On
+---dpu-errors---
+[   16.834965]  MultiMedia3 Playback: ASoC: no backend DAIs enabled for MultiMedia3 Playback, possibly missing ALSA mixer-based routing or UCM profile
+---wakeup-chain---
+/sys/devices/platform/soc@0/8c00000.usb/power/wakeup=enabled
+/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/power/wakeup=enabled
+/sys/bus/usb/devices/usb1/power/wakeup=enabled
+/sys/bus/usb/devices/1-1/power/wakeup=enabled
+/sys/bus/usb/devices/1-1.1/power/wakeup=enabled
+/sys/bus/usb/devices/1-1.2/power/wakeup=enabled
+---sessions---
+ 1 107 gnome-initial-setup -     857 manager-early -    no -
+c1 107 gnome-initial-setup seat0 832 greeter       tty1 no -
+---mem---
+s2idle [deep]
+---udev-rule---
+# Enable wakeup only on the USB-A chain under usb_2 (8c00000.usb): xHCI
+# (index varies), its root hub and all downstream hubs/HID devices.
+ACTION=="add|bind", SUBSYSTEM=="platform", DEVPATH=="/devices/platform/soc@0/8c00000.usb/xhci-hcd.*.auto", ATTR{power/wakeup}="enabled"
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", DEVPATH=="/devices/platform/soc@0/8c00000.usb/xhci-hcd.*.auto/usb1*", ATTR{power/wakeup}="enabled"

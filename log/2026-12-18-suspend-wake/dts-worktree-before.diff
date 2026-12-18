@@ -1,0 +1,142 @@
+diff --git a/boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts b/boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts
+index f965954..5d9c224 100644
+--- a/boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts
++++ b/boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts
+@@ -289,10 +289,11 @@
+ 
+ 
+ /*
+- * Bluetooth: the onboard QCA1023 (SOC 0x23, hci_qca ROME path) sits on uart7;
+- * rb3gen2 puts a wcn6750-bt node there. BT_EN is tlmm85.
++ * Bluetooth: the onboard QCA9377 sits on uart7, but rb3gen2 puts a wcn6750-bt
++ * node there (hence "setting up wcn6750" and 0xfc00 timeouts). BT_EN is tlmm85.
+  */
+ &wcn6750_pmu {
++	/* hci_qca must own BT_EN for the ROME path; the pmu keeps the wifi rails */
+ 	/delete-property/ bt-enable-gpios;
+ };
+ 
+@@ -303,7 +304,7 @@
+ 		max-speed = <3000000>;
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&bt_en>;
+-		/* The module is board-powered: drop the wcn6750 pmu supplies */
++		/* QCA9377 is board-powered: drop the wcn6750 pmu supplies */
+ 		/delete-property/ vddrfacmn-supply;
+ 		/delete-property/ vddaon-supply;
+ 		/delete-property/ vddbtcmx-supply;
+@@ -314,30 +315,73 @@
+ };
+ 
+ /*
+- * QCA1023 module rails (tlmm132 3V3, tlmm130 1V8), shared by BT and Wi-Fi.
+- * Always on: BT has no other consumer to enable them.
++ * USB host: all four USB-A ports hang off an external hub U1701(CH334F) whose
++ * upstream connects to the SoC's usb_2 (0x8c00000), not the Type-C usb_1. usb_2
++ * is status=disabled in kodiak.dtsi; enable it with the values used in the
++ * vendor dtb_a: host mode, USB2 only, plus the U1/U2/LPM-disable quirks (the hub
++ * handles LPM poorly and enumeration fails without them).
++ */
++&usb_2 {
++	dr_mode = "host";
++	maximum-speed = "high-speed";
++	snps,dis_u2_susphy_quirk;
++	snps,dis_enblslpm_quirk;
++	snps,dis-u2-entry-quirk;
++	snps,dis-u1-entry-quirk;
++	status = "okay";
++};
++
++&usb_2_hsphy {
++	vdda-pll-supply = <&vreg_l10c_0p88>;
++	vdda18-supply = <&vreg_l1c_1p8>;
++	vdda33-supply = <&vreg_l2b_3p072>;
++	status = "okay";
++};
++
++/*
++ * Without these two wakeup sources a suspended board can only be recovered by
++ * cutting power: the power key is ignored and the Type-C controller (adb) is
++ * not allowed to wake the system.
++ */
++&usb_1 {
++	wakeup-source;
++};
++
++&pon_pwrkey {
++	wakeup-source;
++};
++
++/*
++ * QCA9377 ("QCA1023", FC900E) SDIO Wi-Fi on sdhc_1.
++ * Power comes from two fixed rails (tlmm 132 = 3V3, 130 = 1V8) and CHIP_EN is
++ * tlmm84, driven high on power-up by mmc-pwrseq-simple instead of the vendor's
++ * sdhci-msm probe hack (commit d997c87722). Nothing here touches sdhci-msm.
+  */
+ / {
+ 	wifi_3v3_vreg: wifi-3v3-vreg {
+ 		compatible = "regulator-fixed";
+ 		regulator-name = "wifi_3v3_vreg";
++		/* The rails power the module, not only the MMC host. */
+ 		regulator-always-on;
+ 		regulator-boot-on;
+ 		gpios = <&tlmm 132 GPIO_ACTIVE_HIGH>;
+ 		regulator-min-microvolt = <3000000>;
+ 		regulator-max-microvolt = <3000000>;
+ 		enable-active-high;
++		status = "okay";
+ 	};
+ 
+ 	wifi_1v8_vreg: wifi-1v8-vreg {
+ 		compatible = "regulator-fixed";
+ 		regulator-name = "wifi_1v8_vreg";
++		/* Always on for the same reason as the 3V3 rail. */
+ 		regulator-always-on;
+ 		regulator-boot-on;
+ 		gpios = <&tlmm 130 GPIO_ACTIVE_HIGH>;
+ 		regulator-min-microvolt = <1800000>;
+ 		regulator-max-microvolt = <1800000>;
+ 		enable-active-high;
++		status = "okay";
+ 	};
+ 
+ 	wifi_pwrseq: wifi-pwrseq {
+@@ -348,8 +392,8 @@
+ 	};
+ };
+ 
+-/* QCA1023 Wi-Fi on sdhc_1 (SDIO). 7.2's sdc1 states carry no bias/drive, so
+- * CMD fails CRC; these are the vendor DT's values. */
++/* 7.2's sdc1 states carry no bias/drive, so nothing gets applied and CMD
++ * fails CRC; these are the vendor DT's values. */
+ &sdc1_clk {
+ 	bias-disable;
+ 	drive-strength = <16>;
+@@ -384,27 +428,3 @@
+ 	vqmmc-supply = <&wifi_1v8_vreg>;
+ 	mmc-pwrseq = <&wifi_pwrseq>;
+ };
+-
+-/*
+- * USB host: all four USB-A ports hang off an external hub U1701(CH334F) whose
+- * upstream connects to the SoC's usb_2 (0x8c00000), not the Type-C usb_1. usb_2
+- * is status=disabled in kodiak.dtsi; enable it with the values used in the
+- * vendor dtb_a: host mode, USB2 only, plus the U1/U2/LPM-disable quirks (the hub
+- * handles LPM poorly and enumeration fails without them).
+- */
+-&usb_2 {
+-	dr_mode = "host";
+-	maximum-speed = "high-speed";
+-	snps,dis_u2_susphy_quirk;
+-	snps,dis_enblslpm_quirk;
+-	snps,dis-u2-entry-quirk;
+-	snps,dis-u1-entry-quirk;
+-	status = "okay";
+-};
+-
+-&usb_2_hsphy {
+-	vdda-pll-supply = <&vreg_l10c_0p88>;
+-	vdda18-supply = <&vreg_l1c_1p8>;
+-	vdda33-supply = <&vreg_l2b_3p072>;
+-	status = "okay";
+-};

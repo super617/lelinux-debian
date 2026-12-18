@@ -1,0 +1,114 @@
+---dmesg-since-resume---
+[ 2973.506152] dwc3-qcom a600000.usb: port-1 HS-PHY not in L2
+[ 2974.507894] Restarting tasks: Starting
+[ 2974.514402] Restarting tasks: Done
+[ 2974.584080] PM: suspend exit
+[ 2974.665528] dwc3-qcom a600000.usb: request 00000000c837cf9f was not queued to ep0out
+[ 2974.929149] [drm:_dpu_rm_check_lm_and_get_connected_blks] [dpu error]LM_2, invalid DSPP_-1
+[ 2974.941740] [drm:_dpu_rm_check_lm_and_get_connected_blks] [dpu error]LM_3, invalid DSPP_-1
+[ 2974.958642] [drm:_dpu_rm_make_reservation] [dpu error]unable to find appropriate mixers
+[ 2974.966906] [drm:dpu_rm_reserve] [dpu error]failed to reserve hw resources: -119
+[ 2980.638704] [drm:_dpu_rm_check_lm_and_get_connected_blks] [dpu error]LM_2, invalid DSPP_-1
+[ 2980.647309] [drm:_dpu_rm_check_lm_and_get_connected_blks] [dpu error]LM_3, invalid DSPP_-1
+[ 2980.655881] [drm:_dpu_rm_make_reservation] [dpu error]unable to find appropriate mixers
+[ 2980.664169] [drm:dpu_rm_reserve] [dpu error]failed to reserve hw resources: -119
+---drm---
+/sys/class/drm/card0-DP-1/status=disconnected
+/sys/class/drm/card0-DP-2/status=disconnected
+/sys/class/drm/card0-HDMI-A-1/status=connected
+/sys/class/drm/card0-Writeback-1/status=unknown
+/sys/class/drm/card0-DP-1/enabled=disabled
+/sys/class/drm/card0-DP-2/enabled=disabled
+/sys/class/drm/card0-HDMI-A-1/enabled=disabled
+/sys/class/drm/card0-Writeback-1/enabled=disabled
+/sys/class/drm/card0-DP-1/dpms=On
+/sys/class/drm/card0-DP-2/dpms=On
+/sys/class/drm/card0-HDMI-A-1/dpms=Off
+/sys/class/drm/card0-Writeback-1/dpms=On
+---backlight---
+cat: '/sys/class/backlight/*/brightness': No such file or directory
+cat: '/sys/class/backlight/*/max_brightness': No such file or directory
+/sys/class/backlight/* brightness= max=
+---journal-resume---
+[ 2974.619475] debian avahi-daemon[569]: Withdrawing address record for 192.168.3.114 on eth0.
+[ 2974.619547] debian avahi-daemon[569]: Leaving mDNS multicast group on interface eth0.IPv4 with address 192.168.3.114.
+[ 2974.619675] debian avahi-daemon[569]: Interface eth0.IPv4 no longer relevant for mDNS.
+[ 2974.621795] debian avahi-daemon[569]: Withdrawing address record for fe80::4c1d:df29:2e05:8918 on eth0.
+[ 2974.621864] debian avahi-daemon[569]: Leaving mDNS multicast group on interface eth0.IPv6 with address fe80::4c1d:df29:2e05:8918.
+[ 2974.621924] debian avahi-daemon[569]: Interface eth0.IPv6 no longer relevant for mDNS.
+[ 2974.627372] debian NetworkManager[695]: <info>  [1797568414.4247] manager: NetworkManager state is now CONNECTED_GLOBAL
+[ 2974.632041] debian kernel: fxgmac_close callin
+[ 2974.655550] debian kernel: free_channels, tx_ring=00000000d3604d57
+[ 2974.655653] debian kernel: free_channels, rx_ring=000000007ca72032
+[ 2974.655677] debian kernel: [drm:_dpu_rm_check_lm_and_get_connected_blks] [dpu error]LM_2, invalid DSPP_-1
+[ 2974.655701] debian kernel: free_channels, channel=00000000d80239fc
+[ 2974.669085] debian kernel: fxgmac_close callout
+[ 2974.669136] debian kernel: [drm:_dpu_rm_check_lm_and_get_connected_blks] [dpu error]LM_3, invalid DSPP_-1
+[ 2974.671626] debian NetworkManager[695]: <info>  [1797568414.4689] manager: NetworkManager state is now CONNECTED_LOCAL
+[ 2974.671813] debian NetworkManager[695]: <info>  [1797568414.4691] device (wlan0): state change: disconnected -> unmanaged (reason 'unmanaged-sleeping', managed-type: 'full')
+[ 2974.673935] debian dbus-daemon[581]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.11' (uid=0 pid=695 comm="/usr/sbin/NetworkManager --no-daemon")
+[ 2974.677081] debian systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+[ 2974.689197] debian kernel: [drm:_dpu_rm_make_reservation] [dpu error]unable to find appropriate mixers
+[ 2974.689325] debian kernel: [drm:dpu_rm_reserve] [dpu error]failed to reserve hw resources: -119
+[ 2974.694206] debian NetworkManager[695]: <info>  [1797568414.4915] device (eth0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[ 2974.696822] debian kernel: fxgmac_open callin
+[ 2974.700283] debian gnome-shell[3379]: Page flip failed: drmModeAtomicCommit: No XENIX semaphores available
+[ 2974.700323] debian gnome-shell[3379]: Failed to post KMS update: drmModeAtomicCommit: No XENIX semaphores available
+[ 2974.708845] debian kernel: alloc_channels, channel_head=00000000a8475b82, size=4*1344
+[ 2974.709065] debian kernel: alloc_channels, tx_ring=00000000ebb1e52a, size=1*192
+[ 2974.715326] debian kernel: alloc_channels, rx_ring=00000000fb5cf3a3, size=4*192
+[ 2974.718870] debian gnome-shell[3379]: Page flip failed: drmModeAtomicCommit: Invalid argument
+[ 2974.725195] debian kernel: alloc_channels callout ok
+[ 2974.725314] debian kernel: fxgmac_alloc_ring..ch=0, tx_desc_cnt=1024, rx_desc_cnt=1024
+[ 2974.731632] debian dbus-daemon[581]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+[ 2974.731937] debian systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+[ 2974.732224] debian kernel: fxgmac_alloc_ring..ch=1, tx_desc_cnt=1024, rx_desc_cnt=1024
+[ 2974.735125] debian gnome-shell[3379]: Page flip failed: drmModeAtomicCommit: Invalid argument
+[ 2974.745718] debian kernel: fxgmac_alloc_ring..ch=2, tx_desc_cnt=1024, rx_desc_cnt=1024
+[ 2974.745847] debian kernel: fxgmac_alloc_ring..ch=3, tx_desc_cnt=1024, rx_desc_cnt=1024
+[ 2974.752725] debian kernel: alloc_rings callout ok
+[ 2974.756166] debian kernel: fxgmac start callin here.
+[ 2974.763436] debian kernel: CHIP_RESET 0x80000001
+[ 2974.772771] debian adbd[5200]: 12-18 12:33:34.569  5200  5206 I adbd    : usb.cpp:300 USB event: FUNCTIONFS_ENABLE
+[ 2974.773194] debian adbd[5200]: 12-18 12:33:34.570  5200  5238 I adbd    : usb.cpp:407 UsbFfs-worker thread spawned
+[ 2974.789951] debian kernel: fxgmac_write_ephy_reg id 16 ok, ctrl=0x08100204, data=0x0000006a
+[ 2974.790032] debian kernel: fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000052
+[ 2974.790092] debian kernel: fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000231d
+[ 2974.797262] debian kernel: fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000051
+[ 2974.804586] debian kernel: fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x000004a9
+[ 2974.811856] debian kernel: fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000057
+[ 2974.819126] debian kernel: fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000274c
+[ 2974.826380] debian kernel: fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00c
+[ 2974.833706] debian kernel: fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000070
+[ 2974.840971] debian kernel: fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00d
+[ 2974.848236] debian kernel: fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[ 2974.855492] debian kernel: fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00e
+[ 2974.862768] debian kernel: fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00002600
+[ 2974.870030] debian kernel: fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000027
+[ 2974.877375] debian kernel: fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000a812
+[ 2974.884668] debian kernel: fxgmac_dismiss_all_int callin
+[ 2974.888665] debian kernel: fxgmac hw init call in
+[ 2974.892388] debian kernel: fxgmac_flush_tx_queues, reg=0x000000000010f33c, val=0x001f0009
+[ 2974.899404] debian kernel: fxgmac_flush_tx_queues wait... reg=0x000000000010f33c, val=0x00000000
+[ 2974.907138] debian kernel: enable_rss callout, rss ctrl reg=0x80001807
+[ 2974.922395] debian kernel: config_wol callout
+[ 2974.922677] debian kernel: need to map TXq(0) to TC
+[ 2974.922812] debian kernel: yt6801 0000:01:00.0 eth0: 1 Tx hardware queues, 8192 byte fifo per queue
+[ 2974.930374] debian kernel: yt6801 0000:01:00.0 eth0: 4 Rx hardware queues, 8192 byte fifo per queue
+[ 2974.938347] debian kernel: fxgmac_write_ephy_reg id 4 ok, ctrl=0x08040204, data=0x00001de1
+[ 2974.945648] debian kernel: fxgmac_write_ephy_reg id 0 ok, ctrl=0x08000204, data=0x00009140
+[ 2974.952853] debian kernel: fxgmac enable rx checksum.
+[ 2974.956716] debian kernel: fxgmac_update_vlan_hash_tabl done, hash tbl=00000000.
+[ 2974.962973] debian kernel: fxgmac enable MAC rx vlan stripping.
+[ 2974.967750] debian kernel: fxgmac_write_ephy_reg id 18 ok, ctrl=0x08120204, data=0x00000c00
+[ 2974.975029] debian kernel: fxgmac hw init callout
+[ 2974.981978] debian kernel: fxgmac_open callout
+[ 2974.982367] debian wpa_supplicant[704]: wlan0: Do not deauthenticate as part of interface deinit since WoWLAN is enabled
+[ 2974.986312] debian NetworkManager[695]: <info>  [1797568414.7836] device (wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[ 2974.986961] debian wpa_supplicant[704]: wlan0: CTRL-EVENT-DSCP-POLICY clear_all
+[ 2974.987006] debian wpa_supplicant[704]: nl80211: deinit ifname=wlan0 disabled_11b_rates=0
+[ 2974.992215] debian NetworkManager[695]: <info>  [1797568414.7895] device (p2p-dev-wlan0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[ 2976.103367] debian adbd[5200]: 12-18 12:33:35.900  5200  5200 I adbd    : adb.cpp:173 UsbFfs: already offline
+[ 2976.103367] debian adbd[5200]: 12-18 12:33:35.900  5200  5200 I adbd    : adb.cpp:395 authentication not required
+---goodix---
+0

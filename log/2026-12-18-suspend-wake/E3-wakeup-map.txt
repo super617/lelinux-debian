@@ -1,0 +1,107 @@
+---pwrkey-dev---
+total 0
+drwxr-xr-x  5 root root    0 Dec 18 11:31 .
+drwxr-xr-x 18 root root    0 Jan  1  1970 ..
+drwxr-xr-x  5 root root    0 Jan  1  1970 c440000.spmi:pmic@0:pon@1300:pwrkey
+drwxr-xr-x  4 root root    0 Jan  1  1970 c440000.spmi:pmic@0:pon@1300:resin
+lrwxrwxrwx  1 root root    0 Dec 18 11:27 driver -> ../../../../../../../bus/platform/drivers/qcom-pon
+-rw-r--r--  1 root root 4096 Dec 18 11:31 driver_override
+-r--r--r--  1 root root 4096 Dec 18 11:31 modalias
+lrwxrwxrwx  1 root root    0 Dec 18 11:31 of_node -> ../../../../../../../firmware/devicetree/base/soc@0/spmi@c440000/pmic@0/pon@1300
+drwxr-xr-x  2 root root    0 Dec 18 11:31 power
+lrwxrwxrwx  1 root root    0 Jan  1  1970 subsystem -> ../../../../../../../bus/platform
+-rw-r--r--  1 root root 4096 Jan  1  1970 uevent
+---pwrkey-node---
+/sys/devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@1300/c440000.spmi:pmic@0:pon@1300:pwrkey
+driver
+driver_override
+input
+modalias
+of_node
+power
+subsystem
+supplier:platform:c440000.spmi
+uevent
+wakeup
+autosuspend_delay_ms
+control
+runtime_active_time
+runtime_status
+runtime_suspended_time
+wakeup
+wakeup_abort_count
+wakeup_active
+wakeup_active_count
+wakeup_count
+wakeup_expire_count
+wakeup_last_time_ms
+wakeup_max_time_ms
+wakeup_prevent_sleep_time_ms
+wakeup_total_time_ms
+/sys/devices/platform/soc@0/c440000.spmi/consumer:platform:c440000.spmi:pmic@0:pon@1300:pwrkey
+auto_remove_on
+consumer
+runtime_pm
+status
+subsystem
+supplier
+sync_state_only
+uevent
+---wakeup-map---
+wakeup1 name=c263000.thermal-sensor dev=/sys/devices/platform/soc@0/c263000.thermal-sensor pw=enabled
+wakeup10 name=qcom-battmgr-bat dev=/sys/devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-bat pw=enabled
+wakeup11 name=qcom-battmgr-usb dev=/sys/devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-usb pw=enabled
+wakeup12 name=qcom-battmgr-wls dev=/sys/devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-wls pw=enabled
+wakeup13 name=pmic_glink.ucsi.0 dev=/sys/devices/platform/pmic-glink/pmic_glink.ucsi.0 pw=enabled
+wakeup14 name=1-1.2 dev=/sys/devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.2 pw=enabled
+wakeup15 name=4080000.remoteproc dev=/sys/devices/platform/soc@0/4080000.remoteproc pw=enabled
+wakeup16 name=3700000.remoteproc dev=/sys/devices/platform/soc@0/3700000.remoteproc pw=enabled
+wakeup17 name=a300000.remoteproc dev=/sys/devices/platform/soc@0/a300000.remoteproc pw=enabled
+wakeup18 name=ucsi-source-psy-pmic_glink.ucsi.01 dev=/sys/devices/platform/pmic-glink/pmic_glink.ucsi.0/power_supply/ucsi-source-psy-pmic_glink.ucsi.01 pw=enabled
+wakeup19 name=wlan dev=/sys/devices/virtual/wakeup/wakeup19/device pw=
+wakeup2 name=c265000.thermal-sensor dev=/sys/devices/platform/soc@0/c265000.thermal-sensor pw=enabled
+wakeup20 name=0000:01:00.0 dev=/sys/devices/platform/soc@0/1c00000.pcie/pci0000:00/0000:00:00.0/0000:01:00.0 pw=enabled
+wakeup21 name=wlan_pno_wl dev=/sys/devices/virtual/wakeup/wakeup21/device pw=
+wakeup22 name=wlan_extscan_wl dev=/sys/devices/virtual/wakeup/wakeup22/device pw=
+wakeup23 name=wlan_wow_wl dev=/sys/devices/virtual/wakeup/wakeup23/device pw=
+wakeup24 name=wlan_auth_req_wl dev=/sys/devices/virtual/wakeup/wakeup24/device pw=
+wakeup25 name=wlan_assoc_req_wl dev=/sys/devices/virtual/wakeup/wakeup25/device pw=
+wakeup26 name=wlan_deauth_rec_wl dev=/sys/devices/virtual/wakeup/wakeup26/device pw=
+wakeup27 name=wlan_disassoc_rec_wl dev=/sys/devices/virtual/wakeup/wakeup27/device pw=
+wakeup28 name=wlan_ap_assoc_lost_wl dev=/sys/devices/virtual/wakeup/wakeup28/device pw=
+wakeup29 name=wlan_auto_shutdown_wl dev=/sys/devices/virtual/wakeup/wakeup29/device pw=
+wakeup3 name=99c000.serial dev=/sys/devices/platform/soc@0/9c0000.geniqup/99c000.serial pw=enabled
+wakeup30 name=qcom_rx_wakelock dev=/sys/devices/virtual/wakeup/wakeup30/device pw=
+wakeup31 name=qcom_sap_wakelock dev=/sys/devices/virtual/wakeup/wakeup31/device pw=
+wakeup32 name=sap_dfs_wakelock dev=/sys/devices/virtual/wakeup/wakeup32/device pw=
+wakeup4 name=mmc2 dev=/sys/devices/virtual/wakeup/wakeup4/device pw=
+wakeup5 name=a600000.usb dev=/sys/devices/platform/soc@0/a600000.usb pw=enabled
+wakeup6 name=mmc1 dev=/sys/devices/virtual/wakeup/wakeup6/device pw=
+wakeup7 name=c440000.spmi:pmic@0:pon@1300:pwrkey dev=/sys/devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@1300/c440000.spmi:pmic@0:pon@1300:pwrkey pw=enabled
+wakeup8 name=c440000.spmi:pmic@0:rtc@6100 dev=/sys/devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:rtc@6100 pw=enabled
+wakeup9 name=alarmtimer.1.auto dev=/sys/devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:rtc@6100/rtc/rtc0/alarmtimer.1.auto pw=enabled
+---udc---
+total 0
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 a600000.usb -> ../../devices/platform/soc@0/a600000.usb/udc/a600000.usb
+---usb-tree---
+total 0
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 1-0:1.0 -> ../../../devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-0:1.0
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 1-1 -> ../../../devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 1-1.1 -> ../../../devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.1
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 1-1:1.0 -> ../../../devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1:1.0
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 1-1.1:1.0 -> ../../../devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.1/1-1.1:1.0
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 1-1.2 -> ../../../devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.2
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 1-1.2:1.0 -> ../../../devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.2/1-1.2:1.0
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 1-1.2:1.1 -> ../../../devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.2/1-1.2:1.1
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 1-1.2:1.2 -> ../../../devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1/1-1/1-1.2/1-1.2:1.2
+lrwxrwxrwx 1 root root 0 Dec 18 11:27 usb1 -> ../../../devices/platform/soc@0/8c00000.usb/xhci-hcd.0.auto/usb1
+/sys/bus/usb/devices/1-0:1.0: 
+/sys/bus/usb/devices/1-1: disabled
+/sys/bus/usb/devices/1-1.1: disabled
+/sys/bus/usb/devices/1-1.1:1.0: 
+/sys/bus/usb/devices/1-1.2: enabled
+/sys/bus/usb/devices/1-1.2:1.0: 
+/sys/bus/usb/devices/1-1.2:1.1: 
+/sys/bus/usb/devices/1-1.2:1.2: 
+/sys/bus/usb/devices/1-1:1.0: 
+/sys/bus/usb/devices/usb1: disabled
