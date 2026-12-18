@@ -410,3 +410,169 @@
 	vdda33-supply = <&vreg_l2b_3p072>;
 	status = "okay";
 };
+
+/* Audio: WCD9370 on SoundWire RX/TX, headset jack and AUX line out. */
+/ {
+	codec_3v3_vreg: regulator-codec-3v3 {
+		compatible = "regulator-fixed";
+		regulator-name = "codec_3v3_vreg";
+		gpios = <&tlmm 68 GPIO_ACTIVE_HIGH>;
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		enable-active-high;
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
+	wcd9370: audio-codec-0 {
+		compatible = "qcom,wcd9370-codec";
+		pinctrl-0 = <&wcd_default>, <&us_euro_hs_sel>;
+		pinctrl-names = "default";
+		reset-gpios = <&tlmm 83 GPIO_ACTIVE_LOW>;
+		us-euro-gpios = <&tlmm 8 GPIO_ACTIVE_HIGH>;
+
+		vdd-buck-supply = <&vreg_l17b_1p7>;
+		vdd-rxtx-supply = <&vreg_l18b_1p8>;
+		vdd-px-supply = <&vreg_l18b_1p8>;
+		vdd-mic-bias-supply = <&vreg_bob_3p296>;
+
+		qcom,micbias1-microvolt = <1800000>;
+		qcom,micbias2-microvolt = <1800000>;
+		qcom,micbias3-microvolt = <1800000>;
+		qcom,micbias4-microvolt = <1800000>;
+		qcom,rx-device = <&wcd937x_rx>;
+		qcom,tx-device = <&wcd937x_tx>;
+
+		#sound-dai-cells = <1>;
+	};
+
+	aw8010: audio-amplifier {
+		compatible = "simple-audio-amplifier";
+		pinctrl-0 = <&aw8010_default>;
+		pinctrl-names = "default";
+		enable-gpios = <&tlmm 142 GPIO_ACTIVE_HIGH>;
+		sound-name-prefix = "Line Out PA";
+	};
+};
+
+&lpass_rx_macro {
+	status = "okay";
+};
+
+&lpass_tx_macro {
+	status = "okay";
+};
+
+&lpass_wsa_macro {
+	status = "disabled";
+};
+
+&swr0 {
+	status = "okay";
+
+	/* LO (port 4) sinterval 0x07 overrides kodiak's 0x03, matching 1.7 fix; delete to revert. */
+	qcom,ports-sinterval-low = /bits/ 8 <0x03 0x3f 0x1f 0x07 0x03>;
+
+	wcd937x_rx: codec@0,4 {
+		compatible = "sdw20217010a00";
+		reg = <0 4>;
+		qcom,rx-port-mapping = <1 2 3 4 5>;
+		qcom,rx-channel-mapping = /bits/ 8 <1 2 1 1 2 1 1 2>;
+	};
+};
+
+&swr1 {
+	status = "okay";
+
+	wcd937x_tx: codec@0,3 {
+		compatible = "sdw20217010a00";
+		reg = <0 3>;
+		qcom,tx-port-mapping = <1 1 2 3>;
+		qcom,tx-channel-mapping = /bits/ 8 <1 2 1 1 2 3 3 4 1 2 3 4>;
+	};
+};
+
+&swr2 {
+	status = "disabled";
+};
+
+&sound {
+	/delete-property/ pinctrl-0;
+	/delete-property/ pinctrl-names;
+
+	compatible = "qcom,qcm6490-idp-sndcard";
+	model = "Quectel-Pi-H1";
+	widgets = "Line", "Line Out";
+	aux-devs = <&aw8010>;
+
+	audio-routing = "IN1_HPHL", "HPHL_OUT",
+			"IN2_HPHR", "HPHR_OUT",
+			"IN3_AUX", "AUX_OUT",
+			"Line Out PA INL", "AUX",
+			"Line Out PA INR", "AUX",
+			"Line Out", "Line Out PA OUTL",
+			"Line Out", "Line Out PA OUTR",
+			"AMIC2", "MIC BIAS2",
+			"TX SWR_ADC1", "ADC2_OUTPUT";
+
+	/delete-node/ wsa-dai-link;
+	/delete-node/ va-dai-link;
+	/delete-node/ mi2s1-playback-dai-link;
+	/delete-node/ dp-dai-link;
+
+	wcd-playback-dai-link {
+		link-name = "WCD Playback";
+
+		codec {
+			sound-dai = <&wcd9370 0>, <&swr0 0>, <&lpass_rx_macro 0>;
+		};
+
+		cpu {
+			sound-dai = <&q6apmbedai RX_CODEC_DMA_RX_0>;
+		};
+
+		platform {
+			sound-dai = <&q6apm>;
+		};
+	};
+
+	wcd-capture-dai-link {
+		link-name = "WCD Capture";
+
+		codec {
+			sound-dai = <&wcd9370 1>, <&swr1 0>, <&lpass_tx_macro 0>;
+		};
+
+		cpu {
+			sound-dai = <&q6apmbedai TX_CODEC_DMA_TX_3>;
+		};
+
+		platform {
+			sound-dai = <&q6apm>;
+		};
+	};
+};
+
+&tlmm {
+	aw8010_default: aw8010-default-state {
+		pins = "gpio142";
+		function = "gpio";
+		drive-strength = <2>;
+		output-low;
+		bias-pull-down;
+	};
+
+	wcd_default: wcd-reset-n-active-state {
+		pins = "gpio83";
+		function = "gpio";
+		drive-strength = <16>;
+		bias-disable;
+	};
+
+	us_euro_hs_sel: us-euro-hs-sel-state {
+		pins = "gpio8";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-pull-down;
+	};
+};
