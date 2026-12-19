@@ -28,6 +28,64 @@
 };
 
 /*
+ * H1 Type-C DP: U2104 is a GPIO SBU/AUX switch on tlmm165/166, not the
+ * rb3gen2 nb7vpq904m retimer (schematic sheets 20-21).
+ */
+/ {
+	usb_1_sbu_mux: usb-1-sbu-mux {
+		compatible = "pericom,pi3usb102", "gpio-sbu-mux";
+
+		enable-gpios = <&tlmm 165 GPIO_ACTIVE_LOW>;
+		select-gpios = <&tlmm 166 GPIO_ACTIVE_HIGH>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&usb_1_sbu_default>;
+
+		mode-switch;
+		orientation-switch;
+
+		port {
+			usb_1_sbu_mux_ep: endpoint {
+				remote-endpoint = <&pmic_glink_sbu_in>;
+			};
+		};
+	};
+};
+
+&i2c1 {
+	/delete-node/ typec-mux@1c;
+};
+
+&pmic_glink_ss_in {
+	remote-endpoint = <&usb_dp_qmpphy_out>;
+};
+
+&pmic_glink_sbu_in {
+	remote-endpoint = <&usb_1_sbu_mux_ep>;
+};
+
+&usb_dp_qmpphy_out {
+	remote-endpoint = <&pmic_glink_ss_in>;
+};
+
+/* H1 has no eDP/mini-DP connector; disable the inherited rb3gen2 eDP path. */
+/ {
+	/delete-node/ dp-connector;
+};
+
+&mdss_edp {
+	status = "disabled";
+};
+
+&mdss_edp_out {
+	/delete-property/ remote-endpoint;
+};
+
+&mdss_edp_phy {
+	status = "disabled";
+};
+
+/*
  * The wpss (WLAN) firmware does not match 7.2 and crash-loops endlessly
  * (measured: 26 rounds at 10s each), holding up udev coldplug and making boot
  * very slow. Re-enable once matching firmware exists.
@@ -578,6 +636,23 @@
 };
 
 &tlmm {
+	usb_1_sbu_default: usb-1-sbu-state {
+		oe-n-pins {
+			pins = "gpio165";
+			function = "gpio";
+			bias-disable;
+			drive-strength = <16>;
+			output-high;
+		};
+
+		sel-pins {
+			pins = "gpio166";
+			function = "gpio";
+			bias-disable;
+			drive-strength = <16>;
+		};
+	};
+
 	aw8010_default: aw8010-default-state {
 		pins = "gpio142";
 		function = "gpio";
