@@ -1,0 +1,4 @@
+# Runtime state written by `buildconfig` (quectel_build/compile/build.sh).
+# Never commit the generated build configuration.
+*
+!.gitignore
