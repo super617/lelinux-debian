@@ -259,7 +259,7 @@ buildpackage()
         _q_err "run 'buildall' first (it ends with tools/make-flash-image.sh)"
         return 1
     fi
-    for file in efi.img system-small.img rawprogram0.xml; do
+    for file in efi.img system-small.img rawprogram0.xml patch0.xml; do
         if [ ! -f "$src/$file" ]; then
             _q_err "buildpackage: $src/$file is missing, the flash set is incomplete"
             _q_err "re-run 'buildall' (or tools/make-flash-image.sh $board)"
@@ -270,7 +270,7 @@ buildpackage()
     dst="$QSDK_ROOT/quectel_build/$version"
     mkdir -p "$dst" || return 1
 
-    for file in efi.img system-small.img rawprogram0.xml; do
+    for file in efi.img system-small.img rawprogram0.xml patch0.xml; do
         cp -f "$src/$file" "$dst/$file" || return 1
     done
     for file in "$src"/rawprogram*.xml; do

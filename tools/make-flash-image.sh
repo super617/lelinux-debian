@@ -124,8 +124,12 @@ mcopy -s -i "$EFI_IMG" "$TMPD"/* ::/ 2>/dev/null
 rm -rf "$TMPD"
 
 # ---- rawprogram0.xml: only efi + system, never the GPT or the boot chain ----
-say "copying $RAWPROGRAM (no patch*.xml, it would rewrite the vendor GPT)"
+say "copying $RAWPROGRAM (only efi + system; patch0.xml is an empty no-op)"
 cp "$SDK/$RAWPROGRAM" "$WORK/rawprogram0.xml"
+PATCH_XML="${RAWPROGRAM%/*}/patch0.xml"
+if [ -f "$SDK/$PATCH_XML" ]; then
+  cp "$SDK/$PATCH_XML" "$WORK/patch0.xml"
+fi
 if [ -n "$FW_SRC" ] && [ -f "$FW_SRC/$FIREHOSE" ]; then
   cp "$FW_SRC/$FIREHOSE" "$WORK/"
 elif [ -f "$WORK/$FIREHOSE" ]; then
