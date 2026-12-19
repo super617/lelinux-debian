@@ -14,6 +14,7 @@ also read `skills/known-issues/SKILL.md`: open defects, unverified paths, work o
 | Task | Skill |
 |---|---|
 | what is left to do, known defects | `skills/known-issues/SKILL.md` |
+| which SoC/board and peripheral chips are actually supported (`支持哪些芯片`) | `skills/supported-chips/SKILL.md` |
 | full build, rootfs, UKI, flash images | `skills/build/SKILL.md` |
 | kernel, patches, config fragments | `skills/kernel-build/SKILL.md` |
 | one driver, fast loop: build just the modules, push the `.ko`, reload | `skills/kernel-driver-debug/SKILL.md` |

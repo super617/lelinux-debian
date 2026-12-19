@@ -14,6 +14,7 @@ renaming one.
 | You need to… | Skill |
 |---|---|
 | know what is still broken or left to do before changing anything (`已知问题`, `继续改造`) | [known-issues](known-issues/SKILL.md) |
+| know which SoC/board and which peripheral chips are really supported, with evidence (`支持哪些芯片`, "is the QCA1023 supported") | [supported-chips](supported-chips/SKILL.md) |
 | build the whole image (`./build-firmware.sh <board>`), or understand the six stages | [build](build/SKILL.md) |
 | build or patch the kernel (`编内核`, "my patch is not in `msm.ko`") | [kernel-build](kernel-build/SKILL.md) |
 | iterate on one driver without rebuilding the image (`驱动调试`, `单编 ko`, "为什么我的改动没生效") | [kernel-driver-debug](kernel-driver-debug/SKILL.md) |

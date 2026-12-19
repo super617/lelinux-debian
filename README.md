@@ -183,6 +183,8 @@ English and follow [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKIL
 |---|---|
 | [skills/build/SKILL.md](skills/build/SKILL.md) | Six-stage build pipeline and the measured pitfalls (arm64 UKI stub, `fakeroot` ownership, DTB base, `console=` order, …) |
 | [skills/kernel-build/SKILL.md](skills/kernel-build/SKILL.md) | Kernel deb: pins derived from `meta-qcom`, config merge order, local patches, `CLONE_ONLY`/`CONFIG_ONLY`, artifacts |
+| [skills/known-issues/SKILL.md](skills/known-issues/SKILL.md) | Open defects, unverified paths and the work order before changing anything |
+| [skills/supported-chips/SKILL.md](skills/supported-chips/SKILL.md) | What is actually supported: the SoC/board build target, each fitted peripheral chip with its driver/firmware path and the `log/` evidence, and what is explicitly not supported |
 | [skills/kmod-integrate/SKILL.md](skills/kmod-integrate/SKILL.md) | Adding a third-party driver: vermagic matching, cross-toolchain, API adaptation, autoload, PCIe enablement |
 | [skills/vendor-packaging/SKILL.md](skills/vendor-packaging/SKILL.md) | The single deb channel: three producers, `repo_put`, `aptlocalrepo`, ownership criteria |
 | [skills/rootfs-update/SKILL.md](skills/rootfs-update/SKILL.md) | Rolling vs pinned userland, what `apt upgrade` on the board may move, `apt-snapshot-toggle` |
