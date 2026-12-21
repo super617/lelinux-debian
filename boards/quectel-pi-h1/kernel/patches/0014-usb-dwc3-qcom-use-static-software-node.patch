@@ -1,0 +1,46 @@
+diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
+index 1b026c3eb..955f28ba3 100644
+--- a/drivers/usb/dwc3/dwc3-qcom.c
++++ b/drivers/usb/dwc3/dwc3-qcom.c
+@@ -448,14 +448,19 @@ static irqreturn_t qcom_dwc3_resume_irq(int irq, void *data)
+ 	return IRQ_HANDLED;
+ }
+ 
++static const struct property_entry dwc3_qcom_swnode_props[] = {
++	PROPERTY_ENTRY_BOOL("xhci-skip-phy-init-quirk"),
++	{}
++};
++
++static const struct software_node dwc3_qcom_swnode = {
++	.properties = dwc3_qcom_swnode_props,
++};
++
+ static int dwc3_qcom_set_swnode(struct device *dev)
+ {
+-	const struct property_entry props[] = {
+-		PROPERTY_ENTRY_BOOL("xhci-skip-phy-init-quirk"),
+-		{}
+-	};
+-
+-	return device_create_managed_software_node(dev, props, NULL);
++	/* Shared node: root hubs inherit the wrapper's OF fwnode secondary. */
++	return device_add_software_node(dev, &dwc3_qcom_swnode);
+ }
+ 
+ static void dwc3_qcom_select_utmi_clk(struct dwc3_qcom *qcom)
+@@ -781,6 +786,7 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
+ remove_core:
+ 	dwc3_core_remove(&qcom->dwc);
+ clk_disable:
++	device_remove_software_node(dev);
+ 	clk_bulk_disable_unprepare(qcom->num_clocks, qcom->clks);
+ 
+ 	return ret;
+@@ -795,6 +801,7 @@ static void dwc3_qcom_remove(struct platform_device *pdev)
+ 		return;
+ 
+ 	dwc3_core_remove(&qcom->dwc);
++	device_remove_software_node(&pdev->dev);
+ 	clk_bulk_disable_unprepare(qcom->num_clocks, qcom->clks);
+ 	dwc3_qcom_interconnect_exit(qcom);
+ 
