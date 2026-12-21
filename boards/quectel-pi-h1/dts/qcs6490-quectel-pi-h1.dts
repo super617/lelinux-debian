@@ -68,7 +68,9 @@
 	remote-endpoint = <&pmic_glink_ss_in>;
 };
 
-/* H1 has no eDP/mini-DP connector; disable the inherited rb3gen2 eDP path. */
+/*
+ * H1 has no eDP/mini-DP connector; disable the inherited rb3gen2 eDP path.
+ */
 / {
 	/delete-node/ dp-connector;
 };
@@ -166,6 +168,8 @@
 	enable-gpios = <&tlmm 7 GPIO_ACTIVE_HIGH>;
 	vcc-supply = <&lt9611_3v3_vreg>;
 	vdd-supply = <&lt9611_1v2_vreg>;
+	/* UXC shares the HDMI DAI link codec node with the mutually exclusive UXD. */
+	quectel,hdmi-audio-codec-node = <&lt9611_uxd_codec>;
 	/* The panel driver publishes lcd_info.detected first, so the bridge knows
 	 * whether it may claim the shared DSI controller. */
 	depends-on = <&panel_ws>;
@@ -561,8 +565,8 @@
 };
 
 &sound {
-	/delete-property/ pinctrl-0;
-	/delete-property/ pinctrl-names;
+	pinctrl-names = "default";
+	pinctrl-0 = <&mi2s0_mclk>, <&mi2s0_sclk>, <&mi2s0_ws>, <&mi2s0_data0>;
 
 	compatible = "qcom,qcm6490-idp-sndcard";
 	model = "Quectel-Pi-H1";
@@ -584,7 +588,6 @@
 	/delete-node/ wsa-dai-link;
 	/delete-node/ va-dai-link;
 	/delete-node/ mi2s1-playback-dai-link;
-	/delete-node/ dp-dai-link;
 
 	va-dai-link {
 		link-name = "VA Capture";
@@ -627,6 +630,22 @@
 
 		cpu {
 			sound-dai = <&q6apmbedai TX_CODEC_DMA_TX_3>;
+		};
+
+		platform {
+			sound-dai = <&q6apm>;
+		};
+	};
+
+	hdmi-playback-dai-link {
+		link-name = "HDMI Playback";
+
+		codec {
+			sound-dai = <&lt9611_uxd_codec 0>;
+		};
+
+		cpu {
+			sound-dai = <&q6apmbedai PRIMARY_MI2S_RX>;
 		};
 
 		platform {

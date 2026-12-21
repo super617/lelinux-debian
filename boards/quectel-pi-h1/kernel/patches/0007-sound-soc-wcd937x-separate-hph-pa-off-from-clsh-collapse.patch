@@ -1,0 +1,40 @@
+From: Igni.Li <igni.li@quectel.com>
+Subject: [PATCH] ASoC: wcd937x: separate HPH PA turn-off from class-H buck collapse
+
+The headphone PA turn-off and the wcd_clsh_ctrl_set_state(POST_PA) class-H
+buck collapse run back-to-back. Their combined dI/dt transient on the shared
+PM7325 L17B rail, which also feeds the DMIC and LT9611, can exceed the L17B
+OCP threshold and reset the board right after headphone playback ends.
+
+Insert a 5 ms sleep between clearing the ANA_HPH PA enable and the POST_PA
+clsh transition for both HPHL and HPHR, matching the 1.7 mitigation.
+
+Signed-off-by: Igni.Li <igni.li@quectel.com>
+---
+ sound/soc/codecs/wcd937x.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/sound/soc/codecs/wcd937x.c b/sound/soc/codecs/wcd937x.c
+index e0169e783..5f861d645 100644
+--- a/sound/soc/codecs/wcd937x.c
++++ b/sound/soc/codecs/wcd937x.c
+@@ -633,6 +633,9 @@ static int wcd937x_codec_enable_hphr_pa(struct snd_soc_dapm_widget *w,
+ 					      WCD937X_DIGITAL_PDM_WD_CTL1, 0x07, 0x00);
+ 		snd_soc_component_update_bits(component, WCD937X_ANA_HPH,
+ 					      BIT(4), 0x00);
++		/* Settle the PA unload before the class-H buck collapses: their
++		 * back-to-back dI/dt spike trips the shared PM7325 L17B OCP. */
++		usleep_range(5000, 5100);
+ 		wcd_clsh_ctrl_set_state(wcd937x->clsh_info,
+ 					WCD_CLSH_EVENT_POST_PA,
+ 					WCD_CLSH_STATE_HPHR,
+@@ -701,6 +704,9 @@ static int wcd937x_codec_enable_hphl_pa(struct snd_soc_dapm_widget *w,
+ 					      WCD937X_DIGITAL_PDM_WD_CTL0, 0x07, 0x00);
+ 		snd_soc_component_update_bits(component,
+ 					      WCD937X_ANA_HPH, BIT(5), 0x00);
++		/* Settle the PA unload before the class-H buck collapses: their
++		 * back-to-back dI/dt spike trips the shared PM7325 L17B OCP. */
++		usleep_range(5000, 5100);
+ 		wcd_clsh_ctrl_set_state(wcd937x->clsh_info,
+ 					WCD_CLSH_EVENT_POST_PA,
+ 					WCD_CLSH_STATE_HPHL,

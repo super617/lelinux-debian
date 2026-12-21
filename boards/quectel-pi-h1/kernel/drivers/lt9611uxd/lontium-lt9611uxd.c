@@ -58,6 +58,8 @@
  
 	 bool hdmi_connected;
 	 enum drm_connector_status audio_status;
+	bool eld_valid;
+	bool audio_only;
  };
  
  #define LT9611C_PAGE_CONTROL	0xff
@@ -1202,16 +1204,30 @@ static const struct drm_edid *lt9611uxd_recover_two_block_edid(
 	 return 0;
  }
  
- static const struct hdmi_codec_ops lt9611uxd_codec_ops = {
+ static int lt9611uxd_audio_get_eld(struct device *dev, void *data,
+				   uint8_t *buf, size_t len)
+{
+	struct lt9611uxd *lt9611uxd = data;
+
+	if (!lt9611uxd->eld_valid || !buf || !len)
+		return -ENODATA;
+
+	if (len > sizeof(lt9611uxd->connector.eld))
+		len = sizeof(lt9611uxd->connector.eld);
+	memcpy(buf, lt9611uxd->connector.eld, len);
+	return 0;
+}
+
+static const struct hdmi_codec_ops lt9611uxd_codec_ops = {
 	 .hw_params	= lt9611uxd_hdmi_hw_params,
 	 .audio_shutdown = lt9611uxd_audio_shutdown,
 	 .audio_startup = lt9611uxd_audio_startup,
 	 .hook_plugged_cb = lt9611uxd_hdmi_audio_hook_plugged_cb,
+	 .get_eld = lt9611uxd_audio_get_eld,
  };
  
  static int lt9611uxd_audio_init(struct device *dev, struct lt9611uxd *lt9611uxd)
  {
-	 struct device_node *codec_node;
 	 /*
 	  * Default ELD for HDMI audio without waiting for DRM EDID read.
 	  * Declares LPCM 2ch48kHz/16bit support.  Will be overwritten
@@ -1232,7 +1248,9 @@ static const struct drm_edid *lt9611uxd_recover_two_block_edid(
 		 0x09, 0x00, 0x7f, /* SAD0: LPCM 2ch 32/44.1/48kHz 16/20bit */
 	 };
 
+	 memset(lt9611uxd->connector.eld, 0, sizeof(lt9611uxd->connector.eld));
 	 memcpy(lt9611uxd->connector.eld, default_eld, sizeof(default_eld));
+	 lt9611uxd->eld_valid = true;
 	 struct hdmi_codec_pdata codec_data = {
 		 .ops = &lt9611uxd_codec_ops,
 		 .max_i2s_channels = 8,
@@ -1240,20 +1258,10 @@ static const struct drm_edid *lt9611uxd_recover_two_block_edid(
 		 .data = lt9611uxd,
 	 };
 
-	 /*
-	  * Set of_node to the shared hdmi-audio-codec node so the ALSA SoC
-	  * framework matches this codec to the sound card's HDMI DAI link.
-	  */
-	 codec_node = of_find_node_by_name(NULL, "hdmi-audio-codec");
-
 	 lt9611uxd->audio_pdev =
 		 platform_device_register_data(dev, HDMI_CODEC_DRV_NAME,
 						   PLATFORM_DEVID_AUTO,
 					  &codec_data, sizeof(codec_data));
-	 if (!IS_ERR_OR_NULL(lt9611uxd->audio_pdev) && codec_node)
-		 lt9611uxd->audio_pdev->dev.of_node = codec_node;
-
-	 of_node_put(codec_node);
 
 	 return PTR_ERR_OR_ZERO(lt9611uxd->audio_pdev);
  }
@@ -1478,7 +1486,33 @@ static const struct drm_edid *lt9611uxd_recover_two_block_edid(
 	 return ret;
  }
  
- static int lt9611uxd_probe(struct i2c_client *client)
+ static int lt9611uxd_audio_only_probe(struct i2c_client *client)
+{
+	struct device *dev = &client->dev;
+	struct lt9611uxd *lt9611uxd;
+	int ret;
+
+	lt9611uxd = devm_drm_bridge_alloc(dev, struct lt9611uxd, bridge,
+					  &lt9611uxd_bridge_funcs);
+	if (IS_ERR(lt9611uxd))
+		return PTR_ERR(lt9611uxd);
+
+	lt9611uxd->dev = dev;
+	lt9611uxd->client = client;
+	lt9611uxd->audio_status = connector_status_disconnected;
+	lt9611uxd->audio_only = true;
+
+	ret = lt9611uxd_audio_init(dev, lt9611uxd);
+	if (ret < 0) {
+		dev_err(dev, "audio init failed in audio-only mode\n");
+		return ret;
+	}
+
+	i2c_set_clientdata(client, lt9611uxd);
+	return 0;
+}
+
+static int lt9611uxd_probe(struct i2c_client *client)
  {
 	 struct lt9611uxd *lt9611uxd;
 	 struct device *dev = &client->dev;
@@ -1491,8 +1525,8 @@ static const struct drm_edid *lt9611uxd_recover_two_block_edid(
 		dev_info(dev, "waiting for panel detection, deferring\n");
 		return -EPROBE_DEFER;
 	 case 1:
-		dev_info(dev, "MIPI panel owns the DSI, not probing\n");
-		return -ENODEV;
+		dev_info(dev, "MIPI panel owns the DSI, binding audio only\n");
+		return lt9611uxd_audio_only_probe(client);
 	 case 2:
 		break;
 	 default:	/* 3: UXD failed, UXC owns the bridge; 4: UXD already bound */
@@ -1694,11 +1728,17 @@ static const struct drm_edid *lt9611uxd_recover_two_block_edid(
 	 return ret;
  }
  
- static void lt9611uxd_remove(struct i2c_client *client)
- {
-	 struct lt9611uxd *lt9611uxd = i2c_get_clientdata(client);
- 
-	 disable_irq(client->irq);
+static void lt9611uxd_remove(struct i2c_client *client)
+{
+	struct lt9611uxd *lt9611uxd = i2c_get_clientdata(client);
+
+	/* Audio-only bind has no IRQ, workqueue, bridge, regulators or GPIOs. */
+	if (lt9611uxd->audio_only) {
+		lt9611uxd_audio_exit(lt9611uxd);
+		return;
+	}
+
+	disable_irq(client->irq);
 	 cancel_work_sync(&lt9611uxd->work);
 	 lt9611uxd_audio_exit(lt9611uxd);
 	 drm_bridge_remove(&lt9611uxd->bridge);
@@ -1709,12 +1749,15 @@ static const struct drm_edid *lt9611uxd_recover_two_block_edid(
 	 gpiod_put(lt9611uxd->reset_gpio);
  }
  
- static int lt9611uxd_bridge_suspend(struct device *dev)
- {
-	 struct lt9611uxd *lt9611uxd = dev_get_drvdata(dev);
-	 int ret;
- 
-	 dev_info(lt9611uxd->dev, "suspend\n");
+static int lt9611uxd_bridge_suspend(struct device *dev)
+{
+	struct lt9611uxd *lt9611uxd = dev_get_drvdata(dev);
+	int ret;
+
+	if (!lt9611uxd || lt9611uxd->audio_only)
+		return 0;
+
+	dev_info(lt9611uxd->dev, "suspend\n");
 	 disable_irq(lt9611uxd->client->irq);
 	 ret = lt9611uxd_regulator_disable(lt9611uxd);
 	 gpiod_set_value_cansleep(lt9611uxd->reset_gpio, 0);
@@ -1722,12 +1765,15 @@ static const struct drm_edid *lt9611uxd_recover_two_block_edid(
 	 return ret;
  }
  
- static int lt9611uxd_bridge_resume(struct device *dev)
- {
-	 struct lt9611uxd *lt9611uxd = dev_get_drvdata(dev);
-	 int ret;
- 
-	 ret = lt9611uxd_regulator_enable(lt9611uxd);
+static int lt9611uxd_bridge_resume(struct device *dev)
+{
+	struct lt9611uxd *lt9611uxd = dev_get_drvdata(dev);
+	int ret;
+
+	if (!lt9611uxd || lt9611uxd->audio_only)
+		return 0;
+
+	ret = lt9611uxd_regulator_enable(lt9611uxd);
 	 lt9611uxd_reset(lt9611uxd);
 	 enable_irq(lt9611uxd->client->irq);
 	 dev_info(lt9611uxd->dev, "resume\n");

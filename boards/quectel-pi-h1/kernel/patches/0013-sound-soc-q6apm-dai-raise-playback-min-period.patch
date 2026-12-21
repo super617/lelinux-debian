@@ -1,0 +1,25 @@
+From: Quectel Pi H1 SDK <sdk@example.com>
+Subject: [PATCH] ASoC: q6apm-dai: raise playback minimum period size
+
+Smaller fragments make the WCD RX_CODEC_DMA_RX_0 graph start time out
+on this platform. Enforce a 12 KiB minimum (next 480-frame step is
+13440 bytes at 48 kHz S16 stereo).
+---
+ sound/soc/qcom/qdsp6/q6apm-dai.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sound/soc/qcom/qdsp6/q6apm-dai.c b/sound/soc/qcom/qdsp6/q6apm-dai.c
+--- a/sound/soc/qcom/qdsp6/q6apm-dai.c
++++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
+@@ -30,7 +30,7 @@
+ #define PLAYBACK_MIN_NUM_PERIODS	2
+ #define PLAYBACK_MAX_NUM_PERIODS	8
+ #define PLAYBACK_MAX_PERIOD_SIZE	65536
+-#define PLAYBACK_MIN_PERIOD_SIZE	128
++#define PLAYBACK_MIN_PERIOD_SIZE	12288
+ #define CAPTURE_MIN_NUM_PERIODS		2
+ #define CAPTURE_MAX_NUM_PERIODS		8
+ #define CAPTURE_MAX_PERIOD_SIZE		65536
+-- 
+2.39.5
+
