@@ -1,0 +1,271 @@
+From 0264ca0966d1a9dc0d8e6a6e8b9df6b9b2702629 Mon Sep 17 00:00:00 2001
+From: "Igni.Li" <igni.li@quectel.com>
+Date: Fri, 18 Dec 2026 18:01:17 +0800
+Subject: [PATCH 3/3] ASoC: wcd937x: add MBHC suspend and shutdown lifecycle
+
+Move the reboot notifier to the MBHC owner (component init/deinit) so
+unregister synchronizes with any running callback before the MBHC object is
+cleared and freed. On system suspend drain the poll and pending ADC/IRQ
+works outside worker locks, abort pending insertion, and force an immediate
+recheck on resume. Use pm_runtime_force_suspend/resume with
+DPM_FLAG_NO_DIRECT_COMPLETE and take MBHC register PM refs on the AIF1_CAP
+TX SoundWire supplier.
+
+Signed-off-by: Igni.Li <igni.li@quectel.com>
+---
+ sound/soc/codecs/wcd-mbhc-v2.c | 64 +++++++++++++++++++++++++++++++
+ sound/soc/codecs/wcd-mbhc-v2.h | 15 ++++++++
+ sound/soc/codecs/wcd937x.c     | 69 +++++++++++++++++++++++++++++++---
+ 3 files changed, 142 insertions(+), 6 deletions(-)
+
+diff --git a/sound/soc/codecs/wcd-mbhc-v2.c b/sound/soc/codecs/wcd-mbhc-v2.c
+index 4e0cfe3..aa32e0f 100644
+--- a/sound/soc/codecs/wcd-mbhc-v2.c
++++ b/sound/soc/codecs/wcd-mbhc-v2.c
+@@ -1750,6 +1750,70 @@ void wcd_mbhc_stop(struct wcd_mbhc *mbhc)
+ }
+ EXPORT_SYMBOL(wcd_mbhc_stop);
+ 
++void wcd_mbhc_suspend(struct wcd_mbhc *mbhc)
++{
++	bool was_running;
++
++	if (!mbhc)
++		return;
++
++	mutex_lock(&mbhc->lock);
++	was_running = mbhc->plug_poll_state == WCD_MBHC_POLL_RUNNING;
++	if (was_running)
++		WRITE_ONCE(mbhc->plug_poll_state, WCD_MBHC_POLL_SUSPENDED);
++	mutex_unlock(&mbhc->lock);
++	if (!was_running)
++		return;
++
++	cancel_delayed_work_sync(&mbhc->plug_poll_dwork);
++	if (!mbhc->mbhc_cb->mbhc_plug_state)
++		return;
++	wcd_mbhc_quiesce_works(mbhc);
++	mutex_lock(&mbhc->lock);
++	mbhc->insert_pending = false;
++	mbhc->plug_poll_prev = mbhc->reported_present;
++	mbhc->plug_poll_dbnc = 0;
++	mutex_unlock(&mbhc->lock);
++}
++EXPORT_SYMBOL_GPL(wcd_mbhc_suspend);
++
++void wcd_mbhc_resume(struct wcd_mbhc *mbhc)
++{
++	if (!mbhc)
++		return;
++
++	mutex_lock(&mbhc->lock);
++	if (mbhc->plug_poll_state == WCD_MBHC_POLL_SUSPENDED) {
++		if (mbhc->mbhc_cb->mbhc_plug_state) {
++			mbhc->plug_poll_dbnc = WCD_MBHC_PLUG_POLL_DEBOUNCE - 1;
++			WRITE_ONCE(mbhc->plug_poll_state, WCD_MBHC_POLL_RUNNING);
++			schedule_delayed_work(&mbhc->plug_poll_dwork, 0);
++		} else {
++			WRITE_ONCE(mbhc->plug_poll_state, WCD_MBHC_POLL_STOPPED);
++		}
++	}
++	mutex_unlock(&mbhc->lock);
++}
++EXPORT_SYMBOL_GPL(wcd_mbhc_resume);
++
++void wcd_mbhc_shutdown(struct wcd_mbhc *mbhc)
++{
++	if (!mbhc)
++		return;
++
++	mutex_lock(&mbhc->lock);
++	WRITE_ONCE(mbhc->plug_poll_state, WCD_MBHC_POLL_STOPPED);
++	mutex_unlock(&mbhc->lock);
++	cancel_delayed_work_sync(&mbhc->plug_poll_dwork);
++	if (!mbhc->mbhc_cb->mbhc_plug_state)
++		return;
++	wcd_mbhc_quiesce_works(mbhc);
++	mutex_lock(&mbhc->lock);
++	mbhc->insert_pending = false;
++	mutex_unlock(&mbhc->lock);
++}
++EXPORT_SYMBOL_GPL(wcd_mbhc_shutdown);
++
+ int wcd_dt_parse_mbhc_data(struct device *dev, struct wcd_mbhc_config *cfg)
+ {
+ 	struct device_node *np = dev->of_node;
+diff --git a/sound/soc/codecs/wcd-mbhc-v2.h b/sound/soc/codecs/wcd-mbhc-v2.h
+index c018b2d..b6343bb 100644
+--- a/sound/soc/codecs/wcd-mbhc-v2.h
++++ b/sound/soc/codecs/wcd-mbhc-v2.h
+@@ -276,6 +276,9 @@ int wcd_dt_parse_mbhc_data(struct device *dev, struct wcd_mbhc_config *cfg);
+ int wcd_mbhc_start(struct wcd_mbhc *mbhc, struct wcd_mbhc_config *mbhc_cfg,
+ 		   struct snd_soc_jack *jack);
+ void wcd_mbhc_stop(struct wcd_mbhc *mbhc);
++void wcd_mbhc_suspend(struct wcd_mbhc *mbhc);
++void wcd_mbhc_resume(struct wcd_mbhc *mbhc);
++void wcd_mbhc_shutdown(struct wcd_mbhc *mbhc);
+ void wcd_mbhc_set_hph_type(struct wcd_mbhc *mbhc, int hph_type);
+ int wcd_mbhc_get_hph_type(struct wcd_mbhc *mbhc);
+ int wcd_mbhc_typec_report_plug(struct wcd_mbhc *mbhc);
+@@ -301,6 +304,18 @@ static inline void wcd_mbhc_stop(struct wcd_mbhc *mbhc)
+ {
+ }
+ 
++static inline void wcd_mbhc_suspend(struct wcd_mbhc *mbhc)
++{
++}
++
++static inline void wcd_mbhc_resume(struct wcd_mbhc *mbhc)
++{
++}
++
++static inline void wcd_mbhc_shutdown(struct wcd_mbhc *mbhc)
++{
++}
++
+ static inline struct wcd_mbhc *wcd_mbhc_init(struct snd_soc_component *component,
+ 		      const struct wcd_mbhc_cb *mbhc_cb,
+ 		      const struct wcd_mbhc_intr *mbhc_cdc_intr_ids,
+diff --git a/sound/soc/codecs/wcd937x.c b/sound/soc/codecs/wcd937x.c
+index 3a54427..d0d1ff0 100644
+--- a/sound/soc/codecs/wcd937x.c
++++ b/sound/soc/codecs/wcd937x.c
+@@ -10,6 +10,7 @@
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
++#include <linux/reboot.h>
+ #include <linux/regmap.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/slab.h>
+@@ -103,6 +104,7 @@ struct wcd937x_priv {
+ 
+ 	struct gpio_desc *us_euro_gpio;
+ 	struct gpio_desc *reset_gpio;
++	struct notifier_block reboot_nb;
+ 
+ 	atomic_t rx_clk_cnt;
+ 	atomic_t ana_clk_count;
+@@ -1980,6 +1982,8 @@ static int wcd937x_mbhc_plug_state(struct snd_soc_component *component)
+ 	unsigned int val;
+ 	int ret;
+ 
++	if (system_state != SYSTEM_RUNNING)
++		return -EACCES;
+ 	if (!txdev)
+ 		return -ENODEV;
+ 
+@@ -2058,10 +2062,50 @@ static const struct snd_kcontrol_new impedance_detect_controls[] = {
+ 		       wcd937x_hph_impedance_get, NULL),
+ };
+ 
++static int wcd937x_reboot_notifier(struct notifier_block *nb,
++				   unsigned long action, void *data)
++{
++	struct wcd937x_priv *wcd937x = container_of(nb, struct wcd937x_priv,
++						    reboot_nb);
++	struct wcd_mbhc *mbhc = READ_ONCE(wcd937x->wcd_mbhc);
++
++	if (mbhc)
++		wcd_mbhc_shutdown(mbhc);
++	return NOTIFY_OK;
++}
++
++static int wcd937x_suspend(struct device *dev)
++{
++	struct wcd937x_priv *wcd937x = dev_get_drvdata(dev);
++
++	if (wcd937x)
++		wcd_mbhc_suspend(wcd937x->wcd_mbhc);
++	return pm_runtime_force_suspend(dev);
++}
++
++static int wcd937x_resume(struct device *dev)
++{
++	struct wcd937x_priv *wcd937x = dev_get_drvdata(dev);
++	int ret;
++
++	ret = pm_runtime_force_resume(dev);
++	if (ret)
++		return ret;
++	if (wcd937x)
++		wcd_mbhc_resume(wcd937x->wcd_mbhc);
++	return 0;
++}
++
++static const struct dev_pm_ops wcd937x_pm_ops = {
++	SYSTEM_SLEEP_PM_OPS(wcd937x_suspend, wcd937x_resume)
++};
++
+ static int wcd937x_mbhc_init(struct snd_soc_component *component)
+ {
+ 	struct wcd937x_priv *wcd937x = snd_soc_component_get_drvdata(component);
+ 	struct wcd_mbhc_intr *intr_ids = &wcd937x->intr_ids;
++	struct wcd_mbhc *mbhc;
++	int ret;
+ 
+ 	intr_ids->mbhc_sw_intr = regmap_irq_get_virq(wcd937x->irq_chip,
+ 						     WCD937X_IRQ_MBHC_SW_DET);
+@@ -2078,26 +2122,37 @@ static int wcd937x_mbhc_init(struct snd_soc_component *component)
+ 	intr_ids->hph_right_ocp = regmap_irq_get_virq(wcd937x->irq_chip,
+ 						      WCD937X_IRQ_HPHR_OCP_INT);
+ 
+-	wcd937x->wcd_mbhc = wcd_mbhc_init(component, &mbhc_cb, intr_ids, wcd_mbhc_fields, true);
+-	if (IS_ERR(wcd937x->wcd_mbhc))
+-		return PTR_ERR(wcd937x->wcd_mbhc);
++	mbhc = wcd_mbhc_init(component, &mbhc_cb, intr_ids, wcd_mbhc_fields, true);
++	if (IS_ERR(mbhc))
++		return PTR_ERR(mbhc);
++	wcd937x->wcd_mbhc = mbhc;
+ 
+ 	snd_soc_add_component_controls(component, impedance_detect_controls,
+ 				       ARRAY_SIZE(impedance_detect_controls));
+ 	snd_soc_add_component_controls(component, hph_type_detect_controls,
+ 				       ARRAY_SIZE(hph_type_detect_controls));
+ 
++	wcd937x->reboot_nb.notifier_call = wcd937x_reboot_notifier;
++	ret = register_reboot_notifier(&wcd937x->reboot_nb);
++	if (ret) {
++		WRITE_ONCE(wcd937x->wcd_mbhc, NULL);
++		wcd_mbhc_deinit(mbhc);
++		return ret;
++	}
++
+ 	return 0;
+ }
+ 
+ static void wcd937x_mbhc_deinit(struct snd_soc_component *component)
+ {
+ 	struct wcd937x_priv *wcd937x = snd_soc_component_get_drvdata(component);
++	struct wcd_mbhc *mbhc = wcd937x->wcd_mbhc;
+ 
+-	if (!wcd937x->wcd_mbhc)
++	if (!mbhc)
+ 		return;
+-	wcd_mbhc_deinit(wcd937x->wcd_mbhc);
+-	wcd937x->wcd_mbhc = NULL;
++	unregister_reboot_notifier(&wcd937x->reboot_nb);
++	WRITE_ONCE(wcd937x->wcd_mbhc, NULL);
++	wcd_mbhc_deinit(mbhc);
+ }
+ 
+ /* END MBHC */
+@@ -3011,6 +3066,7 @@ static int wcd937x_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
++	dev_pm_set_driver_flags(dev, DPM_FLAG_NO_DIRECT_COMPLETE);
+ 	pm_runtime_set_autosuspend_delay(dev, 1000);
+ 	pm_runtime_use_autosuspend(dev);
+ 	pm_runtime_mark_last_busy(dev);
+@@ -3048,6 +3104,7 @@ static struct platform_driver wcd937x_codec_driver = {
+ 		.name = "wcd937x_codec",
+ 		.of_match_table = of_match_ptr(wcd937x_of_match),
+ 		.suppress_bind_attrs = true,
++		.pm = pm_ptr(&wcd937x_pm_ops),
+ 	},
+ };
+ 
+-- 
+2.34.1
+

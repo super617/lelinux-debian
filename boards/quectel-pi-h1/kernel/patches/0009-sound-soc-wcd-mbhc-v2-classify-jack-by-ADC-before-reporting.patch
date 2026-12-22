@@ -1,0 +1,115 @@
+From 2d30f8298eb9e14d73bf09eea47a606dd251ccef Mon Sep 17 00:00:00 2001
+From: "Igni.Li" <igni.li@quectel.com>
+Date: Fri, 18 Dec 2026 18:00:08 +0800
+Subject: [PATCH 2/3] ASoC: wcd-mbhc-v2: classify board jack by ADC before
+ reporting
+
+Opt-in boards using the poll callback need impedance/FSM setup before the
+first ADC read. Keep the generic IRQ and ADC path unchanged for other
+codecs, measure once with a bounded recheck, treat ADC errors as retry-able
+instead of 0 mV/headphone, and ignore repeated insert events while a plug
+is already reported.
+
+Signed-off-by: Igni.Li <igni.li@quectel.com>
+---
+ sound/soc/codecs/wcd-mbhc-v2.c | 57 ++++++++++++++++++++++++++++++----
+ 1 file changed, 51 insertions(+), 6 deletions(-)
+
+diff --git a/sound/soc/codecs/wcd-mbhc-v2.c b/sound/soc/codecs/wcd-mbhc-v2.c
+index 9d1ab54..4e0cfe3 100644
+--- a/sound/soc/codecs/wcd-mbhc-v2.c
++++ b/sound/soc/codecs/wcd-mbhc-v2.c
+@@ -27,6 +27,8 @@
+ #define WCD_MBHC_FAKE_INS_RETRY		4
+ #define WCD_MBHC_PLUG_POLL_MS		200
+ #define WCD_MBHC_PLUG_POLL_DEBOUNCE	3
++#define WCD_MBHC_ADC_HPH_RECHECK	2
++#define WCD_MBHC_ADC_HPH_RECHECK_MS	100
+ 
+ #define WCD_MBHC_JACK_MASK (SND_JACK_HEADSET | SND_JACK_LINEOUT | \
+ 			   SND_JACK_MECHANICAL)
+@@ -593,9 +595,15 @@ static void mbhc_plug_detect_fn(struct work_struct *work)
+ 
+ 	mbhc->in_swch_irq_handler = true;
+ 
+-	wcd_mbhc_cancel_pending_work(mbhc);
+-
+-	detection_type = wcd_mbhc_read_field(mbhc, WCD_MBHC_MECH_DETECTION_TYPE);
++	if (mbhc->mbhc_cb->mbhc_plug_state) {
++		detection_type = wcd_mbhc_read_field(mbhc, WCD_MBHC_MECH_DETECTION_TYPE);
++		if (detection_type && mbhc->current_plug != MBHC_PLUG_TYPE_NONE)
++			goto exit;
++		wcd_mbhc_cancel_pending_work(mbhc);
++	} else {
++		wcd_mbhc_cancel_pending_work(mbhc);
++		detection_type = wcd_mbhc_read_field(mbhc, WCD_MBHC_MECH_DETECTION_TYPE);
++	}
+ 
+ 	/* Set the detection type appropriately */
+ 	wcd_mbhc_write_field(mbhc, WCD_MBHC_MECH_DETECTION_TYPE, !detection_type);
+@@ -1271,9 +1279,42 @@ static void wcd_correct_swch_plug(struct work_struct *work)
+ 		goto correct_plug_type;
+ 	}
+ 
+-	/* Find plug type */
+-	output_mv = wcd_measure_adc_continuous(mbhc);
+-	plug_type = wcd_mbhc_get_plug_from_adc(mbhc, output_mv);
++	if (mbhc->mbhc_cb->mbhc_plug_state) {
++		bool adc_failed = false;
++		int i;
++
++		if (!wcd_mbhc_read_field(mbhc, WCD_MBHC_HPH_PA_EN))
++			wcd_mbhc_compute_impedance(mbhc);
++
++		output_mv = wcd_measure_adc_once(mbhc, MUX_CTL_IN2P);
++		if (output_mv < 0) {
++			adc_failed = true;
++		} else {
++			plug_type = wcd_mbhc_get_plug_from_adc(mbhc, output_mv);
++			for (i = 0; plug_type == MBHC_PLUG_TYPE_HEADPHONE &&
++				    i < WCD_MBHC_ADC_HPH_RECHECK; i++) {
++				msleep(WCD_MBHC_ADC_HPH_RECHECK_MS);
++				output_mv = wcd_measure_adc_once(mbhc, MUX_CTL_IN2P);
++				if (output_mv < 0) {
++					adc_failed = true;
++					break;
++				}
++				plug_type = wcd_mbhc_get_plug_from_adc(mbhc, output_mv);
++			}
++		}
++
++		if (adc_failed) {
++			dev_err_ratelimited(mbhc->dev,
++					    "jack ADC read failed, retry\n");
++			enable_irq(mbhc->intr_ids->mbhc_hs_ins_intr);
++			wcd_mbhc_plug_poll_retry(mbhc);
++			goto exit;
++		}
++	} else {
++		/* Find plug type */
++		output_mv = wcd_measure_adc_continuous(mbhc);
++		plug_type = wcd_mbhc_get_plug_from_adc(mbhc, output_mv);
++	}
+ 
+ 	/*
+ 	 * Report plug type if it is either headset or headphone
+@@ -1312,12 +1353,16 @@ correct_plug_type:
+ 		 * btn press/release for HEADSET type during correct work.
+ 		 */
+ 		output_mv = wcd_measure_adc_once(mbhc, MUX_CTL_IN2P);
++		if (mbhc->mbhc_cb->mbhc_plug_state && output_mv < 0)
++			continue;
+ 		plug_type = wcd_mbhc_get_plug_from_adc(mbhc, output_mv);
+ 		is_pa_on = wcd_mbhc_read_field(mbhc, WCD_MBHC_HPH_PA_EN);
+ 
+ 		if (output_mv > hs_threshold && !is_spl_hs) {
+ 			is_spl_hs = wcd_mbhc_check_for_spl_headset(mbhc);
+ 			output_mv = wcd_measure_adc_once(mbhc, MUX_CTL_IN2P);
++			if (mbhc->mbhc_cb->mbhc_plug_state && output_mv < 0)
++				continue;
+ 
+ 			if (is_spl_hs) {
+ 				hs_threshold *= wcd_mbhc_get_micbias(mbhc);
+-- 
+2.34.1
+

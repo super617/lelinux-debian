@@ -4,9 +4,10 @@ description: >-
   QCS6490 Debian audio bring-up on Quectel Pi H1 with WCD9370 SoundWire,
   AW8010 line-out PA and ALSA UCM/q6apm topology. Use when there is no sound,
   "No UCM verb is valid", "Failed to get the verb HiFi", Dummy Output, no
-  soundcard, speaker/line-out noise or stutter, GNOME/PipeWire missing the
-  audio card, or after a kernel rebuild when repackaging rootfs modules. Not
-  for generic builds/flashing or unverified DMIC/jack/HDMI/DP work.
+  soundcard, missing microphone/DMIC capture, speaker/line-out noise or
+  stutter, GNOME/PipeWire missing the audio card, or after a kernel rebuild
+  when repackaging rootfs modules. Not for generic builds/flashing or
+  unverified jack/HDMI/DP work.
 ---
 
 # audio-wcd9370: WCD9370 headset + AW8010 line out on QCS6490 Debian
@@ -14,8 +15,9 @@ description: >-
 Scope: the verified in-tree audio path on Quectel Pi H1 (QCS6490, QLI 2.1 /
 kernel `7.2.0-qcom-next-20260826`): WCD9370 on SoundWire RX/TX, in-tree
 `snd-sc8280xp` + `q6apm` card, board ALSA UCM, and the AW8010 line-out PA.
-Only the headset, headset mic and stereo line out are verified on
-hardware (2026-12-18); everything in §7 is explicitly unverified.
+The headset, headset mic, stereo line out and on-board DMIC
+(`LPI_DMIC1`) are verified on hardware (2026-12-18, commits `dc1bae0`,
+`e147e9c`, `fa50c54`); everything in §7 is explicitly unverified.
 
 Board wiring, GPIOs and part numbers live in
 [`boards/quectel-pi-h1/README.md`](../../boards/quectel-pi-h1/README.md).
@@ -75,11 +77,12 @@ no q6apm graph error during playback/capture.
 
 Edit only `boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts` (use `edit`,
 never bulk scripts; see [surgical-edits](../surgical-edits/SKILL.md)).
-Source of truth for the landed version is commit `dc1bae0`.
+Source of truth for the landed version is commits `dc1bae0` (WCD9370 +
+AW8010) and `fa50c54` (on-board DMIC); verify names with
+`git show dc1bae0 fa50c54 -- boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts`.
+The working tree has later uncommitted experiments.
 
-Required pieces, as landed in commit `dc1bae0` (verify names with
-`git show dc1bae0 -- boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts`; the
-working tree has later uncommitted experiments):
+Required pieces, as landed in `dc1bae0` and `fa50c54`:
 
 1. **Codec 3V3 enable is a fixed regulator** `codec_3v3_vreg: regulator-codec-3v3`
    on tlmm 68 (`gpios = <&tlmm 68 GPIO_ACTIVE_HIGH>`, `enable-active-high`,
@@ -124,28 +127,45 @@ working tree has later uncommitted experiments):
    `IN1_HPHL`/`HPHL_OUT`, `IN2_HPHR`/`HPHR_OUT`, `IN3_AUX`/`AUX_OUT`,
    `Line Out PA INL`/`AUX`, `Line Out PA INR`/`AUX`,
    `Line Out`/`Line Out PA OUTL`, `Line Out`/`Line Out PA OUTR`,
-   `AMIC2`/`MIC BIAS2`, `TX SWR_ADC1`/`ADC2_OUTPUT`. Delete inherited
-   `wsa-dai-link`, `va-dai-link`, `mi2s1-playback-dai-link`, `dp-dai-link`;
-   add only `wcd-playback-dai-link` (`q6apmbedai RX_CODEC_DMA_RX_0`, codec
-   `<&wcd9370 0>, <&swr0 0>, <&lpass_rx_macro 0>`, platform `<&q6apm>`) and
-   `wcd-capture-dai-link` (`q6apmbedai TX_CODEC_DMA_TX_3`, codec
-   `<&wcd9370 1>, <&swr1 0>, <&lpass_tx_macro 0>`, platform `<&q6apm>`).
-7. **Pinctrl states**: `aw8010_default` (gpio142 output-low pull-down),
+   `AMIC2`/`MIC BIAS2`, `TX SWR_ADC1`/`ADC2_OUTPUT`, `VA DMIC0`/`vdd-micb`,
+   `VA DMIC1`/`vdd-micb`. Delete inherited `wsa-dai-link`, `va-dai-link`,
+   `mi2s1-playback-dai-link`, `dp-dai-link`; add:
+   - `wcd-playback-dai-link` (`q6apmbedai RX_CODEC_DMA_RX_0`, codec
+     `<&wcd9370 0>, <&swr0 0>, <&lpass_rx_macro 0>`, platform `<&q6apm>`);
+   - `wcd-capture-dai-link` (`q6apmbedai TX_CODEC_DMA_TX_3`, codec
+     `<&wcd9370 1>, <&swr1 0>, <&lpass_tx_macro 0>`, platform `<&q6apm>`);
+   - `va-dai-link` (`link-name = "VA Capture"`, codec `<&lpass_va_macro 0>`,
+     cpu `<&q6apmbedai VA_CODEC_DMA_TX_0>`, platform `<&q6apm>`).
+7. **DMIC**: `&lpass_va_macro` `status = "okay"`, `pinctrl-0 =
+   <&lpass_dmic01_clk>, <&lpass_dmic01_data>` for LPI_DMIC1, plus the
+   `va-dai-link` / `VA DMIC0`/`VA DMIC1` routing above (`fa50c54`).
+   The shipped QCM6490-IDP topology already contains the VA capture graph
+   (`VA_CODEC_DMA_TX_0` / MultiMedia2 FE), so no new topology blob is needed.
+8. **Pinctrl states**: `aw8010_default` (gpio142 output-low pull-down),
    `wcd_default` (gpio83 gpio, 16 mA, no bias), `us_euro_hs_sel` (gpio8, 2 mA,
    pull-down).
 
 The codec supplies are L17B/L18B/BOB; L17B is shared with the LT9611 rails.
 Do not treat AUX/LO as a headphone-only route: AUX_OUT feeds the external PA.
+The DMIC design sketch's `vdd-micb-supply` remains unimplemented and is **not
+required** for the verified capture: the landed working DTS omits it (DAPM's
+`vdd-micb` resolves to the dummy regulator while L17B is held by the
+always-on rails). Treat adding a real `vdd-micb-supply` as an optional design
+change, not as a prerequisite.
 
 ---
 
 ## 3. Version bumps (only in the landing commit)
 
-`boards/quectel-pi-h1/board.env` carries the versions landed in `dc1bae0`
-and `e147e9c`:
+`boards/quectel-pi-h1/board.env` carries the versions landed across
+`dc1bae0`, `e147e9c` and `fa50c54`:
 
-- `BOARD_KERNEL_REV=13quecpih1` for the audio DTS in the kernel package.
-- `VENDOR_VER=8` for the board UCM/topology vendor deb.
+- `BOARD_KERNEL_REV=14quecpih1` for the audio DTS in the kernel package.
+- `VENDOR_VER=9` for the board UCM/topology vendor deb.
+
+The DMIC measurements were taken on the `13quecpih1` build with the same
+DTS/UCM contents; `fa50c54` is the landing commit that bumped the versions to
+`14quecpih1` / `9`.
 
 Local iteration does not need version bumps: `build-firmware.sh` stage stamps
 hash the inputs and `tools/update-rootfs.sh` reinstalls the local debs.
@@ -156,8 +176,8 @@ hash the inputs and `tools/update-rootfs.sh` reinstalls the local debs.
 
 Two files under
 `boards/quectel-pi-h1/rootfs/usr/share/alsa/ucm2/` (shipped verbatim by the
-vendor deb; landed in commit `e147e9c`, verify with
-`git show e147e9c -- boards/quectel-pi-h1/rootfs/usr/share/alsa/ucm2/`):
+vendor deb; landed in commits `e147e9c` and `fa50c54`, verify with
+`git show e147e9c fa50c54 -- boards/quectel-pi-h1/rootfs/usr/share/alsa/ucm2/`):
 
 - `conf.d/qcm6490/Quectel-Pi-H1.conf` — `Syntax 4`,
   `SectionUseCase."HiFi" { File "/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf" }`,
@@ -172,7 +192,9 @@ vendor deb; landed in commit `e147e9c`, verify with
   and [`tA-SUMMARY.txt`](../../log/2026-12-18-audio-wcd9370/board/tA-SUMMARY.txt)).
 - `Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf`:
   - `SectionVerb`: set `RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia3` and
-    `MultiMedia4 Mixer TX_CODEC_DMA_TX_3`.
+    `MultiMedia4 Mixer TX_CODEC_DMA_TX_3`; for DMIC also
+    `MultiMedia2 Mixer VA_CODEC_DMA_TX_0` (1 on enable, 0 on disable,
+    `fa50c54`).
   - `SectionDevice."Headphones"`: include the upstream `wcd937x` and
     `rx-macro` Headphone enable/disable sequences; in EnableSequence also
     clear AUX/LO (`AUX_RDAC Switch 0`, `LO Switch 0`, `RX INT2_1 MIX1 INP0`
@@ -182,6 +204,10 @@ vendor deb; landed in commit `e147e9c`, verify with
   - `SectionDevice."Headset Mic"`: include `wcd937x` and `tx-macro` Headphone
     Mic sequences; `CapturePCM "hw:${CardId},3"`, `CaptureMixerElem "ADC2"`,
     `JackControl "Mic Jack"`.
+  - `SectionDevice."Mic"` (`fa50c54`): comment `On-board digital microphone
+    (LPI_DMIC1)`; includes `/codecs/qcom-lpass/va-macro/DMIC0EnableSeq.conf`,
+    `DMIC0DisableSeq.conf`, `DMIC1EnableSeq.conf`, `DMIC1DisableSeq.conf`;
+    `CapturePriority 100`, `CapturePCM "hw:${CardId},1"`.
   - `SectionDevice."Line Out"`: stereo end-to-end AUX path (7.2 names):
     Enable `RX_MACRO RX0 MUX=AIF1_PB`, `RX INT2_1 MIX1 INP0=RX0`,
     `RX_MACRO RX1 MUX=AIF1_PB`, `RX INT2_2 MUX=RX1`, `AUX_RDAC Switch=1`,
@@ -266,12 +292,13 @@ above; run `wpctl` in the logged-in desktop session, not as root):
 
 adb -s "$ADB_SERIAL" shell 'cat /proc/asound/cards'
 # expect: 0 [QuectelPiH1] qcm6490 - Quectel-Pi-H1
-adb -s "$ADB_SERIAL" shell 'alsaucm -c hw:0 dump text' | head -40
-# expect devices under HiFi: Headphones, Headset Mic, Line Out
+adb -s "$ADB_SERIAL" shell 'alsaucm -c hw:0 dump text' | head -60
+# expect devices under HiFi: Headphones, Headset Mic, Mic, Line Out
 DESKTOP_UID=$(adb -s "$ADB_SERIAL" shell "id -u $DESKTOP_USER" | tr -d '\r')
 adb -s "$ADB_SERIAL" shell "runuser -u $DESKTOP_USER -- env XDG_RUNTIME_DIR=/run/user/$DESKTOP_UID wpctl status"
 # expect Built-in Audio [alsa], real sink and source, no "Dummy Output";
-# the sink name depends on the active profile (Headphones vs Line Out)
+# the sink/source names depend on the active profile; PipeWire lists
+# "On-board digital microphone (LPI_DMIC1)"
 
 # remaining commands on the target (adb -s "$ADB_SERIAL" shell '...' or console)
 printf 'set _verb HiFi\nset _enadev "Line Out"\n' | alsaucm -c hw:0 -b -
@@ -282,6 +309,8 @@ amixer -D hw:0 cget name='RX INT2_2 MUX'
 timeout 20 speaker-test -D hw:0,2 -c2 -t sine -l1   # exit 0
 timeout 10 arecord -D hw:0,3 -f S16_LE -r 48000 -c2 -d 5 /tmp/cap.wav
 # mono -c1 fails: "Channels count non available"; use -c2
+timeout 10 arecord -D hw:0,1 -f S16_LE -r 48000 -c2 -d 5 /tmp/dmic.wav
+# DMIC (PCM1) should record; analyze RMS/peak after dropping the first 0.5 s
 grep -E '^ gpio142' /sys/kernel/debug/gpio
 ```
 
@@ -297,6 +326,13 @@ Measured state, carefully scoped:
 - **Capture**: baseline `s2c` capture was stereo 48 kHz, ch0 RMS 297.381 lsb /
   peak 28450, ch1 0.000 with the headset mic
   ([`s2c-summary.txt`](../../log/2026-12-18-audio-wcd9370/board/s2c-summary.txt)).
+- **DMIC** (`fa50c54`): `arecord -D hw:0,1 -f S16_LE -r 48000 -c2` succeeds
+  on PCM1 (48 kHz stereo). After dropping the first 0.5 s, silence measured
+  RMS 307.7 / 307.7 lsb and peak 3451 / 3462. In the `stim-2` speech clip the
+  maximum 0.25 s RMS was ~983 / 977 vs ~180 baseline; 1 of 4 segments was
+  clearly audible, showing pickup response. PipeWire lists `On-board digital
+  microphone (LPI_DMIC1)`. The repo `HiFi.conf` md5 matched the board
+  temporary UCM (`c9ca891...`).
 - **gpio142**: `out low` was measured in the idle state after jack detection
   with the Headphones profile active
   ([`t1-SUMMARY.txt`](../../log/2026-12-18-audio-wcd9370/board/t1-SUMMARY.txt));
@@ -312,11 +348,12 @@ Measured state, carefully scoped:
 |---|---|
 | `/proc/asound/cards` | `0 [QuectelPiH1] qcm6490 - Quectel-Pi-H1` |
 | `dmesg` | both `wcd937x_codec ... bound sdw:...:4` and `...:3`; `input: Quectel-Pi-H1 Headset Jack` |
-| `wpctl status` (desktop session) | Built-in Audio device, real sink and source depending on selected profile, no Dummy Output |
-| `alsaucm -c hw:0 dump text` | HiFi with Headphones, Headset Mic, Line Out |
+| `wpctl status` (desktop session) | Built-in Audio device, real sink and source depending on selected profile, no Dummy Output; `On-board digital microphone (LPI_DMIC1)` exposed |
+| `alsaucm -c hw:0 dump text` | HiFi with Headphones, Headset Mic, Mic, Line Out |
 | Line Out route | `alsaucm` rc 0, `AUX_RDAC Switch=on`, `LO Switch=on`, `RX INT2_1 MIX1 INP0=RX0`, `RX INT2_2 MUX=RX1`, `RX_MACRO RX0/RX1 MUX=AIF1_PB` |
 | gpio142 | measured `out low` in the observed post-detection idle state with Headphones active; `out high` while the Line Out path is active (not proof of audible-only gating) |
 | playback/capture | `speaker-test -D hw:0,2` and `arecord -D hw:0,3 -c2` exit 0, no q6apm graph errors |
+| DMIC capture | `arecord -D hw:0,1 -f S16_LE -r 48000 -c2` exits 0; silence RMS ~307.7/307.7, speech 0.25 s max RMS ~983/977 vs ~180 baseline |
 
 ---
 
@@ -375,13 +412,6 @@ Measured state, carefully scoped:
 
 **Explicitly unverified (do not claim or document as working):**
 
-- DMIC/VA capture: a temporary UCM edit added the VA `Mic` device and
-  `MultiMedia2 Mixer VA_CODEC_DMA_TX_0` routing and opened a 1 s stereo
-  capture (`ARECORD_OPEN_RC=0`, 192044 bytes;
-  `log/2026-12-18-audio-wcd9370/board/dmic-open-test.txt`, working log
-  currently untracked), but the acoustic response/content remains unverified
-  and the change is not in the landed commit. The `vdd-micb-supply` design
-  sketch is also not in the landed DTS.
 - Jack repeatable hotplug: only one boot-time insertion classification was
   observed (`Plug type 4`/jack controls on); the separate 6-action unplug/replug
   capture recorded 0/6 events and no MBHC interrupts
