@@ -580,8 +580,14 @@ actions:
       - docker.io
       # used to debug ethernet speed auto-neg issues
       - ethtool
+      - fio
+      - glmark2-es2-drm
+      - glmark2-es2-wayland
+      - htop
       - i2c-tools
+      - iperf3
       - locales
+      - locales-all
       - mesa-opencl-icd
       - mesa-utils-bin
       # convenience networking commands (arp, ifconfig, route etc.)
@@ -590,6 +596,9 @@ actions:
       # lspci
       - pciutils
       - rfkill
+      - strace
+      - stress-ng
+      - tcpdump
       # lsusb
       - usbutils
       # media-ctl

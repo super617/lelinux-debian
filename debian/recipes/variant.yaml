@@ -164,6 +164,9 @@ actions:
       - desktop-base
       - xdg-utils
       - fonts-symbola
+      - fonts-noto-cjk
+      - fonts-noto-core
+      - fonts-noto-color-emoji
       - avahi-daemon
       - libnss-mdns
       # browser
