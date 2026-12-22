@@ -1,0 +1,138 @@
+0000000000000008 <hdmi_audio_proxy_audio_startup>:
+   8:	d503201f 	nop
+   c:	d503201f 	nop
+  10:	12800240 	mov	w0, #0xffffffed            	// #-19
+  14:	d65f03c0 	ret
+  18:	d503201f 	nop
+  1c:	d503201f 	nop
+  20:	d503201f 	nop
+  24:	d503201f 	nop
+
+0000000000000028 <hdmi_audio_proxy_audio_shutdown>:
+  28:	d503201f 	nop
+  2c:	d503201f 	nop
+  30:	d65f03c0 	ret
+  34:	d503201f 	nop
+  38:	d503201f 	nop
+  3c:	d503201f 	nop
+  40:	d503201f 	nop
+  44:	d503201f 	nop
+
+0000000000000048 <hdmi_audio_proxy_prepare>:
+  48:	d503201f 	nop
+  4c:	d503201f 	nop
+  50:	12800240 	mov	w0, #0xffffffed            	// #-19
+  54:	d65f03c0 	ret
+  58:	d503201f 	nop
+  5c:	d503201f 	nop
+  60:	d503201f 	nop
+  64:	d503201f 	nop
+
+0000000000000068 <hdmi_audio_proxy_get_eld>:
+  68:	d503201f 	nop
+  6c:	d503201f 	nop
+  70:	12800240 	mov	w0, #0xffffffed            	// #-19
+  74:	d65f03c0 	ret
+  78:	d503201f 	nop
+  7c:	d503201f 	nop
+  80:	d503201f 	nop
+  84:	d503201f 	nop
+
+0000000000000088 <hdmi_audio_proxy_remove>:
+  88:	d503201f 	nop
+  8c:	d503201f 	nop
+  90:	d503233f 	paciasp
+  94:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+  98:	910003fd 	mov	x29, sp
+  9c:	f9000bf3 	str	x19, [sp, #16]
+  a0:	f9404413 	ldr	x19, [x0, #136]
+  a4:	b40000f3 	cbz	x19, c0 <hdmi_audio_proxy_remove+0x38>
+  a8:	f9400660 	ldr	x0, [x19, #8]
+  ac:	b40000a0 	cbz	x0, c0 <hdmi_audio_proxy_remove+0x38>
+  b0:	b140041f 	cmn	x0, #0x1, lsl #12
+  b4:	54000068 	b.hi	c0 <hdmi_audio_proxy_remove+0x38>  // b.pmore
+  b8:	94000000 	bl	0 <platform_device_unregister>
+			b8: R_AARCH64_CALL26	platform_device_unregister
+  bc:	f900067f 	str	xzr, [x19, #8]
+  c0:	f9400bf3 	ldr	x19, [sp, #16]
+  c4:	a8c27bfd 	ldp	x29, x30, [sp], #32
+  c8:	d50323bf 	autiasp
+  cc:	d65f03c0 	ret
+  d0:	d503201f 	nop
+  d4:	d503201f 	nop
+
+00000000000000d8 <hdmi_audio_proxy_hook_plugged_cb>:
+  d8:	d503201f 	nop
+  dc:	d503201f 	nop
+  e0:	f100005f 	cmp	x2, #0x0
+  e4:	fa401864 	ccmp	x3, #0x0, #0x4, ne  // ne = any
+  e8:	54000160 	b.eq	114 <hdmi_audio_proxy_hook_plugged_cb+0x3c>  // b.none
+  ec:	d503233f 	paciasp
+  f0:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+  f4:	aa0303e0 	mov	x0, x3
+  f8:	52800001 	mov	w1, #0x0                   	// #0
+  fc:	910003fd 	mov	x29, sp
+ 100:	d63f0040 	blr	x2
+ 104:	52800000 	mov	w0, #0x0                   	// #0
+ 108:	a8c17bfd 	ldp	x29, x30, [sp], #16
+ 10c:	d50323bf 	autiasp
+ 110:	d65f03c0 	ret
+ 114:	52800000 	mov	w0, #0x0                   	// #0
+ 118:	d65f03c0 	ret
+ 11c:	d503201f 	nop
+
+00000000000001c8 <hdmi_audio_proxy_probe>:
+ 1c8:	d503201f 	nop
+ 1cc:	d503201f 	nop
+ 1d0:	d503233f 	paciasp
+ 1d4:	d10143ff 	sub	sp, sp, #0x50
+ 1d8:	90000003 	adrp	x3, 0 <hdmi_audio_proxy_audio_startup-0x8>
+			1d8: R_AARCH64_ADR_PREL_PG_HI21	.rodata+0x50
+ 1dc:	d2800024 	mov	x4, #0x1                   	// #1
+ 1e0:	91000063 	add	x3, x3, #0x0
+			1e0: R_AARCH64_ADD_ABS_LO12_NC	.rodata+0x50
+ 1e4:	d5384101 	mrs	x1, sp_el0
+ 1e8:	f2c00044 	movk	x4, #0x2, lsl #32
+ 1ec:	a9037bfd 	stp	x29, x30, [sp, #48]
+ 1f0:	9100c3fd 	add	x29, sp, #0x30
+ 1f4:	5281b802 	mov	w2, #0xdc0                 	// #3520
+ 1f8:	a90453f3 	stp	x19, x20, [sp, #64]
+ 1fc:	91004014 	add	x20, x0, #0x10
+ 200:	f943a020 	ldr	x0, [x1, #1856]
+ 204:	f90017e0 	str	x0, [sp, #40]
+ 208:	d2800000 	mov	x0, #0x0                   	// #0
+ 20c:	a9017fff 	stp	xzr, xzr, [sp, #16]
+ 210:	aa1403e0 	mov	x0, x20
+ 214:	d2800201 	mov	x1, #0x10                  	// #16
+ 218:	f90007e3 	str	x3, [sp, #8]
+ 21c:	a901ffe4 	stp	x4, xzr, [sp, #24]
+ 220:	94000000 	bl	0 <devm_kmalloc>
+			220: R_AARCH64_CALL26	devm_kmalloc
+ 224:	b40002e0 	cbz	x0, 280 <hdmi_audio_proxy_probe+0xb8>
+ 228:	aa0003f3 	mov	x19, x0
+ 22c:	910023e1 	add	x1, sp, #0x8
+ 230:	aa1403e0 	mov	x0, x20
+ 234:	f90013f3 	str	x19, [sp, #32]
+ 238:	f9000274 	str	x20, [x19]
+ 23c:	97ffffb9 	bl	120 <platform_device_register_resndata.constprop.0>
+ 240:	f9000660 	str	x0, [x19, #8]
+ 244:	b140041f 	cmn	x0, #0x1, lsl #12
+ 248:	54000068 	b.hi	254 <hdmi_audio_proxy_probe+0x8c>  // b.pmore
+ 24c:	52800000 	mov	w0, #0x0                   	// #0
+ 250:	f9003e93 	str	x19, [x20, #120]
+ 254:	d5384101 	mrs	x1, sp_el0
+ 258:	f94017e3 	ldr	x3, [sp, #40]
+ 25c:	f943a022 	ldr	x2, [x1, #1856]
+ 260:	eb020063 	subs	x3, x3, x2
+ 264:	d2800002 	mov	x2, #0x0                   	// #0
+ 268:	54000101 	b.ne	288 <hdmi_audio_proxy_probe+0xc0>  // b.any
+ 26c:	a9437bfd 	ldp	x29, x30, [sp, #48]
+ 270:	a94453f3 	ldp	x19, x20, [sp, #64]
+ 274:	910143ff 	add	sp, sp, #0x50
+ 278:	d50323bf 	autiasp
+ 27c:	d65f03c0 	ret
+ 280:	12800160 	mov	w0, #0xfffffff4            	// #-12
+ 284:	17fffff4 	b	254 <hdmi_audio_proxy_probe+0x8c>
+ 288:	94000000 	bl	0 <__stack_chk_fail>
+			288: R_AARCH64_CALL26	__stack_chk_fail
+

@@ -1,0 +1,12 @@
+b71c0bd5e970c281e9831407ec064b6d1766d055663db0c8f33d72b4e25e0aab  /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/log/2026-12-21-dp-hdmi-audio/proxy-poc/stream-experiment/stream-endpoint.h
+a7891c6ac5dfb52117c21554aa535c6ac0449df68c9c52a41321bed15791a594  /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/log/2026-12-21-dp-hdmi-audio/proxy-poc/stream-experiment/stream-endpoint.c
+f738881536130f809938d4702464344986dcd707ee3ffaf703afbd75fd1c9ec0  /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/log/2026-12-21-dp-hdmi-audio/proxy-poc/stream-experiment/stream-experiment-kunit.c
+b71c0bd5e970c281e9831407ec064b6d1766d055663db0c8f33d72b4e25e0aab  /tmp/stream-experiment-kunit/src/sound/soc/codecs/stream-endpoint.h
+a7891c6ac5dfb52117c21554aa535c6ac0449df68c9c52a41321bed15791a594  /tmp/stream-experiment-kunit/src/sound/soc/codecs/stream-endpoint.c
+f738881536130f809938d4702464344986dcd707ee3ffaf703afbd75fd1c9ec0  /tmp/stream-experiment-kunit/src/sound/soc/codecs/stream-experiment-kunit.c
+ab59d9d41e6628cbb8369856fa552c4540109ca6458f56f6972f24d7e75e935a  out/quectel-pi-h1/kernel/src/sound/soc/codecs/hdmi-codec.c
+ab59d9d41e6628cbb8369856fa552c4540109ca6458f56f6972f24d7e75e935a  /tmp/stream-experiment-kunit/src/sound/soc/codecs/hdmi-codec.c
+2116cd94383d6f214b5480d0e0fdf26e8acba58085c32fd23637a16c981b4198  out/quectel-pi-h1/kernel/src/sound/core/pcm_native.c
+2116cd94383d6f214b5480d0e0fdf26e8acba58085c32fd23637a16c981b4198  /tmp/stream-experiment-kunit/src/sound/core/pcm_native.c
+04f22bf41970cf3d49ecfe50d476ec77fee268639ef96860943b8d304d04f802  out/quectel-pi-h1/kernel/src/sound/soc/soc-pcm.c
+04f22bf41970cf3d49ecfe50d476ec77fee268639ef96860943b8d304d04f802  /tmp/stream-experiment-kunit/src/sound/soc/soc-pcm.c

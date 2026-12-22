@@ -1,0 +1,25 @@
+boot_id=191c3f96-481a-41dc-8cc4-f18c52b0bb5f
+uptime=1165.92 9006.26
+date=Tue Apr 14 03:57:24 AM +08 2026
+== last boots ==
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+  0 191c3f96481a41dc8cc4f18c52b0bb5f Tue 2026-04-14 03:38:06 +08 Tue 2026-04-14 03:57:21 +08
+== autosuspend settings ==
+'nothing'
+'nothing'
+900
+uint32 300
+true
+s "ignore"
+== sleep targets ==
+static
+static
+static
+static
+inactive
+inactive
+inactive
+inactive
+== sleep state ==
+s2idle [deep]
+freeze mem disk

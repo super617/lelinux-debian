@@ -1,0 +1,14 @@
+Isolated tree: /tmp/boot-select-poc-kunit/src
+3645:config BOOT_SELECT_ARB_KUNIT_TEST
+3646-	tristate "KUnit test for synthetic boot-time bridge arbitration model"
+3647-	depends on KUNIT
+3648-	default KUNIT_ALL_TESTS
+3649-	help
+3650-	  Tests the isolated boot-time display bridge arbitration state machine.
+3651-
+3652-endmenu # Kernel hacking
+338:obj-$(CONFIG_BOOT_SELECT_ARB_KUNIT_TEST) += arb_probe_state.o arb_probe_kunit.o
+--- canonical vs isolated copied sources ---
+arb_probe_state.h: identical
+arb_probe_state.c: identical
+arb_probe_kunit.c: identical

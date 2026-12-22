@@ -1,0 +1,19 @@
+== logind files/properties ==
+[Login]
+--- busctl IdleAction
+s "ignore"
+--- GNOME power settings (before)
+org.gnome.settings-daemon.plugins.power idle-brightness 30
+org.gnome.settings-daemon.plugins.power idle-dim true
+org.gnome.settings-daemon.plugins.power power-button-action 'suspend'
+org.gnome.settings-daemon.plugins.power sleep-inactive-ac-timeout 900
+org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type 'suspend'
+org.gnome.settings-daemon.plugins.power sleep-inactive-battery-timeout 900
+org.gnome.settings-daemon.plugins.power sleep-inactive-battery-type 'suspend'
+--- GNOME session idle-delay
+uint32 300
+--- masked sleep targets
+static
+static
+static
+static

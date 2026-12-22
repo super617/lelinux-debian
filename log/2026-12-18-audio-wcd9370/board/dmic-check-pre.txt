@@ -1,0 +1,35 @@
+boot_id=191c3f96-481a-41dc-8cc4-f18c52b0bb5f uptime=511.49 3910.36
+== autosuspend ==
+'nothing'
+'nothing'
+s "ignore"
+static
+static
+static
+static
+== UCM file ==
+c9ca891231285e33fcb33007500830b4  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+== wpctl status ==
+Audio
+ ├─ Devices:
+ │      48. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   52. Built-in Audio Line Out playback (WCD9370 AUX) [vol: 0.40]
+ │  
+ ├─ Sources:
+ │      53. Built-in Audio Headset microphone   [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        63. GNOME Settings                                              
+             64. input_FL        < Line Out playback (WCD9370 AUX):monitor_FL	[active]
+             65. input_FR        < Line Out playback (WCD9370 AUX):monitor_FR	[active]
+             66. monitor_FL     
+             67. monitor_FR     
+
+Video
+== jack ==
+  : values=off
+  : values=off

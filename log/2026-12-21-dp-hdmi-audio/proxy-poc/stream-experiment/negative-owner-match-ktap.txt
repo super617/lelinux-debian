@@ -1,0 +1,29 @@
+KTAP version 1
+1..1
+    KTAP version 1
+    # Subtest: stream-experiment
+    # module: stream_experiment_kunit
+    1..2
+    # stream_experiment_endpoint_model_test: EXPECTATION FAILED at sound/soc/codecs/stream-experiment-kunit.c:582
+    Expected atomic_read(&c->prov_b.shutdown_calls) == 0, but
+        atomic_read(&c->prov_b.shutdown_calls) == 1 (0x1)
+    # stream_experiment_endpoint_model_test: EXPECTATION FAILED at sound/soc/codecs/stream-experiment-kunit.c:596
+    Expected atomic_read(&c->prov_b.shutdown_calls) == 1, but
+        atomic_read(&c->prov_b.shutdown_calls) == 2 (0x2)
+    not ok 1 stream_experiment_endpoint_model_test
+hdmi-audio-codec hdmi-audio-codec.0.auto: Only one simultaneous stream supported!
+hdmi-audio-codec hdmi-audio-codec.0.auto: ASoC error (-22): at snd_soc_dai_startup() on i2s-hifi
+    # stream_experiment_hdmi_asoc_detach_reconnect_test: EXPECTATION FAILED at sound/soc/codecs/stream-experiment-kunit.c:724
+    Expected atomic_read(&c->prov_b.shutdown_calls) == 0, but
+        atomic_read(&c->prov_b.shutdown_calls) == 1 (0x1)
+    # stream_experiment_hdmi_asoc_detach_reconnect_test: EXPECTATION FAILED at sound/soc/codecs/stream-experiment-kunit.c:750
+    Expected atomic_read(&c->prov_b.shutdown_calls) == 1, but
+        atomic_read(&c->prov_b.shutdown_calls) == 2 (0x2)
+    not ok 2 stream_experiment_hdmi_asoc_detach_reconnect_test
+# stream-experiment: pass:0 fail:2 skip:0 total:2
+# Totals: pass:0 fail:2 skip:0 total:2
+not ok 1 stream-experiment
+reboot: System halted
+
+[12:44:58] Elapsed time: 13.561s total, 0.001s configuring, 13.346s building, 0.214s running
+

@@ -1,0 +1,23 @@
+Lead review, 2026-12-21
+
+Reviewed the no-provider prototype source and the delta from
+/tmp/hdmi-audio-proxy.c.bak: disable unwanted I2S capture, remove an unused
+member, and shorten the comment. The existing experiment and other dirty files
+were not changed. This prototype is not wired to the DTS or the image.
+
+Recompiled the final source with W=1, using the worker's isolated copies of
+the pinned kernel source/object trees in /tmp/hdmi-audio-proxy-poc.LSXIp1,
+qcs6490-kmod:4 and aarch64-linux-gnu-gcc 14.2.0. Original out tree was not
+mounted in the container. BUILD_RC=0; no compiler warnings/errors; modinfo
+vermagic: 7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64.
+Source SHA256: c852db63410d5c8d27211d013ddb731d5adba6ebe4f8b828feaf921d691df0a5.
+Full command output: /tmp/hdmi-audio-proxy-poc.LSXIp1/review-build.log.
+The earlier proxy-poc/README.txt and its build logs describe the initial source,
+not this final revision. No board runtime or automatic ACP probe was tested.
+
+Important unresolved gates: this prototype has no provider API, no real HPD,
+no valid ELD, no UXC/UXD integration and no desktop policy. Its -ENODEV startup
+may make ACP discard profiles if wired into a UCM profile. The DRM UXC helper
+also creates its own codec and needs an explicit safe integration interface.
+A successful module compile does not demonstrate a sound card can bind, preserve
+WCD/DMIC, or provide HDMI output. Do not install or ship this prototype yet.

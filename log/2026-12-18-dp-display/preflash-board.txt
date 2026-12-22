@@ -1,0 +1,5 @@
+boot_id=191c3f96-481a-41dc-8cc4-f18c52b0bb5f
+7.2.0-qcom-next-20260826
+uid=0(root) gid=0(root) groups=0(root)
+lrwxrwxrwx 1 root root 16 Apr 14 03:38 /sbin/reboot -> ../bin/systemctl
+SUDO_OK

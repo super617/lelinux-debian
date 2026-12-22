@@ -1,0 +1,101 @@
+Apr 14 03:38:12 debian wireplumber[924]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 03:38:12 debian wireplumber[924]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 03:38:12 debian wireplumber[924]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 03:38:12 debian wireplumber[924]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 03:38:12 debian wireplumber[924]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+Apr 14 03:38:12 debian wireplumber[924]: [0:00:13.664759161] [924]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 03:38:12 debian wireplumber[924]: [0:00:13.665238536] [974]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Apr 14 03:38:12 debian wireplumber[924]: [0:00:13.669490724] [974] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Apr 14 03:38:51 debian wireplumber[924]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Apr 14 03:38:52 debian wireplumber[924]: spa.bluez5.midi: org.bluez.GattManager1.RegisterApplication() failed: GDBus.Error:org.bluez.Error.AlreadyExists: Already Exists
+Apr 14 04:02:19 debian wireplumber[3857]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:02:19 debian wireplumber[3857]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:02:19 debian wireplumber[3857]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:02:19 debian wireplumber[3857]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:02:19 debian wireplumber[3857]: [0:24:20.862686109] [3857]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 04:02:19 debian wireplumber[3857]: [0:24:20.863114703] [3876]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Apr 14 04:02:19 debian wireplumber[3857]: [0:24:20.864498297] [3876] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Apr 14 04:02:51 debian wireplumber[3918]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:02:51 debian wireplumber[3918]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:02:51 debian wireplumber[3918]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:02:51 debian wireplumber[3918]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:02:52 debian wireplumber[3918]: [0:24:53.602522086] [3918]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 04:02:52 debian wireplumber[3918]: [0:24:53.602889534] [3936]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Apr 14 04:02:52 debian wireplumber[3918]: [0:24:53.606317243] [3936] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Apr 14 04:03:32 debian wireplumber[4001]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:03:32 debian wireplumber[4001]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:03:32 debian wireplumber[4001]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:03:32 debian wireplumber[4001]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:03:32 debian wireplumber[4001]: [0:25:34.097765456] [4001]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 04:03:32 debian wireplumber[4001]: [0:25:34.098250352] [4022]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Apr 14 04:03:32 debian wireplumber[4001]: [0:25:34.101950977] [4022] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Apr 14 04:03:44 debian wireplumber[4053]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:03:44 debian wireplumber[4053]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:03:44 debian wireplumber[4053]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:03:44 debian wireplumber[4053]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:03:44 debian wireplumber[4053]: spa.alsa: Path HP is not a volume or mute control
+Apr 14 04:03:45 debian wireplumber[4053]: [0:25:46.569054358] [4053]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 04:03:45 debian wireplumber[4053]: [0:25:46.569696285] [4075]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Apr 14 04:03:45 debian wireplumber[4053]: [0:25:46.572799827] [4075] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Apr 14 04:04:14 debian wireplumber[4102]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:04:14 debian wireplumber[4102]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:04:14 debian wireplumber[4102]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:04:14 debian wireplumber[4102]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:04:14 debian wireplumber[4102]: [0:26:15.960145649] [4102]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 04:04:14 debian wireplumber[4102]: [0:26:15.960687524] [4131]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Apr 14 04:04:14 debian wireplumber[4102]: [0:26:15.963933774] [4131] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Apr 14 04:04:20 debian wireplumber[4153]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:04:20 debian wireplumber[4153]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:04:20 debian wireplumber[4153]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:04:20 debian wireplumber[4153]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:04:20 debian wireplumber[4153]: [0:26:22.368524917] [4153]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 04:04:20 debian wireplumber[4153]: [0:26:22.368898980] [4175]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Apr 14 04:04:20 debian wireplumber[4153]: [0:26:22.371625802] [4175] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Apr 14 04:04:30 debian wireplumber[4196]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:04:30 debian wireplumber[4196]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:04:30 debian wireplumber[4196]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:04:30 debian wireplumber[4196]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:04:31 debian wireplumber[4196]: [0:26:32.780533767] [4196]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 04:04:31 debian wireplumber[4196]: [0:26:32.781116319] [4218]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Apr 14 04:04:31 debian wireplumber[4196]: [0:26:32.784865069] [4218] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Apr 14 04:05:27 debian wireplumber[4268]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:05:27 debian wireplumber[4268]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:05:27 debian wireplumber[4268]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:05:27 debian wireplumber[4268]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:05:27 debian wireplumber[4268]: [0:27:29.185977704] [4268]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 04:05:27 debian wireplumber[4268]: [0:27:29.186258485] [4282]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Apr 14 04:05:27 debian wireplumber[4268]: [0:27:29.187574944] [4282] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Apr 14 04:05:43 debian wireplumber[4315]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:05:43 debian wireplumber[4315]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:05:43 debian wireplumber[4315]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:05:43 debian wireplumber[4315]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:05:43 debian wireplumber[4315]: [0:27:44.935986656] [4315]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 04:05:43 debian wireplumber[4315]: [0:27:44.936273271] [4329]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Apr 14 04:05:43 debian wireplumber[4315]: [0:27:44.937802542] [4329] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Apr 14 04:11:55 debian wireplumber[4373]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:11:55 debian wireplumber[4373]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:11:55 debian wireplumber[4373]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:11:55 debian wireplumber[4373]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:11:56 debian wireplumber[4373]: [0:33:57.467562400] [4373]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 04:11:56 debian wireplumber[4373]: [0:33:57.468276202] [4400]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Apr 14 04:11:56 debian wireplumber[4373]: [0:33:57.474347660] [4400] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Apr 14 04:12:04 debian wireplumber[4421]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:12:04 debian wireplumber[4421]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:12:04 debian wireplumber[4421]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:12:04 debian wireplumber[4421]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Apr 14 04:12:04 debian wireplumber[4421]: [0:34:06.015158594] [4421]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Apr 14 04:12:04 debian wireplumber[4421]: [0:34:06.015565001] [4444]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Apr 14 04:12:04 debian wireplumber[4421]: [0:34:06.016996824] [4444] ERROR DmaBufAllocator dma_buf_allocator.cpp:119 Could not open any dma-buf provider
+Dec 21 09:47:43 debian wireplumber[7822]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Dec 21 09:47:43 debian wireplumber[7822]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Dec 21 09:47:43 debian wireplumber[7822]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Dec 21 09:47:43 debian wireplumber[7822]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Dec 21 09:47:44 debian wireplumber[7822]: [37:39:48.427037972] [7822]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Dec 21 09:47:44 debian wireplumber[7822]: [37:39:48.427336093] [7957]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'
+Dec 21 10:21:31 debian wireplumber[9417]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Dec 21 10:21:31 debian wireplumber[9417]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Dec 21 10:21:31 debian wireplumber[9417]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Dec 21 10:21:31 debian wireplumber[9417]: wp-event-dispatcher: wp_event_dispatcher_unregister_hook: assertion 'already_registered_dispatcher == self' failed
+Dec 21 10:21:31 debian wireplumber[9417]: spa.alsa: Path HP is not a volume or mute control
+Dec 21 10:21:31 debian wireplumber[9417]: [38:13:36.145913052] [9417]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1
+Dec 21 10:21:31 debian wireplumber[9417]: [38:13:36.146233255] [9431]  WARN IPAManager ipa_manager.cpp:159 No IPA found in '/usr/lib/aarch64-linux-gnu/libcamera/ipa'

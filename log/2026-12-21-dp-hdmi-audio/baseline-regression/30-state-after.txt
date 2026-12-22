@@ -1,0 +1,30 @@
+=== DATE AFTER 2026-12-21 10:32:08 +0800 ===
+=== PCM STATUS AFTER ===
+/proc/asound/card0/pcm0p: closed 
+/proc/asound/card0/pcm1c: closed 
+/proc/asound/card0/pcm2p: closed 
+/proc/asound/card0/pcm3c: closed 
+/proc/asound/card0/pcm4p: closed 
+=== UCM/TGPL HASH AFTER ===
+c9ca891231285e33fcb33007500830b4  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+d4f2db76918c0177aea1c31f8e631c11  /usr/lib/firmware/qcom/qcm6490/Quectel-Pi-H1-tplg.bin
+=== WPCTL AFTER ===
+Audio
+ ├─ Devices:
+ │      65. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   67. Built-in Audio Line Out playback (WCD9370 AUX) [vol: 0.40]
+ │  
+ ├─ Sources:
+ │  *   68. Built-in Audio On-board digital microphone (LPI_DMIC1) [vol: 1.00]
+ │      69. Built-in Audio Headset microphone   [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Video
+=== DMESG LINES AFTER ===
+MARKER_EPOCH=1797820328
+1820

@@ -1,0 +1,23 @@
+Lead review, 2026-12-21
+
+Reviewed the synthetic endpoint and the barrier-based KUnit test. The lead
+independently reran the isolated UML kernel: pass 4, fail 0, skip 0; raw lead
+output /tmp/provider-state-kunit/lead-run.log, worker output run.log. SHA256
+for the three experiment sources matches the compiled isolated copies.
+
+The synthetic test demonstrates that this particular in-flight call is drained
+before detach returns, new calls/attaches are rejected during draining, and a
+new context can attach afterwards. It uses explicit external endpoint lifetime
+ownership; cleanup is not itself proof that all future entrants are excluded.
+wait_event has no production timeout: a hung provider can block forever.
+
+An earlier worker run produced a UML kernel panic caused by the test's kthread
+cleanup/refcount bug. The source was changed and the final run passed; the
+original raw failure log was overwritten, so only the worker's development
+note in README.txt preserves the failure description. Do not count that run as
+a pass. Later changes require fresh failure-preserving logs.
+
+This code lives under log/ as an experiment; it is not the HDMI proxy driver,
+a provider API or a production integration. Active PCM stream shutdown, ELD,
+HPD, provider device unbind, module lifetime, ACP/GNOME, and hardware remain
+unverified. The global code comments must not be taken as the final protocol.

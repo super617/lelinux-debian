@@ -1,0 +1,43 @@
+	id: 65
+	permissions: rwxm-
+	type: PipeWire:Interface:Device/3
+*	properties:
+*		api.acp.auto-port = "false"
+*		api.acp.auto-profile = "false"
+*		api.alsa.card = "0"
+*		api.alsa.card.longname = "Quectel-Pi-H1"
+*		api.alsa.card.name = "Quectel-Pi-H1"
+*		api.alsa.path = "hw:0"
+*		api.alsa.split-enable = "true"
+*		api.alsa.use-acp = "true"
+*		api.dbus.ReserveDevice1 = "Audio0"
+*		api.dbus.ReserveDevice1.Priority = "-20"
+*		device.api = "alsa"
+*		device.bus-path = "platform-sound"
+*		device.description = "Built-in Audio"
+*		device.enum.api = "udev"
+*		device.form-factor = "internal"
+*		device.icon-name = "audio-card-analog"
+*		device.name = "alsa_card.platform-sound"
+*		device.nick = "Quectel-Pi-H1"
+*		device.plugged.usec = "15947749"
+*		device.subsystem = "sound"
+*		device.sysfs.path = "/devices/platform/sound/sound/card0"
+*		media.class = "Audio/Device"
+*		spa.object.id = "2"
+*		factory.id = "15"
+*		client.id = "66"
+*		object.id = "65"
+*		object.serial = "96"
+*		object.path = "alsa:acp:QuectelPiH1"
+*		alsa.card = "0"
+*		alsa.card_name = "Quectel-Pi-H1"
+*		alsa.long_card_name = "Quectel-Pi-H1"
+*		alsa.driver_name = "snd_soc_sc8280xp"
+*		alsa.id = "QuectelPiH1"
+*		device.string = "0"
+*	params: (4)
+*	  8 (Spa:Enum:ParamId:EnumProfile) r-
+*	  9 (Spa:Enum:ParamId:Profile) rw
+*	  12 (Spa:Enum:ParamId:EnumRoute) r-
+*	  13 (Spa:Enum:ParamId:Route) rw

@@ -1,0 +1,20 @@
+Jack hot-plug capture on 44afa12f (read-only, no reboot/playback)
+boot_id: db531fa6-5f26-46dc-b3ae-99645b44bb80
+Capture: /dev/input/by-path/platform-sound-event -> event4 (Quectel-Pi-H1 Headset Jack); evtest absent -> raw cat
+Loggers ran from uptime ~211s until stopped at uptime ~734s; both were alive before kill.
+User sequence: unplug 5s / plug 5s x3 = 6 physical actions.
+
+Observed:
+- evdev raw events: 0 bytes (/tmp/jack-ev.bin, saved board/jack-ev.bin) -> 0 SW events, 0 insert/remove events.
+- dmesg -w log: 1324 baseline lines -> grew only by regdmn_map_country lines; 0 wcd/mbhc/cross-connection/Plug-type/z_val lines.
+- /proc/interrupts:
+  * soundwire 187: 32 -> 44 (+12); soundwire 528: 30 -> 34 (+4) (other activity, not jack)
+  * WCD937x/wcd937x all counters unchanged at 0: mbhc sw intr 0, Elect Insert 0, Elect Remove 0, Button Press/Release 0, OCP 0.
+- amixer -D hw:0 cget iface=CARD:
+  * Headphone Jack = off
+  * Mic Jack = off
+  * (HPH Type mixer = 0)
+- regmap sdw:3:0:0217:010a:00:3-wcd937x_csr register 0x305b = 0x12 (same as baseline).
+Conclusion: 0 of 6 physical actions were reported in evdev/dmesg/IRQ; no MBHC insert/remove interrupt fired; plug type not logged. Jack CARD controls remained off.
+
+Files: jack-interrupts-before/after.txt, jack-ev.bin (0 bytes), jack-dmesg-w.log, jack-dmesg-before/after.txt, jack-after-snapshots.txt, jack-after-snapshots2.txt, jack-regmap-precheck.txt, jack-logger-status.txt, jack-stop-loggers.txt.

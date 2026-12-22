@@ -1,0 +1,41 @@
+=== host build input verification ===
+--- lt9611uxd.c in build tree vs repo HEAD ---
+4a9f656e3862eea79efa9a5bed088f08  -
+4a9f656e3862eea79efa9a5bed088f08  out/quectel-pi-h1/kernel/src/drivers/gpu/drm/bridge/lontium-lt9611uxd.c
+4a9f656e3862eea79efa9a5bed088f08  boards/quectel-pi-h1/kernel/drivers/lt9611uxd/lontium-lt9611uxd.c
+--- patches in build tree: 0007 only (no 0008-0010), applied ---
+d49c33864 Prepare qcom-next based on tag 'Linux 7.2' of https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+patch-present: 0001-drm-register-quectel-pi-h1-display-drivers.patch
+patch-present: 0001-dsi-bind-allow-missing-ext-bridge.patch
+patch-present: 0002-lt9611uxc-respect-panel-arbitration.patch
+patch-present: 0003-lt9611uxc-settle-edid-before-drm.patch
+patch-present: 0004-drm-dpu-split-modes-single-lm-clock.patch
+patch-present: 0005-drm-dpu-no-assume-merged-datapath.patch
+patch-present: 0006-drm-dpu-check-mode-pingpong-dsc-width.patch
+patch-present: 0007-sound-soc-wcd937x-separate-hph-pa-off-from-clsh-collapse.patch
+--- check 0008/0009/0010 not applied (grep markers) ---
+0
+--- wcd937x.c 0007 check ---
+64:	HPH_PA_DELAY,
+155:	WCD_MBHC_FIELD(WCD_MBHC_HPHR_PA_EN, WCD937X_ANA_HPH, 0x40),
+156:	WCD_MBHC_FIELD(WCD_MBHC_HPHL_PA_EN, WCD937X_ANA_HPH, 0x80),
+157:	WCD_MBHC_FIELD(WCD_MBHC_HPH_PA_EN, WCD937X_ANA_HPH, 0xC0),
+163:	WCD_MBHC_FIELD(WCD_MBHC_HPHR_GND, WCD937X_HPH_PA_CTL2, 0x40),
+164:	WCD_MBHC_FIELD(WCD_MBHC_HPHL_GND, WCD937X_HPH_PA_CTL2, 0x10),
+577:static int wcd937x_codec_enable_hphr_pa(struct snd_soc_dapm_widget *w,
+594:		set_bit(HPH_PA_DELAY, &wcd937x->status_mask);
+600:		if (test_bit(HPH_PA_DELAY, &wcd937x->status_mask)) {
+605:			clear_bit(HPH_PA_DELAY, &wcd937x->status_mask);
+--- built DTB property checks ---
+pericom,pi3usb102 gpio-sbu-mux
+77 165 1
+77 166 0
+disabled
+disabled
+dp-connector: Error at '/dp-connector': FDT_ERR_NOTFOUND
+--- sound child links in built DTB ---
+dp-dai-link=ABSENT
+hdmi-playback-dai-link=ABSENT
+va-dai-link=ABSENT
+wcd-playback-dai-link=ABSENT
+wcd-capture-dai-link=ABSENT

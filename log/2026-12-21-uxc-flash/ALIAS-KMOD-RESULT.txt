@@ -1,0 +1,47 @@
+UXC adaptive HDMI codec via board out-of-tree kmod, 2026-12-21
+
+This supersedes the temporary 0012 DRM-core-patch diagnostic image.
+
+Implementation moved out of drm_hdmi_audio_helper.c into a new board-owned
+module `hdmi-codec-alias` (boards/quectel-pi-h1/kmods/src/hdmi-codec-alias,
+built by the normal kmod deb channel, autoloaded from modules-load.d).
+It registers a platform bus notifier; just before the hdmi-audio-codec driver
+binds, if the parent device has the DT property
+`quectel,hdmi-audio-codec-node`, it transfers the referenced OF node to the
+codec platform device so the existing HDMI DAI link (`lt9611_uxd_codec`)
+matches the active bridge. No UXC/UXD driver source or DRM core helper was
+modified. The DT property is currently only on the board's `&lt9611_codec`
+node (UXC); UXD naturally uses its own node (`lt9611_uxd_codec`) and remains
+untouched by the alias.
+
+Build: `build-alias-kmod2.log` (kernel patch set 0001-0007 + 0011, 0008-0010
+excluded). Flash: `flash-alias-kmod.log` on serial EBAF82C6 (the 9008 target),
+exit code 0. Only efi/system were written; RK3399 device was never accessed.
+
+Runtime evidence (`alias-result.txt`):
+- Board boot ID aac29c51-424b-4f00-81e6-854ac0fde39c, kernel #17quecpih1.
+- 0-002b is UXC (bound); 0-0041 UXD not bound.
+- `hdmi_codec_alias` module loaded. `/proc/asound/cards`:
+  `0 [QuectelPiH1] qcm6490 - Quectel-Pi-H1`.
+- `/sys/kernel/debug/devices_deferred` has only wifi ath11k (no sound).
+- HDMI card0-HDMI-A-1 connected; UCM `alsaucm -c hw:0 dump text` exposes
+  HDMI, DisplayPort, Headphones, Headset Mic, Mic and Line Out.
+- Card controls include `HDMI Jack`=on, `DP0 Jack`=off, and the
+  PRIMARY_MI2S_RX/DISPLAY_PORT_RX_0/RX_CODEC_DMA_RX_0 mixer controls.
+- `speaker-test -D hw:0,2 -c2 -t sine -l1` exit 0; `arecord -D hw:0,1 ...`
+  exit 0; no new q6apm graph error in the test (the single boot-time
+  `CMD timeout for [1001021]` remains the known boot message). These are
+  device/graph-open results, not listening/acoustic verification.
+- PipeWire/WirePlumber (running under the fresh rootfs's gnome-initial-setup
+  session): `wpctl status` lists Built-in Audio sinks Headphones, DisplayPort
+  and HDMI, sources DMIC and Headset Mic; **no Dummy Output**. `pw-dump`
+  route availability: HDMI=yes, DisplayPort=no, Headphones=no, Line Out=unknown,
+  Mic=unknown, Headset Mic=no. Note the unplugged DisplayPort sink node is
+  still enumerated by wpctl (route unavailable); GNOME Sound UI hiding of that
+  node was not visually verified. Fresh rootfs has no user `p`.
+Not yet verified in this alias image: guest account/p user and desktop
+PipeWire/GNOME visibility (fresh rootfs has no user `p`), real UXD hardware
+boot with this alias module, panel-owned DSI case, audible HDMI/DP audio and
+hotplug behavior. The previous UXC candidate flash failure and old 0012
+diagnostic are recorded in build-0012.log / flash-0012.log / board-state.txt;
+do not mix their results with this alias image.

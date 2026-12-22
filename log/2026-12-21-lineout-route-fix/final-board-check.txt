@@ -1,0 +1,65 @@
+boot_id=ac10281a-46d8-4aaa-939a-0c71d52e6623
+ 04:23:47 up 5 min,  1 user,  load average: 0.39, 0.44, 0.24
+7.2.0-qcom-next-20260826
+---jack---
+---routes---
+RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia3=on,off
+PRIMARY_MI2S_RX Audio Mixer MultiMedia1=on,off
+DISPLAY_PORT_RX_0 Audio Mixer MultiMedia5=on,off
+---sinks---
+        73. Blueman                             [1.6.9, p@debian, pid:1209]
+        74. xdg-desktop-portal                  [1.6.9, p@debian, pid:1597]
+        75. GNOME Settings                      [1.6.9, p@debian, pid:1884]
+        97. gnome-control-center                [1.6.9, p@debian, pid:1884]
+       101. wpctl                               [1.6.9, p@debian, pid:2004]
+
+Audio
+ ├─ Devices:
+ │      48. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │      52. Built-in Audio Line Out playback (WCD9370 AUX) [vol: 0.96]
+ │      53. Built-in Audio DisplayPort (USB-C DP alt mode) digital stereo output [vol: 1.00]
+ │  *   54. Built-in Audio HDMI Digital Stereo Output [vol: 1.00]
+ │  
+ ├─ Sources:
+ │  *   55. Built-in Audio On-board digital microphone (LPI_DMIC1) [vol: 1.00]
+ │      56. Built-in Audio Headset microphone   [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        76. GNOME Settings                                              
+             77. input_FR        < HDMI Digital Stereo Output:monitor_FR	[active]
+             79. input_FL        < HDMI Digital Stereo Output:monitor_FL	[active]
+             80. monitor_FR     
+             83. monitor_FL     
+        78. GNOME Settings                                              
+             84. input_FL        < On-board digital microphone (LPI_DMIC1):capture_FL	[active]
+             85. input_FR        < On-board digital microphone (LPI_DMIC1):capture_FR	[active]
+             86. monitor_FL     
+             87. monitor_FR     
+        81. GNOME Settings                                              
+             91. input_FL        < HDMI Digital Stereo Output:monitor_FL	[active]
+             92. monitor_FR     
+             93. input_FR        < HDMI Digital Stereo Output:monitor_FR	[active]
+             95. monitor_FL     
+
+Video
+ ├─ Devices:
+ │      35. Iris Decoder                        [v4l2]
+ │      46. Iris Encoder                        [v4l2]
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+---play---
+PWPLAY_RC=0
+---new-audio-errors---
+none
+---pcm2p---
+closed

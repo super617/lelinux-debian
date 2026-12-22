@@ -1,0 +1,22 @@
+drwxr-xr-x 2 root root 0 Apr 14 06:59 sdw:3:0:0217:010a:00:3-wcd937x_csr
+---
+/sys/kernel/debug/regmap/sdw:3:0:0217:010a:00:3-wcd937x_csr
+---
+D=/sys/kernel/debug/regmap/sdw:3:0:0217:010a:00:3-wcd937x_csr
+total 0
+drwxr-xr-x  2 root root 0 Apr 14 06:59 .
+drwxr-xr-x 38 root root 0 Jan  1  1970 ..
+-r--------  1 root root 0 Apr 14 06:59 access
+-rw-------  1 root root 0 Apr 14 06:59 cache_bypass
+-r--------  1 root root 0 Apr 14 06:59 cache_dirty
+-rw-------  1 root root 0 Apr 14 06:59 cache_only
+-r--------  1 root root 0 Apr 14 06:59 name
+-r--------  1 root root 0 Apr 14 06:59 range
+-r--------  1 root root 0 Apr 14 06:59 registers
+---
+3001: 80
+3008: c1
+3009: 0c
+300a: 00
+300b: 02
+305b: 12

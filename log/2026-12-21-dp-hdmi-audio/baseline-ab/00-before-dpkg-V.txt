@@ -1,0 +1,2 @@
+??5??????   /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+DPKG_V_RC=0

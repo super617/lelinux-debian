@@ -1,0 +1,26 @@
+Lead review of provider lifecycle proposal, 2026-12-21
+
+Decision: do not implement or integrate the proposed detach protocol yet.
+Provider module pinning and kref alone cannot preserve hardware resources after
+provider driver remove/devm cleanup. Removing the stable codec itself unbinds
+the whole card and snd_card_disconnect_sync waits for all card fds to close;
+this can block indefinitely. snd_pcm_stop_xrun does not close fds or invoke
+codec shutdown, and is not a substitute for draining provider ownership.
+
+Additional startup rollback gap confirmed in pinned 7.2 hdmi-codec.c:443-490:
+audio_startup can return success and get_eld or the ELD constraint can then
+fail; hdmi_codec_startup returns an error without calling audio_shutdown.
+Provider resource ownership acquired in audio_startup therefore cannot assume
+shutdown always pairs with a failed startup. Fixing or avoiding that acquisition
+requires a precise independently tested contract, not a presumed pairing.
+
+The test proposal lists waiting for user close versus provider-side quiesce and
+later tombstoning. Neither is approved: the first may wait forever, and the
+second needs exact stream lifetime, quiesce semantics, locking, correct behavior
+on forced unbind and proof that no old callbacks touch released resources.
+Endpoint removal, provider removal and HPD cable removal are separate events.
+
+No new provider code was written, no build or board operation was performed.
+PROVIDER-TEST-PLAN.txt is an unapproved test proposal; its state model and
+numerical timeouts are not yet a production contract. The existing no-provider
+PoC remains unintegrated and the ACP/UI gates are unresolved.

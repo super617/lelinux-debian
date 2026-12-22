@@ -1,0 +1,36 @@
+=== UCM FILES ===
+total 4
+-rw-r--r-- 1 root root 3036 Dec 21 10:21 HiFi.conf
+c9ca891231285e33fcb33007500830b4  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+c9ca891231285e33fcb33007500830b4  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/../Quectel-Pi-H1/HiFi.conf
+7bdb1718b7575b87179994df82aa395220a062d94ef66f13e2fb869602e4a37d  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+# Quectel Pi H1 WCD9370 profile; card driver qcm6490, model Quectel-Pi-H1.
+Syntax 4
+
+SectionUseCase."HiFi" {
+	File "/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf"
+4c9fbefb77b95075502fc129b3ed6a29  /usr/share/alsa/ucm2/conf.d/qcm6490/Quectel-Pi-H1.conf
+=== UCM TOPOLOGY ===
+d4f2db76918c0177aea1c31f8e631c11  /usr/lib/firmware/qcom/qcm6490/Quectel-Pi-H1-tplg.bin
+2fd1bddb9ddba0daa3cef165d01208be  /usr/lib/firmware/qcom/qcm6490/QCM6490-IDP-tplg.bin
+-rw-r--r-- 1 root root 27824 Dec 19 19:13 /usr/lib/firmware/qcom/qcm6490/Quectel-Pi-H1-tplg.bin
+=== DPKG -V ===
+??5??????   /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+=== CARDS ===
+ 0 [QuectelPiH1    ]: qcm6490 - Quectel-Pi-H1
+                      Quectel-Pi-H1
+00-00: MultiMedia1 Playback (*) :  : playback 1
+00-01: MultiMedia2 Capture (*) :  : capture 1
+00-02: MultiMedia3 Playback (*) :  : playback 1
+00-03: MultiMedia4 Capture (*) :  : capture 1
+00-04: MultiMedia5 Playback (*) :  : playback 1
+=== DMESG MARKER ===
+MARKER_EPOCH=1797820287
+1820
+[137855.830278] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+[137884.845713] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[137927.853928] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[137991.839737] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[138207.924710] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+=== DMESG AUDIO GREP ===
+GREP_RC=1

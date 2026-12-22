@@ -1,0 +1,15 @@
+b4447a2f6380577027b021572c04cb61ce9c3978c6834a4364bcc21ec209048a  log/2026-12-21-dp-hdmi-audio/boot-select-poc/src/arb_probe_kunit.c
+fb0a6be27efe5d99c79f2d379c7e810ec55242a371ff934dab6c7921fab8e77d  log/2026-12-21-dp-hdmi-audio/boot-select-poc/src/arb_probe_state.c
+42fc510b294c6d3947c61da70f96c30e9ba5802487904bd6ab4847645a41b2e8  log/2026-12-21-dp-hdmi-audio/boot-select-poc/src/arb_probe_state.h
+15b8f7f195f1f1252ab81e721389cebeb9a136e1dadd1760893a6aa97425092d  log/2026-12-21-dp-hdmi-audio/boot-select-poc/arb_probe.kunitconfig
+9505be20f50dc5cfbaad66438cecaae5c0fb5fed0d78853fc98c660ccf16f07a  log/2026-12-21-dp-hdmi-audio/boot-select-poc/README.txt
+776419eebf6427d92317cf715712b7e0b50612bfd9f4d0cd3ddf46b727475055  log/2026-12-21-dp-hdmi-audio/boot-select-poc/logs/00-isolated-integration.txt
+edaa5108611cb7425ffa8055ab629c85ddbcaf7177206f9c0ed24163c5471cdc  log/2026-12-21-dp-hdmi-audio/boot-select-poc/logs/00-pinned-kernel.txt
+096f677a0fb80d7906fabf7effa9df112ccb445e766036d7bf858860398928f9  log/2026-12-21-dp-hdmi-audio/boot-select-poc/logs/01-build-and-pass.log
+db280ece4ad9a989ec9bd780e47420f586adb34337c2b02a483b4c01f1062834  log/2026-12-21-dp-hdmi-audio/boot-select-poc/logs/01-build-and-pass.tap
+46208fce951ccf743618667cbaaf41543eed9faa9a3c6c1174cbf590a851ad83  log/2026-12-21-dp-hdmi-audio/boot-select-poc/logs/02-negative-control-fail.log
+57bcf6fd54f28fc9303386da22895b4923da492fbf3a1c3964e7f9fcbbe930c5  log/2026-12-21-dp-hdmi-audio/boot-select-poc/logs/02-negative-control-fail.tap
+12f4c224b7224c02bd378c61349363afaed6c270363bb1169a69a114056029f8  log/2026-12-21-dp-hdmi-audio/boot-select-poc/logs/02-negative-control-mutation.diff
+c5df24c56e8ed133d194d8a49efe9639907a5bb8ee8025fc05ce9a9d25056988  log/2026-12-21-dp-hdmi-audio/boot-select-poc/logs/03-final-pass.log
+db280ece4ad9a989ec9bd780e47420f586adb34337c2b02a483b4c01f1062834  log/2026-12-21-dp-hdmi-audio/boot-select-poc/logs/03-final-pass.tap
+cd11be967a4a71f4a32a9514a55b0774e48d6bc70d89a8abf8cdbc8e9926a848  log/2026-12-21-dp-hdmi-audio/boot-select-poc/logs/commands.log

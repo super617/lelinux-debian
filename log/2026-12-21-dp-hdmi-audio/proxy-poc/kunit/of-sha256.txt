@@ -1,0 +1,4 @@
+c852db63410d5c8d27211d013ddb731d5adba6ebe4f8b828feaf921d691df0a5  boards/quectel-pi-h1/kernel/drivers/hdmi-audio-proxy/hdmi-audio-proxy.c
+c5b683b0d8416de0e6de1bb7cf648056599f7bc089d0f79b1926c10e1733f786  boards/quectel-pi-h1/kernel/drivers/hdmi-audio-proxy/hdmi-audio-proxy-test.c
+c852db63410d5c8d27211d013ddb731d5adba6ebe4f8b828feaf921d691df0a5  /tmp/hdmi-audio-proxy-of-kunit/src/sound/soc/codecs/hdmi-audio-proxy.c
+c5b683b0d8416de0e6de1bb7cf648056599f7bc089d0f79b1926c10e1733f786  /tmp/hdmi-audio-proxy-of-kunit/src/sound/soc/codecs/hdmi-audio-proxy-test.c

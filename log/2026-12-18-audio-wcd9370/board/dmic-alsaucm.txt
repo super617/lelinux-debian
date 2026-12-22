@@ -1,0 +1,10 @@
+alsaucm: error failed to get list _enadev: No such file or directory
+  0: Headphones
+    Headphones playback
+  1: Headset Mic
+    Headset microphone
+  2: Mic
+    On-board digital microphone (LPI_DMIC1)
+  3: Line Out
+    Line Out playback (WCD9370 AUX)
+ALC_RC=1

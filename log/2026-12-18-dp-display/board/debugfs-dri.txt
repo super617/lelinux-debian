@@ -1,0 +1,168 @@
+=== debugfs dri ===
+total 0
+drwxr-xr-x 11 root root 0 Jan  1  1970 .
+drwx------ 55 root root 0 Jan  1  1970 ..
+lrwxrwxrwx  1 root root 0 Apr 13 19:38 0 -> ae01000.display-controller
+lrwxrwxrwx  1 root root 0 Apr 13 19:38 128 -> ae01000.display-controller
+drwxr-xr-x 12 root root 0 Apr 13 19:38 ae01000.display-controller
+-r--r--r--  1 root root 0 Jan  1  1970 bridges
+drwxr-xr-x  2 root root 0 Apr 13 19:38 client-1
+drwxr-xr-x  2 root root 0 Apr 13 19:38 client-2
+drwxr-xr-x  2 root root 0 Apr 13 19:38 client-3
+drwxr-xr-x  2 root root 0 Apr 13 19:38 client-4
+drwxr-xr-x  2 root root 0 Apr 13 19:38 client-5
+drwxr-xr-x  2 root root 0 Apr 13 19:38 client-6
+drwxr-xr-x  2 root root 0 Apr 13 19:38 client-7
+drwxr-xr-x  2 root root 0 Apr 13 19:38 client-8
+total 0
+drwxr-xr-x 12 root root 0 Apr 13 19:38 .
+drwxr-xr-x 11 root root 0 Jan  1  1970 ..
+-r--r--r--  1 root root 0 Apr 13 19:38 clients
+drwxr-xr-x  3 root root 0 Apr 13 19:38 crtc-0
+drwxr-xr-x  3 root root 0 Apr 13 19:38 crtc-1
+drwxr-xr-x  6 root root 0 Apr 13 19:38 debug
+drwxr-xr-x  2 root root 0 Apr 13 19:38 devfreq
+-rw-------  1 root root 0 Apr 13 19:38 disable_err_irq
+drwxr-xr-x  2 root root 0 Apr 13 19:38 DP-1
+drwxr-xr-x  3 root root 0 Apr 13 19:38 DSI-1
+drwxr-xr-x  2 root root 0 Apr 13 19:38 encoder-0
+drwxr-xr-x  2 root root 0 Apr 13 19:38 encoder-1
+drwxr-xr-x  2 root root 0 Apr 13 19:38 encoder-2
+-r--r--r--  1 root root 0 Apr 13 19:38 fb
+-r--r--r--  1 root root 0 Apr 13 19:38 framebuffer
+-r--r--r--  1 root root 0 Apr 13 19:38 gem
+-r--r--r--  1 root root 0 Apr 13 19:38 gem_names
+-r--------  1 root root 0 Apr 13 19:38 gpu
+-rw-------  1 root root 0 Apr 13 19:38 hangcheck_period_ms
+-r--r--r--  1 root root 0 Apr 13 19:38 hangrd
+-r--r--r--  1 root root 0 Apr 13 19:38 internal_clients
+-r--------  1 root root 0 Apr 13 19:38 kms
+-r--r--r--  1 root root 0 Apr 13 19:38 mm
+-r--r--r--  1 root root 0 Apr 13 19:38 name
+-r--r--r--  1 root root 0 Apr 13 19:38 rd
+-rwx------  1 root root 0 Apr 13 19:38 shrink
+-r--------  1 root root 0 Apr 13 19:38 stall_reenable_time_us
+-r--r--r--  1 root root 0 Apr 13 19:38 state
+drwxr-xr-x  2 root root 0 Apr 13 19:38 Writeback-1
+=== debugfs dp ===
+=== /sys/kernel/debug/gpio full relevant refs ===
+gpiochip0: 12 GPIOs, parent: platform/c440000.spmi:pmic@8:gpio@c000, c440000.spmi:pmic@8:gpio@c000:
+ gpio1 : out  low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio2 : out  high normal  vin-0 pull-down 10uA              push-pull  high    atest-1 dtest-0
+ gpio3 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio4 : out  low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio5 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio6 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio7 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio8 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio9 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio10: in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio11: in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio12: in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+
+gpiochip1: 10 GPIOs, parent: platform/c440000.spmi:pmic@1:gpio@8800, c440000.spmi:pmic@1:gpio@8800:
+ gpio1 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio2 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio3 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio4 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio5 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio6 : in   high normal  vin-1 pull-up 30uA                push-pull  low     atest-1 dtest-0
+ gpio7 : out  low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio8 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio9 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio10: in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+
+gpiochip2: 9 GPIOs, parent: platform/c440000.spmi:pmic@2:gpio@8800, c440000.spmi:pmic@2:gpio@8800:
+ gpio1 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio2 : out  low  normal  vin-0 no pull                     push-pull  low     atest-1 dtest-0
+ gpio3 : out  low  normal  vin-0 no pull                     push-pull  low     atest-1 dtest-0
+ gpio4 : ---
+ gpio5 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio6 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio7 : out  high normal  vin-0 pull-down 10uA              push-pull  high    atest-1 dtest-0
+ gpio8 : out  low  func1   vin-0 pull-down 10uA              push-pull  high    atest-1 dtest-0
+ gpio9 : ---
+
+gpiochip3: 4 GPIOs, parent: platform/c440000.spmi:pmic@0:gpio@b000, c440000.spmi:pmic@0:gpio@b000:
+ gpio1 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio2 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio3 : in   low  normal  vin-0 pull-down 10uA              push-pull  low     atest-1 dtest-0
+ gpio4 : in   low  normal  vin-0 no pull                     push-pull  low     atest-1 dtest-0
+
+gpiochip4: 176 GPIOs, parent: platform/f100000.pinctrl, f100000.pinctrl:
+ gpio0   : in  high func1 2mA no pull
+ gpio1   : in  high func1 2mA pull down
+ gpio2   : in  high func0 2mA pull down
+ gpio3   : in  high func0 2mA pull down
+ gpio4   : in  high func1 2mA no pull
+ gpio5   : in  high func1 2mA no pull
+ gpio6   : out low  func0 2mA pull down
+ gpio7   : in  low  func0 2mA pull down
+ gpio8   : out low  func0 2mA pull down
+ gpio9   : in  low  func0 2mA pull down
+ gpio10  : in  low  func0 2mA pull down
+ gpio11  : in  low  func0 2mA pull down
+ gpio12  : in  high func1 2mA pull down
+ gpio13  : in  low  func1 2mA pull down
+ gpio14  : in  low  func0 2mA pull down
+ gpio15  : out high func0 2mA pull down
+ gpio16  : in  low  func0 2mA pull down
+ gpio17  : in  low  func0 2mA pull down
+ gpio18  : in  low  func0 2mA pull down
+ gpio19  : in  low  func0 2mA pull down
+ gpio20  : in  high func0 2mA pull down
+ gpio21  : in  high func0 2mA pull down
+ gpio22  : out low  func1 2mA pull up
+ gpio23  : out low  func1 2mA pull down
+ gpio24  : in  low  func0 2mA no pull
+ gpio25  : in  low  func0 2mA pull down
+ gpio26  : in  low  func0 2mA pull down
+ gpio27  : in  low  func0 2mA pull down
+ gpio28  : in  low  func1 2mA keeper
+ gpio29  : in  low  func1 2mA no pull
+ gpio30  : in  high func1 2mA no pull
+ gpio31  : in  high func1 2mA pull up
+ gpio34  : in  low  func0 2mA pull down
+ gpio35  : in  low  func0 2mA pull down
+ gpio36  : in  high func0 2mA no pull
+ gpio37  : in  high func0 2mA no pull
+ gpio38  : in  low  func0 2mA no pull
+ gpio39  : in  low  func0 2mA pull down
+ gpio40  : in  low  func0 2mA pull down
+ gpio41  : in  low  func0 2mA pull down
+ gpio42  : in  low  func0 2mA pull down
+ gpio43  : in  low  func0 2mA pull down
+ gpio44  : out high func0 16mA pull up
+ gpio45  : in  low  func0 2mA pull down
+ gpio46  : out high func0 2mA pull down
+ gpio47  : in  low  func0 2mA pull down
+ gpio52  : in  high func0 2mA pull down
+ gpio53  : in  high func0 2mA pull down
+ gpio54  : out high func0 2mA pull down
+ gpio55  : in  high func0 2mA pull down
+ gpio56  : in  low  func0 2mA pull down
+ gpio57  : in  low  func0 2mA pull down
+ gpio58  : in  low  func0 2mA pull down
+ gpio59  : in  high func0 2mA pull up
+ gpio60  : in  low  func0 2mA pull down
+ gpio61  : in  low  func0 2mA pull down
+ gpio62  : in  low  func0 2mA pull down
+ gpio63  : in  low  func0 2mA pull down
+ gpio64  : in  low  func0 2mA pull down
+ gpio65  : in  low  func0 2mA pull down
+ gpio66  : in  low  func0 2mA pull down
+ gpio67  : in  low  func0 2mA pull down
+ gpio68  : out high func0 2mA pull down
+ gpio69  : in  high func0 2mA no pull
+ gpio70  : in  high func0 2mA no pull
+ gpio71  : in  high func0 2mA no pull
+ gpio72  : in  high func0 2mA no pull
+ gpio73  : in  low  func0 2mA no pull
+ gpio74  : in  low  func0 2mA no pull
+ gpio75  : in  low  func0 2mA no pull
+ gpio76  : in  low  func0 2mA no pull
+ gpio77  : in  low  func0 2mA pull down
+ gpio78  : in  low  func0 2mA pull down
+ gpio79  : in  high func0 2mA pull up
+ gpio80  : in  low  func1 2mA pull down
+ gpio81  : in  high func0 2mA pull down

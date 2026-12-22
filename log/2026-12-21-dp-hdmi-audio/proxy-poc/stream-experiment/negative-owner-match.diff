@@ -1,0 +1,15 @@
+--- canonical/stream-endpoint.c
++++ negative-owner-match/stream-endpoint.c
+@@ -165,10 +165,8 @@
+ 		mutex_unlock(&ep->lock);
+ 		return;
+ 	}
+-	if (ep->state == STREAM_ENDPOINT_ATTACHED && ep->provider &&
+-	    ep->provider == ep->owner_provider &&
+-	    ep->generation == ep->owner_generation) {
+-		target = ep->owner_provider;
++	if (ep->state == STREAM_ENDPOINT_ATTACHED && ep->provider) {
++		target = ep->provider;
+ 		atomic_inc(&ep->in_flight);
+ 	} else {
+ 		ep->owner_tombstoned = true;

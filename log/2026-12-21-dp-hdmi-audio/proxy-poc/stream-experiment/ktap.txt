@@ -1,0 +1,17 @@
+KTAP version 1
+1..1
+    KTAP version 1
+    # Subtest: stream-experiment
+    # module: stream_experiment_kunit
+    1..2
+    ok 1 stream_experiment_endpoint_model_test
+hdmi-audio-codec hdmi-audio-codec.0.auto: Only one simultaneous stream supported!
+hdmi-audio-codec hdmi-audio-codec.0.auto: ASoC error (-22): at snd_soc_dai_startup() on i2s-hifi
+    ok 2 stream_experiment_hdmi_asoc_detach_reconnect_test
+# stream-experiment: pass:2 fail:0 skip:0 total:2
+# Totals: pass:2 fail:0 skip:0 total:2
+ok 1 stream-experiment
+reboot: System halted
+
+[12:47:34] Elapsed time: 8.577s total, 0.001s configuring, 8.362s building, 0.214s running
+

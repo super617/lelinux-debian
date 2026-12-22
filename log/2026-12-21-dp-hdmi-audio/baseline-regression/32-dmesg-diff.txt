@@ -1,0 +1,12 @@
+--- log/2026-12-21-dp-hdmi-audio/baseline-regression/13-dmesg-before.txt	2026-12-21 10:31:36.585793659 +0800
++++ log/2026-12-21-dp-hdmi-audio/baseline-regression/31-dmesg-after.txt	2026-12-21 10:32:08.241160248 +0800
+@@ -1,4 +1,3 @@
+-[40561.872405] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+ [40682.795747] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+ [40711.786253] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+ [40976.787158] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+@@ -1818,3 +1817,4 @@
+ [137991.839737] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+ [138207.924710] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+ [138214.829458] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
++[138250.830836] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed

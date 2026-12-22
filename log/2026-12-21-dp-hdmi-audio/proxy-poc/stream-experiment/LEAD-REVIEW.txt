@@ -1,0 +1,29 @@
+Lead review of synthetic active-stream experiment, 2026-12-21
+
+Reviewed experiment source and both negative-control diffs/KTAP. In isolated
+UML, the test uses a mock CPU DAI and real hdmi-codec/ASoC card with synthetic
+providers and synthetic ELD. It exercises a blocked get_eld, drain, detachment,
+reattachment, an old open PCM and subsequent close. The lead verified source
+hashes match the isolated copies and independently reran: exit 0, KTAP pass 2,
+fail 0, skip 0. Lead raw output: /tmp/stream-experiment-kunit/lead-run.log;
+worker canonical and negative controls are recorded in this directory.
+Both worker negative controls fail KTAP as intended: missing owner check and
+missing in-flight drain. The test no-drain mutation avoids freeing the mock
+provider before joining the blocked thread; this does not simulate a real UAF.
+
+The initial ASoC open attempts failed with -EINVAL in
+snd_pcm_hw_constraints_complete because the mock PCM hardware had no access/
+buffer capabilities. The worker fixed the test fixture, not the real driver.
+Initial raw runs 1-6 were copied from /tmp/stream-experiment-kunit/run*.log
+into this directory after review. Do not count the
+failed runs as passes. Intermediate kernel debug instrumentation was removed
+from the final isolated tree; hdmi-codec.c matches the prior isolated source.
+
+This is not a validated provider implementation. In this model a timed-out
+detach leaves DRAINING; returning to a real driver remove and freeing hardware
+resources would be unsafe. Successful provider startup followed by get_eld
+failure can leave stream_active set because the pinned hdmi-codec does not
+invoke shutdown. Destroy also requires external exclusion of all callers.
+No Q6APM, real ELD, ACP/GNOME, lockdep, KASAN, provider device/devm unbind,
+hardware I/O or board tests were performed. The model must not be integrated
+as production code until these blockers and graph-stop semantics are resolved.

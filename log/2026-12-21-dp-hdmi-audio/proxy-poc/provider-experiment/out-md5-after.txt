@@ -1,0 +1,6 @@
+3adf064fcd95b80cc870e132545e956e  out/quectel-pi-h1/kernel/obj/Makefile
+57bfd9368b91884b723cc5b80c30121b  out/quectel-pi-h1/kernel/obj/Module.symvers
+bc6e48ad35d36e2ced89847cb56db5b9  out/quectel-pi-h1/kernel/obj/.config
+d91c0c38fb9dce0ce6b04fe48d5a1c23  out/quectel-pi-h1/kernel/src/Makefile
+92f36a2a6267db8b5f9ba2ae62b27915  out/quectel-pi-h1/kernel/src/sound/soc/codecs/Kconfig
+c5ce2ca4d8e3ef2c81ac578c17bfa98f  out/quectel-pi-h1/kernel/src/sound/soc/codecs/Makefile

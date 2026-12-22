@@ -1,0 +1,18 @@
+VPU board smoke test on 44afa12f (kernel #14quecpih1, after temporary package install over WiFi)
+- wlan0 connected to xiupax_5g, IP 192.168.3.113; temporary apt install:
+  gstreamer1.0-tools, gstreamer1.0-plugins-bad, ffmpeg (Debian trixie, not persisted in image).
+- v4l2-ctl --list-devices: Iris Decoder: /dev/video0 /dev/video1.
+- ffmpeg -encoders/-decoders shows h264_v4l2m2m, hevc_v4l2m2m etc.
+- ffmpeg encode: testsrc2 640x480 30 frames, -c:v h264_v4l2m2m -> /tmp/vpu-ff.h264
+  (261852 bytes, rc=0); driver log: /dev/video1, iris_driver, card Iris Encoder.
+- ffmpeg decode: -vcodec h264_v4l2m2m -i /tmp/vpu-ff.h264 -f null - : 30 frames, rc=0;
+  driver log: /dev/video0, iris_driver, card Iris Decoder.
+- GStreamer encode: videotestsrc 640x480 NV12 30 frames ! v4l2h264enc ! h264parse
+  -> /tmp/vpu.h264 (544526 bytes, rc=0).
+- GStreamer decode: filesrc ! h264parse ! v4l2h264dec ! video/x-raw,format=NV12 !
+  fakesink failed at h264parse with not-negotiated (-4). v4l2h264dec SRC caps are
+  video/x-raw(memory:DMABuf) DMA_DRM NV12/P010; system-memory NV12 caps do not
+  negotiate. Correct dmabuf/download pipeline not yet tested.
+- MPV/GNOME Videos/VLC/browser not tested; explicit hardware path needed.
+- Note: earlier DP debugfs collection (msm_dp_test_*_show reads with no DP sink)
+  produced kernel NULL-deref oopses in dmesg; unrelated to VPU but board is tainted.

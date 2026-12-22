@@ -1,0 +1,7 @@
+c852db63410d5c8d27211d013ddb731d5adba6ebe4f8b828feaf921d691df0a5  boards/quectel-pi-h1/kernel/drivers/hdmi-audio-proxy/hdmi-audio-proxy.c
+cd8b80989080355e1972f83063f498a0306aa18e4ec4ae748315bd4c30fe1870  boards/quectel-pi-h1/kernel/drivers/hdmi-audio-proxy/hdmi-audio-proxy-test.c
+c852db63410d5c8d27211d013ddb731d5adba6ebe4f8b828feaf921d691df0a5  /tmp/hdmi-audio-proxy-of-kunit/src/sound/soc/codecs/hdmi-audio-proxy.c
+cd8b80989080355e1972f83063f498a0306aa18e4ec4ae748315bd4c30fe1870  /tmp/hdmi-audio-proxy-of-kunit/src/sound/soc/codecs/hdmi-audio-proxy-test.c
+cd8b80989080355e1972f83063f498a0306aa18e4ec4ae748315bd4c30fe1870  /tmp/hdmi-audio-proxy-test.c.task26-backup
+838c3801e2b35f41a8cce0dcce306abe62eecb4e129e997c44259aaa2545150a  log/2026-12-21-dp-hdmi-audio/proxy-poc/kunit/of-kunit.dts
+d6abaf3bf957b3a6d9dc39648bba9260328718c44371cab25886f1098b0a0c73  log/2026-12-21-dp-hdmi-audio/proxy-poc/kunit/of-kunit.dtb

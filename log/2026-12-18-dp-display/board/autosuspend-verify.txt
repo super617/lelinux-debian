@@ -1,0 +1,17 @@
+actual_bus=unix:path=/tmp/dbus-ZOBgx2MIdb,guid=c8e08c6901380458ece1914c69dd4624
+=== actual session gsettings after ===
+'nothing'
+'nothing'
+900
+900
+uint32 300
+=== root gsettings ===
+'suspend'
+=== dconf file ===
+total 4
+-rw-r--r-- 1 gnome-initial-setup nogroup 402 Apr 13 19:40 user
+=== dconf dump power ===
+[/]
+sleep-inactive-ac-type='nothing'
+sleep-inactive-battery-type='nothing'
+=== recent suspend journal check ===

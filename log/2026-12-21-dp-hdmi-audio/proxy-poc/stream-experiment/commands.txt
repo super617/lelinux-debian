@@ -1,0 +1,105 @@
+# Isolated stream detach/reconnect experiment commands
+# Run from SDK root unless noted. Only /tmp tree and stream-experiment dir changed.
+
+EXP=log/2026-12-21-dp-hdmi-audio/proxy-poc/stream-experiment
+
+# 1. Fresh isolated copy of pinned kernel source (not reusing prior /tmp trees)
+rm -rf /tmp/stream-experiment-kunit
+mkdir -p /tmp/stream-experiment-kunit
+cp -a --reflink=auto out/quectel-pi-h1/kernel/src /tmp/stream-experiment-kunit/src
+cp "$EXP"/stream-endpoint.h "$EXP"/stream-endpoint.c \
+   "$EXP"/stream-experiment-kunit.c \
+   /tmp/stream-experiment-kunit/src/sound/soc/codecs/
+
+# 2. Isolated-tree-only hooks (edit tool, /tmp tree only)
+# sound/soc/codecs/Kconfig: add CONFIG_STREAM_EXPERIMENT_KUNIT_TEST
+#   (depends on KUNIT=y && SND_SOC, select SND_SOC_HDMI_CODEC)
+# sound/soc/codecs/Makefile: obj-$(CONFIG_STREAM_EXPERIMENT_KUNIT_TEST) +=
+#   stream-endpoint.o stream-experiment-kunit.o
+# See isolated-tree-Kconfig.diff and isolated-tree-Makefile.diff.
+# /tmp/stream-experiment-kunit/src/.kunitconfig = kunitconfig.txt.
+
+# 3. Configure, build, W=1 compile check, run canonical suite
+cd /tmp/stream-experiment-kunit/src
+./tools/testing/kunit/kunit.py config --kunitconfig=.kunitconfig \
+  --build_dir=/tmp/stream-experiment-kunit/build
+./tools/testing/kunit/kunit.py build --kunitconfig=.kunitconfig \
+  --build_dir=/tmp/stream-experiment-kunit/build --jobs=32
+make ARCH=um O=/tmp/stream-experiment-kunit/build W=1 \
+  sound/soc/codecs/stream-endpoint.o \
+  sound/soc/codecs/stream-experiment-kunit.o
+./tools/testing/kunit/kunit.py run --kunitconfig=.kunitconfig \
+  --build_dir=/tmp/stream-experiment-kunit/build --jobs=32 \
+  --raw_output=all --timeout=120 'stream-experiment*'
+
+# 4. Negative control 1: remove owner generation/provider match in shutdown
+#    (edit /tmp copy only; see negative-owner-match.diff)
+cp "$EXP"/stream-endpoint.c \
+   /tmp/stream-experiment-kunit/src/sound/soc/codecs/stream-endpoint.c
+# edit /tmp stream-endpoint.c: shutdown condition drops
+# ep->provider == ep->owner_provider && generation == owner_generation
+# and routes shutdown to current ep->provider.
+cd /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK
+diff -u --label canonical/stream-endpoint.c \
+        --label negative-owner-match/stream-endpoint.c \
+  "$EXP"/stream-endpoint.c \
+  /tmp/stream-experiment-kunit/src/sound/soc/codecs/stream-endpoint.c \
+  > "$EXP"/negative-owner-match.diff
+cd /tmp/stream-experiment-kunit/src
+./tools/testing/kunit/kunit.py run --kunitconfig=.kunitconfig \
+  --build_dir=/tmp/stream-experiment-kunit/build --jobs=32 \
+  --raw_output=all --timeout=120 'stream-experiment*' \
+  > /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/$EXP/negative-owner-match-raw.log 2>&1
+
+# 5. Negative control 2: detach without draining in-flight ops
+#    (restore canonical, then edit /tmp copy; see negative-no-drain.diff)
+cd /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK
+cp "$EXP"/stream-endpoint.c \
+   /tmp/stream-experiment-kunit/src/sound/soc/codecs/stream-endpoint.c
+# edit /tmp stream-endpoint.c: remove wait_event_timeout and -ETIMEDOUT check.
+diff -u --label canonical/stream-endpoint.c \
+        --label negative-no-drain/stream-endpoint.c \
+  "$EXP"/stream-endpoint.c \
+  /tmp/stream-experiment-kunit/src/sound/soc/codecs/stream-endpoint.c \
+  > "$EXP"/negative-no-drain.diff
+cd /tmp/stream-experiment-kunit/src
+./tools/testing/kunit/kunit.py run --kunitconfig=.kunitconfig \
+  --build_dir=/tmp/stream-experiment-kunit/build --jobs=32 \
+  --raw_output=all --timeout=120 'stream-experiment*' \
+  > /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/$EXP/negative-no-drain-raw.log 2>&1
+
+# 6. Restore canonical source and capture final canonical run
+cd /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK
+cp "$EXP"/stream-endpoint.c "$EXP"/stream-endpoint.h \
+   "$EXP"/stream-experiment-kunit.c \
+   /tmp/stream-experiment-kunit/src/sound/soc/codecs/
+cd /tmp/stream-experiment-kunit/src
+./tools/testing/kunit/kunit.py run --kunitconfig=.kunitconfig \
+  --build_dir=/tmp/stream-experiment-kunit/build --jobs=32 \
+  --raw_output=all --timeout=120 'stream-experiment*' \
+  > /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/$EXP/raw.log 2>&1
+
+# 7. Evidence extraction (from SDK root)
+cd /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK
+EXP="$PWD/log/2026-12-21-dp-hdmi-audio/proxy-poc/stream-experiment"
+sed -n '/^KTAP version 1/,$p' "$EXP"/raw.log > "$EXP"/ktap.txt
+sed -n '/^KTAP version 1/,$p' "$EXP"/negative-owner-match-raw.log \
+  > "$EXP"/negative-owner-match-ktap.txt
+sed -n '/^KTAP version 1/,$p' "$EXP"/negative-no-drain-raw.log \
+  > "$EXP"/negative-no-drain-ktap.txt
+cp /tmp/stream-experiment-kunit/w1-build.log "$EXP"/w1-build.log
+cp /tmp/stream-experiment-kunit/build/.config "$EXP"/kernel-config.txt
+sha256sum "$EXP"/stream-endpoint.h "$EXP"/stream-endpoint.c \
+  "$EXP"/stream-experiment-kunit.c \
+  /tmp/stream-experiment-kunit/src/sound/soc/codecs/stream-endpoint.h \
+  /tmp/stream-experiment-kunit/src/sound/soc/codecs/stream-endpoint.c \
+  /tmp/stream-experiment-kunit/src/sound/soc/codecs/stream-experiment-kunit.c \
+  out/quectel-pi-h1/kernel/src/sound/soc/codecs/hdmi-codec.c \
+  /tmp/stream-experiment-kunit/src/sound/soc/codecs/hdmi-codec.c \
+  out/quectel-pi-h1/kernel/src/sound/core/pcm_native.c \
+  /tmp/stream-experiment-kunit/src/sound/core/pcm_native.c \
+  out/quectel-pi-h1/kernel/src/sound/soc/soc-pcm.c \
+  /tmp/stream-experiment-kunit/src/sound/soc/soc-pcm.c > "$EXP"/sha256.txt
+diff -qr out/quectel-pi-h1/kernel/src /tmp/stream-experiment-kunit/src
+# Expected: only .kunitconfig, Kconfig, Makefile, three stream files and
+# kunit.py __pycache__ differ.

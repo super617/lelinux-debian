@@ -1,0 +1,64 @@
+# Isolated provider state machine experiment commands
+# Run from the SDK root unless noted.
+
+# 1. Create experiment directory and source/test files
+mkdir -p log/2026-12-21-dp-hdmi-audio/proxy-poc/provider-experiment
+# provider-state.h, provider-state.c, provider-state-kunit.c created with write
+
+# 2. Create a fresh isolated copy of the pinned kernel source
+rm -rf /tmp/provider-state-kunit
+mkdir -p /tmp/provider-state-kunit
+cp -a --reflink=auto out/quectel-pi-h1/kernel/src /tmp/provider-state-kunit/src
+cp log/2026-12-21-dp-hdmi-audio/proxy-poc/provider-experiment/provider-state.h \
+   log/2026-12-21-dp-hdmi-audio/proxy-poc/provider-experiment/provider-state.c \
+   log/2026-12-21-dp-hdmi-audio/proxy-poc/provider-experiment/provider-state-kunit.c \
+   /tmp/provider-state-kunit/src/sound/soc/codecs/
+# Isolated-tree-only edits (edit tool):
+#   sound/soc/codecs/Kconfig: add CONFIG_PROVIDER_STATE_KUNIT_TEST
+#   sound/soc/codecs/Makefile: build provider-state.o and provider-state-kunit.o
+# See isolated-tree-Kconfig.diff and isolated-tree-Makefile.diff.
+# Write /tmp/provider-state-kunit/src/.kunitconfig with kunitconfig.txt contents.
+
+# 3. Configure, build, and run the UML KUnit kernel
+cd /tmp/provider-state-kunit/src
+./tools/testing/kunit/kunit.py config \
+  --kunitconfig=.kunitconfig \
+  --build_dir=/tmp/provider-state-kunit/build
+./tools/testing/kunit/kunit.py build \
+  --kunitconfig=.kunitconfig \
+  --build_dir=/tmp/provider-state-kunit/build \
+  --jobs=32
+./tools/testing/kunit/kunit.py run \
+  --kunitconfig=.kunitconfig \
+  --build_dir=/tmp/provider-state-kunit/build \
+  --jobs=32 --raw_output=all --timeout=120 'provider-state*' \
+  > /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/log/2026-12-21-dp-hdmi-audio/proxy-poc/provider-experiment/run.log 2>&1
+
+# 4. Supplementary W=1 compile check of the two experiment objects
+rm -f /tmp/provider-state-kunit/build/sound/soc/codecs/provider-state.o \
+      /tmp/provider-state-kunit/build/sound/soc/codecs/provider-state-kunit.o
+make ARCH=um O=/tmp/provider-state-kunit/build W=1 \
+  sound/soc/codecs/provider-state.o \
+  sound/soc/codecs/provider-state-kunit.o \
+  > /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/log/2026-12-21-dp-hdmi-audio/proxy-poc/provider-experiment/w1-build.log 2>&1
+
+# 5. Evidence extraction (from SDK root)
+EXP=log/2026-12-21-dp-hdmi-audio/proxy-poc/provider-experiment
+diff -u --label out/quectel-pi-h1/kernel/src/sound/soc/codecs/Kconfig \
+        --label /tmp/provider-state-kunit/src/sound/soc/codecs/Kconfig \
+  out/quectel-pi-h1/kernel/src/sound/soc/codecs/Kconfig \
+  /tmp/provider-state-kunit/src/sound/soc/codecs/Kconfig \
+  > "$EXP/isolated-tree-Kconfig.diff"
+diff -u --label out/quectel-pi-h1/kernel/src/sound/soc/codecs/Makefile \
+        --label /tmp/provider-state-kunit/src/sound/soc/codecs/Makefile \
+  out/quectel-pi-h1/kernel/src/sound/soc/codecs/Makefile \
+  /tmp/provider-state-kunit/src/sound/soc/codecs/Makefile \
+  > "$EXP/isolated-tree-Makefile.diff"
+cp /tmp/provider-state-kunit/src/.kunitconfig "$EXP/kunitconfig.txt"
+cp /tmp/provider-state-kunit/build/.config "$EXP/kernel-config.txt"
+sha256sum "$EXP"/provider-state.h "$EXP"/provider-state.c \
+  "$EXP"/provider-state-kunit.c \
+  /tmp/provider-state-kunit/src/sound/soc/codecs/provider-state.h \
+  /tmp/provider-state-kunit/src/sound/soc/codecs/provider-state.c \
+  /tmp/provider-state-kunit/src/sound/soc/codecs/provider-state-kunit.c \
+  "$EXP"/kunitconfig.txt > "$EXP/sha256.txt"

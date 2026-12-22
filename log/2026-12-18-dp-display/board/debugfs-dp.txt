@@ -1,0 +1,94 @@
+=== debugfs DP-1 ===
+total 0
+drwxr-xr-x  2 root root 0 Apr 13 19:38 .
+drwxr-xr-x 12 root root 0 Apr 13 19:38 ..
+-r--r--r--  1 root root 0 Apr 13 19:38 dp_debug
+-r--r--r--  1 root root 0 Apr 13 19:38 dp_test_active
+-r--r--r--  1 root root 0 Apr 13 19:38 dp_test_data
+-r--r--r--  1 root root 0 Apr 13 19:38 dp_test_type
+-rw-r--r--  1 root root 0 Apr 13 19:38 edid_override
+-rw-r--r--  1 root root 0 Apr 13 19:38 force
+-r--r--r--  1 root root 0 Apr 13 19:38 output_bpc
+-r--r--r--  1 root root 0 Apr 13 19:38 vrr_range
+## /sys/kernel/debug/dri/0/DP-1/dp_debug
+	name = msm_dp
+	drm_dp_link
+		rate = 0
+		num_lanes = 0
+		capabilities = 0
+	dp_panel_info:
+		active = 0x0
+		back_porch = 0x0
+		front_porch = 0x0
+		sync_width = 0x0
+		active_low = 0x0
+		h_skew = 0
+		refresh rate = 0
+		pixel clock khz = 0
+		bpp = 0
+	dp_link:
+		test_requested = 0
+		num_lanes = 0
+		bw_code = 0
+		lclk = 0
+		v_level = 0
+		p_level = 0
+## /sys/kernel/debug/dri/0/DP-1/dp_test_active
+Segmentation fault
+## /sys/kernel/debug/dri/0/DP-1/dp_test_data
+Segmentation fault
+## /sys/kernel/debug/dri/0/DP-1/dp_test_type
+Segmentation fault
+## /sys/kernel/debug/dri/0/DP-1/edid_override
+## /sys/kernel/debug/dri/0/DP-1/force
+unspecified
+## /sys/kernel/debug/dri/0/DP-1/output_bpc
+cat: /sys/kernel/debug/dri/0/DP-1/output_bpc: No such device
+## /sys/kernel/debug/dri/0/DP-1/vrr_range
+cat: /sys/kernel/debug/dri/0/DP-1/vrr_range: No such device
+=== debugfs state DP/connectors ===
+	max_requested_bpc=0
+	colorspace=Default
+connector[38]: DP-1
+	crtc=(null)
+	self_refresh_aware=0
+	interlace_allowed=0
+	ycbcr_420_allowed=1
+	max_requested_bpc=0
+	colorspace=Default
+connector[41]: Writeback-1
+	crtc=(null)
+	self_refresh_aware=0
+	interlace_allowed=0
+	ycbcr_420_allowed=0
+	max_requested_bpc=0
+=== debugfs dri names/bridges ===
+msm dev=ae01000.display-controller unique=ae01000.display-controller
+bridge[0]: drm_aux_hpd_bridge_funcs [aux_hpd_bridge]
+	refcount: 4
+	type: [10] DP
+	OF: /pmic-glink/connector@0:usb-c-connector
+	ops: [0x4] hpd
+bridge[1]: drm_aux_bridge_funcs [aux_bridge]
+	refcount: 3
+	type: [0] Unknown
+	OF: /soc@0/phy@88e8000:qcom,sc7280-qmp-usb3-dp-phy
+	ops: [0x0]
+bridge[2]: panel_bridge_bridge_funcs [drm_kms_helper]
+	refcount: 4
+	type: [16] DSI
+	OF: /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45:waveshare,8.0inch-panel
+	ops: [0x8] modes
+bridge[3]: dsi_mgr_bridge_funcs [msm]
+	refcount: 3
+	type: [0] Unknown
+	ops: [0x0]
+bridge[4]: msm_dp_bridge_ops [msm]
+	refcount: 6
+	type: [10] DP
+	ops: [0x4d] detect hpd modes
+bridge[5]: display_connector_bridge_funcs [display_connector]
+	refcount: 2
+	type: [11] HDMI-A
+	OF: /hdmi-connector:hdmi-connector
+	ops: [0x0]

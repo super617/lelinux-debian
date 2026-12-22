@@ -1,0 +1,23 @@
+--- canonical/stream-endpoint.c
++++ negative-no-drain/stream-endpoint.c
+@@ -55,7 +55,6 @@
+ {
+ 	struct stream_provider *prov;
+ 	u32 detach_generation;
+-	long timeout;
+ 
+ 	if (!ep)
+ 		return -EINVAL;
+@@ -75,12 +74,6 @@
+ 	mutex_unlock(&ep->lock);
+ 	wake_up_all(&ep->drain_wq);
+ 
+-	timeout = wait_event_timeout(ep->drain_wq,
+-			atomic_read(&ep->in_flight) == 0,
+-			msecs_to_jiffies(STREAM_ENDPOINT_DRAIN_TIMEOUT_MS));
+-	if (!timeout)
+-		return -ETIMEDOUT;
+-
+ 	prov->ops->quiesce(prov);
+ 
+ 	mutex_lock(&ep->lock);

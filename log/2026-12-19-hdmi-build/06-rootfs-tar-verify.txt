@@ -1,0 +1,17 @@
+=== rootfs.tar verify Sat Dec 19 03:31:27 PM CST 2026 ===
+f7900c950bcce78be5856052609f432d6aa49e3ca79d8cbf31c61866835dc72a  out/quectel-pi-h1/rootfs.tar
+--- HDMI UCM line ---
+19:SectionDevice."HDMI" {
+23:		cset "name='PRIMARY_MI2S_RX Audio Mixer MultiMedia1' 1"
+27:		cset "name='PRIMARY_MI2S_RX Audio Mixer MultiMedia1' 0"
+32:		PlaybackPCM "hw:${CardId},0"
+56:		PlaybackPCM "hw:${CardId},2"
+126:		PlaybackPCM "hw:${CardId},2"
+--- topology entry (regular file?) ---
+-rw-r--r-- 0/0           22056 2026-12-18 17:36 ./usr/lib/firmware/qcom/qcm6490/Quectel-Pi-H1-tplg.bin
+--- topology device16 strings ---
+device16.i2s_rx1
+PRIMARY_MI2S_RX Audio Mixer
+--- vmlinuz + dtb ---
+./boot/vmlinuz-7.2.0-qcom-next-20260826
+./usr/lib/linux-image-7.2.0-qcom-next-20260826/qcom/qcs6490-quectel-pi-h1.dtb

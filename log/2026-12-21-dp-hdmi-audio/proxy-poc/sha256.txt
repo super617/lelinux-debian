@@ -1,0 +1,3 @@
+3d49ca173b81a8ece42fa61bf80a2ab259bf627dc1766122782b051a1cf52633  boards/quectel-pi-h1/kernel/drivers/hdmi-audio-proxy/hdmi-audio-proxy.c
+e82f0e5c9d27ef36119332d4d16777c8efffb96beb77f6d455a60c14988b620b  boards/quectel-pi-h1/kernel/drivers/hdmi-audio-proxy/Makefile
+d69c85a7a74e7dd663c0b999166d3000eb6483f2f3532a260b5aeafde55ff2a3  /tmp/hdmi-audio-proxy-poc.LSXIp1/mod/hdmi-audio-proxy.ko

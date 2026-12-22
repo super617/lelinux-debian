@@ -1,0 +1,7 @@
+                 U devm_kmalloc
+                 U memset
+                 U platform_device_register_full
+                 U platform_device_unregister
+                 U __platform_driver_register
+                 U platform_driver_unregister
+                 U __stack_chk_fail

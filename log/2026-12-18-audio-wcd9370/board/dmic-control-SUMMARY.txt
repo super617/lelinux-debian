@@ -1,0 +1,7 @@
+DMIC non-interactive controlled check on 44afa12f (no reboot/flash/playback/user recording)
+- auto-suspend stays off: GNOME sleep-inactive-ac/battery-type='nothing'; logind IdleAction='ignore'; sleep targets static.
+- temp board UCM: /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf md5 c9ca8912... (repo unchanged 4ac03f3b...); backup/rollback /root/HiFi.conf.pre-dmic (md5 4ac03f3b...).
+- alsaucm: devices include 2: Mic; DMIC enable controls live (MultiMedia2 Mixer on/off; VA DEC0/1 MUX=0; VA DMIC MUX0=1; MUX1=2; VA_AIF1_CAP Mixer DEC0/1=on).
+- PipeWire visibility: restarted wireplumber+pipewire (no reboot); wpctl shows source "Built-in Audio On-board digital microphone (LPI_DMIC1)" default + Headset microphone.
+- 1s WAV analysis: startup transient 0-50ms rms~2492 peak~19224; steady from 0.50s rms 119.4 (-48.77 dBFS) peak 996; from 0.75s rms 117.6 (-48.90 dBFS) peak 479/480; spectrum steady peaks 120-121Hz, 292Hz, 160Hz etc; both channels near identical. Proves PCM open/noise floor, NOT user speech.
+- No controlled stimulus available without speaker playback or user speech; READY and waiting for lead GO for matched silence vs speech 5s clips.

@@ -1,0 +1,9 @@
+Full card and PCM test status, 2026-12-21
+
+The requested isolated UML test was not completed. The assigned worker made no
+source edits and did not report a runnable card/PCM test before being stopped.
+Current test source SHA256 remains
+c5b683b0d8416de0e6de1bb7cf648056599f7bc089d0f79b1926c10e1733f786, matching
+the previously reviewed OF KUnit test. No new pass is claimed. The existing
+8/8 UML tests do not register a full ASoC sound card and do not open a PCM.
+No hardware, production build, packaging or flashing was performed.

@@ -1,0 +1,10 @@
+RX_RX2 Digital Volume =   | dBscale-min=-84.00dB,step=1.00dB,mute=1
+RX_RX2 Mix Digital Volume =   | dBscale-min=-84.00dB,step=1.00dB,mute=1
+RX INT2_1 MIX1 INP0 =   : values=5
+RX INT2_2 MUX =   : values=2
+AUX_RDAC Switch =   : values=on
+LO Switch =   : values=on
+RX_MACRO RX0 MUX =   : values=1
+RX_MACRO RX1 MUX =   : values=1
+HPHL Switch =   : values=off
+HPHR Switch =   : values=off

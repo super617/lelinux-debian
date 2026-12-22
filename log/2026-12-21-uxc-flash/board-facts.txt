@@ -1,0 +1,23 @@
+0-002b name=lt9611uxc driver=../../../../../../../bus/i2c/drivers/lt9611uxc
+0-0041 name=lt9611uxd driver=
+---drm---
+card0
+card0-DP-1
+card0-HDMI-A-1
+card0-Writeback-1
+renderD128
+version
+status disconnected
+status connected
+status unknown
+---dmesg---
+[    9.198804] lt9611uxd 0-0041: Failed to write unlock register: -6
+[    9.208781] lt9611uxd 0-0041: failed to read chip id.
+[    9.221949] lt9611uxc 0-002b: failed to parse device tree
+[    9.663488] lt9611uxc 0-002b: failed to parse device tree
+[   10.668492] lt9611uxc 0-002b: LT9611 revision: 0x17.04.93
+[   10.747788] lt9611uxc 0-002b: LT9611 version: 0x50
+[   16.335805] qcom-soundwire 3210000.soundwire: din-ports (0) mismatch with controller (1)
+[   16.344146] qcom-soundwire 3210000.soundwire: dout-ports (5) mismatch with controller (6)
+[   16.361537] qcom-soundwire 3230000.soundwire: din-ports (3) mismatch with controller (4)
+[   36.471289] platform sound: deferred probe pending: snd-sc8280xp: HDMI Playback: codec dai not found

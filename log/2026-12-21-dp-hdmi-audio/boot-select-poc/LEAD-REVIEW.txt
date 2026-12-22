@@ -1,0 +1,29 @@
+Lead review of boot bridge arbitration model, 2026-12-21
+
+Reviewed the synthetic state machine and KUnit source. SHA256 of all three
+source files matches the copies in the isolated /tmp/boot-select-poc-kunit
+tree. The worker ran the canonical test and a negative control that wrongly
+mapped UXD transient defer to final absence; two targeted KTAP cases failed.
+The canonical copy was restored and the lead independently ran:
+  python3 tools/testing/kunit/kunit.py run --arch um \
+    --build_dir /tmp/boot-select-poc-kunit/build \
+    --kunitconfig <SDK>/log/2026-12-21-dp-hdmi-audio/boot-select-poc/arb_probe.kunitconfig \
+    --jobs 8 --raw_output=all 'boot-select-arb*'
+Result: exit 0, KTAP pass 8, fail 0, skip 0.
+Lead raw log: /tmp/boot-select-poc-kunit/lead-run.log.
+
+The model proves only its own transition logic in UML: panel finalizes before
+bridge probing; transient DEFER/IOFAIL is retryable and does not advance the
+candidate; UXC/UXD late outcomes cannot steal ownership; definitive both
+absent gives NO_BRIDGE/skip-HDMI. This is not an implementation of the real
+panel/UXD/UXC drivers. It has no timeout or bounded retry for persistently
+failing probes; a replacement driver must separately decide retry budget and
+how an unavailable I/O device is eventually finalized. Mapping actual errno
+to no-ACK/absent vs I/O failure must be designed and measured.
+
+It does not prove real DSI mux ownership, I2C behavior, DRM connector init,
+late UXC hdmi-codec registration, ASoC bind timing, WCD/DMIC preservation,
+UCM/ACP/GNOME behavior or any UXC/UXD hardware. The existing dirty SDK and
+44afa12f were not modified; no production integration or flashing occurred.
+Next gate: integrate the decision into an isolated board driver/kernel PoC and
+measure the real boot/probe sequence, then test audio and display separately.

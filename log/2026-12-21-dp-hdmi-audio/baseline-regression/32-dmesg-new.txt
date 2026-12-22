@@ -1,0 +1,5 @@
+=== NEW DMESG LINES (diff before->after) ===
+< [40561.872405] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+> [138250.830836] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+=== AUDIO/GRAPH TERMS IN NEW LINES ===
+NO_AUDIO_OR_GRAPH_LINES_IN_NEW_DMESG

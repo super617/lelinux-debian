@@ -1,0 +1,25 @@
+Lead review: minimal ASoC card test, 2026-12-21
+
+This supersedes CARD-TEST-STATUS.txt: the previously incomplete test was later
+implemented by the worker and reviewed. The lead requested fixes to KUnit
+cleanup for ERR_PTR device registration failures and unexpectedly successful
+PCM opens; those changes are present in the tested source.
+
+The isolated UML CONFIG_OF=y kernel test registers a real snd_soc_card with a
+mock CPU DAI, dummy platform and real proxy hdmi-codec child identified by the
+synthetic DT node. It checks instantiated card, codec DAI identity, playback
+only, then calls snd_pcm_open_substream twice and observes -ENODEV without an
+attached provider. Mock CPU startup/shutdown counts show rollback. The capture
+open is also rejected. The card and child are unregistered and checked.
+
+The lead independently reran card-commands.txt using jobs=8: exit 0, KTAP
+pass 9 / fail 0 / skip 0. Worker raw output: card-run.log; lead raw output:
+/tmp/hdmi-audio-proxy-of-kunit/lead-card-run.log. Source SHA256 matches the
+isolated copy: cd8b80989080355e1972f83063f498a0306aa18e4ec4ae748315bd4c30fe1870;
+proxy source: c852db63410d5c8d27211d013ddb731d5adba6ebe4f8b828feaf921d691df0a5.
+
+Scope: no real Q6APM/WCD card, no provider, no PCM fd userspace/ACP, no HPD or
+ELD success case, no active-stream provider removal, no arm64/board test. PCM
+open was a kernel call with a mock CPU DAI, not a PipeWire test. This cannot
+establish no Dummy Output or prove provider teardown safe. Existing ALSA
+hdmi-codec startup rollback gap remains unresolved.

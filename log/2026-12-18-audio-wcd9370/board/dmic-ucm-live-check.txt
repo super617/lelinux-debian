@@ -1,0 +1,32 @@
+== alsaucm devices ==
+  0: Headphones
+    Headphones playback
+  1: Headset Mic
+    Headset microphone
+  2: Mic
+    On-board digital microphone (LPI_DMIC1)
+  3: Line Out
+    Line Out playback (WCD9370 AUX)
+== UCM active mixer ==
+MultiMedia2 Mixer VA_CODEC_DMA_TX_0 =   ; type=BOOLEAN,access=rw------,values=2
+  : values=on,off
+VA DEC0 MUX =   ; type=ENUMERATED,access=rw------,values=1,items=2
+  : values=0
+VA DEC1 MUX =   ; type=ENUMERATED,access=rw------,values=1,items=2
+  : values=0
+VA DMIC MUX0 =   ; type=ENUMERATED,access=rw------,values=1,items=9
+  : values=1
+VA DMIC MUX1 =   ; type=ENUMERATED,access=rw------,values=1,items=9
+  : values=2
+VA_AIF1_CAP Mixer DEC0 =   ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+VA_AIF1_CAP Mixer DEC1 =   ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+== arecord -l ==
+**** List of CAPTURE Hardware Devices ****
+card 0: QuectelPiH1 [Quectel-Pi-H1], device 1: MultiMedia2 Capture (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: QuectelPiH1 [Quectel-Pi-H1], device 3: MultiMedia4 Capture (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0

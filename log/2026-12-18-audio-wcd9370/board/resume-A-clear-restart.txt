@@ -1,0 +1,31 @@
+=== clear state ===
+total 12
+drwx------ 2 p p 4096 Apr 14 07:08 .
+drwx------ 3 p p 4096 Apr 14 06:52 ..
+-rw-rw-r-- 1 p p  288 Apr 14 07:08 stream-properties
+RESTART_RC=0
+=== wpctl status post ===
+Audio
+ ├─ Devices:
+ │      49. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   53. Built-in Audio Line Out playback (WCD9370 AUX) [vol: 0.40]
+ │  
+ ├─ Sources:
+ │      54. Built-in Audio Headset microphone   [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        65. GNOME Settings                                              
+             66. input_FL        < Line Out playback (WCD9370 AUX):monitor_FL	[active]
+             67. input_FR        < Line Out playback (WCD9370 AUX):monitor_FR	[active]
+             68. monitor_FL     
+             69. monitor_FR     
+
+Video
+=== gpio142 post ===
+ gpio141 : in  low  func0 2mA no pull
+ gpio142 : out high func0 2mA pull down
+ gpio143 : in  low  func0 2mA pull down

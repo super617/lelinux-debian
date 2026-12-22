@@ -1,0 +1,29 @@
+=== Mon Dec 21 05:44:55 PM CST 2026 ===
+Warning: Permanently added '192.168.3.114' (ED25519) to the list of known hosts.
+ 17:44:56 up 11 min,  1 user,  load average: 0.42, 0.27, 0.20
+Linux debian 7.2.0-qcom-next-20260826 #18quecpih1 SMP PREEMPT Mon Dec 21 08:45:48 UTC 2026 aarch64 GNU/Linux
+---DP---
+status=connected
+enabled=enabled
+dpms=On
+---TYPEC---
+data_role=[host] device
+power_role=[source] sink
+orientation=normal
+---MODULE---
+ 04 00 00 00 14 00 00 00 03 00 00 00 47 4e 55 00 13 fd c2 3a be ca 57 96 7f c3 f0 f6 c2 7e 80 a3 ae 09 af c9
+---TEMP-MAX---
+60100 cpu8-thermal
+59300 cpu7-thermal
+59300 cpu1-thermal
+58900 cpu0-thermal
+58500 cpu10-thermal
+---OOPS---
+6
+---GNOME---
+ 1  108 Debian-gdm -     794  manager-early -    no -
+25 1000 p          -     3350 user          -    no -
+26 1000 p          -     3356 manager       -    no -
+c2  108 Debian-gdm seat0 2891 greeter       tty1 no -
+   2918 gnome-shell
+   2966 Xwayland

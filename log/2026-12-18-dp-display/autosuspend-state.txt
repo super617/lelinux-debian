@@ -1,0 +1,17 @@
+--- systemd sleep/suspend masks ---
+static
+static
+static
+static
+--- power settings dconf/gsettings ---
+'suspend'
+'suspend'
+--- logind ---
+/etc/systemd/logind.conf:[Login]
+--- gsd power ---
+gnome-i+     945     923 17 19:38 tty1     00:00:02 /usr/bin/gnome-shell
+gnome-i+    1053       1  0 19:38 tty1     00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+gnome-i+    1094     923  0 19:38 tty1     00:00:00 /usr/libexec/gsd-power
+gnome-i+    1228       1  0 19:38 tty1     00:00:00 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver
+--- proposed/auto suspend configs ---
+/etc/systemd/sleep.conf

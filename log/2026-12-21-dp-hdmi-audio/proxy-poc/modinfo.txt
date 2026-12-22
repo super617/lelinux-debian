@@ -1,0 +1,8 @@
+filename:       /tmp/hdmi-audio-proxy-poc.LSXIp1/mod/hdmi-audio-proxy.ko
+license:        GPL
+description:    Stable no-provider HDMI audio endpoint PoC
+alias:          of:N*T*Cquectel,pi-h1-hdmi-audio-proxyC*
+alias:          of:N*T*Cquectel,pi-h1-hdmi-audio-proxy
+depends:        
+name:           hdmi_audio_proxy
+vermagic:       7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64

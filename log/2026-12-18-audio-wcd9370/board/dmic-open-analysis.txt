@@ -1,0 +1,23 @@
+file=log/2026-12-18-audio-wcd9370/board/dmic-open.wav frames=48000 channels=2 rate=48000 bits=16
+from_0.00s: ch0 rms=579.758 (-35.04 dBFS) peak=19224; ch1 rms=579.796 (-35.04 dBFS) peak=19226
+from_0.05s: ch0 rms=164.025 (-46.01 dBFS) peak=996; ch1 rms=164.021 (-46.01 dBFS) peak=990
+from_0.10s: ch0 rms=160.113 (-46.22 dBFS) peak=996; ch1 rms=160.109 (-46.22 dBFS) peak=990
+from_0.20s: ch0 rms=155.562 (-46.47 dBFS) peak=996; ch1 rms=155.558 (-46.47 dBFS) peak=990
+from_0.25s: ch0 rms=152.900 (-46.62 dBFS) peak=996; ch1 rms=152.896 (-46.62 dBFS) peak=990
+from_0.50s: ch0 rms=119.392 (-48.77 dBFS) peak=996; ch1 rms=119.387 (-48.77 dBFS) peak=990
+from_0.75s: ch0 rms=117.550 (-48.90 dBFS) peak=479; ch1 rms=117.548 (-48.90 dBFS) peak=480
+--- 50ms window ch0 (first 0.25s) ---
+0.00-0.05s rms=2492.2 peak=19224
+0.05-0.10s rms=223.0 peak=809
+0.10-0.15s rms=211.1 peak=699
+0.15-0.20s rms=172.3 peak=458
+0.20-0.25s rms=191.1 peak=662
+--- top spectrum bins (0.25-1s ch0) ---
+   120.0 Hz mag=648558
+   121.3 Hz mag=292590
+   118.7 Hz mag=240478
+   292.0 Hz mag=228612
+    33.3 Hz mag=209077
+   160.0 Hz mag=208229
+    48.0 Hz mag=174144
+    38.7 Hz mag=166605

@@ -1,0 +1,7 @@
+c9ca891231285e33fcb33007500830b4  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+7bdb1718b7575b87179994df82aa395220a062d94ef66f13e2fb869602e4a37d  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+d4f2db76918c0177aea1c31f8e631c11  /usr/lib/firmware/qcom/qcm6490/Quectel-Pi-H1-tplg.bin
+2fd1bddb9ddba0daa3cef165d01208be  /usr/lib/firmware/qcom/qcm6490/QCM6490-IDP-tplg.bin
+-rw-r--r-- 1 root root 27824 Dec 19 19:13 /usr/lib/firmware/qcom/qcm6490/Quectel-Pi-H1-tplg.bin
+??5??????   /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+DPKG_V_RC=0

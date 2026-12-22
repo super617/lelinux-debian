@@ -1,0 +1,1424 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    0.000000] Linux version 7.2.0-qcom-next-20260826 (build@sdk) (aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #17quecpih1 SMP PREEMPT Sat Dec 19 11:14:20 UTC 2026
+[    0.000000] KASLR disabled on command line
+[    0.000000] Machine model: Quectel Pi H1
+[    0.000000] efi: EFI v2.7 by Qualcomm Technologies, Inc.
+[    0.000000] efi: RTPROP=0x9ec99a18 MEMATTR=0x9cbba018 ESRT=0x9cbc7798 INITRD=0x9cab4c18 RNG=0x9caacf18 MEMRESERVE=0x9cab4298 
+[    0.000000] random: crng init done
+[    0.000000] esrt: Reserving ESRT space from 0x000000009cbc7798 to 0x000000009cbc77d0.
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000ff400000, size 8 MiB
+[    0.000000] OF: reserved mem: initialized node adsp-rpc-remote-heap, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000ff400000..0x00000000ffbfffff (8192 KiB) map reusable adsp-rpc-remote-heap
+[    0.000000] earlycon: qcom_geni0 at MMIO 0x0000000000994000 (options '115200n8')
+[    0.000000] printk: legacy bootconsole [qcom_geni0] enabled
+[    0.000000] OF: reserved mem: 0x0000000080000000..0x00000000805fffff (6144 KiB) nomap non-reusable hyp@80000000
+[    0.000000] OF: reserved mem: 0x0000000080800000..0x000000008085ffff (384 KiB) nomap non-reusable aop@80800000
+[    0.000000] OF: reserved mem: 0x0000000080860000..0x000000008087ffff (128 KiB) nomap non-reusable aop-cmd-db@80860000
+[    0.000000] OF: reserved mem: 0x0000000080884000..0x0000000080893fff (64 KiB) nomap non-reusable xbl-uefi-res@80880000
+[    0.000000] OF: reserved mem: 0x00000000808ff000..0x00000000808fffff (4 KiB) nomap non-reusable sec-apps@808ff000
+[    0.000000] OF: reserved mem: 0x0000000080900000..0x0000000080afffff (2048 KiB) nomap non-reusable smem@80900000
+[    0.000000] OF: reserved mem: 0x0000000080b00000..0x0000000080bfffff (1024 KiB) nomap non-reusable cpucp@80b00000
+[    0.000000] OF: reserved mem: 0x0000000080c00000..0x00000000817fffff (12288 KiB) nomap non-reusable wlan-fw@80c00000
+[    0.000000] OF: reserved mem: 0x000000008b71a000..0x000000008b71bfff (8 KiB) nomap non-reusable zap@8b71a000
+[    0.000000] OF: reserved mem: 0x000000008b800000..0x000000009adfffff (251904 KiB) nomap non-reusable mpss@8b800000
+[    0.000000] OF: reserved mem: 0x0000000080700000..0x00000000807fffff (1024 KiB) nomap non-reusable xbl@80700000
+[    0.000000] OF: reserved mem: 0x0000000081800000..0x00000000835fffff (30720 KiB) nomap non-reusable cdsp-secure-heap@81800000
+[    0.000000] OF: reserved mem: 0x0000000084300000..0x00000000847fffff (5120 KiB) nomap non-reusable camera@84300000
+[    0.000000] OF: reserved mem: 0x0000000084800000..0x00000000860fffff (25600 KiB) nomap non-reusable wpss@84800000
+[    0.000000] OF: reserved mem: 0x0000000086100000..0x00000000888fffff (40960 KiB) nomap non-reusable adsp@86100000
+[    0.000000] OF: reserved mem: 0x0000000088900000..0x000000008a6fffff (30720 KiB) nomap non-reusable cdsp@88900000
+[    0.000000] OF: reserved mem: 0x000000008a700000..0x000000008adfffff (7168 KiB) nomap non-reusable video@8a700000
+[    0.000000] OF: reserved mem: 0x000000008ae00000..0x000000008b2fffff (5120 KiB) nomap non-reusable cvp@8ae00000
+[    0.000000] OF: reserved mem: 0x000000008b300000..0x000000008b30ffff (64 KiB) nomap non-reusable ipa-fw@8b300000
+[    0.000000] OF: reserved mem: 0x000000008b310000..0x000000008b319fff (40 KiB) nomap non-reusable ipa-gsi@8b310000
+[    0.000000] OF: reserved mem: 0x000000008b31a000..0x000000008b31bfff (8 KiB) nomap non-reusable gpu-microcode@8b31a000
+[    0.000000] OF: reserved mem: 0x00000000c0000000..0x00000000c00fffff (1024 KiB) nomap non-reusable tz-stat@c0000000
+[    0.000000] OF: reserved mem: 0x00000000c0100000..0x00000000c12fffff (18432 KiB) nomap non-reusable tags@c0100000
+[    0.000000] OF: reserved mem: 0x00000000c1300000..0x00000000c17fffff (5120 KiB) nomap non-reusable qtee@c1300000
+[    0.000000] OF: reserved mem: 0x00000000c1800000..0x00000000c33fffff (28672 KiB) nomap non-reusable trusted-apps@c1800000
+[    0.000000] OF: reserved mem: 0x00000000d0600000..0x00000000d06fffff (1024 KiB) nomap non-reusable debug-vm@d0600000
+[    0.000000] OF: reserved mem: 0x00000000f8500000..0x00000000f8afffff (6144 KiB) nomap non-reusable memory@f8500000
+[    0.000000] NUMA: Faking a node at [mem 0x0000000080700000-0x000000027fffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0x27f031940-0x27f0340ff]
+[    0.000000] cma: Reserved 32 MiB at 0x00000000fd400000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.3
+[    0.000000] psci: OSI mode supported.
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000080700000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   [mem 0x0000000100000000-0x000000027fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080700000-0x00000000807fffff]
+[    0.000000]   node   0: [mem 0x0000000080880000-0x0000000080883fff]
+[    0.000000]   node   0: [mem 0x0000000080884000-0x00000000808d3fff]
+[    0.000000]   node   0: [mem 0x00000000808d4000-0x00000000808fefff]
+[    0.000000]   node   0: [mem 0x00000000808ff000-0x00000000808fffff]
+[    0.000000]   node   0: [mem 0x0000000083600000-0x00000000842fffff]
+[    0.000000]   node   0: [mem 0x000000009b700000-0x000000009cfcbfff]
+[    0.000000]   node   0: [mem 0x000000009cfcc000-0x000000009cfddfff]
+[    0.000000]   node   0: [mem 0x000000009cfde000-0x000000009d004fff]
+[    0.000000]   node   0: [mem 0x000000009d005000-0x000000009d009fff]
+[    0.000000]   node   0: [mem 0x000000009d00a000-0x000000009d00efff]
+[    0.000000]   node   0: [mem 0x000000009d00f000-0x000000009d020fff]
+[    0.000000]   node   0: [mem 0x000000009d021000-0x000000009d068fff]
+[    0.000000]   node   0: [mem 0x000000009d069000-0x000000009d07bfff]
+[    0.000000]   node   0: [mem 0x000000009d07c000-0x000000009d086fff]
+[    0.000000]   node   0: [mem 0x000000009d087000-0x000000009d08ffff]
+[    0.000000]   node   0: [mem 0x000000009d090000-0x000000009defffff]
+[    0.000000]   node   0: [mem 0x000000009df00000-0x000000009e3fffff]
+[    0.000000]   node   0: [mem 0x000000009e400000-0x000000009e6cbfff]
+[    0.000000]   node   0: [mem 0x000000009e6cc000-0x000000009e6eafff]
+[    0.000000]   node   0: [mem 0x000000009e6eb000-0x000000009e743fff]
+[    0.000000]   node   0: [mem 0x000000009e744000-0x000000009e74cfff]
+[    0.000000]   node   0: [mem 0x000000009e74d000-0x000000009e77cfff]
+[    0.000000]   node   0: [mem 0x000000009e77d000-0x000000009e795fff]
+[    0.000000]   node   0: [mem 0x000000009e796000-0x000000009ec4ffff]
+[    0.000000]   node   0: [mem 0x000000009ec50000-0x000000009ecc7fff]
+[    0.000000]   node   0: [mem 0x000000009ecc8000-0x000000009f7f8fff]
+[    0.000000]   node   0: [mem 0x000000009f800000-0x00000000a00cffff]
+[    0.000000]   node   0: [mem 0x00000000a00d0000-0x00000000a00d8fff]
+[    0.000000]   node   0: [mem 0x00000000a00d9000-0x00000000b96fffff]
+[    0.000000]   node   0: [mem 0x00000000c3400000-0x00000000d05fffff]
+[    0.000000]   node   0: [mem 0x00000000d0600000-0x00000000d06fffff]
+[    0.000000]   node   0: [mem 0x00000000d0700000-0x00000000dfffffff]
+[    0.000000]   node   0: [mem 0x00000000e0f00000-0x00000000e0ffffff]
+[    0.000000]   node   0: [mem 0x00000000e1000000-0x00000000e33fffff]
+[    0.000000]   node   0: [mem 0x00000000e3400000-0x00000000f84fffff]
+[    0.000000]   node   0: [mem 0x00000000f8500000-0x00000000f8afffff]
+[    0.000000]   node   0: [mem 0x00000000f8b00000-0x000000027fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080700000-0x000000027fffffff]
+[    0.000000] On node 0, zone DMA: 1792 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA: 128 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA: 11520 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA: 29696 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA: 7 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA: 40192 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA: 3840 pages in unavailable ranges
+[    0.000000] percpu: Embedded 35 pages/cpu s106072 r8192 d29096 u143360
+[    0.000000] pcpu-alloc: s106072 r8192 d29096 u143360 alloc=35*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: kernel page table isolation forced OFF by kpti command line option
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: root=/dev/disk/by-partlabel/system rw rootwait console=tty0 console=ttyMSM0,115200n8 earlycon qcom_geni_serial.con_enabled=1 pcie_pme=nomsi rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off kasan=off kasan.stacktrace=off no-steal-acc nokaslr swiotlb=128 mitigations=auto net.ifnames=0
+[    0.000000] Unknown kernel command line parameters "rcu_nocbs=0-7 kasan=off", will be passed to user space.
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 2MB
+[    0.000000] software IO TLB: mapped [mem 0x00000000ffdff000-0x00000000fffff000] (2MB)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 1944441
+[    0.000000] Policy zone: Normal
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] ftrace: allocating 58968 entries in 232 pages
+[    0.000000] ftrace: allocated 232 pages with 4 groups
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=8.
+[    0.000000] 	All grace periods are expedited (rcu_expedited).
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+[    0.000000] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: 988 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=1, SCR_EL3.FIQ=0
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x0000000017a60000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer running at 19.20MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[    0.000000] sched_clock: 56 bits at 19MHz, resolution 52ns, wraps every 4398046511078ns
+[    0.008287] arm-pv: using stolen time PV
+[    0.012566] Console: colour dummy device 80x25
+[    0.017155] printk: legacy console [tty0] enabled
+[    0.022950] Calibrating delay loop (skipped), value calculated using timer frequency.. 38.40 BogoMIPS (lpj=76800)
+[    0.033509] pid_max: default: 32768 minimum: 301
+[    0.038488] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.046298] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.054764] VFS: Finished mounting rootfs on nullfs
+[    0.061570] rcu: Hierarchical SRCU implementation.
+[    0.066515] rcu: 	Max phase no-delay instances is 1000.
+[    0.072049] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.081579] Remapping and enabling EFI services.
+[    0.086784] smp: Bringing up secondary CPUs ...
+[    0.092371] Detected VIPT I-cache on CPU1
+[    0.092531] GICv3: CPU1: found redistributor 100 region 0:0x0000000017a80000
+[    0.092627] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+[    0.093626] Detected VIPT I-cache on CPU2
+[    0.093756] GICv3: CPU2: found redistributor 200 region 0:0x0000000017aa0000
+[    0.093832] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
+[    0.094718] Detected VIPT I-cache on CPU3
+[    0.094845] GICv3: CPU3: found redistributor 300 region 0:0x0000000017ac0000
+[    0.094917] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
+[    0.097075] CPU features: detected: Spectre-v4
+[    0.097094] CPU features: detected: Spectre-BHB
+[    0.097110] CPU features: detected: Broken broadcast TLBI completion
+[    0.097115] CPU features: detected: SSBS not fully self-synchronizing
+[    0.097152] Detected PIPT I-cache on CPU4
+[    0.097554] GICv3: CPU4: found redistributor 400 region 0:0x0000000017ae0000
+[    0.097746] CPU4: Booted secondary processor 0x0000000400 [0x411fd411]
+[    0.098915] Detected PIPT I-cache on CPU5
+[    0.099336] GICv3: CPU5: found redistributor 500 region 0:0x0000000017b00000
+[    0.099533] CPU5: Booted secondary processor 0x0000000500 [0x411fd411]
+[    0.100681] Detected PIPT I-cache on CPU6
+[    0.101108] GICv3: CPU6: found redistributor 600 region 0:0x0000000017b20000
+[    0.101304] CPU6: Booted secondary processor 0x0000000600 [0x411fd411]
+[    0.103323] Detected PIPT I-cache on CPU7
+[    0.103511] GICv3: CPU7: found redistributor 700 region 0:0x0000000017b40000
+[    0.103603] CPU7: Booted secondary processor 0x0000000700 [0x411fd411]
+[    0.103741] smp: Brought up 1 node, 8 CPUs
+[    0.257016] SMP: Total of 8 processors activated.
+[    0.261869] CPU: All CPU(s) started at EL1
+[    0.266113] CPU features: detected: 32-bit EL0 Support
+[    0.271406] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.280259] CPU features: detected: Common not Private translations
+[    0.286704] CPU features: detected: CRC32 instructions
+[    0.291997] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.297915] CPU features: detected: LSE atomic instructions
+[    0.303657] CPU features: detected: Privileged Access Never
+[    0.309398] CPU features: detected: PMUv3
+[    0.313533] CPU features: detected: RAS Extension Support
+[    0.319094] CPU features: detected: XNX
+[    0.323051] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.330270] alternatives: applying system-wide alternatives
+[    0.340850] CPU features: detected: Hardware dirty bit management on CPU4-7
+[    0.348677] Memory: 7454624K/7777764K available (19520K kernel code, 4870K rwdata, 16680K rodata, 2752K init, 672K bss, 271608K reserved, 40960K cma-reserved)
+[    0.364849] devtmpfs: initialized
+[    0.382642] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.390315] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.399651] 21584 pages in range for non-PLT usage
+[    0.399655] 513104 pages in range for PLT usage
+[    0.405550] DMI: not present or invalid.
+[    0.416207] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.422886] DMA: preallocated 1024 KiB GFP_KERNEL pool for atomic allocations
+[    0.430323] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.438403] audit: initializing netlink subsys (disabled)
+[    0.444079] audit: type=2000 audit(0.312:1): state=initialized audit_enabled=0 res=1
+[    0.477990] thermal_sys: Registered thermal governor 'step_wise'
+[    0.477996] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.484276] cpuidle: using governor menu
+[    0.495268] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.502437] ASID allocator initialised with 65536 entries
+[    0.509010] Serial: AMBA PL011 UART driver
+[    0.515682] CPUidle PSCI: Initialized CPU PM domain topology using OSI mode
+[    0.533065] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    0.545915] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    0.558777] /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    0.571852] /soc@0/ufshc@1d84000: Fixed dependency cycle(s) with /soc@0/phy@1d87000
+[    0.579740] /soc@0/phy@1d87000: Fixed dependency cycle(s) with /soc@0/ufshc@1d84000
+[    0.587759] /soc@0/stm@6002000: Fixed dependency cycle(s) with /soc@0/funnel@6041000
+[    0.595767] /soc@0/tpda@6004000: Fixed dependency cycle(s) with /soc@0/funnel@6005000
+[    0.603825] /soc@0/tpda@6004000: Fixed dependency cycle(s) with /soc@0/tpdm@600f000
+[    0.611733] /soc@0/funnel@6005000: Fixed dependency cycle(s) with /soc@0/funnel@6041000
+[    0.619962] /soc@0/funnel@6005000: Fixed dependency cycle(s) with /soc@0/tpda@6004000
+[    0.628056] /soc@0/tpdm@600f000: Fixed dependency cycle(s) with /soc@0/tpda@6004000
+[    0.635934] /soc@0/funnel@6041000: Fixed dependency cycle(s) with /soc@0/stm@6002000
+[    0.643903] /soc@0/funnel@6041000: Fixed dependency cycle(s) with /soc@0/funnel@6005000
+[    0.652162] /soc@0/funnel@6041000: Fixed dependency cycle(s) with /soc@0/funnel@6045000
+[    0.660408] /soc@0/funnel@6042000: Fixed dependency cycle(s) with /soc@0/funnel@7810000
+[    0.668660] /soc@0/funnel@6042000: Fixed dependency cycle(s) with /soc@0/funnel@6045000
+[    0.676904] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6042000
+[    0.685140] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6041000
+[    0.693385] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6b04000
+[    0.701651] /soc@0/replicator@6046000: Fixed dependency cycle(s) with /soc@0/replicator@6b06000
+[    0.710600] /soc@0/replicator@6046000: Fixed dependency cycle(s) with /soc@0/etr@6048000
+[    0.718956] /soc@0/etr@6048000: Fixed dependency cycle(s) with /soc@0/replicator@6046000
+[    0.727307] /soc@0/funnel@6b04000: Fixed dependency cycle(s) with /soc@0/funnel@6045000
+[    0.735542] /soc@0/funnel@6b04000: Fixed dependency cycle(s) with /soc@0/tpda@6b08000
+[    0.743608] /soc@0/funnel@6b04000: Fixed dependency cycle(s) with /soc@0/etf@6b05000
+[    0.751613] /soc@0/etf@6b05000: Fixed dependency cycle(s) with /soc@0/funnel@6b04000
+[    0.759586] /soc@0/etf@6b05000: Fixed dependency cycle(s) with /soc@0/replicator@6b06000
+[    0.767942] /soc@0/replicator@6b06000: Fixed dependency cycle(s) with /soc@0/etf@6b05000
+[    0.776261] /soc@0/replicator@6b06000: Fixed dependency cycle(s) with /soc@0/replicator@6046000
+[    0.785239] /soc@0/tpda@6b08000: Fixed dependency cycle(s) with /soc@0/funnel@6b04000
+[    0.793295] /soc@0/tpda@6b08000: Fixed dependency cycle(s) with /soc@0/tpdm@6b0d000
+[    0.801165] /soc@0/tpda@6b08000: Fixed dependency cycle(s) with /soc@0/tpdm@6b0c000
+[    0.809035] /soc@0/tpda@6b08000: Fixed dependency cycle(s) with /soc@0/tpdm@6b0b000
+[    0.816905] /soc@0/tpda@6b08000: Fixed dependency cycle(s) with /soc@0/tpdm@6b0a000
+[    0.824774] /soc@0/tpda@6b08000: Fixed dependency cycle(s) with /soc@0/tpdm@6b09000
+[    0.832686] /soc@0/tpdm@6b09000: Fixed dependency cycle(s) with /soc@0/tpda@6b08000
+[    0.840598] /soc@0/tpdm@6b0a000: Fixed dependency cycle(s) with /soc@0/tpda@6b08000
+[    0.848505] /soc@0/tpdm@6b0b000: Fixed dependency cycle(s) with /soc@0/tpda@6b08000
+[    0.856414] /soc@0/tpdm@6b0c000: Fixed dependency cycle(s) with /soc@0/tpda@6b08000
+[    0.864323] /soc@0/tpdm@6b0d000: Fixed dependency cycle(s) with /soc@0/tpda@6b08000
+[    0.872234] /soc@0/etm@7040000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    0.880241] /soc@0/etm@7140000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    0.888247] /soc@0/etm@7240000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    0.896243] /soc@0/etm@7340000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    0.904239] /soc@0/etm@7440000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    0.912248] /soc@0/etm@7540000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    0.920255] /soc@0/etm@7640000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    0.928262] /soc@0/etm@7740000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    0.936235] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7740000
+[    0.944202] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7640000
+[    0.952160] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7540000
+[    0.960117] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7440000
+[    0.968112] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7340000
+[    0.976112] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7240000
+[    0.984075] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7140000
+[    0.992033] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7040000
+[    1.000031] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/funnel@7810000
+[    1.008281] /soc@0/funnel@7810000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    1.016535] /soc@0/funnel@7810000: Fixed dependency cycle(s) with /soc@0/funnel@6042000
+[    1.024870] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@ae90000
+[    1.036580] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    1.044409] /soc@0/eud@88e0000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    1.052127] /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/eud@88e0000
+[    1.059892] /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    1.067668] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    1.076527] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae94400
+[    1.087752] /soc@0/display-subsystem@ae00000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    1.097914] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@ae90000
+[    1.113353] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    1.127045] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    1.139660] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    1.152170] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41
+[    1.164773] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b
+[    1.177376] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45
+[    1.190444] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    1.204144] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae94400
+[    1.216508] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    1.227703] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    1.239020] /soc@0/display-subsystem@ae00000/phy@ae94400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    1.250321] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    1.265687] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    1.277416] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    1.290301] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    1.303408] /soc@0/interrupt-controller@17a00000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@17a00000
+[    1.316488] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    1.329315] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    1.342148] /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    1.357592] /soc@0/ufshc@1d84000: Fixed dependency cycle(s) with /soc@0/phy@1d87000
+[    1.365675] /soc@0/ufshc@1d84000: Fixed dependency cycle(s) with /soc@0/phy@1d87000
+[    1.373590] /soc@0/phy@1d87000: Fixed dependency cycle(s) with /soc@0/ufshc@1d84000
+[    1.385746] /soc@0/stm@6002000: Fixed dependency cycle(s) with /soc@0/funnel@6041000
+[    1.393804] /soc@0/tpda@6004000: Fixed dependency cycle(s) with /soc@0/funnel@6005000
+[    1.401864] /soc@0/tpda@6004000: Fixed dependency cycle(s) with /soc@0/tpdm@600f000
+[    1.409804] /soc@0/tpda@6004000: Fixed dependency cycle(s) with /soc@0/funnel@6005000
+[    1.417916] /soc@0/funnel@6005000: Fixed dependency cycle(s) with /soc@0/funnel@6041000
+[    1.426147] /soc@0/funnel@6005000: Fixed dependency cycle(s) with /soc@0/tpda@6004000
+[    1.434270] /soc@0/tpda@6004000: Fixed dependency cycle(s) with /soc@0/tpdm@600f000
+[    1.442195] /soc@0/tpdm@600f000: Fixed dependency cycle(s) with /soc@0/tpda@6004000
+[    1.450201] /soc@0/funnel@6005000: Fixed dependency cycle(s) with /soc@0/funnel@6041000
+[    1.458485] /soc@0/stm@6002000: Fixed dependency cycle(s) with /soc@0/funnel@6041000
+[    1.466468] /soc@0/funnel@6041000: Fixed dependency cycle(s) with /soc@0/stm@6002000
+[    1.474461] /soc@0/funnel@6041000: Fixed dependency cycle(s) with /soc@0/funnel@6005000
+[    1.482734] /soc@0/funnel@6041000: Fixed dependency cycle(s) with /soc@0/funnel@6045000
+[    1.491021] /soc@0/funnel@6042000: Fixed dependency cycle(s) with /soc@0/funnel@7810000
+[    1.499277] /soc@0/funnel@6042000: Fixed dependency cycle(s) with /soc@0/funnel@6045000
+[    1.507578] /soc@0/funnel@6042000: Fixed dependency cycle(s) with /soc@0/funnel@6045000
+[    1.515856] /soc@0/funnel@6041000: Fixed dependency cycle(s) with /soc@0/funnel@6045000
+[    1.524121] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6042000
+[    1.532375] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6041000
+[    1.540635] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6b04000
+[    1.548940] /soc@0/replicator@6046000: Fixed dependency cycle(s) with /soc@0/replicator@6b06000
+[    1.557891] /soc@0/replicator@6046000: Fixed dependency cycle(s) with /soc@0/etr@6048000
+[    1.566249] /soc@0/replicator@6046000: Fixed dependency cycle(s) with /soc@0/etr@6048000
+[    1.574623] /soc@0/etr@6048000: Fixed dependency cycle(s) with /soc@0/replicator@6046000
+[    1.583158] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6b04000
+[    1.591433] /soc@0/funnel@6b04000: Fixed dependency cycle(s) with /soc@0/funnel@6045000
+[    1.599692] /soc@0/funnel@6b04000: Fixed dependency cycle(s) with /soc@0/tpda@6b08000
+[    1.607752] /soc@0/funnel@6b04000: Fixed dependency cycle(s) with /soc@0/etf@6b05000
+[    1.615773] /soc@0/funnel@6b04000: Fixed dependency cycle(s) with /soc@0/etf@6b05000
+[    1.623779] /soc@0/etf@6b05000: Fixed dependency cycle(s) with /soc@0/funnel@6b04000
+[    1.631772] /soc@0/etf@6b05000: Fixed dependency cycle(s) with /soc@0/replicator@6b06000
+[    1.640137] /soc@0/etf@6b05000: Fixed dependency cycle(s) with /soc@0/replicator@6b06000
+[    1.648508] /soc@0/replicator@6046000: Fixed dependency cycle(s) with /soc@0/replicator@6b06000
+[    1.657506] /soc@0/replicator@6b06000: Fixed dependency cycle(s) with /soc@0/etf@6b05000
+[    1.665848] /soc@0/replicator@6b06000: Fixed dependency cycle(s) with /soc@0/replicator@6046000
+[    1.674877] /soc@0/funnel@6b04000: Fixed dependency cycle(s) with /soc@0/tpda@6b08000
+[    1.682985] /soc@0/tpda@6b08000: Fixed dependency cycle(s) with /soc@0/funnel@6b04000
+[    1.691063] /soc@0/tpda@6b08000: Fixed dependency cycle(s) with /soc@0/tpdm@6b0d000
+[    1.698936] /soc@0/tpda@6b08000: Fixed dependency cycle(s) with /soc@0/tpdm@6b0c000
+[    1.706804] /soc@0/tpda@6b08000: Fixed dependency cycle(s) with /soc@0/tpdm@6b0b000
+[    1.714672] /soc@0/tpda@6b08000: Fixed dependency cycle(s) with /soc@0/tpdm@6b0a000
+[    1.722541] /soc@0/tpda@6b08000: Fixed dependency cycle(s) with /soc@0/tpdm@6b09000
+[    1.730467] /soc@0/tpda@6b08000: Fixed dependency cycle(s) with /soc@0/tpdm@6b09000
+[    1.738389] /soc@0/tpdm@6b09000: Fixed dependency cycle(s) with /soc@0/tpda@6b08000
+[    1.746336] /soc@0/tpda@6b08000: Fixed dependency cycle(s) with /soc@0/tpdm@6b0a000
+[    1.754259] /soc@0/tpdm@6b0a000: Fixed dependency cycle(s) with /soc@0/tpda@6b08000
+[    1.762200] /soc@0/tpda@6b08000: Fixed dependency cycle(s) with /soc@0/tpdm@6b0b000
+[    1.770126] /soc@0/tpdm@6b0b000: Fixed dependency cycle(s) with /soc@0/tpda@6b08000
+[    1.778075] /soc@0/tpda@6b08000: Fixed dependency cycle(s) with /soc@0/tpdm@6b0c000
+[    1.785995] /soc@0/tpdm@6b0c000: Fixed dependency cycle(s) with /soc@0/tpda@6b08000
+[    1.793942] /soc@0/tpda@6b08000: Fixed dependency cycle(s) with /soc@0/tpdm@6b0d000
+[    1.801864] /soc@0/tpdm@6b0d000: Fixed dependency cycle(s) with /soc@0/tpda@6b08000
+[    1.809859] /soc@0/etm@7040000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    1.817899] /soc@0/etm@7140000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    1.825941] /soc@0/etm@7240000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    1.833969] /soc@0/etm@7340000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    1.842005] /soc@0/etm@7440000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    1.850040] /soc@0/etm@7540000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    1.858076] /soc@0/etm@7640000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    1.866110] /soc@0/etm@7740000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    1.874154] /soc@0/etm@7740000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    1.882174] /soc@0/etm@7640000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    1.890193] /soc@0/etm@7540000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    1.898238] /soc@0/etm@7440000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    1.906257] /soc@0/etm@7340000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    1.914265] /soc@0/etm@7240000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    1.922271] /soc@0/etm@7140000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    1.930276] /soc@0/etm@7040000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    1.938258] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7740000
+[    1.946250] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7640000
+[    1.954244] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7540000
+[    1.962234] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7440000
+[    1.970225] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7340000
+[    1.978217] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7240000
+[    1.986206] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7140000
+[    1.994197] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7040000
+[    2.002204] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/funnel@7810000
+[    2.010503] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/funnel@7810000
+[    2.018776] /soc@0/funnel@6042000: Fixed dependency cycle(s) with /soc@0/funnel@7810000
+[    2.027035] /soc@0/funnel@7810000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+[    2.035302] /soc@0/funnel@7810000: Fixed dependency cycle(s) with /soc@0/funnel@6042000
+[    2.044561] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@ae90000
+[    2.056281] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    2.065842] /soc@0/eud@88e0000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    2.074157] /soc@0/eud@88e0000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    2.081899] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    2.089634] /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/eud@88e0000
+[    2.097437] /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    2.106063] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    2.114956] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae94400
+[    2.126486] /soc@0/display-subsystem@ae00000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    2.136695] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@ae90000
+[    2.152178] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    2.165864] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    2.178489] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    2.191010] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41
+[    2.203617] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b
+[    2.216221] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45
+[    2.229317] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    2.243063] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae94400
+[    2.255430] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    2.266618] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    2.277942] /soc@0/display-subsystem@ae00000/phy@ae94400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    2.289301] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    2.304673] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    2.316429] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    2.329310] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    2.350935] /soc@0/rsc@18200000/regulators-0: Fixed dependency cycle(s) with /soc@0/rsc@18200000/regulators-0/smps1
+[    2.361687] /soc@0/rsc@18200000/regulators-0: Fixed dependency cycle(s) with /soc@0/rsc@18200000/regulators-0/smps8
+[    2.372424] /soc@0/rsc@18200000/regulators-0: Fixed dependency cycle(s) with /soc@0/rsc@18200000/regulators-0/smps7
+[    2.383312] /soc@0/rsc@18200000/regulators-1: Fixed dependency cycle(s) with /soc@0/rsc@18200000/regulators-0/smps7
+[    2.394039] /soc@0/rsc@18200000/regulators-1: Fixed dependency cycle(s) with /soc@0/rsc@18200000/regulators-1/bob
+[    2.404590] /soc@0/rsc@18200000/regulators-1: Fixed dependency cycle(s) with /soc@0/rsc@18200000/regulators-0/smps1
+[    2.416507] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41: Fixed dependency cycle(s) with /hdmi-connector
+[    2.427040] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b: Fixed dependency cycle(s) with /hdmi-connector
+[    2.437488] /hdmi-connector: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41
+[    2.448225] /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    2.456554] /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/eud@88e0000
+[    2.466061] /pmic-glink/connector@0: Fixed dependency cycle(s) with /usb-1-sbu-mux
+[    2.474131] /usb-1-sbu-mux: Fixed dependency cycle(s) with /pmic-glink/connector@0
+[    2.484379] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    2.491380] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    2.497833] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    2.504815] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    2.511266] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    2.518241] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    2.524688] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    2.531677] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    2.539374] ACPI: Interpreter disabled.
+[    2.548864] iommu: Default domain type: Translated
+[    2.553809] iommu: DMA domain TLB invalidation policy: strict mode
+[    2.564521] SCSI subsystem initialized
+[    2.568494] libata version 3.00 loaded.
+[    2.568728] usbcore: registered new interface driver usbfs
+[    2.574412] usbcore: registered new interface driver hub
+[    2.579896] usbcore: registered new device driver usb
+[    2.585238] pps_core: LinuxPPS API ver. 1 registered
+[    2.590358] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    2.599753] PTP clock support registered
+[    2.603840] EDAC MC: Ver: 3.0.0
+[    2.607262] scmi_core: SCMI protocol bus registered
+[    2.613524] efivars: Registered efivars operations
+[    2.618614] qcom_scm: convention: smc arm 64
+[    2.623440] qcom_scm firmware:scm: qseecom: found qseecom with version 0x1402000
+[    2.631085] qcom_scm firmware:scm: qseecom: untested machine, skipping
+[    2.638966] FPGA manager framework
+[    2.643107] vgaarb: loaded
+[    2.646111] clocksource: Switched to clocksource arch_sys_counter
+[    2.652660] VFS: Disk quotas dquot_6.6.0
+[    2.656728] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    2.663200] pnp: PnP ACPI: disabled
+[    2.671089] NET: Registered PF_INET protocol family
+[    2.676250] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    2.688104] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    2.696891] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    2.704868] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    2.713139] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    2.722364] TCP: Hash tables configured (established 65536 bind 65536)
+[    2.729142] UDP hash table entries: 4096 (order: 6, 262144 bytes, linear)
+[    2.736275] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    2.742470] RPC: Registered named UNIX socket transport module.
+[    2.748579] RPC: Registered udp transport module.
+[    2.753424] RPC: Registered tcp transport module.
+[    2.758270] RPC: Registered tcp-with-tls transport module.
+[    2.763919] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    2.770550] NET: Registered PF_XDP protocol family
+[    2.775491] PCI: CLS 0 bytes, default 64
+[    2.779691] Unpacking initramfs...
+[    2.783413] kvm [1]: HYP mode not available
+[    2.789045] Initialise system trusted keyrings
+[    2.793812] workingset: timestamp_bits=42 (anon: 37) max_order=21 bucket_order=0 (anon: 0)
+[    2.802708] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    2.808957] NFS: Registering the id_resolver key type
+[    2.814180] Key type id_resolver registered
+[    2.818499] Key type id_legacy registered
+[    2.822651] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    2.829547] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    2.837491] NET: Registered PF_ALG protocol family
+[    2.842443] Key type asymmetric registered
+[    2.846664] Asymmetric key parser 'x509' registered
+[    2.851745] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 244)
+[    2.859538] io scheduler mq-deadline registered
+[    2.864225] io scheduler kyber registered
+[    2.868394] io scheduler bfq registered
+[    2.878681] ledtrig-cpu: registered to indicate activity on CPUs
+[    2.891358] qcom-ice 7c8000.crypto: Found QC Inline Crypto Engine (ICE) v3.2.0
+[    2.898815] qcom-ice 7c8000.crypto: QC Hardware Key Manager (HWKM) version v1
+[    2.906338] qcom-ice 7c8000.crypto: Not using HWKM. Supporting raw keys only.
+[    2.913940] qcom-ice 1d88000.crypto: Found QC Inline Crypto Engine (ICE) v3.2.0
+[    2.921475] qcom-ice 1d88000.crypto: QC Hardware Key Manager (HWKM) version v1
+[    2.929053] qcom-ice 1d88000.crypto: Not using HWKM. Supporting raw keys only.
+[    2.938091] vreg_s1b_1p872: Setting 1840000-2040000uV
+[    2.938091] vreg_s1c_2p19: Setting 2208000-2208000uV
+[    2.938361] vreg_s9c_1p084: Setting 1012000-1168000uV
+[    2.940851] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    2.942667] msm_serial: driver initialized
+[    2.943499] vreg_s7b_0p972: Setting 536000-1120000uV
+[    2.945262] arm-smmu 15000000.iommu: probing hardware configuration...
+[    2.945268] arm-smmu 15000000.iommu: SMMUv2 with:
+[    2.945289] arm-smmu 15000000.iommu: 	stage 1 translation
+[    2.945291] arm-smmu 15000000.iommu: 	coherent table walk
+[    2.945295] arm-smmu 15000000.iommu: 	stream matching with 96 register groups
+[    2.945305] arm-smmu 15000000.iommu: 	58 context banks (0 stage-2 only)
+[    2.945827] arm-smmu 15000000.iommu: 	Supported page sizes: 0x61311000
+[    2.945830] arm-smmu 15000000.iommu: 	Stage-1: 36-bit VA -> 36-bit IPA
+[    2.945887] arm-smmu 15000000.iommu: 	preserved 0 boot mappings
+[    2.947215] platform 7c4000.mmc: Adding to iommu group 0
+[    2.947306] platform 900000.dma-controller: Adding to iommu group 1
+[    2.947390] platform 9c0000.geniqup: Adding to iommu group 2
+[    2.947467] platform a00000.dma-controller: Adding to iommu group 3
+[    2.947541] platform ac0000.geniqup: Adding to iommu group 4
+[    2.947688] platform 17a10040.wifi: Adding to iommu group 5
+[    2.947785] platform 1d84000.ufshc: Adding to iommu group 6
+[    2.947885] platform 1dc4000.dma-controller: Adding to iommu group 7
+[    2.947965] platform 1dfa000.crypto: Adding to iommu group 7
+[    2.948238] platform 8804000.mmc: Adding to iommu group 8
+[    2.948352] platform 8c00000.usb: Adding to iommu group 9
+[    2.948536] platform a600000.usb: Adding to iommu group 10
+[    2.948542] vreg_l1c_1p8: Setting 1800000-1976000uV
+[    2.948724] vreg_l2c_1p62: Setting 1624000-1976000uV
+[    2.948877] vreg_l3c_2p8: Setting 2800000-3536000uV
+[    2.949028] vreg_l4c_1p62: Setting 1624000-3296000uV
+[    2.949171] vreg_l5c_1p62: Setting 1624000-3296000uV
+[    2.949308] vreg_l6c_2p96: Setting 1656000-3544000uV
+[    2.949447] vreg_l7c_3p0: Setting 3000000-3544000uV
+[    2.949586] vreg_l8c_1p62: Setting 1800000-2000000uV
+[    2.949730] vreg_l9c_2p96: Setting 2704000-3544000uV
+[    2.949867] vreg_l10c_0p88: Setting 720000-1048000uV
+[    2.950016] vreg_l11c_2p8: Setting 2800000-3544000uV
+[    2.950186] vreg_l12c_1p65: Setting 1800000-2000000uV
+[    2.950328] vreg_l13c_2p7: Setting 2704000-3544000uV
+[    2.950465] vreg_bob_3p296: Setting 3032000-3960000uV
+[    2.953748] vreg_s8b_1p272: Setting 1200000-1496000uV
+[    2.960178] platform aa00000.video-codec: Adding to iommu group 11
+[    2.964462] vreg_l1b_0p912: Setting 832000-920000uV
+[    2.969544] platform ae00000.display-subsystem: Adding to iommu group 12
+[    2.976309] vreg_l2b_3p072: Setting 2704000-3544000uV
+[    2.983067] amba 6048000.etr: Adding to iommu group 13
+[    2.986760] vreg_l3b_0p504: Setting 320000-648000uV
+[    3.159449] Freeing initrd memory: 16244K
+[    3.162845] vreg_l6b_1p2: Setting 1200000-1256000uV
+[    3.216148] vreg_l7b_2p952: Setting 2952000-2952000uV
+[    3.219433] loop: module loaded
+[    3.221516] vreg_l8b_0p904: Setting 872000-968000uV
+[    3.224850] zram: Added device: zram0
+[    3.229777] vreg_l9b_1p2: Setting 1200000-1200000uV
+[    3.233938] megasas: 07.734.00.00-rc1
+[    3.238550] vreg_l11b_1p504: Setting 1776000-2000000uV
+[    3.244361] spmi_pmic_arb c440000.spmi: PMIC arbiter version v5 (0x50020000)
+[    3.247608] vreg_l12b_0p751: Setting 752000-824000uV
+[    3.260031] vreg_l13b_0p53: Setting 536000-824000uV
+[    3.265248] vreg_l14b_1p08: Setting 1200000-1304000uV
+[    3.270602] vreg_l15b_0p765: Setting 768000-1016000uV
+[    3.271187] tun: Universal TUN/TAP device driver, 1.6
+[    3.275930] vreg_l16b_1p1: Setting 1104000-1296000uV
+[    3.283561] usbcore: registered new interface driver usb-storage
+[    3.286268] vreg_l17b_1p7: Setting 1704000-1896000uV
+[    3.297591] vreg_l18b_1p8: Setting 1800000-2000000uV
+[    3.302817] vreg_l19b_1p8: Setting 1800000-2000000uV
+[    3.303446] i2c_dev: i2c /dev entries driver
+[    3.327396] efifb: probing for efifb
+[    3.331138] efifb: framebuffer at 0xe1000000, using 10160k, total 10158k
+[    3.338034] efifb: mode is 1080x2408x32, linelength=4320, pages=1
+[    3.344316] efifb: scrolling: redraw
+[    3.347999] efifb: Truecolor: size=8:8:8:8, shift=24:16:8:0
+[    3.357072] Console: switching to colour frame buffer device 135x150
+[    3.366629] fb0: EFI VGA frame buffer device
+[    3.371592] pstore: Using crash dump compression: deflate
+[    3.377171] pstore: Registered efi_pstore as persistent store backend
+[    3.384602] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    3.391525] clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[    3.402729] arch-timer-mmio 17c20000.timer: mmio timer running at 19.20MHz (virt)
+[    3.410714] hid: raw HID events driver (C) Jiri Kosina
+[    3.416111] usbcore: registered new interface driver usbhid
+[    3.421870] usbhid: USB HID core driver
+[    3.427785] hw perfevents: enabled with armv8_cortex_a55 PMU driver, 7 (0,8000003f) counters available
+[    3.439131] hw perfevents: enabled with armv8_cortex_a78 PMU driver, 7 (0,8000003f) counters available
+[    3.450789] qcom,qfprom 784000.efuse: supply vcc not found, using dummy regulator
+[    3.472333] NET: Registered PF_INET6 protocol family
+[    3.478485] Segment Routing with IPv6
+[    3.482307] In-situ OAM (IOAM) with IPv6
+[    3.486391] NET: Registered PF_PACKET protocol family
+[    3.491638] Key type dns_resolver registered
+[    3.505126] registered taskstats version 1
+[    3.509808] Loading compiled-in X.509 certificates
+[    3.520347] Demotion targets for Node 0: null
+[    3.524916] Key type .fscrypt registered
+[    3.528980] Key type fscrypt-provisioning registered
+[    3.538911] Found an unknown type of DRAM info struct (size = 216)
+[    3.555180] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b: Fixed dependency cycle(s) with /hdmi-connector
+[    3.565740] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    3.578432] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41: Fixed dependency cycle(s) with /hdmi-connector
+[    3.588929] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    3.603705] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b
+[    3.616637] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b: Fixed dependency cycle(s) with /hdmi-connector
+[    3.626879] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    3.639850] /hdmi-connector: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41
+[    3.649936] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41
+[    3.662591] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41: Fixed dependency cycle(s) with /hdmi-connector
+[    3.672807] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    3.688364] /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    3.702853] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45
+[    3.716053] /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    3.732063] 994000.serial: ttyMSM0 at MMIO 0x994000 (irq = 119, base_baud = 0) is a MSM
+[    3.800175] printk: legacy console [ttyMSM0] enabled
+[    3.810414] printk: legacy bootconsole [qcom_geni0] disabled
+[    3.829900] 99c000.serial: ttyHS1 at MMIO 0x99c000 (irq = 120, base_baud = 0) is a MSM
+[    3.839876] serial serial0: tty port ttyHS1 registered
+[    3.845575] ------------[ cut here ]------------
+[    3.850353] WARNING: kernel/sched/idle.c:269 at do_idle+0x168/0x308, CPU#0: swapper/0/0
+[    3.854502] sdhci_msm 8804000.mmc: Got CD GPIO
+[    3.854718] ufshcd-qcom 1d84000.ufshc: freq-table-hz property not specified
+[    3.854725] ufshcd-qcom 1d84000.ufshc: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    3.858584] Modules linked in:
+[    3.858591] CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 7.2.0-qcom-next-20260826 #17quecpih1 PREEMPT 
+[    3.858597] Hardware name: Quectel Pi H1 (DT)
+[    3.858601] pstate: 404000c5 (nZcv daIF +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    3.858606] pc : do_idle+0x168/0x308
+[    3.909856] lr : do_idle+0x160/0x308
+[    3.913552] sp : ffff800082633dc0
+[    3.916982] x29: ffff800082633dd0 x28: 403efcb34006c0c1 x27: 0000000000000019
+[    3.924347] x26: ffff800081b51b88 x25: ffff800081b51b88 x24: 0000000000000000
+[    3.931715] x23: ffff800082638ee0 x22: ffff0001f36fe6b8 x21: ffff8000825636b0
+[    3.939078] x20: ffff800082638ed0 x19: ffff000085f50880 x18: 0000000000000014
+[    3.946441] x17: 000000040044ffff x16: 045000f2b5503510 x15: 0000000000000000
+[    3.953804] x14: ffff800082643cc0 x13: 0000000000000000 x12: 071c71c71c71c71c
+[    3.961165] x11: ffff0001f36fea0c x10: ffff0001f36fea2c x9 : ffff80008016a288
+[    3.968528] x8 : 0000000000000018 x7 : 7fffffffffffffff x6 : 7fffffffffffffff
+[    3.975894] x5 : 0000000000000000 x4 : 0000000000000000 x3 : ffff000080373700
+[    3.983256] x2 : ffff800080ed56d8 x1 : 00000000fffffff0 x0 : 00000000000000c0
+[    3.990620] Call trace:
+[    3.993156]  do_idle+0x168/0x308 (P)
+[    3.996854]  cpu_startup_entry+0x3c/0x50
+[    4.000917]  rest_init+0xe8/0xf0
+[    4.004261]  start_kernel+0x800/0x808
+[    4.008061]  __primary_switched+0x88/0x98
+[    4.012206] ---[ end trace 0000000000000000 ]---
+[    4.050995] ufshcd-qcom 1d84000.ufshc: freq-table-hz property not specified
+[    4.058207] ufshcd-qcom 1d84000.ufshc: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    4.061051] mmc2: SDHCI controller on 8804000.mmc [8804000.mmc] using ADMA 64-bit
+[    4.118710] ufshcd-qcom 1d84000.ufshc: freq-table-hz property not specified
+[    4.125914] ufshcd-qcom 1d84000.ufshc: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    4.168795] input: gpio-keys as /devices/platform/gpio-keys/input/input0
+[    4.177053] clk: Disabling unused clocks
+[    4.180692] ufshcd-qcom 1d84000.ufshc: freq-table-hz property not specified
+[    4.181407] PM: genpd: Disabling unused power domains
+[    4.188265] ufshcd-qcom 1d84000.ufshc: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    4.207999] Freeing unused kernel memory: 2752K
+[    4.212903] Run /init as init process
+[    4.216700]   with arguments:
+[    4.216703]     /init
+[    4.216706]   with environment:
+[    4.216709]     HOME=/
+[    4.216712]     TERM=linux
+[    4.216715]     rcu_nocbs=0-7
+[    4.216718]     kasan=off
+[    4.346191] mmc2: new UHS-I speed SDR104 SDHC card at address aaaa
+[    4.353964] mmcblk2: mmc2:aaaa SK32G 29.7 GiB
+[    4.361269]  mmcblk2: p1
+[    4.368182] ufshcd-qcom 1d84000.ufshc: freq-table-hz property not specified
+[    4.375413] ufshcd-qcom 1d84000.ufshc: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    4.749155] ufshcd-qcom 1d84000.ufshc: freq-table-hz property not specified
+[    4.756412] ufshcd-qcom 1d84000.ufshc: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    4.782063] NET: Registered PF_QIPCRTR protocol family
+[    4.827074] cpu cpu0: EM: created perf domain
+[    4.888653] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    4.901821] /soc@0/display-subsystem@ae00000/phy@ae94400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    4.913180] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    4.914778] cpu cpu4: EM: created perf domain
+[    4.924397] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    4.944449] sc7280-pinctrl f100000.pinctrl: pin GPIO_12 already requested by 98c000.i2c; cannot claim for 98c000.spi
+[    4.952504] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier usb-1-sbu-mux for /pmic-glink/connector@0
+[    4.955283] sc7280-pinctrl f100000.pinctrl: error -EINVAL: pin-12 (98c000.spi)
+[    4.974950] sc7280-pinctrl f100000.pinctrl: error -EINVAL: could not request pin 12 (GPIO_12) from group gpio12 on device f100000.pinctrl
+[    4.983267] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 88e8000.phy for /pmic-glink/connector@0
+[    4.987621] geni_spi 98c000.spi: error -EINVAL: Error applying setting, reverse things back
+[    5.007925] cpu cpu7: EM: created perf domain
+[    5.013592] rtc-pm8xxx c440000.spmi:pmic@0:rtc@6100: registered as rtc0
+[    5.017519] arm-smmu 3da0000.iommu: probing hardware configuration...
+[    5.017709] input: pmic_pwrkey as /devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@1300/c440000.spmi:pmic@0:pon@1300:pwrkey/input/input1
+[    5.018851] input: pmic_resin as /devices/platform/soc@0/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@1300/c440000.spmi:pmic@0:pon@1300:resin/input/input2
+[    5.020456] rtc-pm8xxx c440000.spmi:pmic@0:rtc@6100: setting system clock to 1970-01-01T00:04:19 UTC (259)
+[    5.027243] arm-smmu 3da0000.iommu: SMMUv2 with:
+[    5.088546] arm-smmu 3da0000.iommu: 	stage 1 translation
+[    5.094618] arm-smmu 3da0000.iommu: 	coherent table walk
+[    5.100583] arm-smmu 3da0000.iommu: 	stream matching with 9 register groups
+[    5.108237] arm-smmu 3da0000.iommu: 	7 context banks (0 stage-2 only)
+[    5.115395] arm-smmu 3da0000.iommu: 	Supported page sizes: 0x61311000
+[    5.122514] arm-smmu 3da0000.iommu: 	Stage-1: 48-bit VA -> 36-bit IPA
+[    5.129767] arm-smmu 3da0000.iommu: 	preserved 0 boot mappings
+[    5.136811] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@ae90000
+[    5.153324] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    5.153327] platform 3d00000.gpu: Adding to iommu group 14
+[    5.174190] platform 3d6a000.gmu: Adding to iommu group 15
+[    5.180383] /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    5.194526] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    5.208282] /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+[    5.222063] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@41
+[    5.235852] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@980000/hdmi-bridge@2b
+[    5.249633] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/geniqup@9c0000/i2c@98c000/waveshare-panel@45
+[    5.266074] qcom-pcie 1c00000.pcie: supply vddpe-3v3 not found, using dummy regulator
+[    5.267052] sdhci_msm 7c4000.mmc: allocated mmc-pwrseq
+[    5.267093] ufshcd-qcom 1d84000.ufshc: freq-table-hz property not specified
+[    5.267096] ufshcd-qcom 1d84000.ufshc: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    5.274611] qcom-pcie 1c00000.pcie: Reusing PERST# from Root Complex node. DT needs to be fixed!
+[    5.274619] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    5.274623] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    5.274624] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    5.369066] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+[    5.376890] qcom-pcie 1c00000.pcie:       IO 0x0060200000..0x00602fffff -> 0x0000000000
+[    5.380933] scsi host0: ufshcd
+[    5.385127] qcom-pcie 1c00000.pcie:      MEM 0x0060300000..0x0063ffffff -> 0x0060300000
+[    5.513179] mmc1: SDHCI controller on 7c4000.mmc [7c4000.mmc] using ADMA 64-bit
+[    5.523501] qcom-pcie 1c00000.pcie: iATU: unroll T, 8 ob, 8 ib, align 4K, limit 1024G
+[    5.573269] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    5.579303] mmc1: queuing unknown CIS tuple 0x01 [d9 01 ff] (3 bytes)
+[    5.581877] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 1
+[    5.598895] mmc1: queuing unknown CIS tuple 0x1a [01 01 00 02 07] (5 bytes)
+[    5.599459] xhci-hcd xhci-hcd.1.auto: USB0 root hub has no ports
+[    5.610659] mmc1: queuing unknown CIS tuple 0x1b [c1 41 30 30 ff ff 32 00] (8 bytes)
+[    5.612668] xhci-hcd xhci-hcd.1.auto: hcc params 0x0220fe65 hci version 0x110 quirks 0x000080a000000010
+[    5.621549] mmc1: queuing unknown CIS tuple 0x14 [] (0 bytes)
+[    5.630579] xhci-hcd xhci-hcd.1.auto: irq 174, io mem 0x08c00000
+[    5.641963] mmc1: new UHS-I speed SDR104 SDIO card at address 0001
+[    5.643201] hub 1-0:1.0: USB hub found
+[    5.661352] hub 1-0:1.0: 1 port detected
+[    5.666433] scsi 0:0:0:49488: Well-known LUN    FORESEE  C2G072           0016 PQ: 0 ANSI: 6
+[    5.684935] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    5.692286] scsi 0:0:0:49476: Well-known LUN    FORESEE  C2G072           0016 PQ: 0 ANSI: 6
+[    5.694087] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    5.711722] scsi 0:0:0:49456: Well-known LUN    FORESEE  C2G072           0016 PQ: 0 ANSI: 6
+[    5.711853] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    5.733438] scsi 0:0:0:0: Direct-Access     FORESEE  C2G072           0016 PQ: 0 ANSI: 6
+[    5.733613] qcom_eud 88e0000.eud: error -ENODEV: failed to get controller node for port 1
+[    5.742163] qcom-pcie 1c00000.pcie: PCIe Gen.1 x1 link up
+[    5.750503] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 88e0000.eud for /pmic-glink/connector@0
+[    5.751093] sd 0:0:0:0: [sda] 30425088 4096-byte logical blocks: (125 GB/116 GiB)
+[    5.751164] scsi 0:0:0:1: Direct-Access     FORESEE  C2G072           0016 PQ: 0 ANSI: 6
+[    5.751960] sd 0:0:0:0: [sda] Write Protect is off
+[    5.751968] sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+[    5.752481] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    5.752734] sd 0:0:0:0: [sda] Preferred minimum I/O size 4096 bytes
+[    5.756116] qcom-pcie 1c00000.pcie: PCI host bridge to bus 0000:00
+[    5.768996] sd 0:0:0:1: [sdb] 3072 4096-byte logical blocks: (12.6 MB/12.0 MiB)
+[    5.769056] scsi 0:0:0:2: Direct-Access     FORESEE  C2G072           0016 PQ: 0 ANSI: 6
+[    5.775502] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    5.784452] sd 0:0:0:1: [sdb] Write Protect is off
+[    5.785375] sd 0:0:0:2: [sdc] 3072 4096-byte logical blocks: (12.6 MB/12.0 MiB)
+[    5.785421] scsi 0:0:0:3: Direct-Access     FORESEE  C2G072           0016 PQ: 0 ANSI: 6
+[    5.786236] sd 0:0:0:2: [sdc] Write Protect is off
+[    5.786242] sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 10
+[    5.786732] sd 0:0:0:2: [sdc] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    5.786986] sd 0:0:0:2: [sdc] Preferred minimum I/O size 4096 bytes
+[    5.788741] pci_bus 0000:00: root bus resource [io  0x0000-0xfffff]
+[    5.789290] sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 10
+[    5.792835] sd 0:0:0:3: [sdd] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+[    5.792930] scsi 0:0:0:4: Direct-Access     FORESEE  C2G072           0016 PQ: 0 ANSI: 6
+[    5.793021] sd 0:0:0:3: [sdd] Write Protect is off
+[    5.793026] sd 0:0:0:3: [sdd] Mode Sense: 00 32 00 10
+[    5.794287] sd 0:0:0:3: [sdd] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    5.794536] sd 0:0:0:3: [sdd] Preferred minimum I/O size 4096 bytes
+[    5.798058] pci_bus 0000:00: root bus resource [mem 0x60300000-0x63ffffff]
+[    5.799460] sd 0:0:0:4: [sde] 786432 4096-byte logical blocks: (3.22 GB/3.00 GiB)
+[    5.799491] scsi 0:0:0:5: Direct-Access     FORESEE  C2G072           0016 PQ: 0 ANSI: 6
+[    5.799622] sd 0:0:0:4: [sde] Write Protect is off
+[    5.799623] sd 0:0:0:4: [sde] Mode Sense: 00 32 00 10
+[    5.799910] sd 0:0:0:4: [sde] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    5.799956] sd 0:0:0:4: [sde] Preferred minimum I/O size 4096 bytes
+[    5.803144] sd 0:0:0:5: [sdf] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+[    5.804008] sd 0:0:0:5: [sdf] Write Protect is off
+[    5.804013] sd 0:0:0:5: [sdf] Mode Sense: 00 32 00 10
+[    5.804148] sd 0:0:0:5: [sdf] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    5.804213] sd 0:0:0:5: [sdf] Preferred minimum I/O size 4096 bytes
+[    5.805240] sd 0:0:0:1: [sdb] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    5.810914] pci 0000:00:00.0: [17cb:010b] type 01 class 0x060400 PCIe Root Port
+[    5.818447] sd 0:0:0:1: [sdb] Preferred minimum I/O size 4096 bytes
+[    5.826670] pci 0000:00:00.0: BAR 0 [mem 0x00000000-0x00000fff]
+[    6.037161] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    6.043078] pci 0000:00:00.0:   bridge window [io  0x0000-0x0fff]
+[    6.045690]  sdf: sdf1 sdf2 sdf3 sdf4
+[    6.048213]  sda: sda1 sda2 sda3
+[    6.048979] sd 0:0:0:0: [sda] Attached SCSI disk
+[    6.049343] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+[    6.049349] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+[    6.053465] sd 0:0:0:5: [sdf] Attached SCSI disk
+[    6.056483] pci 0000:00:00.0: PME# supported from D0 D3hot D3cold
+[    6.062951]  sdd: sdd1 sdd2 sdd3 sdd4 sdd5
+[    6.063309]  sdc: sdc1 sdc2 sdc3 sdc4
+[    6.063925] sd 0:0:0:2: [sdc] Attached SCSI disk
+[    6.068303] OF: /soc@0/pcie@1c00000: iommu-map has 1-cell entries targeting 2-cell #iommu-cells, treating as 1-cell output
+[    6.068855]  sde: sde1 sde2 sde3 sde4 sde5 sde6 sde7 sde8 sde9 sde10 sde11 sde12 sde13 sde14 sde15 sde16 sde17 sde18 sde19 sde20 sde21 sde22 sde23 sde24 sde25 sde26 sde27 sde28 sde29 sde30 sde31 sde32 sde33 sde34 sde35 sde36 sde37 sde38 sde39 sde40 sde41 sde42 sde43 sde44 sde45 sde46 sde47 sde48 sde49 sde50 sde51
+[    6.076672] sd 0:0:0:3: [sdd] Attached SCSI disk
+[    6.080999] pci 0000:00:00.0: Adding to iommu group 5
+[    6.093555] sd 0:0:0:4: [sde] Attached SCSI disk
+[    6.094134] usb 1-1: new high-speed USB device number 2 using xhci-hcd
+[    6.097725] pci 0000:01:00.0: [1f0a:6801] type 00 class 0x020000 PCIe Endpoint
+[    6.179446] pci 0000:01:00.0: BAR 0 [mem 0x00000000-0x00003fff 64bit]
+[    6.186623] pci 0000:01:00.0: BAR 4 [io  0x0000-0x00ff]
+[    6.187318]  sdb: sdb1 sdb2 sdb3 sdb4
+[    6.192515] pci 0000:01:00.0: supports D1
+[    6.196026] sd 0:0:0:1: [sdb] Attached SCSI disk
+[    6.199882] pci 0000:01:00.0: PME# supported from D0 D1 D3hot D3cold
+[    6.200412] pci 0000:01:00.0: Adding to iommu group 5
+[    6.226203] pci 0000:01:00.0: ASPM: default states L1
+[    6.232037] pci 0000:00:00.0: bridge window [io  0x1000-0x1fff] to [bus 01-ff] add_size 1000
+[    6.241201] pci 0000:00:00.0: bridge window [mem 0x00100000-0x000fffff 64bit pref] to [bus 01-ff] add_size 200000 add_align 100000
+[    6.253747] pci 0000:00:00.0: bridge window [mem 0x00100000-0x001fffff] to [bus 01-ff] add_size 100000 add_align 100000
+[    6.265308] pci 0000:00:00.0: bridge window [mem 0x60300000-0x604fffff]: assigned
+[    6.273484] pci 0000:00:00.0: bridge window [mem 0x60500000-0x606fffff 64bit pref]: assigned
+[    6.282589] hub 1-1:1.0: USB hub found
+[    6.282632] pci 0000:00:00.0: BAR 0 [mem 0x60700000-0x60700fff]: assigned
+[    6.286565] hub 1-1:1.0: 4 ports detected
+[    6.293464] pci 0000:00:00.0: bridge window [io  0x1000-0x2fff]: assigned
+[    6.306502] pci 0000:01:00.0: BAR 0 [mem 0x60300000-0x60303fff 64bit]: assigned
+[    6.314546] pci 0000:01:00.0: BAR 4 [io  0x1000-0x10ff]: assigned
+[    6.321300] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    6.327143] pci 0000:00:00.0:   bridge window [io  0x1000-0x2fff]
+[    6.333882] pci 0000:00:00.0:   bridge window [mem 0x60300000-0x604fffff]
+[    6.341323] pci 0000:00:00.0:   bridge window [mem 0x60500000-0x606fffff 64bit pref]
+[    6.349741] pci_bus 0000:00: resource 4 [io  0x0000-0xfffff]
+[    6.356023] pci_bus 0000:00: resource 5 [mem 0x60300000-0x63ffffff]
+[    6.362921] pci_bus 0000:01: resource 0 [io  0x1000-0x2fff]
+[    6.369099] pci_bus 0000:01: resource 1 [mem 0x60300000-0x604fffff]
+[    6.375988] pci_bus 0000:01: resource 2 [mem 0x60500000-0x606fffff 64bit pref]
+[    6.384007] pcieport 0000:00:00.0: PME: Signaling with IRQ 181
+[    6.390647] pcieport 0000:00:00.0: AER: enabled with IRQ 181
+[    6.396957] pcieport 0000:00:00.0: pciehp: Slot #0 AttnBtn+ PwrCtrl+ MRL+ AttnInd+ PwrInd+ HotPlug+ Surprise+ Interlock+ NoCompl+ IbPresDis- LLActRep+
+[    6.446655] EXT4-fs (sda3): mounted filesystem aa667859-a4bd-4c46-9f82-87c888583df4 r/w with ordered data mode. Quota mode: none.
+[    6.662168] usb 1-1.1: new low-speed USB device number 3 using xhci-hcd
+[    6.724144] systemd[1]: System time advanced to built-in epoch: Mon 2026-04-13 19:38:05 UTC
+[    6.831851] input: SiGmaMicro Lenovo C3 USB Optical Mouse as /devices/platform/soc@0/8c00000.usb/xhci-hcd.1.auto/usb1/1-1/1-1.1/1-1.1:1.0/0003:17EF:61AC.0001/input/input3
+[    6.861278] hid-generic 0003:17EF:61AC.0001: input,hidraw0: USB HID v1.11 Mouse [SiGmaMicro Lenovo C3 USB Optical Mouse] on usb-xhci-hcd.1.auto-1.1/input0
+[    6.902739] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[    6.945975] systemd[1]: Detected architecture arm64.
+[    6.970204] usb 1-1.2: new full-speed USB device number 4 using xhci-hcd
+[    6.984187] systemd[1]: Hostname set to <debian>.
+[    7.136639] systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+[    7.215869] input: Logitech Logi TKL Mechanical Keyboard as /devices/platform/soc@0/8c00000.usb/xhci-hcd.1.auto/usb1/1-1/1-1.2/1-1.2:1.0/0003:046D:C345.0002/input/input4
+[    7.286314] systemd[1]: Queued start job for default target graphical.target.
+[    7.298095] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[    7.309206] hid-generic 0003:046D:C345.0002: input,hidraw1: USB HID v1.11 Keyboard [Logitech Logi TKL Mechanical Keyboard] on usb-xhci-hcd.1.auto-1.2/input0
+[    7.334767] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[    7.345669] input: Logitech Logi TKL Mechanical Keyboard as /devices/platform/soc@0/8c00000.usb/xhci-hcd.1.auto/usb1/1-1/1-1.2/1-1.2:1.1/0003:046D:C345.0003/input/input5
+[    7.398833] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[    7.419450] systemd[1]: Created slice system-systemd\x2dfsck.slice - Slice /system/systemd-fsck.
+[    7.443431] systemd[1]: Created slice urm.slice - Slice /urm.
+[    7.443928] hid-generic 0003:046D:C345.0003: input,hidraw2: USB HID v1.11 Keyboard [Logitech Logi TKL Mechanical Keyboard] on usb-xhci-hcd.1.auto-1.2/input1
+[    7.486069] hid-generic 0003:046D:C345.0004: hidraw3: USB HID v1.11 Device [Logitech Logi TKL Mechanical Keyboard] on usb-xhci-hcd.1.auto-1.2/input2
+[    7.515713] systemd[1]: Created slice user.slice - User and Session Slice.
+[    7.538713] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[    7.566499] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    7.594762] systemd[1]: proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point skipped, unmet condition check ConditionPathExists=/proc/sys/fs/binfmt_misc
+[    7.622035] systemd[1]: Expecting device dev-disk-by\x2dpartlabel-persist.device - /dev/disk/by-partlabel/persist...
+[    7.646379] systemd[1]: Expecting device dev-ttyMSM0.device - /dev/ttyMSM0...
+[    7.670489] systemd[1]: Reached target cryptsetup.target - Local Encrypted Volumes.
+[    7.694550] systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+[    7.718420] systemd[1]: Reached target nss-user-lookup.target - User and Group Name Lookups.
+[    7.742615] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[    7.766449] systemd[1]: Reached target slices.target - Slice Units.
+[    7.790637] systemd[1]: Reached target swap.target - Swaps.
+[    7.814901] systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+[    7.853370] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[    7.878858] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[    7.907077] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[    7.934781] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[    7.954998] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    7.970040] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[    7.990513] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    8.016160] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[    8.046774] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[    8.074071] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[    8.106932] systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+[    8.137435] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[    8.153428] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[    8.174962] systemd[1]: Mounting tmp.mount - Temporary Directory /tmp...
+[    8.211286] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[    8.238032] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+[    8.266796] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[    8.294187] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[    8.322909] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[    8.344728] fuse: init (API version 7.45)
+[    8.354937] systemd[1]: systemd-fsck-root.service - File System Check on Root Device skipped, unmet condition check ConditionPathIsReadWrite=!/
+[    8.377367] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    8.412007] systemd[1]: Starting systemd-journald.service - Journal Service...
+[    8.433770] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[    8.454217] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[    8.472564] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[    8.494455] hdmi_codec_alias: loading out-of-tree module taints kernel.
+[    8.498049] systemd-journald[330]: Collecting audit messages is disabled.
+[    8.508766] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    8.514413] EXT4-fs (sda3): re-mounted aa667859-a4bd-4c46-9f82-87c888583df4.
+[    8.524202] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[    8.550409] ws_touchscreen 3-0045: I2C read failed: -6
+[    8.557290] panel not connected (-6), DSI stays on LT9611
+[    8.567828] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    8.600302] systemd[1]: Started systemd-journald.service - Journal Service.
+[    8.823685] synth uevent: /devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-bat: failed to send uevent
+[    8.837072] power_supply qcom-battmgr-bat: uevent: failed to send synthetic uevent: -11
+[    8.837196] synth uevent: /devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-usb: failed to send uevent
+[    8.837198] power_supply qcom-battmgr-usb: uevent: failed to send synthetic uevent: -11
+[    8.837245] synth uevent: /devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-wls: failed to send uevent
+[    8.837246] power_supply qcom-battmgr-wls: uevent: failed to send synthetic uevent: -11
+[    8.963191] systemd-journald[330]: Received client request to flush runtime journal.
+[    9.069314] lt9611uxd 0-0041: current version:0x0101
+[    9.082576] lt9611uxd 0-0041: LINE:680
+[    9.092582] lt9611uxd 0-0041: dsi_node=/soc@0/display-subsystem@ae00000/dsi@ae94000
+[    9.092604] lt9611uxd 0-0041: LINE:688
+[    9.093178] lt9611uxd 0-0041: LINE:694
+[    9.130321] lt9611uxd 0-0041: LINE:699
+[    9.137458] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops [msm])
+[    9.156003] msm_dpu ae01000.display-controller: bound ae90000.displayport-controller (ops msm_dp_display_comp_ops [msm])
+[    9.169218] adreno 3d00000.gpu: supply vdd not found, using dummy regulator
+[    9.177280] adreno 3d00000.gpu: supply vddcx not found, using dummy regulator
+[    9.201491] msm_dpu ae01000.display-controller: bound 3d00000.gpu (ops a3xx_ops [msm])
+[    9.211370] Console: switching to colour dummy device 80x25
+[    9.219149] [drm:dpu_kms_hw_init:1196] dpu hardware revision:0x70020000
+[    9.228584] [drm] Initialized msm 1.13.0 for ae01000.display-controller on minor 0
+[    9.238893] msm_dpu ae01000.display-controller: [drm:adreno_request_fw [msm]] loaded qcom/a660_sqe.fw from new location
+[    9.250676] msm_dpu ae01000.display-controller: [drm:adreno_request_fw [msm]] loaded qcom/a660_gmu.bin from new location
+[    9.268427] [drm] Loaded GMU firmware v3.1.10
+[    9.325387] lt9611uxd 0-0041: MCU HPD ready (retry 0)
+[    9.523153] lt9611uxd 0-0041: hactive=3840, vactive=2160
+[    9.523167] lt9611uxd 0-0041: framerate=30
+[    9.523171] lt9611uxd 0-0041: vic = 0x5f
+[    9.574657] Console: switching to colour frame buffer device 480x135
+[    9.574683] fb0: sys_imageblit: framebuffer is not in virtual address space.
+[    9.674084] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[    9.674117] lt9611uxd 0-0041: LINE:705
+[    9.799102] ufs_device_wlun 0:0:0:49488: Attached scsi generic sg0 type 30
+[    9.807925] scsi 0:0:0:49476: Attached scsi generic sg1 type 30
+[    9.815608] scsi 0:0:0:49456: Attached scsi generic sg2 type 30
+[    9.823168] sd 0:0:0:0: Attached scsi generic sg3 type 0
+[    9.829594] sd 0:0:0:1: Attached scsi generic sg4 type 0
+[    9.835533] sd 0:0:0:2: Attached scsi generic sg5 type 0
+[    9.854262] sd 0:0:0:3: Attached scsi generic sg6 type 0
+[    9.869973] sd 0:0:0:4: Attached scsi generic sg7 type 0
+[    9.876403] sd 0:0:0:5: Attached scsi generic sg8 type 0
+[   10.489973] qcomtee: QTEE version 5.2.0
+[   10.490490] EXT4-fs (sda2): mounted filesystem 66d6d9e2-4ee7-4c2a-a28c-0d52d738e5b0 r/w with ordered data mode. Quota mode: none.
+[   10.499000] qcomtee: Failed to get service! error: 11
+[   10.501645] lt9611uxd 0-0041: MCU HPD ready (retry 0)
+[   10.518018] qcomtee: QTEE does not implement service 413.
+[   10.574645] lt9611uxd 0-0041: HDMI connected
+[   10.644055]  cs_system_cfg: CoreSight Configuration manager initialised
+[   10.805256] CSCFG registered etm0
+[   10.807881] coresight etm0: CPU0: etm v4.2 initialized
+[   10.821354] yt6801 0000:01:00.0: enabling device (0000 -> 0003)
+[   10.827856] enable MSI ok, irq=186.
+[   10.831492] netif msg_enable init to 00000001
+[   10.836010] register desc_ops and hw ops
+[   10.840074] FXGMAC_DRV_NAME:yt6801, FXGMAC_DRV_VERSION:1.0.27
+[   10.844549] CSCFG registered etm1
+[   10.846019] read mac from eFuse
+[   10.846794] coresight etm1: CPU1: etm v4.2 initialized
+[   10.853531] yt6801 0000:01:00.0 (unnamed net_device) (uninitialized): MAC from file /var/persist/mac_addr: dc:2e:97:af:4e:a2
+[   10.855219] lt9611uxc 0-002b: LT9611UXD already bound, not probing
+[   10.862383] CSCFG registered etm2
+[   10.870123] CHIP_RESET 0x80000001
+[   10.876030] coresight etm2: CPU2: etm v4.2 initialized
+[   10.885689] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[   10.886084] remoteproc remoteproc0: modem is available
+[   10.887269] remoteproc remoteproc1: adsp is available
+[   10.889699] get offset 0x110, ver=0x1052
+[   10.890867] remoteproc remoteproc2: cdsp is available
+[   10.891840] CSCFG registered etm3
+[   10.891848] coresight etm3: CPU3: etm v4.2 initialized
+[   10.914086] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[   10.930745] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[   11.041237] remoteproc remoteproc2: powering up cdsp
+[   11.041291] HWFR3: 268435488
+[   11.046637] remoteproc remoteproc2: Booting fw image qcom/qcs6490/cdsp.mbn, size 3641344
+[   11.046940] CSCFG registered etm4
+[   11.046942] coresight etm4: CPU4: etm v4.2 initialized
+
+[   11.068012] =====================================================
+
+[   11.074940] CSCFG registered etm5
+[   11.075163] cfg80211: loaded regulatory.db is malformed or signature is missing/invalid
+[   11.075818] HW support following features, ver=0x1052
+[   11.079589] coresight etm5: CPU5: etm v4.2 initialized
+
+[   11.087475] VLAN Hash Filter Selected                   : NO
+[   11.087476] SMA (MDIO) Interface                        : YES
+[   11.087477] PMT Remote Wake-up Packet Enable            : YES
+[   11.087477] PMT Magic Packet Enable                     : YES
+[   11.087478] RMON/MMC Module Enable                      : YES
+[   11.087479] ARP Offload Enabled                         : YES
+[   11.087479] IEEE 1588-2008 Timestamp Enabled            : NO
+[   11.087480] Energy Efficient Ethernet Enabled           : YES
+[   11.087480] Transmit Checksum Offload Enabled           : YES
+[   11.087481] Receive Checksum Offload Enabled            : YES
+[   11.087481] Additional MAC Addresses 1-31 Selected      : NO
+[   11.087482] Timestamp System Time Source                : RESERVED
+[   11.093193] CSCFG registered etm6
+[   11.097961] Source Address or VLAN Insertion Enable     : YES
+[   11.097963] MTL Receive FIFO Size                       : 32 kBytes
+[   11.097964] MTL Transmit FIFO Size                      : 8 KBytes
+[   11.097965] IEEE 1588 High Word Register Enable         : NO
+[   11.097965] Address width                               : 48
+[   11.097966] DCB Feature Enable                          : NO
+[   11.097966] Split Header Feature Enable                 : YES
+[   11.097967] TCP Segmentation Offload Enable             : YES
+[   11.097967] DMA Debug Registers Enabled                 : YES
+[   11.099509] coresight etm6: CPU6: etm v4.2 initialized
+[   11.105324] RSS Feature Enabled                   : YES
+[   11.105326] *TODO*Number of Traffic classes             : 4
+[   11.105326] AV Feature Enabled                          : NO
+[   11.105327] Rx Side Only AV Feature Enabled             : NO
+[   11.105327] Hash Table Size                             : 256
+[   11.108046] remoteproc remoteproc1: powering up adsp
+[   11.108051] remoteproc remoteproc1: Booting fw image qcom/qcs6490/adsp.mbn, size 12111452
+[   11.141912] CSCFG registered etm7
+[   11.146628] Total number of L3 or L4 Filters            : 2
+[   11.152536] coresight etm7: CPU7: etm v4.2 initialized
+[   11.158499] Number of MTL Receive Queues                : 4
+[   11.176654] wcd937x_codec audio-codec-0: missing qcom,mbhc-buttons-vthreshold-microvolt entry
+[   11.180025] Number of MTL Transmit Queues               : 1
+[   11.275934] remoteproc remoteproc2: remote processor cdsp is now up
+[   11.277425] coresight cti_sys0: CTI initialized
+[   11.278020] coresight cti_sys1: CTI initialized
+[   11.279090] Number of DMA Receive Channels              : 4
+[   11.281903] coresight cti_sys2: CTI initialized
+[   11.336697] Number of DMA Transmit Channels             : 1
+[   11.336700] Number of PPS Outputs                       : No PPS output
+[   11.336701] Number of Auxiliary Snapshot Inputs         : No auxiliary input
+
+[   11.358178] =====================================================
+
+[   11.375453] num_online_cpus:8, tx_ch_cnt:1, tx_q_cnt:1, tx_ring_count:1
+[   11.382264] default rss queues:4, rx_ch_cnt:4, rx_q_cnt:4, rx_ring_count:4
+[   11.389369] channel_count:4, netdev tx channel_num=4
+[   11.394557] rss_options:0x7
+[   11.398095] fb0: sys_fillrect: framebuffer is not in virtual address space.
+[   11.405903] fxgmac_init callout, ok.
+[   11.416818] fxgamc_drv_prob callout, netdev num_tx_q=4
+[   11.432205] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.450800] coresight cti_sys3: CTI initialized
+[   11.462294] mc: Linux media interface: v0.10
+[   11.462319] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.465848] coresight cti_sys4: CTI initialized
+[   11.466426] coresight cti_sys5: CTI initialized
+[   11.520363] qcom_q6v5_pas 3700000.remoteproc: Handover signaled, but it already happened
+[   11.533622] remoteproc remoteproc1: remote processor adsp is now up
+[   11.534203] coresight stm0: STM32 initialized
+[   11.539783] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.540217] Bluetooth: Core ver 2.22
+[   11.555613] NET: Registered PF_BLUETOOTH protocol family
+[   11.558071] EDAC DEVICE0: Giving out device to module qcom_llcc_edac controller llcc: DEV qcom_llcc_edac (INTERRUPT)
+[   11.561089] Bluetooth: HCI device and connection manager initialized
+[   11.561095] Bluetooth: HCI socket layer initialized
+[   11.561098] Bluetooth: L2CAP socket layer initialized
+[   11.561105] Bluetooth: SCO socket layer initialized
+[   11.585811] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.620481] Bluetooth: HCI UART driver ver 2.3
+[   11.625803] Bluetooth: HCI UART protocol H4 registered
+[   11.631714] Bluetooth: HCI UART protocol LL registered
+[   11.637579] Bluetooth: HCI UART protocol QCA registered
+[   11.642658] Bluetooth: hci0: setting up ROME/QCA6390
+[   11.645647] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.656171] videodev: Linux video capture interface: v2.00
+[   11.700051] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.750085] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.794258] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.865068] Bluetooth: hci0: Frame reassembly failed (-84)
+[   11.914138] lt9611uxd 0-0041: MCU HPD ready (retry 0)
+[   11.941934] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   11.976261] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   12.072143] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   12.137654] Bluetooth: hci0: QCA Product ID   :0x00000008
+[   12.144719] Bluetooth: hci0: QCA SOC Version  :0x00000023
+[   12.151303] Bluetooth: hci0: QCA ROM Version  :0x00000302
+[   12.151312] Bluetooth: hci0: QCA Patch Version:0x00000111
+[   12.151318] Bluetooth: hci0: QCA controller version 0x00230302
+[   12.151322] Bluetooth: hci0: QCA Downloading qca/rampatch_00230302.bin
+[   12.189023] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   12.224103] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   12.280359] platform a300000.remoteproc:glink-edge:fastrpc:compute-cb@1: Adding to iommu group 16
+[   12.300382] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   12.300549] platform a300000.remoteproc:glink-edge:fastrpc:compute-cb@2: Adding to iommu group 17
+[   12.305744] qcom,apr 3700000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:1
+[   12.321911] platform a300000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 18
+[   12.338280] qcom,apr 3700000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:2
+[   12.345241] platform a300000.remoteproc:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 19
+[   12.365641] platform a300000.remoteproc:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 20
+[   12.370192] Bluetooth: hci0: Frame reassembly failed (-84)
+[   12.375782] platform a300000.remoteproc:glink-edge:fastrpc:compute-cb@6: Adding to iommu group 21
+[   12.378943] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   12.398050] platform a300000.remoteproc:glink-edge:fastrpc:compute-cb@7: Adding to iommu group 22
+[   12.410238] platform a300000.remoteproc:glink-edge:fastrpc:compute-cb@8: Adding to iommu group 23
+[   12.424001] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   12.424107] platform a300000.remoteproc:glink-edge:fastrpc:compute-cb@11: Adding to iommu group 24
+[   12.441082] platform a300000.remoteproc:glink-edge:fastrpc:compute-cb@12: Adding to iommu group 25
+[   12.452489] platform a300000.remoteproc:glink-edge:fastrpc:compute-cb@13: Adding to iommu group 26
+[   12.463543] platform a300000.remoteproc:glink-edge:fastrpc:compute-cb@14: Adding to iommu group 27
+[   12.474128] Bluetooth: hci0: QCA Downloading qca/nvm_00230302.bin
+[   12.474386] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   12.481724] qcom,fastrpc 3700000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned reserved memory node adsp-rpc-remote-heap
+[   12.502517] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   12.504180] platform 3700000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 28
+[   12.526248] platform 3700000.remoteproc:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 29
+[   12.536638] platform 3700000.remoteproc:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 30
+[   12.547852] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   12.702080] Bluetooth: hci0: QCA setup on UART is completed
+[   12.827827] lt9611uxd 0-0041: MCU HPD ready (retry 0)
+[   13.277605] lt9611uxd 0-0041: MCU HPD ready (retry 0)
+[   15.326009] remoteproc remoteproc0: powering up modem
+[   15.326231] remoteproc remoteproc0: Direct firmware load for qcom/qcs6490/modem.mbn failed with error -2
+[   15.326251] remoteproc remoteproc0: request_firmware failed: -2
+[   15.334252] remoteproc remoteproc0: Boot failed: -2
+[   15.335531] EXT4-fs (sda3): resizing filesystem from 2097152 to 30286325 blocks
+[   17.510208] qcom-apm gprsvc:service:2:1: CMD timeout for [1001021] opcode
+[   17.519265] platform 3700000.remoteproc:glink-edge:gpr:service@1:dais: Adding to iommu group 31
+[   17.542829] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   17.613177] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   17.674944] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   17.730672] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   17.748778] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   17.757877] rx_macro 3200000.codec: Driver needs fixing: Unsorted reg_defaults, sorting the copy
+[   17.762235] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   17.773351] qcom-soundwire 3210000.soundwire: din-ports (0) mismatch with controller (1)
+[   17.780572] wlan: loading driver v4.5.25.62
+[   17.781811] qcom-soundwire 3210000.soundwire: dout-ports (5) mismatch with controller (6)
+[   17.785595] hifDeviceInserted: Dumping clocks (50000000,384000000)
+[   17.803691] qcom-soundwire 3230000.soundwire: din-ports (3) mismatch with controller (4)
+[   17.823114] wcd937x_codec audio-codec-0: bound sdw:2:0:0217:010a:00:4 (ops wcd_sdw_component_ops [snd_soc_wcd_common])
+[   17.823131] wcd937x_codec audio-codec-0: bound sdw:3:0:0217:010a:00:3 (ops wcd_sdw_component_ops [snd_soc_wcd_common])
+[   17.831289] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   17.841783] va_macro 3370000.codec: supply vdd-micb not found, using dummy regulator
+[   17.844525] snd-sc8280xp sound: ASoC: Parent card not yet available, widget card binding deferred
+[   17.845569] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[   17.845588] Bluetooth: BNEP filters: protocol multicast
+[   17.845604] Bluetooth: BNEP socket layer initialized
+[   17.863475] Bluetooth: MGMT ver 1.23
+[   17.879928] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: MNL is reserved value 20
+[   17.880126] simple-amplifier audio-amplifier: supply VCC not found, using dummy regulator
+[   17.880393] hdmi-audio-codec hdmi-audio-codec.3.auto: ASoC: sink widget TX overwritten
+[   17.880399] hdmi-audio-codec hdmi-audio-codec.3.auto: ASoC: source widget RX overwritten
+[   17.896528] ALSA: Control name 'stream0.vol_ctrl0 MultiMedia1 Playback Volume' truncated to 'stream0.vol_ctrl0 MultiMedia1 Playback Volu'
+[   17.896813] ALSA: Control name 'stream2.vol_ctrl2 MultiMedia3 Playback Volume' truncated to 'stream2.vol_ctrl2 MultiMedia3 Playback Volu'
+[   17.896869] ALSA: Control name 'stream4.vol_ctrl4 MultiMedia5 Playback Volume' truncated to 'stream4.vol_ctrl4 MultiMedia5 Playback Volu'
+[   17.901267] input: Quectel-Pi-H1 Headset Jack as /devices/platform/sound/sound/card0/input6
+[   17.901850] input: Quectel-Pi-H1 DP0 Jack as /devices/platform/sound/sound/card0/input7
+[   17.902059] input: Quectel-Pi-H1 HDMI Jack as /devices/platform/sound/sound/card0/input8
+[   17.908319] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   18.043261] Bluetooth: RFCOMM TTY layer initialized
+[   18.043308] Bluetooth: RFCOMM socket layer initialized
+[   18.043331] Bluetooth: RFCOMM ver 1.11
+[   18.090486] Bluetooth: hci0: setting up ROME/QCA6390
+[   18.302742] Bluetooth: hci0: Frame reassembly failed (-84)
+[   18.593111] Bluetooth: hci0: QCA Product ID   :0x00000008
+[   18.593130] Bluetooth: hci0: QCA SOC Version  :0x00000023
+[   18.593134] Bluetooth: hci0: QCA ROM Version  :0x00000302
+[   18.593139] Bluetooth: hci0: QCA Patch Version:0x00000111
+[   18.593146] Bluetooth: hci0: QCA controller version 0x00230302
+[   18.593153] Bluetooth: hci0: QCA Downloading qca/rampatch_00230302.bin
+[   18.841067] Bluetooth: hci0: Frame reassembly failed (-84)
+[   18.945011] ol_download_firmware: chip_id:0x5020001 board_id:0x0
+[   18.950153] Bluetooth: hci0: QCA Downloading qca/nvm_00230302.bin
+[   18.958280] ar6k_wlan mmc1:0001:1: Direct firmware load for bdwlan0000 failed with error -2
+[   18.958297] __ol_transfer_bin_file: Failed to get bdwlan0000:-2
+[   18.966554] __ol_transfer_bin_file: Trying to load default bdwlan30.bin
+[   18.981656] Board extended Data download address: 0x0
+[   19.051178] fxgmac_open callin
+[   19.051195] alloc_channels, channel_head=00000000069f94c8, size=4*1344
+[   19.051203] alloc_channels, tx_ring=0000000043cbbc14, size=1*192
+[   19.051208] alloc_channels, rx_ring=00000000c9c04c99, size=4*192
+[   19.051214] alloc_channels callout ok
+[   19.051310] fxgmac_alloc_ring..ch=0, tx_desc_cnt=1024, rx_desc_cnt=1024
+[   19.051348] fxgmac_alloc_ring..ch=1, tx_desc_cnt=1024, rx_desc_cnt=1024
+[   19.051389] fxgmac_alloc_ring..ch=2, tx_desc_cnt=1024, rx_desc_cnt=1024
+[   19.051426] fxgmac_alloc_ring..ch=3, tx_desc_cnt=1024, rx_desc_cnt=1024
+[   19.051431] alloc_rings callout ok
+[   19.051435] fxgmac start callin here.
+[   19.051454] CHIP_RESET 0x80000001
+[   19.063499] fxgmac_write_ephy_reg id 16 ok, ctrl=0x08100204, data=0x0000006a
+[   19.063536] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000052
+[   19.063596] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000231d
+[   19.063698] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000051
+[   19.063730] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x000004a9
+[   19.063761] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000057
+[   19.063793] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000274c
+[   19.063824] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00c
+[   19.063855] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000070
+[   19.063886] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00d
+[   19.063917] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00000000
+[   19.063948] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x0000a00e
+[   19.063979] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x00002600
+[   19.064088] fxgmac_write_ephy_reg id 30 ok, ctrl=0x081e0204, data=0x00000027
+[   19.064148] fxgmac_write_ephy_reg id 31 ok, ctrl=0x081f0204, data=0x0000a812
+[   19.064152] fxgmac_dismiss_all_int callin
+[   19.064194] fxgmac hw init call in
+[   19.064200] fxgmac_flush_tx_queues, reg=0x00000000f7ef94b5, val=0x001f0009
+[   19.064275] fxgmac_flush_tx_queues wait... reg=0x00000000f7ef94b5, val=0x00000000
+[   19.064374] enable_rss callout, rss ctrl reg=0x80001807
+[   19.064532] config_wol callout
+[   19.071364] need to map TXq(0) to TC
+[   19.071427] yt6801 0000:01:00.0 eth0: 1 Tx hardware queues, 8192 byte fifo per queue
+[   19.071448] yt6801 0000:01:00.0 eth0: 4 Rx hardware queues, 8192 byte fifo per queue
+[   19.071601] fxgmac_write_ephy_reg id 4 ok, ctrl=0x08040204, data=0x00001de1
+[   19.071661] fxgmac_write_ephy_reg id 0 ok, ctrl=0x08000204, data=0x00009140
+[   19.071672] fxgmac enable rx checksum.
+[   19.071682] fxgmac_update_vlan_hash_tabl done, hash tbl=00000000.
+[   19.071695] fxgmac enable MAC rx vlan stripping.
+[   19.071764] fxgmac_write_ephy_reg id 18 ok, ctrl=0x08120204, data=0x00000c00
+[   19.071768] fxgmac hw init callout
+[   19.071963] fxgmac_open callout
+[   19.172094] Bluetooth: hci0: QCA setup on UART is completed
+[   19.208829] __ol_transfer_bin_file: Loading setup file qsetup30.bin
+[   19.208983] ar6k_wlan mmc1:0001:1: Direct firmware load for qsetup30.bin failed with error -2
+[   19.208996] __ol_transfer_bin_file: Failed to get qsetup30.bin:-2
+[   21.168835] EXT4-fs (sda3): resized filesystem to 30286325
+[   22.520032] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: MNL is reserved value 20
+[   22.522857] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: MNL is reserved value 20
+[   23.287252] R0: wlan: [673:E :SAP] dfs_init_radar_filters[217]: Unknown dfs domain 0 
+[   23.303854] Target Ready! : transmit resources : 3 size:1792, MaxMsgsPerHTCBundle = 32
+[   23.370242] target uses HTT version 3.60; host uses 3.28
+[   23.370254] *** Warning: host/target HTT versions are different, though compatible!
+[   23.372986] DEBUGFS PEER MAC = 0x0:0xa:0xf5:0x89:0x89:0x81
+[   23.374684] Host SW:4.5.25.62, FW:0.0.0.157, HW:QCA93x7_REV1_1
+[   23.374696] [CLD-REGDB-DEBUG]: freq 2412 flags 0x801a0
+[   23.374701] [CLD-REGDB-DEBUG]: freq 2417 flags 0x801a0
+[   23.374704] [CLD-REGDB-DEBUG]: freq 2422 flags 0x801a0
+[   23.374708] [CLD-REGDB-DEBUG]: freq 2427 flags 0x801a0
+[   23.374712] [CLD-REGDB-DEBUG]: freq 2432 flags 0x80180
+[   23.374716] [CLD-REGDB-DEBUG]: freq 2437 flags 0x80180
+[   23.374719] [CLD-REGDB-DEBUG]: freq 2442 flags 0x80180
+[   23.374723] [CLD-REGDB-DEBUG]: freq 2447 flags 0x80190
+[   23.374726] [CLD-REGDB-DEBUG]: freq 2452 flags 0x80190
+[   23.374730] [CLD-REGDB-DEBUG]: freq 2457 flags 0x80190
+[   23.374733] [CLD-REGDB-DEBUG]: freq 2462 flags 0x80190
+[   23.374736] [CLD-REGDB-DEBUG]: freq 2467 flags 0x31
+[   23.374740] [CLD-REGDB-DEBUG]: freq 2472 flags 0x31
+[   23.374743] [CLD-REGDB-DEBUG]: freq 2484 flags 0x31
+[   23.374747] [CLD-REGDB-DEBUG]: freq 5180 flags 0x80120
+[   23.374750] [CLD-REGDB-DEBUG]: freq 5200 flags 0x80100
+[   23.374753] [CLD-REGDB-DEBUG]: freq 5220 flags 0x80100
+[   23.374757] [CLD-REGDB-DEBUG]: freq 5240 flags 0x80100
+[   23.374760] [CLD-REGDB-DEBUG]: freq 5260 flags 0x80108
+[   23.374764] [CLD-REGDB-DEBUG]: freq 5280 flags 0x80108
+[   23.374767] [CLD-REGDB-DEBUG]: freq 5300 flags 0x80108
+[   23.374771] [CLD-REGDB-DEBUG]: freq 5320 flags 0x80118
+[   23.374774] [CLD-REGDB-DEBUG]: freq 5500 flags 0x80028
+[   23.374777] [CLD-REGDB-DEBUG]: freq 5520 flags 0x80008
+[   23.374780] [CLD-REGDB-DEBUG]: freq 5540 flags 0x80008
+[   23.374784] [CLD-REGDB-DEBUG]: freq 5560 flags 0x80008
+[   23.374787] [CLD-REGDB-DEBUG]: freq 5580 flags 0x80008
+[   23.374791] [CLD-REGDB-DEBUG]: freq 5600 flags 0x80008
+[   23.374794] [CLD-REGDB-DEBUG]: freq 5620 flags 0x80008
+[   23.374797] [CLD-REGDB-DEBUG]: freq 5640 flags 0x80008
+[   23.374801] [CLD-REGDB-DEBUG]: freq 5660 flags 0x80008
+[   23.374804] [CLD-REGDB-DEBUG]: freq 5680 flags 0x80008
+[   23.374807] [CLD-REGDB-DEBUG]: freq 5700 flags 0x80008
+[   23.374811] [CLD-REGDB-DEBUG]: freq 5720 flags 0x80018
+[   23.374814] [CLD-REGDB-DEBUG]: freq 5745 flags 0x80120
+[   23.374818] [CLD-REGDB-DEBUG]: freq 5765 flags 0x80100
+[   23.374821] [CLD-REGDB-DEBUG]: freq 5785 flags 0x80100
+[   23.374825] [CLD-REGDB-DEBUG]: freq 5805 flags 0x80100
+[   23.374828] [CLD-REGDB-DEBUG]: freq 5825 flags 0x80110
+[   23.374831] [CLD-REGDB-DEBUG]: freq 5845 flags 0x31
+[   23.374835] [CLD-REGDB-DEBUG]: freq 5865 flags 0x0
+[   23.387048] sysctl table check failed: ath_pktlog/cld/(null) procname is null
+[   23.401664] sysctl table check failed: ath_pktlog/cld/(null) No proc_handler
+[   23.412927] sysctl table check failed: ath_pktlog/cld/(null) procname is null
+[   23.420349] sysctl table check failed: ath_pktlog/cld/(null) No proc_handler
+[   23.430943] sysctl table check failed: ath_pktlog/cld/(null) procname is null
+[   23.438307] sysctl table check failed: ath_pktlog/cld/(null) No proc_handler
+[   23.445607] sysctl table check failed: ath_pktlog/cld/(null) procname is null
+[   23.453047] sysctl table check failed: ath_pktlog/cld/(null) No proc_handler
+[   23.460321] sysctl table check failed: ath_pktlog/cld/(null) procname is null
+[   23.467711] sysctl table check failed: ath_pktlog/cld/(null) No proc_handler
+[   23.474987] cld: failed to register sysctls!
+[   23.474989] ATH_PKTLOGpktlog_attach: sysctl register failed for cld
+[   23.475000] ol_pktlog_init: pktlogmod_init failed ret:-1
+[   23.480514] ENTER sme_set_btc_coex_dutycycle = 30
+[   23.480518] ENTER sme_set_btc_coex_dutycycle =30
+[   23.485465] ath_hif_sdio: HIF (Atheros/multi-bss)
+[   23.490139] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   23.490225] wlan: driver loaded in 5720000
+[   25.110866] lt9611uxd 0-0041: MCU HPD ready (retry 0)
+[   26.619261] file system registered
+[   27.083957] read descriptors
+[   27.083979] bcdVersion must be 0x0100, stored in Little Endian order. Userspace driver should be fixed, accepting 0x0001 for compatibility.
+[   27.083985] bcdVersion must be 0x0100, stored in Little Endian order. Userspace driver should be fixed, accepting 0x0001 for compatibility.
+[   27.083993] read strings
+[   27.118812] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   28.620756] rfkill: input handler disabled
+[   30.693601] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[   30.697228] Bridge firewalling registered
+[   31.022474] Initializing XFRM netlink socket
+[   31.274075] Bluetooth: hci0: setting up ROME/QCA6390
+[   33.798434] Bluetooth: hci0: command 0xfc00 tx timeout
+[   33.804021] Bluetooth: hci0: Reading QCA version information failed (-110)
+[   33.811171] Bluetooth: hci0: Retry BT power ON:0
+[   34.053719] Bluetooth: hci0: Frame reassembly failed (-84)
+[   34.311810] Bluetooth: hci0: QCA Product ID   :0x00000008
+[   34.311822] Bluetooth: hci0: QCA SOC Version  :0x00000023
+[   34.311823] Bluetooth: hci0: QCA ROM Version  :0x00000302
+[   34.311824] Bluetooth: hci0: QCA Patch Version:0x00000111
+[   34.311827] Bluetooth: hci0: QCA controller version 0x00230302
+[   34.311831] Bluetooth: hci0: QCA Downloading qca/rampatch_00230302.bin
+[   34.461102] Bluetooth: hci0: Frame reassembly failed (-84)
+[   34.566593] Bluetooth: hci0: QCA Downloading qca/nvm_00230302.bin
+[   34.658180] Bluetooth: hci0: QCA setup on UART is completed
+[   42.346678] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   42.350390] platform 17a10040.wifi: deferred probe pending: ath11k: failed to get rproc
+[   42.350594] gcc-sc7280 100000.clock-controller: sync_state() pending due to 3d6a000.gmu
+[   42.350613] gpu_cc-sc7280 3d90000.clock-controller: sync_state() pending due to 3d6a000.gmu
+[   42.350647] gcc-sc7280 100000.clock-controller: sync_state() pending due to 88d3000.clock-controller
+[   42.350788] qnoc-sc7280 1500000.interconnect: sync_state() pending due to 98c000.spi
+[   42.350803] qnoc-sc7280 9100000.interconnect: sync_state() pending due to 98c000.spi
+[   42.350817] qnoc-sc7280 interconnect: sync_state() pending due to 98c000.spi
+[   42.350832] qcom-rpmhpd 18200000.rsc:power-controller: sync_state() pending due to 98c000.spi
+[   42.350845] gcc-sc7280 100000.clock-controller: sync_state() pending due to 98c000.spi
+[   59.404684] rfkill: input handler enabled
+[   59.766848] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: MNL is reserved value 20
+[   59.768165] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: MNL is reserved value 20
+[   59.939972] lt9611uxd 0-0041: MCU HPD ready (retry 0)
+[   61.532876] rfkill: input handler disabled
+[   81.149493] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[   84.780196] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+[   91.600286] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: MNL is reserved value 20
+[   91.603871] lt9611uxd 0-0041: SOC sample_rate: 48000, sample_width: 16, fmt: 0
+[  113.799018] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  129.353682] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: MNL is reserved value 20
+[  129.475941] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: MNL is reserved value 20
+[  129.478436] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: MNL is reserved value 20
+[  129.643486] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: MNL is reserved value 20
+[  129.646504] lt9611uxd 0-0041: SOC sample_rate: 48000, sample_width: 16, fmt: 0
+[  135.015844] qcom-apm gprsvc:service:2:1: CMD timeout for [1001002] opcode
+[  135.022889] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to start APM port 113
+[  135.033103] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-110): at soc_dai_trigger() on RX_CODEC_DMA_RX_0
+[  135.046177]  MultiMedia3 Playback: ASoC error (-110): at dpcm_be_dai_trigger() on MultiMedia3 Playback
+[  135.055749]  MultiMedia3 Playback: ASoC error (-110): trigger FE cmd: 1 failed
+[  135.090762] qcom-apm gprsvc:service:2:1: Error (9) Processing 0x01001006 cmd
+[  135.098988] qcom-apm gprsvc:service:2:1: DSP returned error[1001006] 9
+[  135.105739] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to set media format -22
+[  135.121407] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+[  140.394148] qcom-apm gprsvc:service:2:1: CMD timeout for [1001002] opcode
+[  140.401143] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to start APM port 113
+[  140.411369] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-110): at soc_dai_trigger() on RX_CODEC_DMA_RX_0
+[  140.424456]  MultiMedia3 Playback: ASoC error (-110): at dpcm_be_dai_trigger() on MultiMedia3 Playback
+[  140.434053]  MultiMedia3 Playback: ASoC error (-110): trigger FE cmd: 1 failed
+[  140.472782] qcom-apm gprsvc:service:2:1: Error (9) Processing 0x01001006 cmd
+[  140.480428] qcom-apm gprsvc:service:2:1: DSP returned error[1001006] 9
+[  140.487215] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to set media format -22
+[  140.500257] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+[  145.766898] qcom-apm gprsvc:service:2:1: CMD timeout for [1001002] opcode
+[  145.773958] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to start APM port 113
+[  145.784177] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-110): at soc_dai_trigger() on RX_CODEC_DMA_RX_0
+[  145.797234]  MultiMedia3 Playback: ASoC error (-110): at dpcm_be_dai_trigger() on MultiMedia3 Playback
+[  145.806815]  MultiMedia3 Playback: ASoC error (-110): trigger FE cmd: 1 failed
+[  145.831195] qcom-apm gprsvc:service:2:1: Error (9) Processing 0x01001006 cmd
+[  145.840048] qcom-apm gprsvc:service:2:1: DSP returned error[1001006] 9
+[  145.846797] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to set media format -22
+[  145.859518] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+[  151.143921] qcom-apm gprsvc:service:2:1: CMD timeout for [1001002] opcode
+[  151.150955] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to start APM port 113
+[  151.161167] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-110): at soc_dai_trigger() on RX_CODEC_DMA_RX_0
+[  151.174244]  MultiMedia3 Playback: ASoC error (-110): at dpcm_be_dai_trigger() on MultiMedia3 Playback
+[  151.183830]  MultiMedia3 Playback: ASoC error (-110): trigger FE cmd: 1 failed
+[  151.203066] qcom-apm gprsvc:service:2:1: Error (9) Processing 0x01001006 cmd
+[  151.211127] qcom-apm gprsvc:service:2:1: DSP returned error[1001006] 9
+[  151.217882] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to set media format -22
+[  151.230240] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+[  156.263859] qcom-apm gprsvc:service:2:1: CMD timeout for [1001002] opcode
+[  156.270907] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to start APM port 113
+[  156.281121] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-110): at soc_dai_trigger() on RX_CODEC_DMA_RX_0
+[  156.294186]  MultiMedia3 Playback: ASoC error (-110): at dpcm_be_dai_trigger() on MultiMedia3 Playback
+[  156.303762]  MultiMedia3 Playback: ASoC error (-110): trigger FE cmd: 1 failed
+[  156.316722] qcom-apm gprsvc:service:2:1: Error (9) Processing 0x01001006 cmd
+[  156.324768] qcom-apm gprsvc:service:2:1: DSP returned error[1001006] 9
+[  156.331517] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to set media format -22
+[  156.344537] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+[  161.383886] qcom-apm gprsvc:service:2:1: CMD timeout for [1001002] opcode
+[  161.390947] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to start APM port 113
+[  161.401169] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-110): at soc_dai_trigger() on RX_CODEC_DMA_RX_0
+[  161.414241]  MultiMedia3 Playback: ASoC error (-110): at dpcm_be_dai_trigger() on MultiMedia3 Playback
+[  161.423825]  MultiMedia3 Playback: ASoC error (-110): trigger FE cmd: 1 failed
+[  166.759917] qcom-apm gprsvc:service:2:1: CMD timeout for [1001002] opcode
+[  166.766973] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to start APM port 113
+[  166.777193] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-110): at soc_dai_trigger() on RX_CODEC_DMA_RX_0
+[  166.790257]  MultiMedia3 Playback: ASoC error (-110): at dpcm_be_dai_trigger() on MultiMedia3 Playback
+[  166.799831]  MultiMedia3 Playback: ASoC error (-110): trigger FE cmd: 1 failed
+[  166.817310] qcom-apm gprsvc:service:2:1: Error (9) Processing 0x01001006 cmd
+[  166.825343] qcom-apm gprsvc:service:2:1: DSP returned error[1001006] 9
+[  166.832093] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to set media format -22
+[  166.845189] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+[  171.879922] qcom-apm gprsvc:service:2:1: CMD timeout for [1001002] opcode
+[  171.886958] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to start APM port 113
+[  171.897175] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-110): at soc_dai_trigger() on RX_CODEC_DMA_RX_0
+[  171.910256]  MultiMedia3 Playback: ASoC error (-110): at dpcm_be_dai_trigger() on MultiMedia3 Playback
+[  171.919847]  MultiMedia3 Playback: ASoC error (-110): trigger FE cmd: 1 failed
+[  171.982771] qcom-apm gprsvc:service:2:1: Error (9) Processing 0x01001006 cmd
+[  171.990936] qcom-apm gprsvc:service:2:1: DSP returned error[1001006] 9
+[  171.997693] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to set media format -22
+[  172.011122] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+[  177.255894] qcom-apm gprsvc:service:2:1: CMD timeout for [1001002] opcode
+[  177.262939] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to start APM port 113
+[  177.273144] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-110): at soc_dai_trigger() on RX_CODEC_DMA_RX_0
+[  177.286206]  MultiMedia3 Playback: ASoC error (-110): at dpcm_be_dai_trigger() on MultiMedia3 Playback
+[  177.295790]  MultiMedia3 Playback: ASoC error (-110): trigger FE cmd: 1 failed
+[  177.328993] qcom-apm gprsvc:service:2:1: Error (9) Processing 0x01001006 cmd
+[  177.337000] qcom-apm gprsvc:service:2:1: DSP returned error[1001006] 9
+[  177.343792] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to set media format -22
+[  177.357254] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0
+[  182.632087] qcom-apm gprsvc:service:2:1: CMD timeout for [1001002] opcode
+[  182.639138] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to start APM port 113
+[  182.649359] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-110): at soc_dai_trigger() on RX_CODEC_DMA_RX_0
+[  182.662446]  MultiMedia3 Playback: ASoC error (-110): at dpcm_be_dai_trigger() on MultiMedia3 Playback
+[  182.672033]  MultiMedia3 Playback: ASoC error (-110): trigger FE cmd: 1 failed
+[  182.688405] qcom-apm gprsvc:service:2:1: Error (9) Processing 0x01001006 cmd
+[  182.695742] qcom-apm gprsvc:service:2:1: DSP returned error[1001006] 9
+[  182.702579] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: Failed to set media format -22
+[  182.714620] q6apm-lpass-dais 3700000.remoteproc:glink-edge:gpr:service@1:bedais: ASoC error (-22): at snd_soc_dai_prepare() on RX_CODEC_DMA_RX_0

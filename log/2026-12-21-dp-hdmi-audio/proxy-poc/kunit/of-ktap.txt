@@ -1,0 +1,22 @@
+KTAP version 1
+1..1
+    KTAP version 1
+    # Subtest: hdmi-audio-proxy
+    # module: hdmi_audio_proxy_test
+    1..8
+    ok 1 hdmi_audio_proxy_no_provider_ops_test
+    ok 2 hdmi_audio_proxy_hook_plugged_cb_test
+    ok 3 hdmi_audio_proxy_remove_null_state_test
+    ok 4 hdmi_audio_proxy_platform_lifecycle_test
+quectel-hdmi-audio-proxy quectel-hdmi-audio-proxy.0.auto: probe with driver quectel-hdmi-audio-proxy failed with error -12
+    ok 5 hdmi_audio_proxy_probe_child_failure_test
+    ok 6 hdmi_audio_proxy_of_compatible_match_test
+    ok 7 hdmi_audio_proxy_of_wrong_compatible_test
+    ok 8 hdmi_audio_proxy_of_find_dai_test
+# hdmi-audio-proxy: pass:8 fail:0 skip:0 total:8
+# Totals: pass:8 fail:0 skip:0 total:8
+ok 1 hdmi-audio-proxy
+reboot: System halted
+
+[11:34:38] Elapsed time: 8.093s total, 0.001s configuring, 7.929s building, 0.164s running
+

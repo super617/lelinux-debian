@@ -1,0 +1,54 @@
+boot_id=191c3f96-481a-41dc-8cc4-f18c52b0bb5f
+uname=7.2.0-qcom-next-20260826 #13quecpih1 SMP PREEMPT Fri Dec 18 08:54:43 UTC 2026
+uptime=59.65 383.68
+{Package} {Version}
+--- cards
+ 0 [QuectelPiH1    ]: qcm6490 - Quectel-Pi-H1
+                      Quectel-Pi-H1
+--- dtb model
+Quectel-Pi-H1
+--- gpio142
+ gpio141 : in  low  func0 2mA no pull
+ gpio142 : out high func0 2mA pull down
+ gpio143 : in  low  func0 2mA pull down
+--- devices_deferred
+17a10040.wifi	ath11k: failed to get rproc
+--- dmesg sound/defer/tplg
+[    5.200337] sc7280-pinctrl f100000.pinctrl: error -EINVAL: pin-12 (98c000.spi)
+[    5.209452] sc7280-pinctrl f100000.pinctrl: error -EINVAL: could not request pin 12 (GPIO_12) from group gpio12 on device f100000.pinctrl
+[    5.225444] geni_spi 98c000.spi: error -EINVAL: Error applying setting, reverse things back
+[    5.643197] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    5.657674] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    5.673839] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    5.760031] qcom_eud 88e0000.eud: error -ENODEV: failed to get controller node for port 1
+[    5.867263] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    5.879583] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    5.888995] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    5.895386] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    5.909671] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    5.909673] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    6.560142] msm-dp-display aea0000.edp: error -EINVAL: invalid resource (null)
+[    6.575154] msm-dp-display aea0000.edp: error -EINVAL: invalid resource (null)
+[    6.586493] msm-dp-display aea0000.edp: error -EINVAL: invalid resource (null)
+[    8.547121] msm-dp-display aea0000.edp: error -EINVAL: invalid resource (null)
+[    8.572475] msm-dp-display aea0000.edp: error -EINVAL: invalid resource (null)
+[    8.597621] msm-dp-display aea0000.edp: error -EINVAL: invalid resource (null)
+[    9.016142] msm-dp-display aea0000.edp: error -EINVAL: invalid resource (null)
+[    9.030657] msm-dp-display aea0000.edp: error -EINVAL: invalid resource (null)
+[    9.044060] msm-dp-display aea0000.edp: error -EINVAL: invalid resource (null)
+[   10.312398] msm-dp-display aea0000.edp: error -EINVAL: invalid resource (null)
+[   10.320362] msm-dp-display aea0000.edp: error -EINVAL: invalid resource (null)
+[   10.328358] msm-dp-display aea0000.edp: error -EINVAL: invalid resource (null)
+[   10.556558] wcd937x_codec audio-codec-0: missing qcom,mbhc-buttons-vthreshold-microvolt entry
+[   12.294584] remoteproc remoteproc0: Direct firmware load for qcom/qcs6490/modem.mbn failed with error -2
+[   12.736516] ar6k_wlan mmc1:0001:1: Direct firmware load for bdwlan0000 failed with error -2
+[   12.761098] ar6k_wlan mmc1:0001:1: Direct firmware load for qsetup30.bin failed with error -2
+[   16.229098] qcom-apm gprsvc:service:2:1: CMD timeout for [1001021] opcode
+[   16.311319] qcom-soundwire 3210000.soundwire: din-ports (0) mismatch with controller (1)
+[   16.319787] qcom-soundwire 3210000.soundwire: dout-ports (5) mismatch with controller (6)
+[   16.333351] qcom-soundwire 3230000.soundwire: din-ports (3) mismatch with controller (4)
+[   16.349457] wcd937x_codec audio-codec-0: bound sdw:2:0:0217:010a:00:4 (ops wcd_sdw_component_ops [snd_soc_wcd_common])
+[   16.349477] wcd937x_codec audio-codec-0: bound sdw:3:0:0217:010a:00:3 (ops wcd_sdw_component_ops [snd_soc_wcd_common])
+[   16.359938] snd-sc8280xp sound: ASoC: Parent card not yet available, widget card binding deferred
+[   16.386877] input: Quectel-Pi-H1 Headset Jack as /devices/platform/sound/sound/card0/input5
+[   35.176569] platform 17a10040.wifi: deferred probe pending: ath11k: failed to get rproc

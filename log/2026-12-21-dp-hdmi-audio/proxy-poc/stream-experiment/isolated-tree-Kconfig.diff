@@ -1,0 +1,12 @@
+--- out/quectel-pi-h1/kernel/src/sound/soc/codecs/Kconfig
++++ /tmp/stream-experiment-kunit/src/sound/soc/codecs/Kconfig
+@@ -2929,4 +2929,9 @@
+ 	select SND_SOC_LPASS_MACRO_COMMON
+ 	tristate "Qualcomm TX Macro in LPASS(Low Power Audio SubSystem)"
+ 
++config STREAM_EXPERIMENT_KUNIT_TEST
++	bool "KUnit tests for isolated stream detach/reconnect experiment"
++	depends on KUNIT=y && SND_SOC
++	select SND_SOC_HDMI_CODEC
++
+ endmenu

@@ -1,0 +1,2 @@
+Bus 004 Device 049: ID 05c6:902d Qualcomm, Inc. quectelpi
+Bus 004 Device 054: ID 05c6:9008 Qualcomm, Inc. Gobi Wireless Modem (QDL mode)

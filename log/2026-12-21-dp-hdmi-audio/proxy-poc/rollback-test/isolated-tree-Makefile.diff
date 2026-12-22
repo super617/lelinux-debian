@@ -1,0 +1,10 @@
+--- /tmp/hdmi-audio-proxy-of-kunit/src/sound/soc/codecs/Makefile	2026-12-21 11:30:12.287645795 +0800
++++ /tmp/hdmi-codec-rollback-ab-kunit/src/sound/soc/codecs/Makefile	2026-12-21 12:08:30.333762760 +0800
+@@ -645,6 +645,7 @@
+ obj-$(CONFIG_SND_SOC_NTPFW)	+= snd-soc-ntpfw.o
+ obj-$(CONFIG_SND_SOC_HDMI_CODEC)	+= snd-soc-hdmi-codec.o
+ obj-$(CONFIG_HDMI_AUDIO_PROXY_KUNIT_TEST)	+= hdmi-audio-proxy-test.o
++obj-$(CONFIG_HDMI_CODEC_ROLLBACK_KUNIT_TEST)	+= hdmi-codec-rollback-test.o
+ obj-$(CONFIG_SND_SOC_PCM1681)	+= snd-soc-pcm1681.o
+ obj-$(CONFIG_SND_SOC_PCM1754)	+= snd-soc-pcm1754.o
+ obj-$(CONFIG_SND_SOC_PCM179X)	+= snd-soc-pcm179x-codec.o

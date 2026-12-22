@@ -1,0 +1,5 @@
+=== typec tree ===
+/sys/class/typec
+/sys/class/typec/port0-partner
+/sys/class/typec/port0
+=== typec role/type files ===

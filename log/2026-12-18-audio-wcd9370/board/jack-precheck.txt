@@ -1,0 +1,77 @@
+db531fa6-5f26-46dc-b3ae-99645b44bb80
+153.73 1135.27
+=== interrupts grep ===
+ 126:          0          0          0          0          0          0          0          0  spmi-gpio                  5 Edge      Volume Up
+ 244:         32          0          0          0          0          0          0          0  GICv3                    187 Edge      soundwire
+ 245:         30          0          0          0          0          0          0          0  GICv3                    528 Edge      soundwire
+ 246:          1          0          0          0          0          0          0          0  PDC                      130 Level     swr_wake_irq
+ 247:          0          0          0          0          0          0          0          0  WCD937x                    0 Edge      wcd937x
+ 248:          0          0          0          0          0          0          0          0  wcd937x                   14 Edge      HPHR PDM WDOG INT
+ 249:          0          0          0          0          0          0          0          0  wcd937x                   13 Edge      HPHL PDM WDOG INT
+ 250:          0          0          0          0          0          0          0          0  wcd937x                   15 Edge      AUX PDM WDOG INT
+ 251:          0          0          0          0          0          0          0          0  wcd937x                    4 Edge      mbhc sw intr
+ 252:          0          0          0          0          0          0          0          0  wcd937x                    0 Edge      Button Press detect
+ 253:          0          0          0          0          0          0          0          0  wcd937x                    1 Edge      Button Release detect
+ 254:          0          0          0          0          0          0          0          0  wcd937x                    3 Edge      Elect Insert
+ 255:          0          0          0          0          0          0          0          0  wcd937x                    2 Edge      Elect Remove
+ 256:          0          0          0          0          0          0          0          0  wcd937x                    7 Edge      HPH_L OCP detect
+ 257:          0          0          0          0          0          0          0          0  wcd937x                    5 Edge      HPH_R OCP detect
+=== input devices ===
+41-
+42-I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+43:N: Name="Quectel-Pi-H1 Headset Jack"
+44-P: Phys=ALSA
+45-S: Sysfs=/devices/platform/sound/sound/card0/input5
+46-U: Uniq=
+47-H: Handlers=kbd event4 
+48-B: PROP=0
+=== by-path ===
+total 0
+lrwxrwxrwx 1 root root 9 Apr 14 06:59 platform-98c000.i2c-event -> ../event3
+lrwxrwxrwx 1 root root 9 Apr 14 06:59 platform-c440000.spmi-platform-c440000.spmi:pmic@0:pon@1300:pwrkey-event -> ../event1
+lrwxrwxrwx 1 root root 9 Apr 14 06:59 platform-c440000.spmi-platform-c440000.spmi:pmic@0:pon@1300:resin-event -> ../event2
+lrwxrwxrwx 1 root root 9 Apr 14 06:59 platform-gpio-keys-event -> ../event0
+lrwxrwxrwx 1 root root 9 Apr 14 06:59 platform-sound-event -> ../event4
+=== tools ===
+/usr/bin/dmesg
+/usr/bin/timeout
+/usr/bin/setsid
+/usr/bin/nohup
+=== regmap ===
+total 0
+drwxr-xr-x 2 root root 0 Jan  1  1970 0-00
+drwxr-xr-x 2 root root 0 Jan  1  1970 0-01
+drwxr-xr-x 2 root root 0 Jan  1  1970 0-02
+drwxr-xr-x 2 root root 0 Jan  1  1970 0-08
+drwxr-xr-x 2 root root 0 Jan  1  1970 0-09
+drwxr-xr-x 2 root root 0 Jan  1  1970 100000.clock-controller
+drwxr-xr-x 2 root root 0 Jan  1  1970 1-001c
+drwxr-xr-x 2 root root 0 Jan  1  1970 1500000.interconnect
+drwxr-xr-x 2 root root 0 Jan  1  1970 1502000.interconnect
+drwxr-xr-x 2 root root 0 Jan  1  1970 1580000.interconnect
+drwxr-xr-x 2 root root 0 Jan  1  1970 1680000.interconnect
+drwxr-xr-x 2 root root 0 Jan  1  1970 16e0000.interconnect
+drwxr-xr-x 2 root root 0 Jan  1  1970 1700000.interconnect
+drwxr-xr-x 2 root root 0 Jan  1  1970 1740000.interconnect
+drwxr-xr-x 2 root root 0 Jan  1  1970 1f40000.hwlock
+drwxr-xr-x 2 root root 0 Apr 14 06:59 3200000.codec-rx_macro
+drwxr-xr-x 2 root root 0 Apr 14 06:59 3220000.codec-tx_macro
+drwxr-xr-x 2 root root 0 Jan  1  1970 3300000.clock-controller-lpassaudio_cc_reset
+drwxr-xr-x 2 root root 0 Apr 14 06:59 3370000.codec-va_macro
+drwxr-xr-x 2 root root 0 Jan  1  1970 3c40000.interconnect
+drwxr-xr-x 2 root root 0 Jan  1  1970 3d90000.clock-controller
+drwxr-xr-x 2 root root 0 Jan  1  1970 88e7000.regulator
+drwxr-xr-x 2 root root 0 Jan  1  1970 90e0000.interconnect
+drwxr-xr-x 2 root root 0 Jan  1  1970 9100000.interconnect
+drwxr-xr-x 2 root root 0 Jan  1  1970 9200000.system-cache-controller-llcc0_base
+drwxr-xr-x 2 root root 0 Jan  1  1970 9200000.system-cache-controller-llcc1_base
+drwxr-xr-x 2 root root 0 Jan  1  1970 9200000.system-cache-controller-llcc_broadcast_base
+drwxr-xr-x 2 root root 0 Jan  1  1970 a0c0000.interconnect
+drwxr-xr-x 2 root root 0 Jan  1  1970 aaf0000.clock-controller
+drwxr-xr-x 2 root root 0 Jan  1  1970 ad00000.clock-controller
+drwxr-xr-x 2 root root 0 Jan  1  1970 af00000.clock-controller
+drwxr-xr-x 2 root root 0 Jan  1  1970 c263000.thermal-sensor-srot
+drwxr-xr-x 2 root root 0 Jan  1  1970 c263000.thermal-sensor-tm
+drwxr-xr-x 2 root root 0 Jan  1  1970 c265000.thermal-sensor-srot
+drwxr-xr-x 2 root root 0 Jan  1  1970 c265000.thermal-sensor-tm
+drwxr-xr-x 2 root root 0 Apr 14 06:59 sdw:3:0:0217:010a:00:3-wcd937x_csr

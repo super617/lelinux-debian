@@ -1,0 +1,102 @@
+boot_id=191c3f96-481a-41dc-8cc4-f18c52b0bb5f uptime=702.83 5399.57
+== autosuspend ==
+'nothing'
+'nothing'
+s "ignore"
+static
+static
+static
+static
+== active sessions ==
+SESSION  UID USER SEAT  LEADER CLASS   TTY  IDLE SINCE
+      2 1000 p    seat0 1756   user    tty2 yes  5min ago
+      3 1000 p    -     1766   manager -    no   -
+
+2 sessions listed.
+== wpctl status ==
+Audio
+ ├─ Devices:
+ │      49. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   53. Built-in Audio Line Out playback (WCD9370 AUX) [vol: 0.40]
+ │  
+ ├─ Sources:
+ │  *   54. Built-in Audio On-board digital microphone (LPI_DMIC1) [vol: 1.00]
+ │      55. Built-in Audio Headset microphone   [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        66. GNOME Settings                                              
+             68. input_FL        < Line Out playback (WCD9370 AUX):monitor_FL	[active]
+             69. input_FR        < Line Out playback (WCD9370 AUX):monitor_FR	[active]
+             70. monitor_FL     
+             71. monitor_FR     
+        67. GNOME Settings                                              
+             74. input_FL        < On-board digital microphone (LPI_DMIC1):capture_FL	[active]
+             75. input_FR        < On-board digital microphone (LPI_DMIC1):capture_FR	[active]
+             76. monitor_FL     
+             77. monitor_FR     
+
+Video
+== source ids inspect ==
+--- source bin
+Error: 'bin' is not a valid number
+--- source boot
+Error: 'boot' is not a valid number
+--- source dev
+Error: 'dev' is not a valid number
+--- source etc
+Error: 'etc' is not a valid number
+--- source home
+Error: 'home' is not a valid number
+--- source lib
+Error: 'lib' is not a valid number
+--- source lost+found
+Error: 'lost+found' is not a valid number
+--- source media
+Error: 'media' is not a valid number
+--- source mnt
+Error: 'mnt' is not a valid number
+--- source opt
+Error: 'opt' is not a valid number
+--- source proc
+Error: 'proc' is not a valid number
+--- source root
+Error: 'root' is not a valid number
+--- source run
+Error: 'run' is not a valid number
+--- source sbin
+Error: 'sbin' is not a valid number
+--- source srv
+Error: 'srv' is not a valid number
+--- source sys
+Error: 'sys' is not a valid number
+--- source tmp
+Error: 'tmp' is not a valid number
+--- source usr
+Error: 'usr' is not a valid number
+--- source var
+Error: 'var' is not a valid number
+--- source 55
+id 55, type PipeWire:Interface:Node
+    alsa.card_name = "Quectel-Pi-H1"
+    alsa.device = "3"
+    alsa.id = "MultiMedia4 Capture (*)"
+    alsa.sync.id = "00000000:00000000:00000000:00000000"
+    api.alsa.open.ucm = "true"
+    api.alsa.path = "hw:QuectelPiH1,3"
+  * client.id = "48"
+  * device.id = "49"
+    device.profile.name = "HiFi: Headset Mic: source"
+  * factory.id = "19"
+  * media.class = "Audio/Source"
+  * node.description = "Built-in Audio Headset microphone"
+  * node.name = "alsa_input.platform-sound.HiFi__Headset_Mic__source"
+  * priority.session = "1696"
+== UCM files ==
+c9ca891231285e33fcb33007500830b4  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+4ac03f3b3355baa0abc20fca70659da5  /root/HiFi.conf.pre-dmic
+== active audio procs ==
+none

@@ -1,0 +1,2 @@
+LOGIND=0
+active

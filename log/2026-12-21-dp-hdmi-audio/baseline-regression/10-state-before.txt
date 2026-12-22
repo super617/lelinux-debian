@@ -1,0 +1,54 @@
+=== DATE ===
+2026-12-21 10:31:21 +0800
+=== UNAME/UPTIME ===
+Linux debian 7.2.0-qcom-next-20260826 #17quecpih1 SMP PREEMPT Sat Dec 19 11:14:20 UTC 2026 aarch64 GNU/Linux
+ 10:31:21 up 1 day, 14:23,  1 user,  load average: 0.86, 0.90, 0.96
+=== PCM STATUS ===
+--- /proc/asound/card0/pcm0p/sub0/status
+closed
+--- /proc/asound/card0/pcm2p/sub0/status
+closed
+--- /proc/asound/card0/pcm4p/sub0/status
+closed
+=== PCM1C HW_PARAMS ===
+closed
+=== PCM2P HW_PARAMS ===
+closed
+=== /proc/asound/card0/pcm* ===
+/proc/asound/card0/pcm0p: closed 
+/proc/asound/card0/pcm1c: closed 
+/proc/asound/card0/pcm2p: closed 
+/proc/asound/card0/pcm3c: closed 
+/proc/asound/card0/pcm4p: closed 
+=== PCM INFO ===
+card: 0
+device: 1
+subdevice: 0
+stream: CAPTURE
+id: MultiMedia2 Capture (*)
+name: 
+subname: subdevice #0
+class: 0
+subclass: 0
+subdevices_count: 1
+subdevices_avail: 1
+card: 0
+device: 2
+subdevice: 0
+stream: PLAYBACK
+id: MultiMedia3 Playback (*)
+name: 
+subname: subdevice #0
+class: 0
+subclass: 0
+subdevices_count: 1
+subdevices_avail: 1
+=== FUSER ===
+=== ALSA PROCS ===
+gnome-i+    4419     884  0 Dec19 ?        00:00:00 /usr/bin/pipewire
+gnome-i+    4421     884  0 Dec19 ?        00:00:01 /usr/bin/wireplumber
+gnome-i+    4422     884  0 Dec19 ?        00:00:00 /usr/bin/pipewire-pulse
+p           7815    7792  0 09:47 ?        00:00:13 /usr/bin/pipewire
+p           7824    7792  0 09:47 ?        00:00:00 /usr/bin/pipewire -c filter-chain.conf
+p           7825    7792  0 09:47 ?        00:00:21 /usr/bin/pipewire-pulse
+p           9417    7792  0 10:21 ?        00:00:00 /usr/bin/wireplumber

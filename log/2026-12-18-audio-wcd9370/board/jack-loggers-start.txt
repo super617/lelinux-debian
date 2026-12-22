@@ -1,0 +1,10 @@
+EVID=2511
+DMESGPID=2512
+root        2511    2508  0 07:02 ?        00:00:00 cat /dev/input/by-path/platform-sound-event
+root        2512    2508  0 07:02 ?        00:00:00 dmesg -w
+-rw-rw-rw- 1 root root      0 Apr 14 07:02 /tmp/jack-dmesg.err
+-rw-rw-rw- 1 root root      5 Apr 14 07:02 /tmp/jack-dmesg.pid
+-rw-rw-rw- 1 root root 104687 Apr 14 07:02 /tmp/jack-dmesg-w.log
+-rw-rw-rw- 1 root root      0 Apr 14 07:02 /tmp/jack-ev.bin
+-rw-rw-rw- 1 root root      0 Apr 14 07:02 /tmp/jack-ev.err
+-rw-rw-rw- 1 root root      5 Apr 14 07:02 /tmp/jack-ev.pid

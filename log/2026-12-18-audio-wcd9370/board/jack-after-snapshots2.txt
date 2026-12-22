@@ -1,0 +1,15 @@
+=== by-path/dev
+lrwxrwxrwx 1 root root 9 Apr 14 06:59 /dev/input/by-path/platform-sound-event -> ../event4
+=== amixer iface CARD
+numid=88,iface=CARD,name='Headphone Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=off
+numid=87,iface=CARD,name='Mic Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=off
+=== amixer mixer headset
+numid=3,iface=MIXER,name='HPH Type'
+  ; type=INTEGER,access=rw------,values=1,min=0,max=2,step=0
+  : values=0
+=== regmap 305b
+305b: 12

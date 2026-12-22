@@ -1,0 +1,146 @@
+            CPU0       CPU1       CPU2       CPU3       CPU4       CPU5       CPU6       CPU7       
+  11:      18903       7402       7879       7994       4459      38983       4025       6753  GICv3                     27 Level     arch_timer
+  13:      15262          0          0          0          0          0          0          0  GICv3                    261 Level     ipcc_0
+  14:       9934          0          0          0          0          0          0          0  GICv3                     37 Level     18200000.rsc
+  15:          0          0          0          0          0          0          0          0  GICv3                    962 Edge      qcom-scm
+  16:        166          0          0          0          0          0          0          0  ipcc                       0 Edge      aoss-qmp
+  17:          6          0          0          0          0          0          0          0  ipcc                    196610 Edge      smp2p-adsp
+  18:          2          0          0          0          0          0          0          0  ipcc                    393218 Edge      smp2p-cdsp
+  19:          0          0          0          0          0          0          0          0  ipcc                    131074 Edge      smp2p-mpss
+  20:          0          0          0          0          0          0          0          0  ipcc                    1572866 Edge      smp2p-wpss
+  21:          0          0          0          0          0          0          0          0  GICv3                     97 Level     arm-smmu global fault
+  22:          0          0          0          0          0          0          0          0  GICv3                    128 Level     arm-smmu-context-fault
+  23:          0          0          0          0          0          0          0          0  GICv3                    129 Level     arm-smmu-context-fault
+  24:          0          0          0          0          0          0          0          0  GICv3                    130 Level     arm-smmu-context-fault
+  25:          0          0          0          0          0          0          0          0  GICv3                    131 Level     arm-smmu-context-fault
+  26:          0          0          0          0          0          0          0          0  GICv3                    132 Level     arm-smmu-context-fault
+  27:          0          0          0          0          0          0          0          0  GICv3                    133 Level     arm-smmu-context-fault
+  28:          0          0          0          0          0          0          0          0  GICv3                    134 Level     arm-smmu-context-fault
+  29:          0          0          0          0          0          0          0          0  GICv3                    135 Level     arm-smmu-context-fault
+  30:          0          0          0          0          0          0          0          0  GICv3                    136 Level     arm-smmu-context-fault
+  31:          0          0          0          0          0          0          0          0  GICv3                    137 Level     arm-smmu-context-fault
+  32:          0          0          0          0          0          0          0          0  GICv3                    138 Level     arm-smmu-context-fault
+  33:          0          0          0          0          0          0          0          0  GICv3                    139 Level     arm-smmu-context-fault
+  34:          0          0          0          0          0          0          0          0  GICv3                    140 Level     arm-smmu-context-fault
+  35:          0          0          0          0          0          0          0          0  GICv3                    141 Level     arm-smmu-context-fault
+  36:          0          0          0          0          0          0          0          0  GICv3                    142 Level     arm-smmu-context-fault
+  37:          0          0          0          0          0          0          0          0  GICv3                    143 Level     arm-smmu-context-fault
+  38:          0          0          0          0          0          0          0          0  GICv3                    144 Level     arm-smmu-context-fault
+  39:          0          0          0          0          0          0          0          0  GICv3                    145 Level     arm-smmu-context-fault
+  40:          0          0          0          0          0          0          0          0  GICv3                    146 Level     arm-smmu-context-fault
+  41:          0          0          0          0          0          0          0          0  GICv3                    147 Level     arm-smmu-context-fault
+  42:          0          0          0          0          0          0          0          0  GICv3                    148 Level     arm-smmu-context-fault
+  43:          0          0          0          0          0          0          0          0  GICv3                    149 Level     arm-smmu-context-fault
+  44:          0          0          0          0          0          0          0          0  GICv3                    150 Level     arm-smmu-context-fault
+  45:          0          0          0          0          0          0          0          0  GICv3                    213 Level     arm-smmu-context-fault
+  46:          0          0          0          0          0          0          0          0  GICv3                    214 Level     arm-smmu-context-fault
+  47:          0          0          0          0          0          0          0          0  GICv3                    215 Level     arm-smmu-context-fault
+  48:          0          0          0          0          0          0          0          0  GICv3                    216 Level     arm-smmu-context-fault
+  49:          0          0          0          0          0          0          0          0  GICv3                    217 Level     arm-smmu-context-fault
+  50:          0          0          0          0          0          0          0          0  GICv3                    218 Level     arm-smmu-context-fault
+  51:          0          0          0          0          0          0          0          0  GICv3                    219 Level     arm-smmu-context-fault
+ 103:          0          0          0          0          0          0          0          0  pmic_arb                136118444 Edge      max-min
+ 104:          0          0          0          0          0          0          0          0  pmic_arb                136126636 Edge      critical
+ 105:          0          0          0          0          0          0          0          0  pmic_arb                38207626 Edge      max-min
+ 106:          0          0          0          0          0          0          0          0  pmic_arb                38215818 Edge      critical
+ 107:          0          0          0          0          0          0          0          0  GICv3                    538 Level     c263000.thermal-sensor
+ 108:          0          0          0          0          0          0          0          0  GICv3                    540 Level     c263000.thermal-sensor
+ 109:          0          0          0          0          0          0          0          0  GICv3                    539 Level     c265000.thermal-sensor
+ 110:          0          0          0          0          0          0          0          0  GICv3                    541 Level     c265000.thermal-sensor
+ 112:       6370       2008       5613       3133        577      11035        446        470  GICv3                     38 Level     arch_mem_timer
+ 113:          0          0          0          0          0          0          0          0  GICv3                     23 Level     arm-pmu
+ 115:          0          0          0          0          0          0          0          0  GICv3                    304 Level     bam_dma
+ 116:          0          0          0          0          0          0          0          0  GICv3                    633 Level     980000.i2c
+ 117:         36          0          0          0          0          0          0          0  GICv3                    634 Level     984000.i2c
+ 118:      83834          0          0          0          0          0          0          0  GICv3                    636 Level     98c000.i2c
+ 119:        675          0          0          0          0          0          0          0  GICv3                    638 Level     qcom_geni_serial_uart0
+ 120:        896          0          0          0          0          0          0          0  GICv3                    640 Level     qcom_geni_serial_uart1
+ 121:          0          0          0          0          0          0          0          0  msmgpio                   31 Edge      99c000.serial:wakeup
+ 122:      17134          0          0          0          0          0          0          0  GICv3                    297 Level     ufshcd
+ 123:        493          0          0          0          0          0          0          0  GICv3                    239 Level     mmc2
+ 124:          2          0          0          0          0          0          0          0  GICv3                    255 Level     8804000.mmc
+ 125:          0          0          0          0          0          0          0          0  msmgpio                   91 Edge      8804000.mmc cd
+ 126:          0          0          0          0          0          0          0          0  spmi-gpio                  5 Edge      Volume Up
+ 127:        551          0          0          0          0          0          0          0  GICv3                    113 Level     9091000.pmu
+ 135:        436          0          0          0          0          0          0          0  GICv3                    613 Level     90b6400.pmu
+ 140:          0          0          0          0          0          0          0          0  GICv3                    614 Level     llcc_ecc
+ 141:          0          0          0          0          0          0          0          0  pmic_arb                6430823 Edge      pm8xxx_rtc_alarm
+ 142:          0          0          0          0          0          0          0          0  pmic_arb                1302628 Edge      pmic_pwrkey
+ 143:          0          0          0          0          0          0          0          0  GICv3                     62 Level     dcvsh-irq-0
+ 144:          0          0          0          0          0          0          0          0  pmic_arb                1294436 Edge      pmic_resin
+ 145:          0          0          0          0          0          0          0          0  GICv3                     63 Level     dcvsh-irq-4
+ 146:          0          0          0          0          0          0          0          0  GICv3                     51 Level     dcvsh-irq-7
+ 147:          0          0          0          0          0          0          0          0  GICv3                    705 Level     arm-smmu global fault
+ 148:          0          0          0          0          0          0          0          0  GICv3                    707 Level     arm-smmu global fault
+ 149:          0          0          0          0          0          0          0          0  GICv3                    710 Level     arm-smmu-context-fault
+ 150:          0          0          0          0          0          0          0          0  GICv3                    711 Level     arm-smmu-context-fault
+ 159:          0          0          0          0          0          0          0          0  PDC                       12 Edge      dp_hs_phy_irq
+ 160:          0          0          0          0          0          0          0          0  PDC                       13 Edge      dm_hs_phy_irq
+ 161:         37          0          0          0          0          0          0          0  GICv3                    274 Level     xhci-hcd:usb1
+ 162:          0          0          0          0          0          0          0          0  PDC                       14 Edge      dp_hs_phy_irq
+ 163:          0          0          0          0          0          0          0          0  PDC                       15 Edge      dm_hs_phy_irq
+ 164:          0          0          0          0          0          0          0          0  PDC                       17 Level     ss_phy_irq
+ 165:         58          0          0          0          0          0          0          0  GICv3                    165 Level     dwc3
+ 166:      12193          0          0          0          0          0          0          0  GICv3                    684 Level     mmc1
+ 167:          2          0          0          0          0          0          0          0  GICv3                    688 Level     7c4000.mmc
+ 168:          0          0          0          0          0          0          0          0  PDC                       11 Level     88e0000.eud
+ 177:          0          0          0          0          0          0          0          0  GICv3                    181 Level     PCIe PME, aerdrv, pciehp, PCIe bwctrl
+ 179:        484          0          0          0          0          0          0          0  msm_mdss                   0 Edge      msm
+ 180:          0          0          0          0          0          0          0          0  msm_mdss                   4 Edge      dsi_isr
+ 181:          0          0          0          0          0          0          0          0  msm_mdss                  12 Edge      dp_display_isr
+ 182:          0          0          0          0          0          0          0          0  msm_mdss                  14 Edge      dp_display_isr
+ 184:          0          0          0          0          0          0          0          0  DW-PCI-MSI-0000:01:00.0    0 Edge      eth0
+ 185:          0          0          0          0          0          0          0          0  msmgpio                   60 Edge      HPD
+ 186:        490          0          0          0          0          0          0          0  GICv3                    332 Level     gpu-irq
+ 187:          2          0          0          0          0          0          0          0  GICv3                    336 Level     hfi
+ 188:          0          0          0          0          0          0          0          0  GICv3                    337 Level     gmu
+ 189:          0          0          0          0          0          0          0          0  GICv3                    296 Edge      q6v5 wdog
+ 190:          0          0          0          0          0          0          0          0  smp2p-mpss    0 Edge      q6v5 fatal
+ 191:          0          0          0          0          0          0          0          0  smp2p-mpss    1 Edge      q6v5 ready
+ 192:          0          0          0          0          0          0          0          0  smp2p-mpss    2 Edge      q6v5 handover
+ 193:          0          0          0          0          0          0          0          0  smp2p-mpss    3 Edge      q6v5 stop
+ 194:          0          0          0          0          0          0          0          0  smp2p-mpss    7 Edge      q6v5 shutdown-ack
+ 195:          0          0          0          0          0          0          0          0  PDC                        6 Edge      q6v5 wdog
+ 196:          0          0          0          0          0          0          0          0  smp2p-adsp    0 Edge      q6v5 fatal
+ 197:          1          0          1          0          0          0          0          0  smp2p-adsp    1 Edge      q6v5 ready
+ 198:          3          0          1          0          0          0          0          0  smp2p-adsp    2 Edge      q6v5 handover
+ 199:          0          0          0          0          0          0          0          0  smp2p-adsp    3 Edge      q6v5 stop
+ 200:          0          0          0          0          0          0          0          0  smp2p-adsp    7 Edge      q6v5 shutdown-ack
+ 201:          0          0          0          0          0          0          0          0  GICv3                    610 Edge      q6v5 wdog
+ 202:          0          0          0          0          0          0          0          0  smp2p-cdsp    0 Edge      q6v5 fatal
+ 203:          0          0          0          0          0          1          0          0  smp2p-cdsp    1 Edge      q6v5 ready
+ 204:          0          0          0          0          0          1          0          0  smp2p-cdsp    2 Edge      q6v5 handover
+ 205:          0          0          0          0          0          0          0          0  smp2p-cdsp    3 Edge      q6v5 stop
+ 206:          0          0          0          0          0          0          0          0  smp2p-cdsp    7 Edge      q6v5 shutdown-ack
+ 235:         86          0          0          0          0          0          0          0  ipcc                    393216 Edge      glink-smem
+ 236:      15409          0          0          0          0          0          0          0  ipcc                    196608 Edge      glink-smem
+ 237:          1          0          0          0          0          0          0          0  pmic_arb                137429166 Edge      pm-adc5
+ 238:          0          0          0          0          0          0          0          0  pmic_arb                3407974 Edge      pm-adc-tm5-gen2
+ 239:          4          0          0          0          0          0          0          0  pmic_arb                3211365 Edge      pm-adc5
+ 240:          5          0          0          0          0          0          0          0  GICv3                    206 Level     iris
+ 241:          0          0          0          0          0          0          0          0  pmic_arb                136577197 Edge      temp-alarm
+ 242:          0          0          0          0          0          0          0          0  pmic_arb                17432706 Edge      temp-alarm
+ 243:          0          0          0          0          0          0          0          0  pmic_arb                34209929 Edge      temp-alarm
+ 244:         32          0          0          0          0          0          0          0  GICv3                    187 Edge      soundwire
+ 245:         30          0          0          0          0          0          0          0  GICv3                    528 Edge      soundwire
+ 246:          1          0          0          0          0          0          0          0  PDC                      130 Level     swr_wake_irq
+ 247:          0          0          0          0          0          0          0          0  WCD937x                    0 Edge      wcd937x
+ 248:          0          0          0          0          0          0          0          0  wcd937x                   14 Edge      HPHR PDM WDOG INT
+ 249:          0          0          0          0          0          0          0          0  wcd937x                   13 Edge      HPHL PDM WDOG INT
+ 250:          0          0          0          0          0          0          0          0  wcd937x                   15 Edge      AUX PDM WDOG INT
+ 251:          0          0          0          0          0          0          0          0  wcd937x                    4 Edge      mbhc sw intr
+ 252:          0          0          0          0          0          0          0          0  wcd937x                    0 Edge      Button Press detect
+ 253:          0          0          0          0          0          0          0          0  wcd937x                    1 Edge      Button Release detect
+ 254:          0          0          0          0          0          0          0          0  wcd937x                    3 Edge      Elect Insert
+ 255:          0          0          0          0          0          0          0          0  wcd937x                    2 Edge      Elect Remove
+ 256:          0          0          0          0          0          0          0          0  wcd937x                    7 Edge      HPH_L OCP detect
+ 257:          0          0          0          0          0          0          0          0  wcd937x                    5 Edge      HPH_R OCP detect
+IPI0:       1637       3784       1777       1892       1551       2848       4115       2570  Rescheduling interrupts
+IPI1:      16707      26079      23841      23375      15866      65915      23760      15298  Function call interrupts
+IPI2:          0          0          0          0          0          0          0          0  CPU stop interrupts
+IPI3:          0          0          0          0          0          0          0          0  CPU stop NMIs
+IPI4:        466        796       1410       1462        487        209        302        393  Timer broadcast interrupts
+IPI5:        995       1042       1192       1083        767        863        484       1580  IRQ work interrupts
+IPI6:          0          0          0          0          0          0          0          0  CPU backtrace interrupts
+IPI7:          0          0          0          0          0          0          0          0  KGDB roundup interrupts
+ Err:          0

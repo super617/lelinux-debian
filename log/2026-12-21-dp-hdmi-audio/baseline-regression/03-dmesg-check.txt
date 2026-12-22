@@ -1,0 +1,22 @@
+=== dmesg size and all first/last ===
+1820
+[40146.820271] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+[40286.782807] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+[40402.819960] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+[137855.830278] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+[137884.845713] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[137927.853928] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+=== dmesg grep wcd/q6apm/soundwire/asoc/JACK ===
+GREP_RC=1
+=== journalctl -k grep (if available) ===
+Apr 14 03:38:08 debian kernel: wcd937x_codec audio-codec-0: missing qcom,mbhc-buttons-vthreshold-microvolt entry
+Apr 14 03:38:14 debian kernel: qcom-soundwire 3230000.soundwire: din-ports (3) mismatch with controller (4)
+Apr 14 03:38:14 debian kernel: qcom-soundwire 3210000.soundwire: din-ports (0) mismatch with controller (1)
+Apr 14 03:38:14 debian kernel: qcom-soundwire 3210000.soundwire: dout-ports (5) mismatch with controller (6)
+Apr 14 03:38:14 debian kernel: wcd937x_codec audio-codec-0: bound sdw:2:0:0217:010a:00:4 (ops wcd_sdw_component_ops [snd_soc_wcd_common])
+Apr 14 03:38:14 debian kernel: wcd937x_codec audio-codec-0: bound sdw:3:0:0217:010a:00:3 (ops wcd_sdw_component_ops [snd_soc_wcd_common])
+Apr 14 03:38:14 debian kernel: input: Quectel-Pi-H1 Headset Jack as /devices/platform/sound/sound/card0/input5
+/bin/sh: 1: Bad substitution
+=== uptime / uname ===
+Linux debian 7.2.0-qcom-next-20260826 #17quecpih1 SMP PREEMPT Sat Dec 19 11:14:20 UTC 2026 aarch64 GNU/Linux
+ 10:27:36 up 1 day, 14:19,  1 user,  load average: 1.03, 0.98, 0.99

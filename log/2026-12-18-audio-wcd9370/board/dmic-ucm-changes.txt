@@ -1,0 +1,38 @@
+c9ca891231285e33fcb33007500830b4  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+--- /tmp/HiFi.dmic.before	2026-12-18 17:46:53.610505891 +0800
++++ /tmp/HiFi.dmic.conf	2026-12-18 17:47:04.839345126 +0800
+@@ -6,11 +6,13 @@
+ 	EnableSequence [
+ 		cset "name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia3' 1"
+ 		cset "name='MultiMedia4 Mixer TX_CODEC_DMA_TX_3' 1"
++		cset "name='MultiMedia2 Mixer VA_CODEC_DMA_TX_0' 1"
+ 	]
+ 
+ 	DisableSequence [
+ 		cset "name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia3' 0"
+ 		cset "name='MultiMedia4 Mixer TX_CODEC_DMA_TX_3' 0"
++		cset "name='MultiMedia2 Mixer VA_CODEC_DMA_TX_0' 0"
+ 	]
+ }
+ 
+@@ -59,6 +61,20 @@
+ 	}
+ }
+ 
++SectionDevice."Mic" {
++	Comment "On-board digital microphone (LPI_DMIC1)"
++
++	Include.vadm0e.File "/codecs/qcom-lpass/va-macro/DMIC0EnableSeq.conf"
++	Include.vadm0d.File "/codecs/qcom-lpass/va-macro/DMIC0DisableSeq.conf"
++	Include.vadm1e.File "/codecs/qcom-lpass/va-macro/DMIC1EnableSeq.conf"
++	Include.vadm1d.File "/codecs/qcom-lpass/va-macro/DMIC1DisableSeq.conf"
++
++	Value {
++		CapturePriority 100
++		CapturePCM "hw:${CardId},1"
++	}
++}
++
+ SectionDevice."Line Out" {
+ 	Comment "Line Out playback (WCD9370 AUX)"
+ 

@@ -1,0 +1,438 @@
+HDMI audio provider lifecycle — phase-2 KUnit test contract
+Date: 2026-12-21
+Status: proposal for lead review only. No source changed, no test written or run.
+
+1. Scope, evidence level, and non-claims
+----------------------------------------
+This contract specifies KUnit tests for the selectable-provider HDMI audio
+endpoint design in log/2026-12-21-dp-hdmi-audio/HDMI-ADAPTIVE-DESIGN.md and
+the provider blocker recorded in
+log/2026-12-21-dp-hdmi-audio/proxy-poc/kunit/OF-LEAD-REVIEW.txt.
+
+The tests run against synthetic providers in an isolated UML/KUnit kernel tree
+(copy of out/quectel-pi-h1/kernel/src under /tmp), extending the existing
+no-provider/OF KUnit seam. They may use real Linux driver-core, platform-bus,
+HDMI-codec, and ASoC component APIs from the pinned source.
+
+KUnit here can only prove kernel state-machine, locking, refcount, callback,
+devm-teardown ordering, and bounded-race behavior in UML with synthetic
+devices. It does not prove and must never be cited as proof of: arm64 or board
+DTB behavior, LT9611UXC/UXD or panel hardware, I2C/GPIO/IRQ/HPD, real EDID/ELD
+contents, audible or captured audio, a bound production ASoC card, ACP probe
+policy, PCM open errors, PipeWire, WirePlumber, GNOME output visibility, or
+system suspend/resume. Real rmmod on arm64 is not exercised by built-in UML
+KUnit; only synthetic provider device remove and reference ordering are tested.
+The existing 8 OF KUnit cases are an environment baseline, not provider tests.
+
+No test source is created and no test is executed at this stage. Proposed new
+test location after approval: isolated-tree copy under
+sound/soc/codecs/ plus the board-owned PoC test directory only; no DTS, recipe,
+patch, board.env, rootfs, out/, local-repo, or normal build path is touched.
+
+2. Terms and observable provider model
+--------------------------------------
+Stable endpoint: one platform device with one hdmi-codec child. It owns the
+stable OF node and component identity. It remains registered across provider
+attach/detach.
+
+Provider: exactly one backend attached to an endpoint slot. A provider handle
+is bound to one endpoint only. In tests a synthetic provider driver owns a
+devm context and exposes:
+  - attach/detach handle operations with a generation token (gen starts 1);
+  - HPD state query and HPD callback register/unregister;
+  - hdmi_codec_ops: audio_startup, audio_shutdown, prepare, get_eld;
+  - optional quiesce for policy B (section 8);
+  - test barriers and counters (test-only provider code, not production).
+Test provider ops never sleep indefinitely; blocked ops wait on a test barrier
+with a fixed timeout and return -EINTR on timeout/cancel.
+
+Endpoint slot states (exact):
+  S0 EMPTY      no provider; provider pointer NULL; generation unchanged.
+  S1 ATTACHED   one provider bound; current HPD link is DISCONNECTED or CONNECTED.
+  S2 DRAINING   detach in progress; new provider-requiring ops rejected;
+                in-flight ops and HPD callbacks are drained; no new attach.
+Transitions:
+  EMPTY --attach(P)--> ATTACHED (gen++, link = P current HPD, sync report)
+  ATTACHED --attach(any)--> -EBUSY, state and gen unchanged
+  ATTACHED --detach(P)--> DRAINING (forced disconnect report once if connected;
+                                     clear cached ELD; block new ops)
+  ATTACHED --detach(other)--> 0, no effect
+  DRAINING --attach(any)--> -EBUSY, no state change
+  DRAINING --detach(P)--> idempotent wait for same drain completion
+  DRAINING --drain_complete--> EMPTY (provider pointer cleared)
+  EMPTY --detach(any)--> 0 (no-op)
+  any --endpoint_remove--> REMOVED (detach provider if present, unregister child)
+Attach during DRAINING must never overwrite or resurrect the slot.
+
+Stream states (per endpoint/hdmi-codec single playback stream):
+  T0 IDLE
+  T1 ACTIVE(owner_provider_ref, owner_gen, owner_stream_token)
+  T2 CLOSING(owner...) while shutdown is delivering
+Policy B adds T3 ORPHANED(dead_owner_token): detach already completed and
+provider resources are gone; only endpoint-owned tombstone shutdown remains.
+Invariants:
+  - At most one ACTIVE stream (hdmi-codec also rejects busy startup).
+  - startup and shutdown identify the owner by handle+gen token, never by
+    "whatever provider is currently attached".
+  - shutdown for token (P,G) calls provider P audio_shutdown at most once, and
+    only while P is still live under policy A or before detach under policy B;
+    it never calls a different or newly attached provider P'.
+  - If a provider is detached, late shutdown is either handled while P is
+    still alive (policy A) or absorbed by the endpoint tombstone (policy B).
+    It is never routed to a replacement provider and never dereferences freed
+    provider memory or unloaded provider code.
+  - Repeated shutdown, shutdown without a successful startup, and shutdown
+    after failed startup are safe no-ops; they must not call a live provider's
+    audio_shutdown more than once per successful startup.
+
+Link/HPD and ELD contract:
+  - Link is DISCONNECTED unless an attached provider reports/returns CONNECTED.
+  - No provider or disconnected or DRAINING: startup returns -ENODEV,
+    prepare returns -ENODEV, get_eld returns -ENODEV without writing any byte
+    of the caller buffer (canary preserved), and provider get_eld is not called.
+  - Attached and connected: startup/prepare/get_eld delegate to the attached
+    provider; get_eld copies only on success, at most len bytes, exact
+    provider bytes. No default, placeholder, UXD default, or fabricated ELD.
+  - Provider get_eld error is propagated; endpoint writes no bytes and never
+    substitutes fixed/default ELD bytes. No stale ELD is served after
+    disconnect or provider change.
+  - Audio startup rejects disconnected link with -ENODEV, so a disconnected
+    endpoint cannot become an active stream even if ELD bytes exist in memory.
+  - hook_plugged_cb always returns 0; it stores/unregisters the callback. With
+    a valid callback it emits the current state once (false for EMPTY or
+    disconnected, current HPD for attached). hdmi_codec_remove calls it with
+    (NULL,NULL) and must be safe. After unregister returns, no callback from
+    the old registration may execute.
+  - Attach while the sink is already connected synchronously reports connected
+    once and makes ELD available without waiting for a new HPD edge.
+
+3. Lock ordering and reentrancy rules
+-------------------------------------
+L_slot protects endpoint slot state, gen, HPD link/callback registration,
+in-flight operation count, and stream owner token. Rules:
+  R1. Never call provider ops, hdmi-codec plugged_cb, snd_soc_jack_report, a
+      devm release action, or wait_for_completion while holding L_slot.
+      Snapshot provider pointer + gen + increment in-flight under L_slot,
+      release L_slot, then call the op.
+  R2. HPD callback path: under L_slot snapshot callback + codec_dev + gen and
+      mark callback in-flight; release lock; call callback. If callback
+      (hdmi-codec plugged_cb) re-enters endpoint get_eld on connected, get_eld
+      must acquire L_slot independently and succeed or return -ENODEV during
+      DRAINING without deadlock.
+  R3. Unregister and detach wait for in-flight callbacks outside L_slot; they
+      must not return until callback count reaches zero and provider HPD
+      callback is unregistered. A callback that re-enters get_eld is included
+      in the drain set.
+  R4. Provider HPD callback must be invoked without holding a provider lock
+      that its own get_eld needs (reentrant connected callback calls get_eld
+      synchronously). Tests detect a violation by fixed barrier/timeout hang.
+  R5. hdmi-codec hcp->lock is held across audio_startup then get_eld during
+      startup at sound/soc/codecs/hdmi-codec.c:453-490; plugged_cb calls
+      get_eld without hcp->lock at :953-963; hdmi_codec_shutdown calls
+      audio_shutdown before taking hcp->lock at :492-510. Endpoint must not
+      create an inversion between L_slot, provider locks, hcp->lock, or card
+      locks. No endpoint lock may be held while invoking hdmi-codec/ASoC.
+  R6. Detach ordering: (1) under L_slot enter DRAINING and block new ops;
+      (2) release lock and emit forced disconnected callback once; (3)
+      unregister provider HPD callback and wait callback in-flight drain;
+      (4) wait in-flight op drain; (5) under L_slot clear provider pointer;
+      (6) return to provider remove before devm teardown begins.
+
+Operation result table:
+  op            EMPTY                  ATTACHED/DISCONNECTED   ATTACHED/CONNECTED
+  startup       -ENODEV                -ENODEV                 provider audio_startup
+  prepare       -ENODEV                -ENODEV                 provider prepare
+  get_eld       -ENODEV, no write      -ENODEV, no write       provider get_eld
+  shutdown      no-op                  owner shutdown if active provider shutdown if active
+  hook_*        store/sync false        store/sync false         store/sync true
+  DRAINING: startup/prepare/get_eld return -ENODEV with no provider call and
+  no ELD write; existing in-flight calls finish before detach returns;
+  shutdown follows stream-ownership policy below.
+
+4. Deterministic race harness (fixed barrier/timeout rules)
+-----------------------------------------------------------
+  - Ordering uses struct completion barriers only; no sleeps or timing-based
+    ordering. Constants are fixed in the test file:
+      HDMI_PROV_BARRIER_TIMEOUT_MS = 2000
+      HDMI_PROV_NEGATIVE_CHECK_MS = 100  (bounded "not yet done" observation)
+      HDMI_PROV_ITERATIONS = 64
+      KUnit CLI outer timeout remains 120 s.
+  - Every blocked provider op/thread signals "entered" completion, waits on
+    "release" completion with wait_for_completion_timeout(2000 ms), and marks
+    itself cancelled (-EINTR) if its timeout expires. Main test never leaves
+    a barrier unreleased.
+  - Thread handles, platform devices, providers, and completions are tracked
+    with kunit_add_action cleanup; cleanup complete_all()s every release
+    barrier, joins/stops every kthread, unregisters all devices, and frees
+    provider contexts even when an assertion fails. No thread outlives a test.
+  - Each race iteration uses fresh endpoint/provider devices and fresh
+    generation state. Every iteration asserts exact counters plus:
+      new op rejected == 1 when slot DRAINING;
+      provider ops invoked after detach_return == 0;
+      callback invocations after unregister/detach_return == 0;
+      in_flight_count == 0 and callback_inflight == 0 at detach completion;
+      devm release sequence strictly after detach completion.
+  - A timeout fails the test with KUnit failure text and cleanup unblocks
+    threads; a timeout must never hang the suite. Tests use fixed constants
+    rather than arbitrary sleeps.
+
+5. KUnit test cases, assertions, and negative controls
+-------------------------------------------------------
+T01 endpoint_isolation_test
+  Setup: two independent endpoint devices with distinct OF nodes and two
+  synthetic providers A and B. Attach A to endpoint 1 (connected with ELD_A),
+  B to endpoint 2 (connected with distinct ELD_B), register separate callbacks.
+  Actions: call all ops on each endpoint; connect/disconnect/HPD on each;
+  detach endpoint 1; re-attach B only to endpoint 2.
+  Assertions: each provider sees only its own endpoint's ops; endpoint 1 ELD
+  equals ELD_A and endpoint 2 equals ELD_B; callback/codec_dev pairs never
+  cross; detaching endpoint 1 leaves endpoint 2 attached and B counters intact;
+  no shared/global singleton state (two endpoints both work with distinct
+  state); provider handle attached to one endpoint cannot attach to another.
+  Negative control: ops on endpoint 1 never increment B's counters; endpoint 2
+  never sees endpoint 1's ELD or connected callback; B cannot serve endpoint 1
+  after detach because attach handle binding remains per endpoint.
+
+T02 empty_slot_no_provider_test
+  Setup: endpoint registered, no provider; also direct ops with NULL args.
+  Actions: startup, prepare, get_eld with 0xa5 canary, shutdown, hook_plugged_cb
+  with valid fn/dev and with NULL combinations.
+  Assertions: startup/prepare/get_eld return -ENODEV; canary bytes remain
+  0xa5; shutdown is harmless; hook returns 0 and valid fn/dev receives exactly
+  one false; NULL fn/dev callback invocations are zero; no provider counters
+  change.
+  Negative control: no hardcoded connected true, no fixed ELD bytes written, no
+  callback pointer retained beyond unregister.
+
+T03 duplicate_attach_test
+  Setup: endpoint EMPTY; provider A attach succeeds; provider B and same A
+  handle attempt attach; provider A is detached while B attempts attach during
+  DRAINING; retry B after drain.
+  Assertions: second attach returns -EBUSY and does not change gen, provider
+  pointer, ELD, or HPD; A remains sole receiver of ops and callbacks; B attach
+  during DRAINING returns -EBUSY; after drain completion B attach succeeds and
+  generation increments; account for exactly one accepted attach per phase.
+  Negative control: B never receives an op or callback while rejected; no slot
+  overwrite; rejected attach leaks no references/devm state; attach count and
+  detach count balance.
+
+T04 disconnected_no_fabricated_eld_test
+  Setup: provider attached DISCONNECTED; later connected with exact fixture
+  ELD; later provider get_eld returns -EIO; unplug; reattach already-connected
+  provider; provider returns changed ELD.
+  Assertions: disconnected startup/prepare/get_eld return -ENODEV; canary
+  unchanged; provider get_eld call count 0 while disconnected; no connected
+  callback/no false jack; connected get_eld returns 0 with exact fixture bytes;
+  startup succeeds only after connected and valid ELD; provider error -EIO
+  propagates with buffer canary unchanged and no default bytes substituted;
+  unplug makes subsequent get_eld/startup fail and clears availability; attach
+  to already-connected sink emits one connected sync and serves real ELD
+  without an extra edge; changed ELD is returned (no stale cache).
+  Negative control: assert never returns UXD fixed default, all-zero success,
+  or old ELD after disconnect/replug; no provider get_eld when disconnected.
+
+T05 hpd_callback_unregister_reentrant_eld_test
+  Setup: endpoint attached connected provider with ELD; register hdmi-codec
+  style callback whose connected path re-enters endpoint get_eld inside the
+  callback (as real plugged_cb does). Then block callback on a test barrier
+  and start unregister hook_plugged_cb(NULL,NULL); separately test detach while
+  callback is blocked.
+  Assertions: connected callback calls get_eld and completes with exact ELD
+  within 2000 ms without deadlock; unregister blocks until callback release
+  (negative check: not completed in 100 ms), then returns; subsequent provider
+  HPD events invoke zero callbacks; detach while callback blocked does not
+  return before callback release, callback re-entry get_eld during DRAINING
+  returns -ENODEV and writes no bytes, then detach completes within timeout;
+  callback after unregister/detach count is 0.
+  Negative control: callback never runs while L_slot is held in a way that
+  deadlocks reentrant get_eld; unregister return does not precede callback
+  completion; no true callback after disconnect/unregister.
+
+T06 detach_blocks_new_ops_drains_inflight_test
+  Setup: provider attached connected; start provider op (get_eld and a
+  separate startup/prepare variant) that enters barrier; start detach from a
+  kthread; wait for detach-enter observation/barrier; issue new get_eld,
+  prepare, startup from another context; then release blocked op.
+  Assertions: new ops return -ENODEV and provider op counters do not increase;
+  in-flight op completes; detach completion occurs only after in-flight release
+  (negative check: detach not done in 100 ms before release); ordering sequence
+  is block_new_ops before detach_enter, inflight_release before detach_done;
+  detach returns within 2000 ms; after return all ops return -ENODEV and
+  provider counter stays constant.
+  Negative control: no queued new op runs after detach starts or after it
+  returns; no unlocked provider op is invoked after slot clearing.
+
+T07 provider_remove_devm_ordering_test
+  Setup: synthetic provider platform driver with devm context + custom devm
+  release action recording sequence, and an in-flight op that dereferences the
+  context while blocked on barrier. Invoke provider device unbind/remove via
+  device_release_driver in a kthread while op is blocked.
+  Assertions: remove calls endpoint detach synchronously; new ops rejected;
+  remove does not return while op blocked (100 ms negative check); context
+  magic still valid during drain; release barrier lets op finish; then detach
+  completes before provider remove returns; devm release action sequence is
+  strictly after detach_done and remove-return; endpoint provider pointer is
+  NULL before remove returns; after devm release poison, further endpoint ops
+  touch no provider context and return -ENODEV.
+  Negative control: devm release must not run before drain completion; no
+  provider callback/op after detach_done; failed attach/detach must not leak
+  pending devm references.
+
+T08 stream_ownership_and_failure_test
+  Setup: provider A connected valid ELD; startup succeeds (owner A/gen1);
+  attempt second startup while active; shutdown; startup with provider error
+  paths; detach/re-attach provider B; shutdown old stream after new stream on B.
+  Assertions: startup success records owner A/gen1; second startup returns
+  -EINVAL/-EBUSY without creating second owner; shutdown calls A exactly once;
+  repeat shutdown does not call A again; startup failure (-ENODEV/-EIO) leaves
+  IDLE and shutdown after failed startup calls no provider; startup->shutdown->
+  startup records new token if same provider reattached; A stream shutdown with
+  B attached never calls B (B audio_shutdown 0 for that stream); B's own
+  stream shutdown calls B once; all ops return to IDLE.
+  Negative control: shutdown never calls current slot provider when token
+  differs from owner; failed startup never pins a provider or leaves busy;
+  no double audio_shutdown for one successful startup.
+
+T09 detach_while_streaming_policy_test
+  Setup: provider A attached connected, stream ACTIVE(owner A/gen1). Start
+  detach A in kthread; policy-specific barrier ordering:
+  Policy A (wait/drain stream before release):
+   - detach enters DRAINING and blocks waiting for stream close;
+   - then shutdown thread calls endpoint audio_shutdown; assert A shutdown
+     called exactly once with A still valid, A devm/resources alive, no lock
+     deadlock; release/complete; detach returns within timeout; ordering
+     startup < detach_enter < shutdown_A < detach_done.
+   - Negative control: detach returning before shutdown fails; shutdown never
+     routed to B; detach must release endpoint lock while waiting so shutdown
+     can acquire slot/stream gates.
+  Policy B (quiesce and tombstone):
+   - detach calls provider A quiesce once (bounded timeout) to stop active
+     stream hardware, marks token ORPHANED, clears ELD and reports disconnect,
+     then returns without waiting for userspace/ASoC shutdown;
+   - late endpoint audio_shutdown completes within timeout using tombstone, A
+     provider ops called after detach_done == 0, freed/poisoned provider context
+     untouched; B may attach only after detach_done; B shutdown count 0; later
+     startup on B creates new token and shutdown routes to B.
+   - Negative control: late shutdown must not call A after remove/detach_done,
+     must not call B, and must not hang; quiesce must be idempotent and bounded.
+  Exact assertions depend on the lead-selected policy; the plan requires both
+  variants be defined before implementation, not both silently accepted.
+
+T10 bidirectional_device_remove_test
+  Setup: endpoint device + provider device registered and attached; three
+  phases: (a) remove provider device while endpoint remains; (b) remove
+  endpoint device while provider remains; (c) remove both concurrently from
+  two kthreads with a barrier selecting both orderings.
+  Assertions: (a) provider remove drains and clears slot; endpoint remains
+  registered, child still exists, ops -ENODEV, HPD false once, new provider can
+  attach later; (b) endpoint remove detaches/unregisters provider callback and
+  hdmi-codec child; provider handle invalidated; no callback reaches endpoint
+  after remove; provider device remove afterward is safe/idempotent; (c) both
+  removals complete within timeout, exactly one drain runs, no double callback
+  or double completion, counts balance, no UAF/leak, later new endpoint+
+  provider pair works.
+  Negative control: endpoint remove must not leave provider registered as
+  attached or allow provider HPD to call freed endpoint/codec; provider remove
+  after endpoint remove must not dereference endpoint; double detach is safe.
+
+T11 race_matrix_barrier_test
+  Deterministic barrier-selected races, 64 iterations each with fresh state:
+   (1) two concurrent attach (one wins, other -EBUSY, single provider receives
+       all ops/callbacks);
+   (2) attach new provider vs detach old provider (never succeeds in DRAINING,
+       succeeds after drain; old provider never sees new ops);
+   (3) detach vs get_eld/prepare/startup/hook_plugged_cb (in-flight finishes or
+       is rejected; no new op after block; no callback/op after detach_done);
+   (4) detach vs HPD connect/disconnect event (detach forces final disconnected
+       report; at most one terminal false; no connected callback after
+       unregister/detach; event ordering per generation serialized);
+   (5) endpoint remove vs provider remove concurrent (T10(c));
+   (6) startup vs shutdown vs detach matrix with barriers covering detach
+       before startup, detach after startup before shutdown, shutdown before
+       detach, shutdown during detach (policy A/B result).
+  Assertions per iteration: accepted/rejected operation algebra closes; all
+  barriers observed (entered counts equal expected); all threads complete
+  within 2000 ms; no wait timeout; counters: post_detach_ops == 0 post_unregister
+  callbacks == 0, provider ops after endpoint removed == 0, devm release after
+  drain; ELD bytes belong to the active provider generation only.
+  Negative control: no exception to single-owner, no callback resurrection,
+  no stale ELD across provider replacement, no thread escape on failure.
+
+T12 cancellation_timeout_cleanup_test
+  Setup: provider op takes a release barrier with a test cancellation option;
+  start detach waiting for in-flight op; cancel the op by timeout path so it
+  returns -EINTR; also run a deliberately stuck thread under the test cleanup
+  path to verify actions unblock/join it without hanging.
+  Assertions: cancelled op result -EINTR is propagated/observed, in-flight
+  count returns to zero, detach completes within 2000 ms after cancellation;
+  cleanup action releases barriers, stops/joins all kthreads, unregisters
+  devices, and resets test static injection flags; no completion/thread left
+  pending; fixed negative observation timeout never masks a failure into pass.
+  Negative control: a missing completion must be reported as KUnit timeout
+  failure, not hang; cleanup must not free provider memory while a joinable
+  op thread still dereferences it; no cancellation result silently turns into
+  a successful attach/op.
+
+6. Required configuration and execution gate (future, not now)
+--------------------------------------------------------------
+Future isolated run must keep CONFIG_OF=y, CONFIG_KUNIT=y, SOUND/SND/SND_SOC,
+SND_SOC_HDMI_CODEC=y and add the new provider test symbol only in the /tmp
+copy. Optional run with CONFIG_PROVE_LOCKING and KASAN if supported by the
+isolated UML config; treated as supplementary evidence, not hardware proof.
+Existing 8 OF cases and new cases must pass together; any failure stops review.
+Commands, raw KTAP, lockdep output, and SHA256 of copied sources must be
+archived under a new proxy-poc test evidence directory. No build/flash/board
+action is part of this contract.
+
+7. Unresolved blocker: provider remove vs stream shutdown circular dependency
+------------------------------------------------------------------------------
+No provider implementation is accepted until this is decided and proven.
+A kref/module pin alone is insufficient: driver-core device remove/unbind runs
+unconditionally even when a PCM fd is open (module refs only block rmmod); devm
+resources are released after the driver's remove callback returns. Therefore:
+  - If remove waits for an active stream to close, an open PCM fd that userspace
+    never closes blocks remove indefinitely; if stream shutdown needs the
+    provider's devm resources/code while remove holds or tears them down, the
+    wait deadlocks; and keep-alive references cannot extend devm memory past
+    remove without an ownership transfer.
+  - If remove releases provider resources while a stream is still open, the
+    later ASoC/hdmi-codec audio_shutdown must not call freed provider code or
+    hardware, and must not be redirected to a newly attached provider.
+This is the unload/stream-close circular dependency. Two candidate strategies,
+neither approved yet:
+  Policy A — wait/drain-stream-before-free:
+    Detach marks DRAINING, blocks new ops, unregisters HPD and waits for active
+    stream shutdown while provider code/devm resources stay alive; shutdown
+    routes only to owner provider; remove completes after stream closes.
+    Pros: simplest lifetime safety for shutdown; provider hardware ops remain
+    valid; stream-owner invariant directly enforced by synchronous delivery.
+    Cons: unbounded remove/unbind latency if userspace keeps PCM open or hangs;
+    may block module unload/unbind; must carefully release all locks while
+    waiting so shutdown can enter; hot-unplug/error recovery can hang.
+  Policy B — quiesce-and-tombstone:
+    Detach calls a bounded, idempotent provider quiesce to stop active stream
+    hardware using still-live resources, records the stream token ORPHANED,
+    reports disconnect, returns; provider remove/devm teardown/unload can
+    finish. Later audio_shutdown sees ORPHANED and executes an endpoint-owned
+    tombstone (no provider dereference, no hardware access), never calls a new
+    provider; reopen fails -ENODEV until a new stream starts on a new provider.
+    Pros: bounded remove/unbind/module-unload path; late shutdown safe after
+    devm free; compatible with device remove being void.
+    Cons: requires every provider to implement correct bounded quiesce and
+    hardware stop in remove context; changes shutdown semantics under detach
+    (stream force-orphaned while userspace may still hold PCM); must prove
+    ASoC/hdmi-codec state tolerates forced stop and that later shutdown cannot
+    restore/start hardware or leak routes; more provider contract to validate.
+  Lead must select A or B (or explicitly approve a hybrid ownership design)
+  before test source is written. T09 encodes both policy branches but only the
+  selected branch becomes an acceptance test; until then the blocker remains
+  open and no provider runtime claim is allowed.
+
+8. Reporting and handoff
+------------------------
+This plan is a document-only deliverable. It changes no source, recipe, DTS,
+board.env, kernel patch, out/ artifact, or board state; it ran no build, no
+KUnit test, and no board command. Provide raw evidence under the PoC log
+directory after lead approval; report only what a selected policy and the
+KUnit suite actually prove, marking hardware, ACP, userland, and true rmmod
+behavior unverified.

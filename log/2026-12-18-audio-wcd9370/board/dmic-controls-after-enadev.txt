@@ -1,0 +1,36 @@
+=== DMIC controls after enadev
+--- MultiMedia2 Mixer VA_CODEC_DMA_TX_0
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=on,off
+--- VA DEC0 MUX
+  ; Item #1 'SWR_MIC'
+  : values=0
+--- VA DEC1 MUX
+  ; Item #1 'SWR_MIC'
+  : values=0
+--- VA DMIC MUX0
+  ; Item #8 'DMIC7'
+  : values=1
+--- VA DMIC MUX1
+  ; Item #8 'DMIC7'
+  : values=2
+--- VA_AIF1_CAP Mixer DEC0
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+--- VA_AIF1_CAP Mixer DEC1
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+--- VA_DEC0 Volume
+  : values=100
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
+--- VA_DEC1 Volume
+  : values=100
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
+=== arecord -l
+**** List of CAPTURE Hardware Devices ****
+card 0: QuectelPiH1 [Quectel-Pi-H1], device 1: MultiMedia2 Capture (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: QuectelPiH1 [Quectel-Pi-H1], device 3: MultiMedia4 Capture (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0

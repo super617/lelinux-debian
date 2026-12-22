@@ -1,0 +1,3 @@
+c9ca891231285e33fcb33007500830b4  /root/audio-baseline-ab-20261221-1021/baseline/HiFi.conf.HEAD
+c9ca891231285e33fcb33007500830b4  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+7bdb1718b7575b87179994df82aa395220a062d94ef66f13e2fb869602e4a37d  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf

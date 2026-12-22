@@ -1,0 +1,21 @@
+date=2026-12-21T13:53:43+08:00
+aac29c51-424b-4f00-81e6-854ac0fde39c
+#17quecpih1 SMP PREEMPT Sat Dec 19 11:14:20 UTC 2026
+ 0 [QuectelPiH1    ]: qcm6490 - Quectel-Pi-H1
+                      Quectel-Pi-H1
+---deferred---
+17a10040.wifi	ath11k: failed to get rproc
+---i2c---
+0-002b driver=../../../../../../../bus/i2c/drivers/lt9611uxc
+0-0041 driver=
+---drm---
+status disconnected
+status connected
+status unknown
+---alias-module---
+hdmi_codec_alias       12288  0
+---dmesg-alias---
+[    9.010831] hdmi_codec_alias: loading out-of-tree module taints kernel.
+[   16.744072] qcom-apm gprsvc:service:2:1: CMD timeout for [1001021] opcode
+[   16.866302] snd-sc8280xp sound: ASoC: Parent card not yet available, widget card binding deferred
+[   16.886297] hdmi-audio-codec hdmi-audio-codec.2.auto: ASoC: sink widget TX overwritten

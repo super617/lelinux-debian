@@ -1,0 +1,30 @@
+Startup / prepare / detach review, 2026-12-21 (source analysis only)
+
+The pinned 7.2 hdmi-codec startup calls audio_startup, then get_eld and ELD
+constraint, and does not call audio_shutdown if a later startup step fails.
+A proxy can avoid acquiring provider resources in its own audio_startup, but
+that does not fix hdmi-codec for other providers. In the actual 7.2 tree UXC's
+DRM bridge has no audio_startup and its prepare/shutdown are no-op; current
+UXD audio_startup and audio_shutdown are no-op. Do not generalize to other
+providers without review.
+
+ALSA can call prepare repeatedly. ASoC prepare failure has no immediate
+rollback; any provider prepare must be repeatable and self-clean on failure.
+The Q6APM component may start its graph during component prepare before the
+codec DAI prepare returns. A provider detach or failed codec prepare may leave
+the graph active until PCM close. Stopping bridge operations does not by itself
+stop the CPU/DSP graph, nor does unplug clear hdmi-codec busy for an open PCM.
+These are source-based risk hypotheses, not hardware measurements.
+
+A KUnit proposal for mock streams (worker task 36) has not been implemented.
+Do not poison a live provider and conclude actual hardware is safe from a mock;
+real device removal, devm resources, a blocked provider callback, concurrent
+HPD and the ALSA/DRM lock hierarchy require separate evidence. The pinned
+hdmi-codec plugged callback and startup/control paths also access cached ELD
+without a single shared lock; endpoint-local locking alone cannot prove the
+hdmi-codec state race-free.
+
+Gate: no active-stream provider integration until a design addresses provider
+resource ownership, endpoint/stream lifetime, graph behavior and test cleanup.
+ACP profile probing and GNOME visibility are separate unresolved gates. The
+existing no-provider prototype has not been flashed or connected to the image.

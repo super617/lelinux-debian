@@ -1,0 +1,27 @@
+=== aplay -l ===
+**** List of PLAYBACK Hardware Devices ****
+card 0: QuectelPiH1 [Quectel-Pi-H1], device 0: MultiMedia1 Playback (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: QuectelPiH1 [Quectel-Pi-H1], device 2: MultiMedia3 Playback (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+=== /proc/asound/cards ===
+ 0 [QuectelPiH1    ]: qcm6490 - Quectel-Pi-H1
+                      Quectel-Pi-H1
+=== /dev/snd ===
+total 0
+drwxr-xr-x  2 root root       60 Apr 13 19:38 by-path
+crw-rw----+ 1 root audio 116,  6 Apr 13 19:38 controlC0
+crw-rw----+ 1 root audio 116,  2 Apr 13 19:38 pcmC0D0p
+crw-rw----+ 1 root audio 116,  3 Apr 13 19:38 pcmC0D1c
+crw-rw----+ 1 root audio 116,  4 Apr 13 19:38 pcmC0D2p
+crw-rw----+ 1 root audio 116,  5 Apr 13 19:38 pcmC0D3c
+crw-rw----+ 1 root audio 116, 33 Apr 13 19:38 timer
+=== alsa cards ===
+  2: [ 0- 0]: digital audio playback
+  3: [ 0- 1]: digital audio capture
+  4: [ 0- 2]: digital audio playback
+  5: [ 0- 3]: digital audio capture
+  6: [ 0]   : control
+ 33:        : timer

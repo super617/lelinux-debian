@@ -1,0 +1,12 @@
+Read-only UI/sleep check on 44afa12f (no reboot/settings change/audio/recording):
+- boot_id 191c3f96-481a-41dc-8cc4-f18c52b0bb5f (unchanged since 13quecpih1 flash), uptime ~1166s at check; journal --list-boots shows only boot 0.
+- Auto-suspend remains disabled:
+  * GNOME p sleep-inactive-ac-type='nothing', battery-type='nothing'; timeouts 900; idle-delay=300; lock-enabled=true.
+  * logind IdleAction='ignore'; sleep/suspend/hibernate/hybrid targets static and inactive; /sys/power/mem_sleep = s2idle [deep].
+- Journal contains ONE real suspend/resume cycle:
+  * 03:56:05 logind: "Power key pressed short." -> "The system will suspend now!"
+  * kernel: PM: suspend entry (deep) -> ... -> PM: suspend exit (duration ~1s)
+  * systemd-suspend.service ran, suspend.target reached/stopped; Operation 'suspend' finished 03:56:06.
+  * No automatic/idle-triggered suspend entry in journal; the observed sleep corresponds to this power-key (manual) suspend.
+- Screen blanking/display: idle-delay=300s/lock-enabled=true still configured; no suspend caused by idle timeout.
+- DMIC UI visibility: USER CONFIRMED (appears in UI, "seems fine"). Acoustic check remains optional/pending (no new recording/capture in this check).

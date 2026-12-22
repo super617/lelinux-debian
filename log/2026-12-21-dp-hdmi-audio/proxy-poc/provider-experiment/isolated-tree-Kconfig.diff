@@ -1,0 +1,11 @@
+--- out/quectel-pi-h1/kernel/src/sound/soc/codecs/Kconfig
++++ /tmp/provider-state-kunit/src/sound/soc/codecs/Kconfig
+@@ -2929,4 +2929,8 @@
+ 	select SND_SOC_LPASS_MACRO_COMMON
+ 	tristate "Qualcomm TX Macro in LPASS(Low Power Audio SubSystem)"
+ 
++config PROVIDER_STATE_KUNIT_TEST
++	bool "KUnit tests for the isolated provider state machine experiment"
++	depends on KUNIT=y
++
+ endmenu

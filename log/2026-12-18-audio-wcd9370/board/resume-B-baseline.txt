@@ -1,0 +1,37 @@
+--- RX_RX2 Digital Volume
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=124,step=0
+  : values=84
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
+--- RX_RX2 Mix Digital Volume
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=124,step=0
+  : values=84
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
+--- RX_RX0 Digital Volume
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=124,step=0
+  : values=84
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
+--- RX_RX1 Digital Volume
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=124,step=0
+  : values=84
+  | dBscale-min=-84.00dB,step=1.00dB,mute=1
+--- lineout route
+AUX_RDAC Switch =   ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+LO Switch =   ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+RX INT2_1 MIX1 INP0 =   ; type=ENUMERATED,access=rw------,values=1,items=11
+  : values=5
+RX INT2_2 MUX =   ; type=ENUMERATED,access=rw------,values=1,items=7
+  : values=2
+RX_MACRO RX0 MUX =   ; type=ENUMERATED,access=rw------,values=1,items=5
+  : values=1
+RX_MACRO RX1 MUX =   ; type=ENUMERATED,access=rw------,values=1,items=5
+  : values=1
+HPHL Switch =   ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+HPHR Switch =   ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+--- gpio142
+ gpio141 : in  low  func0 2mA no pull
+ gpio142 : out high func0 2mA pull down
+ gpio143 : in  low  func0 2mA pull down

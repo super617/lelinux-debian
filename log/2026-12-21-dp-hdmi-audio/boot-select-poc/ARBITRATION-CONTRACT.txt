@@ -1,0 +1,62 @@
+Boot-time HDMI bridge arbitration experiment: narrow contract
+
+Goal: test whether a small state machine can distinguish probe retry from a
+final display owner without encoding real hardware state in the existing
+ambiguous lcd_info.detected value.
+
+New files ONLY under log/2026-12-21-dp-hdmi-audio/boot-select-poc/ and a fresh
+/tmp isolated pinned kernel source/build tree. Do not edit existing sources,
+out/, DTS, patch directories, UCM, versions or the device. No board access,
+package install, flashing, normal SDK build or commit. The existing dirty tree
+must remain unchanged. Record every change and command; preserve failed logs.
+
+Model (synthetic, no production APIs invented):
+- States: STARTING; UXD_PROBING; UXC_PROBING; OWNER_UXD; OWNER_UXC;
+  OWNER_PANEL; NO_BRIDGE. Events name the report source and outcome: transient
+  retry (EPROBE_DEFER), absent/unusable, success, or I/O failure. Arbiters are
+  per board/endpoint model: no global lookup or arbitrary cross-instance state.
+- Required invariant: only a completed panel decision, or the absence of any
+  possible bridge after all candidates are resolved, yields no-bridge/panel
+  final. A transient defer from a bridge must NOT be recorded as a different
+  bridge's final success/failure; a probe error may be retried under the
+  policy and must not block another decisive owner decision. Reject duplicate
+  owner success unless it is the same selected candidate. A later conflicting
+  success is an error, not last-writer-wins.
+- Existing hardware facts: panel and UXD/UXC are mutually exclusive owners of
+  the shared DSI mux; physical bridge removal during the probe epoch does not
+  imply it can turn into a panel or another chip at runtime. Cable connection
+  is NOT part of the boot bridge-owner arbitration. Mux/ownership switch at
+  runtime is out of scope. A late codec registration cannot be solved by the
+  state machine alone; mark that separate ASoC dependency.
+- Define how the bridge candidates report "not fitted" (I2C no ACK), a
+  decisive panel-present result, and an I/O/bus failure that is retryable.
+  Do not assume all errors mean absent. The existing lcd_info.detected values
+  1/2/3/4 do not supply these separate meanings.
+
+KUnit cases in isolated UML:
+1. Panel present -> OWNER_PANEL; bridge not probed; no timeout polling.
+2. No panel -> UXD probe success -> OWNER_UXD; UXC attempt rejected/no effect;
+   later conflicting UXC success rejected.
+3. No panel -> UXD absent -> UXC probe success -> OWNER_UXC; later UXD report
+   cannot steal ownership.
+4. UXD transient defer then success -> OWNER_UXD (retry not final absent).
+5. UXD deferred transient on one probe then a subsequent definitive absent
+   result -> UXC probing allowed; UXC transient defer then success ->
+   OWNER_UXC. Keep failures isolated and sequence explicit.
+6. Both absent -> NO_BRIDGE; card-side policy should skip HDMI link, not defer.
+7. UXC defer while UXD probing -> never final; UXC after decisive UXD success
+   cannot become owner.
+8. Invalid/null events/state transitions fail without destroying ownership.
+9. Negative control: altering one transition so transient defer marks the
+   candidate finally absent must make the targeted KTAP assertion fail.
+
+API/source design is part of your deliverable; no source outside this log
+dirent. Use real Linux atomic/mutex primitives if building KUnit; otherwise
+a compile-checked minimal kernel module/KUnit model. Runtime evidence should
+be actual UML KUnit where feasible. If not feasible, report a concrete blocker
+instead of presenting host userspace tests as kernel evidence.
+
+Not proven by this model: actual DSI mux arbitration or I2C behavior on UXC or
+UXD carriers, real driver probe order, hdmi-codec registration or ASoC card
+binding, PCM/ACP/GNOME behavior, HDMI cable hotplug or runtime bridge change.
+This produces no installable product change.

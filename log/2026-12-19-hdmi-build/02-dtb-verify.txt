@@ -1,0 +1,8 @@
+=== DTB verification (Sat Dec 19 03:11:43 PM CST 2026) ===
+DTB=/tmp/tmp.5plm7R1ynw/usr/lib/linux-image-7.2.0-qcom-next-20260826/qcom/qcs6490-quectel-pi-h1.dtb
+a9b8564d598d7273a699f9a4d0b9bfc6a4ed65fbeaccb41e9b5a50e75b9611f1  /tmp/tmp.5plm7R1ynw/usr/lib/linux-image-7.2.0-qcom-next-20260826/qcom/qcs6490-quectel-pi-h1.dtb
+A hdmi-playback-dai-link: 1
+B PRIMARY_MI2S_RX enum in cpu sound-dai: <0x19f 0x10> (0x10=16)
+C sound pinctrl-0 = <0x19a 0x19b 0x19c 0x19d> pinctrl-names default: present
+D DP changes: usb-1-sbu-mux(pi3usb102/gpio-sbu-mux), pmic-glink, usb-1-sbu-state: present
+E no dp-dai-link: FAIL - dp-dai-link present (base rb3gen2.dts:1255); worktree removed /delete-node/ dp-dai-link;

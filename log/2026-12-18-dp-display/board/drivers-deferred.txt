@@ -1,0 +1,69 @@
+=== platform drivers gpio-sbu-mux ===
+ls: cannot access '/sys/bus/platform/drivers/gpio-sbu-mux': No such file or directory
+=== driver dir contents ===
+/sys/bus/platform/drivers/gpio-sbu-mux/*
+=== related platform drivers ===
+display-connector
+gcc-msm8916
+gcc-msm8953
+gcc-msm8994
+gcc-msm8996
+gcc-msm8998
+hdmi_msm
+mdp4
+msm8916-pinctrl
+msm8953-pinctrl
+msm8976-pinctrl
+msm8994-pinctrl
+msm8996-pinctrl
+msm8998-pinctrl
+msm-dp-display
+msm_dpu
+msm_dsi
+msm_dsi_phy
+msm_hdmi_phy
+msm_hsusb
+msm_mdp
+msm-mdss
+msm-restart
+msm_serial
+qcom-apcs-msm8916-clk
+qcom-apcs-msm8996-clk
+qcom-msm8996-apcc
+qcom-msm8996-cbf
+qcom_pmic_glink
+qcom-smsm
+qnoc-msm8953
+qnoc-msm8996
+sdhci_msm
+spmi_pmic_arb
+=== modules ===
+msm                  1863680  11
+ubwc_config            24576  2 qcom_iris,msm
+drm_client_lib         12288  1 msm
+pmic_glink_altmode     16384  0
+mdt_loader             12288  3 qcom_iris,msm,qcom_q6v5_pas
+typec_ucsi             61440  1 ucsi_glink
+aux_hpd_bridge         16384  1 pmic_glink_altmode
+ocmem                  16384  1 msm
+drm_gpuvm              45056  1 msm
+drm_exec               12288  2 msm,drm_gpuvm
+gpu_sched              69632  1 msm
+drm_display_helper    233472  2 msm,lontium_lt9611uxc
+gpio_sbu_mux           12288  4
+cec                    53248  1 drm_display_helper
+drm_dp_aux_bus         16384  1 msm
+phy_qcom_qmp_combo    143360  6
+aux_bridge             12288  1 phy_qcom_qmp_combo
+drm_kms_helper        221184  6 msm,display_connector,lontium_lt9611uxd,aux_bridge,drm_display_helper,drm_client_lib
+llcc_qcom              53248  1 msm
+phy_qcom_snps_femto_v2    16384  3
+typec                 102400  5 pmic_glink_altmode,gpio_sbu_mux,phy_qcom_qmp_combo,typec_ucsi,ucsi_glink
+drm                   729088  21 gpu_sched,panel_waveshare_dsi,drm_kms_helper,msm,drm_exec,display_connector,drm_gpuvm,lontium_lt9611uxd,aux_bridge,drm_display_helper,drm_client_lib,aux_hpd_bridge,lontium_lt9611uxc
+backlight              24576  3 panel_waveshare_dsi,drm_display_helper,drm
+phy_qcom_qmp_pcie     167936  2
+phy_qcom_qmp_ufs       69632  1
+pmic_glink             16384  3 pmic_glink_altmode,qcom_battmgr,ucsi_glink
+pdr_interface          16384  2 apr,pmic_glink
+=== devices_deferred ===
+17a10040.wifi	ath11k: failed to get rproc

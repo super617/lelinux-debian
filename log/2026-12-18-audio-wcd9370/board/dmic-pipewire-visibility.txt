@@ -1,0 +1,35 @@
+WP_RESTART_RC=0
+=== wpctl status after UCM reload ===
+Audio
+ ├─ Devices:
+ │      49. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   53. Built-in Audio Line Out playback (WCD9370 AUX) [vol: 0.40]
+ │  
+ ├─ Sources:
+ │  *   54. Built-in Audio On-board digital microphone (LPI_DMIC1) [vol: 1.00]
+ │      55. Built-in Audio Headset microphone   [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        66. GNOME Settings                                              
+             68. input_FL        < Line Out playback (WCD9370 AUX):monitor_FL	[active]
+             69. input_FR        < Line Out playback (WCD9370 AUX):monitor_FR	[active]
+             70. monitor_FL     
+             71. monitor_FR     
+        67. GNOME Settings                                              
+             74. input_FL        < On-board digital microphone (LPI_DMIC1):capture_FL	[active]
+             75. input_FR        < On-board digital microphone (LPI_DMIC1):capture_FR	[active]
+             76. monitor_FL     
+             77. monitor_FR     
+
+Video
+=== gpio142 ===
+ gpio141 : in  low  func0 2mA no pull
+ gpio142 : out high func0 2mA pull down
+ gpio143 : in  low  func0 2mA pull down
+=== autosuspend still ===
+'nothing'
+s "ignore"

@@ -1,0 +1,17 @@
+KTAP version 1
+1..1
+    KTAP version 1
+    # Subtest: boot-select-arb
+    # module: arb_probe_kunit
+    1..8
+    ok 1 arb_test_panel_present
+    ok 2 arb_test_uxd_owner_rejects_uxc
+    ok 3 arb_test_uxc_owner_after_uxd_absent
+    ok 4 arb_test_uxd_defer_then_success
+    ok 5 arb_test_defer_absent_sequence_to_uxc
+    ok 6 arb_test_both_absent_no_bridge
+    ok 7 arb_test_uxc_defer_during_uxd_probe
+    ok 8 arb_test_invalid_events_preserve_owner
+# boot-select-arb: pass:8 fail:0 skip:0 total:8
+# Totals: pass:8 fail:0 skip:0 total:8
+ok 1 boot-select-arb

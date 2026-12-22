@@ -1,0 +1,16 @@
+KTAP version 1
+1..1
+    KTAP version 1
+    # Subtest: hdmi-codec-rollback
+    # module: hdmi_codec_rollback_test
+    1..3
+hdmi-audio-codec hdmi-audio-codec.0.auto: ASoC error (-61): at snd_soc_dai_startup() on i2s-hifi
+    # hdmi_codec_rollback_get_eld_failure_test: get_eld_failure expected_shutdown=1 observed_shutdown_after_startup=1
+    # hdmi_codec_rollback_get_eld_failure_test: get_eld_failure after_asoc_rollback shutdown=1
+    ok 1 hdmi_codec_rollback_get_eld_failure_test
+hdmi-audio-codec hdmi-audio-codec.0.auto: ASoC error (-5): at snd_soc_dai_startup() on i2s-hifi
+    ok 2 hdmi_codec_rollback_audio_startup_failure_test
+    ok 3 hdmi_codec_rollback_success_no_eld_test
+# hdmi-codec-rollback: pass:3 fail:0 skip:0 total:3
+# Totals: pass:3 fail:0 skip:0 total:3
+ok 1 hdmi-codec-rollback

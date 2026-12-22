@@ -1,0 +1,8 @@
+loggers_dead
+-rw-rw-rw- 1 root root      0 Apr 14 07:02 /tmp/jack-dmesg.err
+-rw-rw-rw- 1 root root 105427 Apr 14 07:10 /tmp/jack-dmesg-w.log
+-rw-rw-rw- 1 root root      0 Apr 14 07:02 /tmp/jack-ev.bin
+-rw-rw-rw- 1 root root      0 Apr 14 07:02 /tmp/jack-ev.err
+     0 /tmp/jack-ev.bin
+105427 /tmp/jack-dmesg-w.log
+105427 total

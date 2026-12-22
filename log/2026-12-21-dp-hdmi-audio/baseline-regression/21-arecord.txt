@@ -1,0 +1,7 @@
+=== RUN arecord 2026-12-21 10:31:50 +0800 ===
+ARECORD_RC=0
+--- RAW OUTPUT ---
+Recording WAVE '/tmp/br-dmic.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+--- END RAW ---
+-rw-r--r-- 1 root root 960044 Dec 21 10:31 /tmp/br-dmic.wav
+/tmp/br-dmic.wav: 1 file pulled. 142.9 MB/s (960044 bytes in 0.006s)

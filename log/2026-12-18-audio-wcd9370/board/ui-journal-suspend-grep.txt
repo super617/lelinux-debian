@@ -1,0 +1,139 @@
+Apr 14 03:38:06 debian kernel: clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+Apr 14 03:38:06 debian kernel: clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+Apr 14 03:38:06 debian kernel: sched_clock: 56 bits at 19MHz, resolution 52ns, wraps every 4398046511078ns
+Apr 14 03:38:06 debian kernel: cpuidle: using governor menu
+Apr 14 03:38:06 debian kernel: CPUidle PSCI: Initialized CPU PM domain topology using OSI mode
+Apr 14 03:38:06 debian kernel: /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+Apr 14 03:38:06 debian kernel: /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae94400
+Apr 14 03:38:06 debian kernel: /soc@0/display-subsystem@ae00000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Apr 14 03:38:06 debian kernel: /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Apr 14 03:38:06 debian kernel: /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Apr 14 03:38:06 debian kernel: /soc@0/display-subsystem@ae00000/phy@ae94400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Apr 14 03:38:06 debian kernel: /soc@0/display-subsystem@ae00000/edp@aea0000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Apr 14 03:38:06 debian kernel: /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Apr 14 03:38:06 debian kernel: /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+Apr 14 03:38:06 debian kernel: /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae94400
+Apr 14 03:38:06 debian kernel: /soc@0/display-subsystem@ae00000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Apr 14 03:38:06 debian kernel: /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Apr 14 03:38:06 debian kernel: /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Apr 14 03:38:06 debian kernel: /soc@0/display-subsystem@ae00000/phy@ae94400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Apr 14 03:38:06 debian kernel: /soc@0/display-subsystem@ae00000/edp@aea0000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Apr 14 03:38:06 debian kernel: /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Apr 14 03:38:06 debian kernel: PTP clock support registered
+Apr 14 03:38:06 debian kernel: clocksource: Switched to clocksource arch_sys_counter
+Apr 14 03:38:06 debian kernel: Block layer SCSI generic (bsg) driver version 0.4 loaded (major 244)
+Apr 14 03:38:06 debian kernel: clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+Apr 14 03:38:06 debian kernel: WARNING: kernel/sched/idle.c:269 at do_idle+0x168/0x308, CPU#6: swapper/6/0
+Apr 14 03:38:06 debian kernel: pc : do_idle+0x168/0x308
+Apr 14 03:38:06 debian kernel: lr : do_idle+0x160/0x308
+Apr 14 03:38:06 debian kernel:  do_idle+0x168/0x308 (P)
+Apr 14 03:38:06 debian kernel: clk: Disabling unused clocks
+Apr 14 03:38:06 debian kernel: PM: genpd: Disabling unused power domains
+Apr 14 03:38:06 debian kernel: /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Apr 14 03:38:06 debian kernel: /soc@0/display-subsystem@ae00000/edp@aea0000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Apr 14 03:38:06 debian kernel: /soc@0/display-subsystem@ae00000/phy@ae94400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Apr 14 03:38:06 debian kernel: /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Apr 14 03:38:06 debian kernel: /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+Apr 14 03:38:06 debian kernel: rtc-pm8xxx c440000.spmi:pmic@0:rtc@6100: setting system clock to 1970-01-01T02:44:58 UTC (9898)
+Apr 14 03:38:06 debian kernel: sd 0:0:0:0: [sda] 30425088 4096-byte logical blocks: (125 GB/116 GiB)
+Apr 14 03:38:06 debian kernel: sd 0:0:0:1: [sdb] 3072 4096-byte logical blocks: (12.6 MB/12.0 MiB)
+Apr 14 03:38:06 debian kernel: sd 0:0:0:2: [sdc] 3072 4096-byte logical blocks: (12.6 MB/12.0 MiB)
+Apr 14 03:38:06 debian kernel: sd 0:0:0:3: [sdd] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+Apr 14 03:38:06 debian kernel: sd 0:0:0:4: [sde] 786432 4096-byte logical blocks: (3.22 GB/3.00 GiB)
+Apr 14 03:38:06 debian kernel: sd 0:0:0:5: [sdf] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+Apr 14 03:38:06 debian kernel: pci 0000:01:00.0: ASPM: default states L1
+Apr 14 03:38:06 debian kernel: pcieport 0000:00:00.0: pciehp: Slot #0 AttnBtn+ PwrCtrl+ MRL+ AttnInd+ PwrInd+ HotPlug+ Surprise+ Interlock+ NoCompl+ IbPresDis- LLActRep+
+Apr 14 03:38:06 debian systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+Apr 14 03:38:06 debian systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+Apr 14 03:38:06 debian systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+Apr 14 03:38:06 debian kernel: ws_touchscreen 3-0045: I2C read failed: 1
+Apr 14 03:38:07 debian systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+Apr 14 03:38:07 debian systemd-tmpfiles[379]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+Apr 14 03:38:08 debian systemd[1]: Starting systemd-backlight@backlight:3-0045.service - Load/Save Screen Backlight Brightness of backlight:3-0045...
+Apr 14 03:38:08 debian systemd[1]: Finished systemd-backlight@backlight:3-0045.service - Load/Save Screen Backlight Brightness of backlight:3-0045.
+Apr 14 03:38:08 debian systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+Apr 14 03:38:09 debian systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+Apr 14 03:38:09 debian systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+Apr 14 03:38:09 debian systemd-fsck[581]: persist: clean, 59/7680 files, 3465/7680 blocks
+Apr 14 03:38:09 debian systemd[1]: Started fstrim.timer - Discard unused filesystem blocks once a week.
+Apr 14 03:38:10 debian systemd[1]: getty-static.service - getty on tty2-tty6 if dbus and logind are not available skipped, unmet condition check ConditionPathExists=!/usr/bin/dbus-daemon
+Apr 14 03:38:10 debian kernel: EXT4-fs (sda3): resizing filesystem from 2097152 to 30286325 blocks
+Apr 14 03:38:10 debian systemd[1]: Starting systemd-logind.service - User Login Management...
+Apr 14 03:38:10 debian systemd-logind[675]: New seat seat0.
+Apr 14 03:38:10 debian systemd-logind[675]: Watching system buttons on /dev/input/event1 (pmic_pwrkey)
+Apr 14 03:38:10 debian systemd[1]: Started systemd-logind.service - User Login Management.
+Apr 14 03:38:10 debian urm[692]: [URM_AUX_ROUTINE] [ERROR] readFromFile: Failed to open file: /sys/class/kgsl/kgsl-3d0/idle_timer, Error: No such file or directory
+Apr 14 03:38:10 debian kernel: hifDeviceInserted: Dumping clocks (50000000,384000000)
+Apr 14 03:38:10 debian kernel: input: Goodix Capacitive TouchScreen as /devices/platform/soc@0/9c0000.geniqup/98c000.i2c/i2c-3/3-0014/input/input3
+Apr 14 03:38:10 debian resize2fs[648]: old_desc_blocks = 1, new_desc_blocks = 15
+Apr 14 03:38:10 debian resize2fs[648]: The filesystem on /dev/disk/by-partlabel/system is now 30286325 (4k) blocks long.
+Apr 14 03:38:11 debian containerd[801]: time="2026-04-13T19:38:11.302400778Z" level=info msg="loading plugin \"io.containerd.snapshotter.v1.blockfile\"..." type=io.containerd.snapshotter.v1
+Apr 14 03:38:11 debian containerd[801]: time="2026-04-13T19:38:11.302488383Z" level=info msg="skip loading plugin \"io.containerd.snapshotter.v1.blockfile\"..." error="no scratch file generator: skip plugin" type=io.containerd.snapshotter.v1
+Apr 14 03:38:11 debian systemd-logind[675]: New session c1 of user gnome-initial-setup.
+Apr 14 03:38:11 debian containerd[801]: time="2026-04-13T19:38:11.313092914Z" level=info msg="Start cri plugin with config {PluginConfig:{ContainerdConfig:{Snapshotter:overlayfs DefaultRuntimeName:runc DefaultRuntime:{Type: Path: Engine: PodAnnotations:[] ContainerAnnotations:[] Root: Options:map[] PrivilegedWithoutHostDevices:false PrivilegedWithoutHostDevicesAllDevicesAllowed:false BaseRuntimeSpec: NetworkPluginConfDir: NetworkPluginMaxConfNum:0 Snapshotter: SandboxMode:} UntrustedWorkloadRuntime:{Type: Path: Engine: PodAnnotations:[] ContainerAnnotations:[] Root: Options:map[] PrivilegedWithoutHostDevices:false PrivilegedWithoutHostDevicesAllDevicesAllowed:false BaseRuntimeSpec: NetworkPluginConfDir: NetworkPluginMaxConfNum:0 Snapshotter: SandboxMode:} Runtimes:map[runc:{Type:io.containerd.runc.v2 Path: Engine: PodAnnotations:[] ContainerAnnotations:[] Root: Options:map[BinaryName: CriuImagePath: CriuPath: CriuWorkPath: IoGid:0 IoUid:0 NoNewKeyring:false NoPivotRoot:false Root: ShimCgroup: SystemdCgroup:false] PrivilegedWithoutHostDevices:false PrivilegedWithoutHostDevicesAllDevicesAllowed:false BaseRuntimeSpec: NetworkPluginConfDir: NetworkPluginMaxConfNum:0 Snapshotter: SandboxMode:podsandbox}] NoPivot:false DisableSnapshotAnnotations:true DiscardUnpackedLayers:false IgnoreBlockIONotEnabledErrors:false IgnoreRdtNotEnabledErrors:false} CniConfig:{NetworkPluginBinDir:/usr/lib/cni NetworkPluginConfDir:/etc/cni/net.d NetworkPluginMaxConfNum:1 NetworkPluginSetupSerially:false NetworkPluginConfTemplate: IPPreference:} Registry:{ConfigPath: Mirrors:map[] Configs:map[] Auths:map[] Headers:map[]} ImageDecryption:{KeyModel:node} DisableTCPService:true StreamServerAddress:127.0.0.1 StreamServerPort:0 StreamIdleTimeout:4h0m0s EnableSelinux:false SelinuxCategoryRange:1024 SandboxImage:registry.k8s.io/pause:3.8 StatsCollectPeriod:10 SystemdCgroup:false EnableTLSStreaming:false X509KeyPairStreaming:{TLSCertFile: TLSKeyFile:} MaxContainerLogLineSize:16384 DisableCgroup:false DisableApparmor:false RestrictOOMScoreAdj:false MaxConcurrentDownloads:3 DisableProcMount:false UnsetSeccompProfile: TolerateMissingHugetlbController:true DisableHugetlbController:true DeviceOwnershipFromSecurityContext:false IgnoreImageDefinedVolumes:false NetNSMountsUnderStateDir:false EnableUnprivilegedPorts:false EnableUnprivilegedICMP:false EnableCDI:false CDISpecDirs:[/etc/cdi /var/run/cdi] ImagePullProgressTimeout:5m0s DrainExecSyncIOTimeout:0s ImagePullWithSyncFs:false IgnoreDeprecationWarnings:[]} ContainerdRootDir:/var/lib/containerd ContainerdEndpoint:/run/containerd/containerd.sock RootDir:/var/lib/containerd/io.containerd.grpc.v1.cri StateDir:/run/containerd/io.containerd.grpc.v1.cri}"
+Apr 14 03:38:11 debian systemd-logind[675]: New session 1 of user gnome-initial-setup.
+Apr 14 03:38:14 debian gnome-shell[920]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+Apr 14 03:38:14 debian /usr/libexec/gdm-wayland-session[893]: dbus-daemon[893]: [session uid=107 pid=893 pidfd=5] Activating service name='org.gnome.Shell.Screencast' requested by ':1.10' (uid=107 pid=920 comm="/usr/bin/gnome-shell")
+Apr 14 03:38:14 debian /usr/libexec/gdm-wayland-session[893]: dbus-daemon[893]: [session uid=107 pid=893 pidfd=5] Activating service name='org.gnome.ScreenSaver' requested by ':1.25' (uid=107 pid=1077 comm="/usr/libexec/gsd-usb-protection")
+Apr 14 03:38:14 debian /usr/libexec/gdm-wayland-session[893]: dbus-daemon[893]: [session uid=107 pid=893 pidfd=5] Successfully activated service 'org.gnome.ScreenSaver'
+Apr 14 03:38:14 debian gsd-media-keys[1148]: Failed to grab accelerator for keybinding settings:hibernate
+Apr 14 03:38:15 debian /usr/libexec/gdm-wayland-session[893]: dbus-daemon[893]: [session uid=107 pid=893 pidfd=5] Successfully activated service 'org.gnome.Shell.Screencast'
+Apr 14 03:38:32 debian systemd-logind[675]: New session 2 of user p.
+Apr 14 03:38:33 debian systemd-logind[675]: New session 3 of user p.
+Apr 14 03:38:33 debian kernel: gcc-sc7280 100000.clock-controller: sync_state() pending due to 3d6a000.gmu
+Apr 14 03:38:33 debian kernel: gpu_cc-sc7280 3d90000.clock-controller: sync_state() pending due to 3d6a000.gmu
+Apr 14 03:38:33 debian kernel: gcc-sc7280 100000.clock-controller: sync_state() pending due to 88d3000.clock-controller
+Apr 14 03:38:33 debian kernel: gcc-sc7280 100000.clock-controller: sync_state() pending due to 98c000.spi
+Apr 14 03:38:33 debian gdm-password][1756]: gkr-pam: unlocked login keyring
+Apr 14 03:38:34 debian gnome-shell[1920]: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+Apr 14 03:38:34 debian dbus-daemon[1790]: [session uid=1000 pid=1790 pidfd=5] Activating service name='org.gnome.Shell.Screencast' requested by ':1.25' (uid=1000 pid=1920 comm="/usr/bin/gnome-shell")
+Apr 14 03:38:35 debian systemd[1766]: Starting org.gnome.SettingsDaemon.ScreensaverProxy.service - GNOME FreeDesktop screensaver service...
+Apr 14 03:38:35 debian systemd[1766]: Started org.gnome.SettingsDaemon.ScreensaverProxy.service - GNOME FreeDesktop screensaver service.
+Apr 14 03:38:35 debian systemd[1766]: Reached target org.gnome.SettingsDaemon.ScreensaverProxy.target - GNOME FreeDesktop screensaver target.
+Apr 14 03:38:35 debian dbus-daemon[1790]: [session uid=1000 pid=1790 pidfd=5] Activating service name='org.gnome.ScreenSaver' requested by ':1.48' (uid=1000 pid=2101 comm="/usr/libexec/gsd-usb-protection")
+Apr 14 03:38:35 debian dbus-daemon[1790]: [session uid=1000 pid=1790 pidfd=5] Successfully activated service 'org.gnome.ScreenSaver'
+Apr 14 03:38:36 debian dbus-daemon[1790]: [session uid=1000 pid=1790 pidfd=5] Successfully activated service 'org.gnome.Shell.Screencast'
+Apr 14 03:38:36 debian gsd-media-keys[2054]: Failed to grab accelerator for keybinding settings:hibernate
+Apr 14 03:38:36 debian blueman.desktop[2062]: blueman-applet 03.38.36 WARNING  PluginManager:93 load_plugin: Failed to start plugin GameControllerWakelock: Only X11 platform is supported
+Apr 14 03:38:36 debian gnome-session[894]: gnome-session-binary[894]: CRITICAL: Failed to log out: Logout has been locked down
+Apr 14 03:38:36 debian gnome-session-binary[894]: CRITICAL: Failed to log out: Logout has been locked down
+Apr 14 03:38:36 debian gsd-power[1057]: update_mutter_backlight: assertion 'backlights != NULL' failed
+Apr 14 03:38:36 debian systemd-logind[675]: Session c1 logged out. Waiting for processes to exit.
+Apr 14 03:38:36 debian systemd-logind[675]: Removed session c1.
+Apr 14 03:38:46 debian systemd-logind[675]: Removed session 1.
+Apr 14 03:38:51 debian localsearch-3[2626]: Could not get landlock supported ABI: Function not implemented
+Apr 14 03:38:51 debian localsearch-3[2626]: Refusing to extract file data since Landlock could not be enabled. Update your kernel to fix this warning.
+Apr 14 03:53:15 debian systemd-tmpfiles[3164]: /usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.
+Apr 14 03:56:05 debian systemd-logind[675]: Power key pressed short.
+Apr 14 03:56:05 debian systemd-logind[675]: The system will suspend now!
+Apr 14 03:56:05 debian ModemManager[755]: <msg> [sleep-monitor-systemd] system is about to suspend
+Apr 14 03:56:05 debian NetworkManager[719]: <info>  [1776110165.1234] manager: sleep: sleep requested (sleeping: no  enabled: yes)
+Apr 14 03:56:05 debian NetworkManager[719]: <info>  [1776110165.1240] device (p2p-dev-wlan0): state change: disconnected -> unmanaged (reason 'unmanaged-sleeping', managed-type: 'full')
+Apr 14 03:56:05 debian NetworkManager[719]: <info>  [1776110165.1273] manager: NetworkManager state is now ASLEEP
+Apr 14 03:56:05 debian systemd[1]: Reached target sleep.target - Sleep.
+Apr 14 03:56:05 debian systemd[1]: Starting systemd-suspend.service - System Suspend...
+Apr 14 03:56:05 debian systemd-sleep[3183]: Successfully froze unit 'user.slice'.
+Apr 14 03:56:05 debian systemd-sleep[3183]: Performing sleep operation 'suspend'...
+Apr 14 03:56:05 debian kernel: PM: suspend entry (deep)
+Apr 14 03:56:05 debian kernel: printk: Suspending console(s) (use no_console_suspend to debug)
+Apr 14 03:56:05 debian kernel: hifDeviceSuspend: enter
+Apr 14 03:56:05 debian kernel: fxpm, fxgmac_suspend callin
+Apr 14 03:56:05 debian kernel: fxpm, fxgmac_suspend callout to sleep
+Apr 14 03:56:05 debian kernel: fxpm, fxgmac_resume callin
+Apr 14 03:56:05 debian kernel: fxpm, fxgmac_resume callout
+Apr 14 03:56:05 debian kernel: PM: suspend exit
+Apr 14 03:56:05 debian systemd-sleep[3183]: System returned from sleep operation 'suspend'.
+Apr 14 03:56:05 debian bluetoothd[627]: Controller resume with wake event 0x0
+Apr 14 03:56:06 debian systemd-sleep[3183]: Successfully thawed unit 'user.slice'.
+Apr 14 03:56:06 debian systemd[1]: systemd-suspend.service: Deactivated successfully.
+Apr 14 03:56:06 debian systemd[1]: Finished systemd-suspend.service - System Suspend.
+Apr 14 03:56:06 debian systemd[1]: Stopped target sleep.target - Sleep.
+Apr 14 03:56:06 debian systemd[1]: Reached target suspend.target - Suspend.
+Apr 14 03:56:06 debian systemd[1]: Stopped target suspend.target - Suspend.
+Apr 14 03:56:06 debian systemd-logind[675]: Operation 'suspend' finished.
+Apr 14 03:56:06 debian ModemManager[755]: <msg> [sleep-monitor-systemd] system is resuming
+Apr 14 03:56:06 debian NetworkManager[719]: <info>  [1776110166.2272] manager: sleep: wake requested (sleeping: yes  enabled: yes)
+Apr 14 03:56:06 debian NetworkManager[719]: <info>  [1776110166.2274] device (eth0): state change: unavailable -> unmanaged (reason 'unmanaged-sleeping', managed-type: 'full')
+Apr 14 03:56:06 debian NetworkManager[719]: <info>  [1776110166.2584] device (wlan0): state change: disconnected -> unmanaged (reason 'unmanaged-sleeping', managed-type: 'full')
+                                          vfunc_captured_event@resource:///org/gnome/shell/ui/unlockDialog.js:654:27
+Apr 14 03:56:12 debian gdm-password][3266]: gkr-pam: unlocked login keyring

@@ -1,0 +1,21 @@
+Lead review of isolated hdmi-codec startup rollback A/B, 2026-12-21
+
+Reviewed test source, isolated hdmi-codec diff and KTAP before/after controls.
+The real registered hdmi-codec DAI is called with mock ops and a minimal
+substream. Before the isolated change, startup succeeds, get_eld fails, and
+shutdown is not called even after ASoC rollback. After the change the shutdown
+callback is called once; the mock startup-failure and success-without-get_eld
+controls do not get an unexpected shutdown. Worker negative controls correctly
+show KTAP failures even though kunit.py returned exit status 0; check KTAP.
+
+The lead independently reran the isolated post-change UML test, expected=1:
+pass 3, fail 0, skip 0, exit 0. Full output:
+/tmp/hdmi-codec-rollback-ab-kunit/lead-rerun.log. Before/after raw output and
+source are in this directory.
+
+This confirms the tested call-pairing hypothesis only. Constraint allocation
+failure, valid ELD, full card/PCM open, concurrent HPD/provider removal,
+lockdep and actual providers are not covered. audio_shutdown now runs under
+hcp->lock in the isolated change; callback re-entry and lock ordering have not
+been proven for all providers. No production patch, board test or image change
+was made. The suggested change is not approved for deployment yet.

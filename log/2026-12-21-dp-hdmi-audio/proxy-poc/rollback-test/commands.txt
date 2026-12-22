@@ -1,0 +1,85 @@
+Task #30 isolated UML KUnit hdmi-codec rollback A/B commands
+================================================================
+Run from: /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK
+Isolated tree: /tmp/hdmi-codec-rollback-ab-kunit (new copy; original
+/tmp/hdmi-audio-proxy-of-kunit was not modified)
+
+# 1. Fresh isolated copy (source only)
+rm -rf /tmp/hdmi-codec-rollback-ab-kunit
+mkdir -p /tmp/hdmi-codec-rollback-ab-kunit
+cp -a --reflink=auto /tmp/hdmi-audio-proxy-of-kunit/src \
+   /tmp/hdmi-codec-rollback-ab-kunit/src
+
+# 2. New test source was written at:
+#    log/2026-12-21-dp-hdmi-audio/proxy-poc/rollback-test/hdmi-codec-rollback-test.c
+#    and copied into the isolated tree:
+cp log/2026-12-21-dp-hdmi-audio/proxy-poc/rollback-test/hdmi-codec-rollback-test.c \
+   /tmp/hdmi-codec-rollback-ab-kunit/src/sound/soc/codecs/
+
+# 3. Isolated-tree-only Kconfig/Makefile hooks (see isolated-tree-*.diff):
+#    config HDMI_CODEC_ROLLBACK_KUNIT_TEST
+#    obj-$(CONFIG_HDMI_CODEC_ROLLBACK_KUNIT_TEST) += hdmi-codec-rollback-test.o
+#    (edited in /tmp tree only; no repository file edited)
+#    Isolated .kunitconfig (kunitconfig.txt):
+cat > /tmp/hdmi-codec-rollback-ab-kunit/src/.kunitconfig <<'EOF'
+CONFIG_KUNIT=y
+CONFIG_SOUND=y
+CONFIG_SND=y
+CONFIG_SND_SOC=y
+CONFIG_SND_SOC_HDMI_CODEC=y
+CONFIG_HDMI_CODEC_ROLLBACK_KUNIT_TEST=y
+EOF
+
+# 4. Config, build, W=1 check
+cd /tmp/hdmi-codec-rollback-ab-kunit/src
+./tools/testing/kunit/kunit.py config --kunitconfig=.kunitconfig \
+  --build_dir=/tmp/hdmi-codec-rollback-ab-kunit/build
+./tools/testing/kunit/kunit.py build --kunitconfig=.kunitconfig \
+  --build_dir=/tmp/hdmi-codec-rollback-ab-kunit/build --jobs=32
+make ARCH=um O=/tmp/hdmi-codec-rollback-ab-kunit/build W=1 \
+  sound/soc/codecs/hdmi-codec-rollback-test.o
+
+# 5. Pre-patch baseline run (expected shutdown=0)
+./tools/testing/kunit/kunit.py run --kunitconfig=.kunitconfig \
+  --build_dir=/tmp/hdmi-codec-rollback-ab-kunit/build --jobs=32 \
+  --raw_output=all --timeout=120 \
+  --kernel_args hdmi_rollback_expected_shutdown=0 'hdmi-codec-rollback*'
+
+# 6. Pre-patch control run (expected fix=1 must fail)
+./tools/testing/kunit/kunit.py run --kunitconfig=.kunitconfig \
+  --build_dir=/tmp/hdmi-codec-rollback-ab-kunit/build --jobs=32 \
+  --raw_output=all --timeout=120 \
+  --kernel_args hdmi_rollback_expected_shutdown=1 'hdmi-codec-rollback*'
+
+# 7. Backup isolated hdmi-codec.c, then apply exact patch with edit tool only
+cp -p /tmp/hdmi-codec-rollback-ab-kunit/src/sound/soc/codecs/hdmi-codec.c \
+      /tmp/hdmi-codec-rollback-ab-kunit/hdmi-codec.c.prepatch-backup
+# Edits applied in /tmp tree sound/soc/codecs/hdmi-codec.c:
+#   + bool started = false;
+#   + started = true; (after audio_startup succeeds)
+#   + in err before mutex_unlock:
+#       if (ret && started)
+#           hcp->hcd.ops->audio_shutdown(dai->dev->parent, hcp->hcd.data);
+diff -u --label a/sound/soc/codecs/hdmi-codec.c \
+        --label b/sound/soc/codecs/hdmi-codec.c \
+        /tmp/hdmi-codec-rollback-ab-kunit/hdmi-codec.c.prepatch-backup \
+        /tmp/hdmi-codec-rollback-ab-kunit/src/sound/soc/codecs/hdmi-codec.c \
+  > log/2026-12-21-dp-hdmi-audio/proxy-poc/rollback-test/hdmi-codec-startup.patch.diff
+
+# 8. Post-patch fixed-expectation run (expected shutdown=1)
+cd /tmp/hdmi-codec-rollback-ab-kunit/src
+./tools/testing/kunit/kunit.py run --kunitconfig=.kunitconfig \
+  --build_dir=/tmp/hdmi-codec-rollback-ab-kunit/build --jobs=32 \
+  --raw_output=all --timeout=120 \
+  --kernel_args hdmi_rollback_expected_shutdown=1 'hdmi-codec-rollback*'
+
+# 9. Post-patch control run (expected baseline=0 must fail)
+./tools/testing/kunit/kunit.py run --kunitconfig=.kunitconfig \
+  --build_dir=/tmp/hdmi-codec-rollback-ab-kunit/build --jobs=32 \
+  --raw_output=all --timeout=120 \
+  --kernel_args hdmi_rollback_expected_shutdown=0 'hdmi-codec-rollback*'
+
+# 10. Hashes of unchanged pinned/production source and isolated artifacts
+sha256sum out/quectel-pi-h1/kernel/src/sound/soc/codecs/hdmi-codec.c \
+          /tmp/hdmi-audio-proxy-of-kunit/src/sound/soc/codecs/hdmi-codec.c \
+          log/2026-12-21-dp-hdmi-audio/proxy-poc/rollback-test/*

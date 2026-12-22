@@ -1,0 +1,144 @@
+=== /sys/class/typec listing ===
+total 0
+drwxr-xr-x  2 root root 0 Apr 13 19:39 .
+drwxr-xr-x 85 root root 0 Jan  1  1970 ..
+lrwxrwxrwx  1 root root 0 Apr 13 19:39 port0 -> ../../devices/platform/pmic-glink/pmic_glink.ucsi.0/typec/port0
+lrwxrwxrwx  1 root root 0 Apr 13 19:39 port0-partner -> ../../devices/platform/pmic-glink/pmic_glink.ucsi.0/typec/port0/port0-partner
+## /sys/class/typec/port0
+total 0
+drwxr-xr-x 4 root root    0 Apr 13 19:39 .
+drwxr-xr-x 3 root root    0 Apr 13 19:38 ..
+-rw-r--r-- 1 root root 4096 Apr 13 19:39 data_role
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 device -> ../../../pmic_glink.ucsi.0
+-r--r--r-- 1 root root 4096 Apr 13 19:39 orientation
+drwxr-xr-x 3 root root    0 Apr 13 19:38 port0-partner
+drwxr-xr-x 2 root root    0 Apr 13 19:38 power
+-r--r--r-- 1 root root 4096 Apr 13 19:39 power_operation_mode
+-rw-r--r-- 1 root root 4096 Apr 13 19:38 power_role
+-r--r--r-- 1 root root 4096 Apr 13 19:39 preferred_role
+lrwxrwxrwx 1 root root    0 Apr 13 19:38 subsystem -> ../../../../../../class/typec
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:platform:88e0000.eud -> ../../../../../virtual/devlink/platform:88e0000.eud--typec:port0
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:platform:88e8000.phy -> ../../../../../virtual/devlink/platform:88e8000.phy--typec:port0
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 supplier:platform:usb-1-sbu-mux -> ../../../../../virtual/devlink/platform:usb-1-sbu-mux--typec:port0
+-r--r--r-- 1 root root 4096 Apr 13 19:39 supported_accessory_modes
+-rw-r--r-- 1 root root 4096 Apr 13 19:38 uevent
+-r--r--r-- 1 root root 4096 Apr 13 19:39 usb_capability
+-r--r--r-- 1 root root 4096 Apr 13 19:39 usb_power_delivery_revision
+-r--r--r-- 1 root root 4096 Apr 13 19:39 usb_typec_revision
+-r--r--r-- 1 root root 4096 Apr 13 19:39 vconn_source
+-r--r--r-- 1 root root 4096 Apr 13 19:39 waiting_for_supplier
+data_role=host [device] 
+orientation=normal 
+power_operation_mode=default 
+power_role=source [sink] 
+preferred_role=
+supported_accessory_modes=analog_audio debug 
+usb_capability=usb2 [usb3] 
+usb_power_delivery_revision=3.0 
+usb_typec_revision=1.3 
+vconn_source=no 
+waiting_for_supplier=0 
+## /sys/class/typec/port0-partner
+total 0
+drwxr-xr-x 3 root root    0 Apr 13 19:39 .
+drwxr-xr-x 4 root root    0 Apr 13 19:39 ..
+-r--r--r-- 1 root root 4096 Apr 13 19:39 accessory_mode
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 device -> ../../port0
+drwxr-xr-x 2 root root    0 Apr 13 19:38 power
+lrwxrwxrwx 1 root root    0 Apr 13 19:38 subsystem -> ../../../../../../../class/typec
+-r--r--r-- 1 root root 4096 Apr 13 19:39 supports_usb_power_delivery
+-rw-r--r-- 1 root root 4096 Apr 13 19:38 uevent
+-r--r--r-- 1 root root 4096 Apr 13 19:39 usb_power_delivery_revision
+accessory_mode=none 
+supports_usb_power_delivery=no 
+usb_power_delivery_revision=0.0 
+=== typec mux/switch class ===
+ls: cannot access '/sys/class/typec_switch': No such file or directory
+/sys/class/typec_mux:
+total 0
+drwxr-xr-x  2 root root 0 Apr 13 19:39 .
+drwxr-xr-x 85 root root 0 Apr 13 19:39 ..
+lrwxrwxrwx  1 root root 0 Apr 13 19:38 88e8000.phy-mux -> ../../devices/platform/soc@0/88e8000.phy/typec_mux/88e8000.phy-mux
+lrwxrwxrwx  1 root root 0 Apr 13 19:38 88e8000.phy-switch -> ../../devices/platform/soc@0/88e8000.phy/typec_mux/88e8000.phy-switch
+lrwxrwxrwx  1 root root 0 Apr 13 19:38 usb-1-sbu-mux-mux -> ../../devices/platform/usb-1-sbu-mux/typec_mux/usb-1-sbu-mux-mux
+lrwxrwxrwx  1 root root 0 Apr 13 19:38 usb-1-sbu-mux-switch -> ../../devices/platform/usb-1-sbu-mux/typec_mux/usb-1-sbu-mux-switch
+
+/sys/class/usb_role:
+total 0
+drwxr-xr-x  2 root root 0 Apr 13 19:39 .
+drwxr-xr-x 85 root root 0 Apr 13 19:39 ..
+lrwxrwxrwx  1 root root 0 Apr 13 19:38 a600000.usb-role-switch -> ../../devices/platform/soc@0/a600000.usb/usb_role/a600000.usb-role-switch
+## /sys/class/typec_mux/88e8000.phy-mux
+total 0
+drwxr-xr-x 3 root root    0 Apr 13 19:39 .
+drwxr-xr-x 4 root root    0 Apr 13 19:38 ..
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 device -> ../../../88e8000.phy
+drwxr-xr-x 2 root root    0 Apr 13 19:39 power
+lrwxrwxrwx 1 root root    0 Apr 13 19:38 subsystem -> ../../../../../../class/typec_mux
+-rw-r--r-- 1 root root 4096 Apr 13 19:38 uevent
+-r--r--r-- 1 root root 4096 Apr 13 19:39 waiting_for_supplier
+DEVTYPE=mode_switch
+## /sys/class/typec_mux/88e8000.phy-switch
+total 0
+drwxr-xr-x 3 root root    0 Apr 13 19:39 .
+drwxr-xr-x 4 root root    0 Apr 13 19:39 ..
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 device -> ../../../88e8000.phy
+drwxr-xr-x 2 root root    0 Apr 13 19:39 power
+lrwxrwxrwx 1 root root    0 Apr 13 19:38 subsystem -> ../../../../../../class/typec_mux
+-rw-r--r-- 1 root root 4096 Apr 13 19:38 uevent
+-r--r--r-- 1 root root 4096 Apr 13 19:39 waiting_for_supplier
+DEVTYPE=orientation_switch
+## /sys/class/typec_mux/usb-1-sbu-mux-mux
+total 0
+drwxr-xr-x 3 root root    0 Apr 13 19:39 .
+drwxr-xr-x 4 root root    0 Apr 13 19:38 ..
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 device -> ../../../usb-1-sbu-mux
+drwxr-xr-x 2 root root    0 Apr 13 19:39 power
+lrwxrwxrwx 1 root root    0 Apr 13 19:38 subsystem -> ../../../../../class/typec_mux
+-rw-r--r-- 1 root root 4096 Apr 13 19:38 uevent
+-r--r--r-- 1 root root 4096 Apr 13 19:39 waiting_for_supplier
+DEVTYPE=mode_switch
+## /sys/class/typec_mux/usb-1-sbu-mux-switch
+total 0
+drwxr-xr-x 3 root root    0 Apr 13 19:39 .
+drwxr-xr-x 4 root root    0 Apr 13 19:39 ..
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 device -> ../../../usb-1-sbu-mux
+drwxr-xr-x 2 root root    0 Apr 13 19:39 power
+lrwxrwxrwx 1 root root    0 Apr 13 19:38 subsystem -> ../../../../../class/typec_mux
+-rw-r--r-- 1 root root 4096 Apr 13 19:38 uevent
+-r--r--r-- 1 root root 4096 Apr 13 19:39 waiting_for_supplier
+DEVTYPE=orientation_switch
+## /sys/class/usb_role/a600000.usb-role-switch
+total 0
+drwxr-xr-x 3 root root    0 Apr 13 19:39 .
+drwxr-xr-x 3 root root    0 Apr 13 19:38 ..
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 device -> ../../../a600000.usb
+drwxr-xr-x 2 root root    0 Apr 13 19:39 power
+-rw-r--r-- 1 root root 4096 Apr 13 19:39 role
+lrwxrwxrwx 1 root root    0 Apr 13 19:39 software_node -> ../../../../../../kernel/software_nodes/node1
+lrwxrwxrwx 1 root root    0 Apr 13 19:38 subsystem -> ../../../../../../class/usb_role
+-rw-r--r-- 1 root root 4096 Apr 13 19:38 uevent
+-r--r--r-- 1 root root 4096 Apr 13 19:39 waiting_for_supplier
+DEVTYPE=usb_role_switch
+USB_ROLE_SWITCH=a600000.usb-role-switch
+=== device links for sbu/typec ===
+/sys/devices/platform/pmic-glink/pmic_glink.ucsi.0
+/sys/devices/platform/pmic-glink/pmic_glink.ucsi.0/typec
+/sys/devices/platform/pmic-glink/pmic_glink.altmode.0
+/sys/devices/platform/usb-1-sbu-mux
+/sys/devices/platform/usb-1-sbu-mux/consumer:typec:port0
+/sys/devices/platform/usb-1-sbu-mux/typec_mux
+/sys/devices/platform/usb-1-sbu-mux/typec_mux/usb-1-sbu-mux-mux
+/sys/devices/platform/usb-1-sbu-mux/typec_mux/usb-1-sbu-mux-switch
+/sys/devices/platform/soc@0/f100000.pinctrl/consumer:platform:usb-1-sbu-mux
+/sys/devices/platform/soc@0/88e8000.phy/consumer:typec:port0
+/sys/devices/platform/soc@0/88e8000.phy/typec_mux
+/sys/devices/platform/soc@0/88e0000.eud/consumer:typec:port0
+/sys/devices/virtual/devlink/platform:f100000.pinctrl--platform:usb-1-sbu-mux
+/sys/devices/virtual/devlink/platform:usb-1-sbu-mux--typec:port0
+/sys/devices/virtual/devlink/platform:88e0000.eud--typec:port0
+/sys/devices/virtual/devlink/platform:88e8000.phy--typec:port0
+=== drivers matching sbu/typec ===
+/sys/bus/auxiliary/drivers/pmic_glink_altmode.pmic_glink_altmode
+/sys/bus/auxiliary/drivers/ucsi_glink.pmic_glink_ucsi
+/sys/bus/platform/drivers/gpio_sbu_mux

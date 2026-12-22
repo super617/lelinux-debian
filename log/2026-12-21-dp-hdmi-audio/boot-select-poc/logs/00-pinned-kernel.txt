@@ -1,0 +1,2 @@
+d49c33864d06e9672dce57738be8851384578fcf
+d49c33864d06e9672dce57738be8851384578fcf grafted, HEAD, tag: qcom-next-7.2-20260826, tag: qcom-7.2-20260915 Prepare qcom-next based on tag 'Linux 7.2' of https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git

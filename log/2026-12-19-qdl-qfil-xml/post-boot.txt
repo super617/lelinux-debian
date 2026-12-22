@@ -1,0 +1,9 @@
+b965a555-ce72-412b-af49-8de95224e028
+#16quecpih1 SMP PREEMPT Sat Dec 19 07:05:32 UTC 2026
+ 0 [QuectelPiH1    ]: qcm6490 - Quectel-Pi-H1
+                      Quectel-Pi-H1
+Status: install ok installed
+Version: 7.2.0-qcom-next-20260826-17quecpih1
+Status: install ok installed
+Version: 11+7.2.0-qcom-next-20260826-17quecpih1
+ 19:38:19 up 0 min,  0 users,  load average: 3.70, 0.88, 0.29

@@ -1,0 +1,42 @@
+# Isolated provider lifecycle experiment
+
+Goal: test a minimal provider state machine independently of the ASoC card and
+DRM; this is NOT a production provider interface. Only new experiment files
+under this log directory and /tmp are permitted. Do not edit the existing proxy,
+its KUnit tests, out/, board.env, DTS, normal patches, rootfs or installed
+packages. Do not access either board or run the SDK image build.
+
+State under test: an isolated endpoint with EMPTY, ACTIVE and DRAINING states;
+one explicit endpoint instance, no global lookup. A synthetic provider owns a
+context and supports a simple operation. Calls acquire an in-flight token under
+an endpoint lock, then release the lock before entering the provider. Detach
+atomically marks DRAINING to refuse new calls, waits outside the endpoint lock
+for all prior calls, and only then returns; the synthetic provider context may
+be freed immediately after detach. A second attach is rejected until draining
+has finished. Do not hold a provider lock needed by in-flight operations while
+waiting. A separate final endpoint cleanup requires provider detach and must
+not free the endpoint while a caller still owns or may enter it; document the
+external ownership contract rather than inventing a safe implicit refcount.
+
+KUnit tests with explicit completion barriers and bounded per-wait timeouts:
+1. no provider returns -ENODEV; attached provider returns its own value.
+2. duplicate attach fails; distinct endpoint instances do not interfere.
+3. a blocked synthetic operation holds detach; new calls and second attach are
+   rejected during draining; only releasing the blocked call permits detach to
+   return. Assert detach has not returned before release and that no callback is
+   invoked on the provider after detach returns. Each blocking wait must have
+   cleanup to unblock and stop spawned threads on failure.
+4. attach a new provider after detach and ensure calls use only the new ctx.
+
+Deliberately excluded: PCM startup/shutdown ownership, HPD callbacks, ELD,
+provider module refs, asynchronous removal of a real hardware provider, card
+registration, ACP and GNOME. The experiment must not claim any of these are
+solved. Real removal must separately solve potentially unbounded provider I/O,
+active streams, startup/ELD rollback and endpoint ownership. No claims of
+bounded production removal follow from a bounded synthetic test.
+
+Use actual Linux mutex/wait APIs in an isolated pinned UML KUnit kernel, not a
+userspace reimplementation. Record exact fixture source, diff to isolated tree,
+configuration, build commands, raw KTAP and source hashes. Run negative
+controls where safely feasible. Worker must report results; lead reviews code
+and reruns. Stop if failure paths or cleanup cannot be proven safe.

@@ -1,0 +1,7 @@
+67697e51e7bff2ba449b54d7f38a55d819a50591fdc232203632e2a46a9c8172  log/2026-12-21-dp-hdmi-audio/proxy-poc/provider-experiment/provider-state.h
+4e912f4b151fea63fe6122f3e10c7920a045c3207f13d068db6525e67bcd3d23  log/2026-12-21-dp-hdmi-audio/proxy-poc/provider-experiment/provider-state.c
+4d8233115e3c618a939bf43c4db28b64069e4b55f0fa6d17ec9242f10614783e  log/2026-12-21-dp-hdmi-audio/proxy-poc/provider-experiment/provider-state-kunit.c
+67697e51e7bff2ba449b54d7f38a55d819a50591fdc232203632e2a46a9c8172  /tmp/provider-state-kunit/src/sound/soc/codecs/provider-state.h
+4e912f4b151fea63fe6122f3e10c7920a045c3207f13d068db6525e67bcd3d23  /tmp/provider-state-kunit/src/sound/soc/codecs/provider-state.c
+4d8233115e3c618a939bf43c4db28b64069e4b55f0fa6d17ec9242f10614783e  /tmp/provider-state-kunit/src/sound/soc/codecs/provider-state-kunit.c
+f24a026e89467f5a945d56d13976ab5504cc35c48616221c1e4457b45c01cf38  log/2026-12-21-dp-hdmi-audio/proxy-poc/provider-experiment/kunitconfig.txt

@@ -1,0 +1,26 @@
+Task #26 isolated re-verification commands (run from SDK root unless noted)
+==========================================================================
+# Reused isolated tree /tmp/hdmi-audio-proxy-of-kunit/src
+# (copy of out/quectel-pi-h1/kernel/src; only sound/soc/codecs team test
+#  hooks added, see of-isolated-tree-Kconfig.diff/Makefile.diff)
+
+# 1. Back up current test source before any work
+cp -p boards/quectel-pi-h1/kernel/drivers/hdmi-audio-proxy/hdmi-audio-proxy-test.c \
+      /tmp/hdmi-audio-proxy-test.c.task26-backup
+
+# 2. Copy reviewed PoC and current test into isolated tree
+cp boards/quectel-pi-h1/kernel/drivers/hdmi-audio-proxy/hdmi-audio-proxy.c \
+   boards/quectel-pi-h1/kernel/drivers/hdmi-audio-proxy/hdmi-audio-proxy-test.c \
+   /tmp/hdmi-audio-proxy-of-kunit/src/sound/soc/codecs/
+
+# 3. W=1 object build check
+cd /tmp/hdmi-audio-proxy-of-kunit/src
+make ARCH=um O=/tmp/hdmi-audio-proxy-of-kunit/build W=1 \
+     sound/soc/codecs/hdmi-audio-proxy-test.o
+
+# 4. Full UML KUnit build/run with CONFIG_OF=y synthetic DT fixture
+./tools/testing/kunit/kunit.py run --kunitconfig=.kunitconfig \
+  --build_dir=/tmp/hdmi-audio-proxy-of-kunit/build --jobs=8 \
+  --raw_output=all --timeout=120 \
+  --kernel_args dtb=/home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/log/2026-12-21-dp-hdmi-audio/proxy-poc/kunit/of-kunit.dtb \
+  'hdmi-audio-proxy*'

@@ -1,0 +1,14 @@
+boot_id=191c3f96-481a-41dc-8cc4-f18c52b0bb5f
+== autosuspend verify ==
+'nothing'
+'nothing'
+s "ignore"
+static
+static
+static
+static
+== jack state ==
+  : values=off
+  : values=off
+== HiFi md5 before ==
+4ac03f3b3355baa0abc20fca70659da5  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf

@@ -1,0 +1,39 @@
+=== gnome session env ===
+pid=945
+USER=gnome-initial-setup
+HOME=/run/gnome-initial-setup/
+DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-ZOBgx2MIdb,guid=c8e08c6901380458ece1914c69dd4624
+XDG_RUNTIME_DIR=/run/user/107
+=== before settings (via session user) ===
+'suspend'
+'suspend'
+900
+900
+uint32 300
+=== logind idle action ===
+s "ignore"
+=== set nothing ===
+set_rc=0
+=== after settings ===
+'nothing'
+'nothing'
+=== sleep targets states ===
+static
+static
+static
+static
+inactive
+inactive
+inactive
+inactive
+=== pending auto suspend timer/process check ===
+WHO                 UID USER                PID  COMM           WHAT                                                     WHY                                       MODE
+ModemManager        0   root                786  ModemManager   sleep                                                    ModemManager needs to reset devices       delay
+NetworkManager      0   root                759  NetworkManager sleep                                                    NetworkManager needs to turn off networks delay
+UPower              0   root                1076 upowerd        sleep                                                    Pause device polling                      delay
+GNOME Shell         107 gnome-initial-setup 945  gnome-shell    sleep                                                    GNOME needs to save screen time data      delay
+gnome-initial-setup 107 gnome-initial-setup 1174 gsd-media-keys handle-power-key:handle-suspend-key:handle-hibernate-key GNOME handling keypresses                 block
+gnome-initial-setup 107 gnome-initial-setup 1174 gsd-media-keys sleep                                                    GNOME handling keypresses                 delay
+gnome-initial-setup 107 gnome-initial-setup 1094 gsd-power      sleep                                                    GNOME needs to lock the screen            delay
+
+7 inhibitors listed.

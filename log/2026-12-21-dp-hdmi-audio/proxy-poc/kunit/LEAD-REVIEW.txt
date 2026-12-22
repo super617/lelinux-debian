@@ -1,0 +1,25 @@
+Lead verification of isolated KUnit run, 2026-12-21
+
+The lead read the test source and compared SHA256 of both the PoC and test
+against the copies actually compiled into the isolated UML tree:
+  proxy: c852db63410d5c8d27211d013ddb731d5adba6ebe4f8b828feaf921d691df0a5
+  test:  ce26290548a31cec2b4bc1b79fe973143396ccfefb6bd658ef1154f7ecd2d456
+
+Independent rerun, from /tmp/hdmi-audio-proxy-kunit/src:
+  ./tools/testing/kunit/kunit.py run --kunitconfig=.kunitconfig \
+    --build_dir=/tmp/hdmi-audio-proxy-kunit/build --jobs=8 \
+    --raw_output=all --timeout=120 'hdmi-audio-proxy*'
+Result: exit 0, KTAP pass:5 fail:0 skip:0. Full worker output is run.log;
+independent raw output was /tmp/hdmi-audio-proxy-kunit/lead-run.log.
+
+This uses real kernel platform, ASoC and hdmi-codec code in UML; the test
+includes the actual PoC C source. Child registration failure is injected by a
+test-only wrapper. This does not exercise a DT node, a bound ALSA card,
+arm64 hardware, active audio, provider concurrency, ACP or any display.
+UML emitted console channel warnings; the injected -ENOMEM probe failure is
+expected. These are not evidence that the product design passes.
+
+The provider-design worker's proposal is not yet approved. In particular,
+UXD in the actual MSM DRM_BRIDGE_ATTACH_NO_CONNECTOR path cannot rely on its
+private connector as the source of ELD. Any provider integration must handle
+the actual bridge connector and avoid breaking UXC DRM helper/HPD ownership.

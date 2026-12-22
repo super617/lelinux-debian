@@ -1,0 +1,42 @@
+DP/HDMI audio candidate review, 2026-12-21
+
+Verdict: do not flash the candidate built in build.log. Source review found:
+- ACP can enable each display UCM device when a profile is activated even if
+  its jack is unavailable. The fallback routes are not a proven hotplug policy;
+  they may route display streams to WCD in some failure or transition cases.
+- JackControl reports availability; it does not prove that GNOME removes the
+  corresponding output node. Test actual UI and hotplug before claiming this.
+- Patch 0011 handles PRIMARY_MI2S_RX unconditionally in the shared machine
+  driver. It may alter other board/codec behavior and needs proper scope.
+- LT9611UXD's default ELD does not represent the actual bridge connector's
+  ELD. HPD initial/resume state and callback lifetime need review and testing.
+- Its panel-owned audio-only path has no HPD initialization, yet firmware sysfs
+  can reach uninitialized hardware state. Do not write that sysfs attribute.
+- Candidate build used patches 0001-0007 and 0011, excluding 0008-0010. The
+  latter have since been restored to the source directory; an unrestricted
+  rebuild changes the patch set. The build reused kernel 17/vendor 11 version
+  numbers, overwriting prior local repo packages and preventing version-based
+  differentiation from the target. Identify candidate artifacts by hash.
+
+Controlled A/B: on 44afa12f only, replaced the experimental board UCM with the
+committed UCM temporarily, leaving kernel and topology unchanged, and restarted
+user WirePlumber. wpctl then showed WCD9370 Line Out and the DMIC/Headset Mic
+sources, with no Dummy Output. Physical playback and capture were not tested.
+The board UCM remains a temporary manual override, not a packaged fix. Original
+board state and raw output: baseline-ab/README.txt and /root/audio-baseline-ab-
+20261221-1021/ on the board. Nothing was flashed to the board in this session.
+
+Adaptive carrier review: the candidate DTS HDMI DAI references UXD only;
+the actual pinned+patched UXC driver uses the DRM HDMI audio helper with the
+UXC device node and real connector ELD. Its codec cannot match the UXD-only
+phandle. UXD uses a separate codec and currently supplies default ELD. A panel
+can cause its uninitialized audio-only placeholder to bind even if UXD is not
+fitted. These are source findings; UXC and UXD audio are not hardware verified.
+The separate le2.1/kernel worktree is not the pinned build source and must not
+be used to infer the shipped UXC implementation.
+
+Next gate: establish an independently reproducible, isolated design; preserve
+0008-0010 without silently applying them. Demonstrate baseline audio regression
+on hardware, and design and test genuine plug/unplug UI behavior before changing
+or shipping the candidate. The panel-owned configuration does not establish
+that HDMI HPD can be observed without initializing the bridge hardware.

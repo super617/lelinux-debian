@@ -1,0 +1,12 @@
+--- out/quectel-pi-h1/kernel/src/sound/soc/codecs/Kconfig	2026-12-16 14:29:56.824684350 +0800
++++ /tmp/hdmi-audio-proxy-of-kunit/src/sound/soc/codecs/Kconfig	2026-12-21 11:30:12.287645795 +0800
+@@ -2929,4 +2929,9 @@
+ 	select SND_SOC_LPASS_MACRO_COMMON
+ 	tristate "Qualcomm TX Macro in LPASS(Low Power Audio SubSystem)"
+ 
++config HDMI_AUDIO_PROXY_KUNIT_TEST
++	bool "KUnit tests for the HDMI audio proxy PoC"
++	depends on KUNIT=y && SND_SOC
++	select SND_SOC_HDMI_CODEC
++
+ endmenu

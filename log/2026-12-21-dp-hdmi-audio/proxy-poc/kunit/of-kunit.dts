@@ -1,0 +1,21 @@
+/dts-v1/;
+
+/ {
+	model = "UML HDMI audio proxy OF KUnit";
+	compatible = "linux,uml-hdmi-audio-proxy-of-test";
+	#address-cells = <1>;
+	#size-cells = <1>;
+
+	hdmi-audio-proxy-of-test {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		proxy-good {
+			compatible = "quectel,pi-h1-hdmi-audio-proxy";
+		};
+
+		proxy-wrong {
+			compatible = "quectel,pi-h1-hdmi-audio-proxy-wrong";
+		};
+	};
+};

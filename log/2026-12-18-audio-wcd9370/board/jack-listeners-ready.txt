@@ -1,0 +1,7 @@
+boot_id=db531fa6-5f26-46dc-b3ae-99645b44bb80 uptime=211.08 1585.81
+ev_reader_pid=2511 dmesg_pid=2512
+1324 /tmp/jack-dmesg-w.log
+-rw-rw-rw- 1 root root 104687 Apr 14 07:02 /tmp/jack-dmesg-w.log
+-rw-rw-rw- 1 root root      0 Apr 14 07:02 /tmp/jack-ev.bin
+146
+cb5a680f005f1a0fdf5408293a71a035  -

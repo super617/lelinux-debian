@@ -1,0 +1,25 @@
+KTAP version 1
+1..1
+    KTAP version 1
+    # Subtest: hdmi-audio-proxy
+    # module: hdmi_audio_proxy_test
+    1..9
+    ok 1 hdmi_audio_proxy_no_provider_ops_test
+    ok 2 hdmi_audio_proxy_hook_plugged_cb_test
+    ok 3 hdmi_audio_proxy_remove_null_state_test
+    ok 4 hdmi_audio_proxy_platform_lifecycle_test
+quectel-hdmi-audio-proxy quectel-hdmi-audio-proxy.0.auto: probe with driver quectel-hdmi-audio-proxy failed with error -12
+    ok 5 hdmi_audio_proxy_probe_child_failure_test
+    ok 6 hdmi_audio_proxy_of_compatible_match_test
+    ok 7 hdmi_audio_proxy_of_wrong_compatible_test
+    ok 8 hdmi_audio_proxy_of_find_dai_test
+platform hdmi-audio-proxy-kunit-card: ASoC: driver name too long 'hdmi-audio-proxy-kunit' -> 'hdmi-audio-prox'
+hdmi-audio-codec hdmi-audio-codec.0.auto: ASoC error (-19): at snd_soc_dai_startup() on i2s-hifi
+ hdmi-audio-proxy-kunit-link: ASoC error (-19): at __soc_pcm_open() on hdmi-audio-proxy-kunit-link
+hdmi-audio-codec hdmi-audio-codec.0.auto: ASoC error (-19): at snd_soc_dai_startup() on i2s-hifi
+ hdmi-audio-proxy-kunit-link: ASoC error (-19): at __soc_pcm_open() on hdmi-audio-proxy-kunit-link
+    ok 9 hdmi_audio_proxy_asoc_card_pcm_test
+# hdmi-audio-proxy: pass:9 fail:0 skip:0 total:9
+# Totals: pass:9 fail:0 skip:0 total:9
+ok 1 hdmi-audio-proxy
+reboot: System halted

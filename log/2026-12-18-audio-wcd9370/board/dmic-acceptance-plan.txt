@@ -1,0 +1,9 @@
+DMIC acceptance plan (pending lead coordination; no capture run):
+1) Quiet/control 5s clip (same mixer state; no user voice/stimulus):
+   timeout 15 arecord -D hw:0,1 -f S16_LE -r 48000 -c 2 -d 5 /tmp/dmic-quiet-5s.wav
+2) Known acoustic stimulus 5s clip (only after lead GO / user coordination):
+   timeout 15 arecord -D hw:0,1 -f S16_LE -r 48000 -c 2 -d 5 /tmp/dmic-stim-5s.wav
+   (if known tone/prompt: record exact stimulus start/end timestamps relative to arecord start; e.g. generate tone externally or user speaks)
+Analysis for both clips (same script):
+   discard first 500 ms (24000 frames at 48 kHz); per-channel RMS/peak; clipping count (abs sample >= 32767 or >=32760 convention); steady-state windowed RMS; FFT top bins; compare stimulus vs quiet baseline delta and channel symmetry.
+Do not change gain/routing between clips; UCM/mixer state fixed.

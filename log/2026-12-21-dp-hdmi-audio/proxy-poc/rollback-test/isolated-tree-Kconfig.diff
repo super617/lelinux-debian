@@ -1,0 +1,12 @@
+--- /tmp/hdmi-audio-proxy-of-kunit/src/sound/soc/codecs/Kconfig	2026-12-21 11:30:12.287645795 +0800
++++ /tmp/hdmi-codec-rollback-ab-kunit/src/sound/soc/codecs/Kconfig	2026-12-21 12:08:30.333762760 +0800
+@@ -2934,4 +2934,9 @@
+ 	depends on KUNIT=y && SND_SOC
+ 	select SND_SOC_HDMI_CODEC
+ 
++config HDMI_CODEC_ROLLBACK_KUNIT_TEST
++	bool "KUnit tests for hdmi-codec startup rollback"
++	depends on KUNIT=y && SND_SOC
++	select SND_SOC_HDMI_CODEC
++
+ endmenu

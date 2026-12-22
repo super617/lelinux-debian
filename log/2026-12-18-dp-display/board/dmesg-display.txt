@@ -1,0 +1,55 @@
+=== dmesg display/dp/typec/sbu/pmic_glink/eud/drm ===
+[    1.024996] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@ae90000
+[    1.044550] /soc@0/eud@88e0000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    1.052268] /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/eud@88e0000
+[    1.098053] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@ae90000
+[    1.250469] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    1.265837] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    1.277566] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    1.290451] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    2.044671] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@ae90000
+[    2.065940] /soc@0/eud@88e0000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    2.074254] /soc@0/eud@88e0000: Fixed dependency cycle(s) with /soc@0/usb@a600000
+[    2.089734] /soc@0/usb@a600000: Fixed dependency cycle(s) with /soc@0/eud@88e0000
+[    2.136808] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@ae90000
+[    2.289419] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    2.304793] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    2.316554] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    2.329435] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    2.456539] /pmic-glink/connector@0: Fixed dependency cycle(s) with /soc@0/eud@88e0000
+[    4.864983] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    4.926900] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 88e8000.phy for /pmic-glink/connector@0
+[    4.946494] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier usb-1-sbu-mux for /pmic-glink/connector@0
+[    5.221369] qcom_eud 88e0000.eud: error -ENODEV: failed to get controller node for port 1
+[    5.221570] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 88e0000.eud for /pmic-glink/connector@0
+[    6.135125] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@ae90000
+[    6.279303] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    6.288965] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    6.298606] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    7.897915] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[    8.169703] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops [msm])
+[    8.185117] msm_dpu ae01000.display-controller: bound ae90000.displayport-controller (ops msm_dp_display_comp_ops [msm])
+[    8.235712] msm_dpu ae01000.display-controller: bound 3d00000.gpu (ops a3xx_ops [msm])
+[    8.259959] [drm:dpu_kms_hw_init:1196] dpu hardware revision:0x70020000
+[    8.273634] [drm] Initialized msm 1.13.0 for ae01000.display-controller on minor 0
+[    8.283584] msm_dpu ae01000.display-controller: [drm:adreno_request_fw [msm]] loaded qcom/a660_sqe.fw from new location
+[    8.295273] msm_dpu ae01000.display-controller: [drm:adreno_request_fw [msm]] loaded qcom/a660_gmu.bin from new location
+[    8.313066] [drm] Loaded GMU firmware v3.1.10
+[    8.412556] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[    8.417060] synth uevent: /devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-bat: failed to send uevent
+[    8.448447] synth uevent: /devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-usb: failed to send uevent
+[    8.481077] synth uevent: /devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-wls: failed to send uevent
+=== dmesg invalid resource ===
+[    6.279303] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    6.288965] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    6.298606] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+=== dmesg errors/warnings (display-related) ===
+[    4.926900] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 88e8000.phy for /pmic-glink/connector@0
+[    4.946494] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier usb-1-sbu-mux for /pmic-glink/connector@0
+[    5.221570] qcom_pmic_glink pmic-glink: Failed to create device link (0x180) with supplier 88e0000.eud for /pmic-glink/connector@0
+[    6.279303] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    6.288965] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    6.298606] msm-dp-display ae90000.displayport-controller: error -EINVAL: invalid resource (null)
+[    8.417060] synth uevent: /devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-bat: failed to send uevent
+[    8.448447] synth uevent: /devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-usb: failed to send uevent
+[    8.481077] synth uevent: /devices/platform/pmic-glink/pmic_glink.power-supply.0/power_supply/qcom-battmgr-wls: failed to send uevent

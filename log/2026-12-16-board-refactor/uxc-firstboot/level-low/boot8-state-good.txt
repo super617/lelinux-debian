@@ -1,0 +1,162 @@
+plane[48]: plane-0
+	crtc=crtc-0
+	fb=77
+		allocated by = gnome-shell
+		refcount=2
+		format=XR30 little-endian (0x30335258)
+		modifier=0x500000000000001
+		size=1920x1080
+		layers:
+			size[0]=1920x1080
+			pitch[0]=7680
+			offset[0]=0
+			obj[0]:
+				name=0
+				refcount=4
+				start=00103837
+				size=10485760
+				imported=no
+	crtc-pos=1920x1080+0+0
+	src-pos=1920.000000x1080.000000+0.000000+0.000000
+	rotation=1
+	normalized-zpos=0
+	color-encoding=ITU-R BT.601 YCbCr
+	color-range=YCbCr limited range
+	color_mgmt_changed=0
+	color-pipeline=0
+	stage=1
+	sspp[0]=sspp_8
+	multirect_mode[0]=none
+	multirect_index[0]=solo
+	src[0]=1920x1080+0+0
+	dst[0]=1920x1080+0+0
+plane[54]: plane-1
+	crtc=(null)
+	fb=0
+	crtc-pos=0x0+0+0
+	src-pos=0.000000x0.000000+0.000000+0.000000
+	rotation=1
+	normalized-zpos=0
+	color-encoding=ITU-R BT.601 YCbCr
+	color-range=YCbCr limited range
+	color_mgmt_changed=0
+	color-pipeline=0
+	stage=0
+plane[60]: plane-2
+	crtc=crtc-0
+	fb=79
+		allocated by = KMS thread
+		refcount=2
+		format=AR24 little-endian (0x34325241)
+		modifier=0x0
+		size=512x512
+		layers:
+			size[0]=512x512
+			pitch[0]=2048
+			offset[0]=0
+			obj[0]:
+				name=0
+				refcount=4
+				start=00107078
+				size=1048576
+				imported=no
+	crtc-pos=512x512+1725+971
+	src-pos=512.000000x512.000000+0.000000+0.000000
+	rotation=1
+	normalized-zpos=1
+	color-encoding=ITU-R BT.601 YCbCr
+	color-range=YCbCr limited range
+	color_mgmt_changed=0
+	color-pipeline=0
+	stage=2
+	sspp[0]=sspp_9
+	multirect_mode[0]=none
+	multirect_index[0]=solo
+	src[0]=195x109+0+0
+	dst[0]=195x109+1725+971
+plane[66]: plane-3
+	crtc=(null)
+	fb=0
+	crtc-pos=0x0+0+0
+	src-pos=0.000000x0.000000+0.000000+0.000000
+	rotation=1
+	normalized-zpos=0
+	color-encoding=ITU-R BT.601 YCbCr
+	color-range=YCbCr limited range
+	color_mgmt_changed=0
+	color-pipeline=0
+	stage=0
+crtc[72]: crtc-0
+	enable=1
+	active=1
+	self_refresh_active=0
+	planes_changed=1
+	mode_changed=0
+	active_changed=0
+	connectors_changed=0
+	color_mgmt_changed=0
+	plane_mask=5
+	connector_mask=1
+	encoder_mask=1
+	mode: "1920x1080": 60 148500 1920 2008 2052 2200 1080 1084 1089 1125 0x40 0xa
+	background_color=ffff000000000000
+	lm[0]=2
+	ctl[0]=0
+	lm[1]=3
+	ctl[1]=0
+crtc[73]: crtc-1
+	enable=0
+	active=0
+	self_refresh_active=0
+	planes_changed=0
+	mode_changed=0
+	active_changed=0
+	connectors_changed=0
+	color_mgmt_changed=0
+	plane_mask=0
+	connector_mask=0
+	encoder_mask=0
+	mode: "": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+	background_color=ffff000000000000
+connector[36]: HDMI-A-1
+	crtc=crtc-0
+	self_refresh_aware=0
+	interlace_allowed=0
+	ycbcr_420_allowed=0
+	max_requested_bpc=0
+	colorspace=Default
+	broadcast_rgb=Automatic
+	is_limited_range=n
+	output_bpc=0
+	output_format=RGB
+	tmds_char_rate=0
+connector[38]: DP-1
+	crtc=(null)
+	self_refresh_aware=0
+	interlace_allowed=0
+	ycbcr_420_allowed=1
+	max_requested_bpc=0
+	colorspace=Default
+connector[41]: DP-2
+	crtc=(null)
+	self_refresh_aware=0
+	interlace_allowed=0
+	ycbcr_420_allowed=1
+	max_requested_bpc=0
+	colorspace=Default
+connector[43]: Writeback-1
+	crtc=(null)
+	self_refresh_aware=0
+	interlace_allowed=0
+	ycbcr_420_allowed=0
+	max_requested_bpc=0
+	colorspace=Default
+resource mapping:
+	pingpong=# # 72 72 - - - - - - - - - 
+	mixer=# - 72 72 - - - - 
+	ctl=72 # # # - - - - 
+	dspp=# - - - - - - - 
+	dsc=# - - - - - - - 
+	cdm=# 
+	sspp=# - - - - - - - 72 72 # - - - - - 
+	cwb=- - - - 

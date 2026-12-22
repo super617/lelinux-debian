@@ -1,0 +1,18 @@
+KTAP version 1
+1..1
+    KTAP version 1
+    # Subtest: stream-experiment
+    # module: stream_experiment_kunit
+    1..2
+    ok 1 stream_experiment_endpoint_model_test
+    # stream_experiment_hdmi_asoc_detach_reconnect_test: ASSERTION FAILED at sound/soc/codecs/stream-experiment-kunit.c:655
+    Expected wait_for_completion_timeout(&c->detach_done, msecs_to_jiffies(100)) == 0, but
+        wait_for_completion_timeout(&c->detach_done, msecs_to_jiffies(100)) == 10 (0xa)
+    not ok 2 stream_experiment_hdmi_asoc_detach_reconnect_test
+# stream-experiment: pass:1 fail:1 skip:0 total:2
+# Totals: pass:1 fail:1 skip:0 total:2
+not ok 1 stream-experiment
+reboot: System halted
+
+[12:45:47] Elapsed time: 9.437s total, 0.001s configuring, 9.322s building, 0.114s running
+

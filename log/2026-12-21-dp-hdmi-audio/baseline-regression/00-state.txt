@@ -1,0 +1,27 @@
+=== date host ===
+2026-12-21T10:27:20+08:00
+=== HiFi.conf md5/stat ===
+c9ca891231285e33fcb33007500830b4  /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+root:root 644 3036 2026-12-21 10:21:31.275333713 +0800
+=== tplg hashes ===
+d4f2db76918c0177aea1c31f8e631c11  /usr/lib/firmware/qcom/qcm6490/Quectel-Pi-H1-tplg.bin
+2fd1bddb9ddba0daa3cef165d01208be  /usr/lib/firmware/qcom/qcm6490/QCM6490-IDP-tplg.bin
+-rw-r--r-- 1 root root 27824 Dec 19 19:13 /usr/lib/firmware/qcom/qcm6490/Quectel-Pi-H1-tplg.bin
+=== cards ===
+ 0 [QuectelPiH1    ]: qcm6490 - Quectel-Pi-H1
+                      Quectel-Pi-H1
+00-00: MultiMedia1 Playback (*) :  : playback 1
+00-01: MultiMedia2 Capture (*) :  : capture 1
+00-02: MultiMedia3 Playback (*) :  : playback 1
+00-03: MultiMedia4 Capture (*) :  : capture 1
+00-04: MultiMedia5 Playback (*) :  : playback 1
+=== dpkg -V vendor ===
+??5??????   /usr/share/alsa/ucm2/Qualcomm/qcm6490/Quectel-Pi-H1/HiFi.conf
+=== sys load / audio procs ===
+   4419 gnome-i+ pipewire        /usr/bin/pipewire
+   4421 gnome-i+ wireplumber     /usr/bin/wireplumber
+   4422 gnome-i+ pipewire-pulse  /usr/bin/pipewire-pulse
+   7815 p        pipewire        /usr/bin/pipewire
+   7824 p        pipewire        /usr/bin/pipewire -c filter-chain.conf
+   7825 p        pipewire-pulse  /usr/bin/pipewire-pulse
+   9417 p        wireplumber     /usr/bin/wireplumber

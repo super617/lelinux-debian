@@ -1,0 +1,13 @@
+d9f228ae-596b-4cc5-ad7f-fef3dd62de2b
+#14quecpih1 SMP PREEMPT Fri Dec 18 14:48:34 UTC 2026
+ 0 [QuectelPiH1    ]: qcm6490 - Quectel-Pi-H1
+                      Quectel-Pi-H1
+Status: install ok installed
+Version: 7.2.0-qcom-next-20260826-14quecpih1
+IdleAction=ignore
+IdleActionSec=0
+/etc/dconf/db/local.d/00-no-suspend:sleep-inactive-ac-type='nothing'
+/etc/dconf/db/local.d/00-no-suspend:sleep-inactive-battery-type='nothing'
+/etc/dconf/db/local.d/00-no-suspend:sleep-inactive-ac-timeout=0
+/etc/dconf/db/local.d/00-no-suspend:sleep-inactive-battery-timeout=0
+ 19:39:01 up 1 min,  0 users,  load average: 1.03, 0.35, 0.12

@@ -1,0 +1,53 @@
+Verb.HiFi {
+	Comment "HiFi quality Music"
+	Device.Headphones {
+		Comment "Headphones playback"
+		ConflictingDevices [
+			"Line Out"
+		]
+		Values {
+			CaptureCTL "_ucm0001.hw:QuectelPiH1"
+			JackControl "Headphone Jack"
+			PlaybackCTL "_ucm0001.hw:QuectelPiH1"
+			PlaybackMixerElem HP
+			PlaybackPCM "_ucm0001.hw:QuectelPiH1,2"
+			PlaybackPriority 200
+			TQ HiFi
+		}
+	}
+	Device."Headset Mic" {
+		Comment "Headset microphone"
+		Values {
+			CaptureCTL "_ucm0001.hw:QuectelPiH1"
+			CaptureMixerElem ADC2
+			CapturePCM "_ucm0001.hw:QuectelPiH1,3"
+			CapturePriority 100
+			JackControl "Mic Jack"
+			PlaybackCTL "_ucm0001.hw:QuectelPiH1"
+			TQ HiFi
+		}
+	}
+	Device.Mic {
+		Comment "On-board digital microphone (LPI_DMIC1)"
+		Values {
+			CaptureCTL "_ucm0001.hw:QuectelPiH1"
+			CapturePCM "_ucm0001.hw:QuectelPiH1,1"
+			CapturePriority 100
+			PlaybackCTL "_ucm0001.hw:QuectelPiH1"
+			TQ HiFi
+		}
+	}
+	Device."Line Out" {
+		Comment "Line Out playback (WCD9370 AUX)"
+		ConflictingDevices [
+			Headphones
+		]
+		Values {
+			CaptureCTL "_ucm0001.hw:QuectelPiH1"
+			PlaybackCTL "_ucm0001.hw:QuectelPiH1"
+			PlaybackPCM "_ucm0001.hw:QuectelPiH1,2"
+			PlaybackPriority 100
+			TQ HiFi
+		}
+	}
+}

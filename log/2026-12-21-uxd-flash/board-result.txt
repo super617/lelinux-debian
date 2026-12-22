@@ -1,0 +1,27 @@
+**** List of PLAYBACK Hardware Devices ****
+card 0: QuectelPiH1 [Quectel-Pi-H1], device 0: MultiMedia1 Playback (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: QuectelPiH1 [Quectel-Pi-H1], device 2: MultiMedia3 Playback (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: QuectelPiH1 [Quectel-Pi-H1], device 4: MultiMedia5 Playback (*) []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+---CTRL---
+numid=98,iface=CARD,name='DP0 Jack'
+numid=103,iface=CARD,name='HDMI Jack'
+numid=134,iface=MIXER,name='DISPLAY_PORT_RX_0 Audio Mixer MultiMedia5'
+numid=133,iface=MIXER,name='PRIMARY_MI2S_RX Audio Mixer MultiMedia1'
+numid=137,iface=MIXER,name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia1'
+numid=136,iface=MIXER,name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia3'
+numid=135,iface=MIXER,name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia5'
+---JACKS---
+numid=98,iface=CARD,name='DP0 Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=off
+numid=103,iface=CARD,name='HDMI Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=on
+---DEFERRED---
+17a10040.wifi	ath11k: failed to get rproc

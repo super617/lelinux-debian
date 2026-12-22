@@ -1,0 +1,16 @@
+=== final build rc summary, 2026-12-19 ===
+01 kernel build     KERNEL_RC=0   (16quecpih1, patches 0001-0007 only)
+03 kmods build      KMODS_RC=0
+04 vendor build     VENDOR_RC=0  (vendor 10)
+05 rootfs update    ROOTFS_RC=0  (KPKGS included image, headers, all 3 kmods, vendor; full list)
+07 make-uki         UKI_RC=0     (first run, used stale out/quectel-pi-h1/rootfs-x; superseded)
+08 make-flash-image FLASH_RC=0    (first run; superseded)
+09 rebuild          completed (no rc line emitted): kernel + rootfs update + UKI + flash after DTS dp-dai-link fix
+10 make-uki final   UKI_REBUILD_RC=0     (ROOTFS freshly extracted from final rootfs.tar)
+11 make-flash final FLASH_IMAGE_RC=0
+
+Final DTB fixes a real stale-UKI problem: the default tools/make-uki.sh ROOTFS=$OUT/rootfs-x
+was from 15:05 and still contained the pre-fix DTB (dp-dai-link present). Steps 10/11 rebuilt
+the UKI and both flash images from the final rootfs.tar (DTB 367224c4..., no dp-dai-link).
+No 0008/0009/0010 were applied; they were absent from the patches dir during all builds and
+are restored afterward.

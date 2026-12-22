@@ -1,0 +1,25 @@
+Lead review of OF KUnit follow-up, 2026-12-21
+
+Earlier UML 5/5 did not enable CONFIG_OF and only tested platform-name match;
+that result cannot prove DT matching or parent-OF-node DAI identity. This is a
+correction to any broader interpretation of the previous result.
+
+The follow-up enables CONFIG_OF=y and boots an isolated UML kernel with the
+fixture of-kunit.dtb. Test source SHA256 matches the compiled isolated copy:
+c5b683b0d8416de0e6de1bb7cf648056599f7bc089d0f79b1926c10e1733f786.
+The lead reviewed the new OF cases and KUnit cleanup actions, then independently
+reran the documented command in of-commands.txt (jobs=8): exit 0, pass 8,
+fail 0, skip 0. Raw worker output: of-run.log; independent output is
+/tmp/hdmi-audio-proxy-of-kunit/lead-run.log.
+
+The additional cases test compatible match without platform-name fallback,
+wrong-compatible rejection, and snd_soc_find_dai_with_mutex with correct parent
+OF node versus two unrelated nodes. This is UML with a synthetic DT fixture,
+not arm64 or the board DTB, and does not register a full ASoC card, test ACP,
+HDMI HPD/ELD, actual providers, or device unbind under an active stream.
+
+Provider lifecycle remains a blocker. A provider kref and module pin alone do
+not preserve hardware resources released by driver remove/devm. Detach must
+quiesce operations before resource teardown, and stream shutdown must target
+the provider that started that stream, not a newly attached one. No provider
+implementation is accepted until these paths and endpoint ownership are proven.

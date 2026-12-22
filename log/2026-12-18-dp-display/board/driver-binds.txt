@@ -1,0 +1,81 @@
+=== platform driver gpio_sbu_mux binds ===
+total 0
+drwxr-xr-x   2 root root    0 Apr 13 19:40 .
+drwxr-xr-x 409 root root    0 Jan  1  1970 ..
+--w-------   1 root root 4096 Apr 13 19:40 bind
+lrwxrwxrwx   1 root root    0 Apr 13 19:40 module -> ../../../../module/gpio_sbu_mux
+--w-------   1 root root 4096 Apr 13 19:38 uevent
+--w-------   1 root root 4096 Apr 13 19:40 unbind
+lrwxrwxrwx   1 root root    0 Apr 13 19:40 usb-1-sbu-mux -> ../../../../devices/platform/usb-1-sbu-mux
+=== msm dp / mdss / pmic_glink driver binds ===
+/sys/bus/platform/drivers/msm-dp-display/:
+total 0
+drwxr-xr-x   2 root root    0 Apr 13 19:40 .
+drwxr-xr-x 409 root root    0 Apr 13 19:40 ..
+lrwxrwxrwx   1 root root    0 Apr 13 19:40 ae90000.displayport-controller -> ../../../../devices/platform/soc@0/ae00000.display-subsystem/ae90000.displayport-controller
+lrwxrwxrwx   1 root root    0 Apr 13 19:40 module -> ../../../../module/msm
+--w-------   1 root root 4096 Apr 13 19:38 uevent
+
+/sys/bus/platform/drivers/msm-mdss/:
+total 0
+drwxr-xr-x   2 root root    0 Apr 13 19:40 .
+drwxr-xr-x 409 root root    0 Apr 13 19:40 ..
+lrwxrwxrwx   1 root root    0 Apr 13 19:40 ae00000.display-subsystem -> ../../../../devices/platform/soc@0/ae00000.display-subsystem
+--w-------   1 root root 4096 Apr 13 19:40 bind
+lrwxrwxrwx   1 root root    0 Apr 13 19:40 module -> ../../../../module/msm
+--w-------   1 root root 4096 Apr 13 19:38 uevent
+--w-------   1 root root 4096 Apr 13 19:40 unbind
+
+/sys/bus/platform/drivers/qcom_pmic_glink/:
+total 0
+drwxr-xr-x   2 root root    0 Apr 13 19:40 .
+drwxr-xr-x 409 root root    0 Apr 13 19:40 ..
+--w-------   1 root root 4096 Apr 13 19:40 bind
+lrwxrwxrwx   1 root root    0 Apr 13 19:40 module -> ../../../../module/pmic_glink
+lrwxrwxrwx   1 root root    0 Apr 13 19:40 pmic-glink -> ../../../../devices/platform/pmic-glink
+--w-------   1 root root 4096 Apr 13 19:38 uevent
+--w-------   1 root root 4096 Apr 13 19:40 unbind
+=== aux drivers altmode/ucsi ===
+/sys/bus/auxiliary/drivers/pmic_glink_altmode.pmic_glink_altmode/:
+total 0
+drwxr-xr-x  2 root root    0 Apr 13 19:40 .
+drwxr-xr-x 12 root root    0 Jan  1  1970 ..
+--w-------  1 root root 4096 Apr 13 19:40 bind
+lrwxrwxrwx  1 root root    0 Apr 13 19:40 module -> ../../../../module/pmic_glink_altmode
+lrwxrwxrwx  1 root root    0 Apr 13 19:40 pmic_glink.altmode.0 -> ../../../../devices/platform/pmic-glink/pmic_glink.altmode.0
+--w-------  1 root root 4096 Apr 13 19:38 uevent
+--w-------  1 root root 4096 Apr 13 19:40 unbind
+
+/sys/bus/auxiliary/drivers/ucsi_glink.pmic_glink_ucsi/:
+total 0
+drwxr-xr-x  2 root root    0 Apr 13 19:40 .
+drwxr-xr-x 12 root root    0 Apr 13 19:40 ..
+--w-------  1 root root 4096 Apr 13 19:40 bind
+lrwxrwxrwx  1 root root    0 Apr 13 19:40 module -> ../../../../module/ucsi_glink
+lrwxrwxrwx  1 root root    0 Apr 13 19:40 pmic_glink.ucsi.0 -> ../../../../devices/platform/pmic-glink/pmic_glink.ucsi.0
+--w-------  1 root root 4096 Apr 13 19:38 uevent
+--w-------  1 root root 4096 Apr 13 19:40 unbind
+=== typec mux waiting_for_supplier ===
+/sys/class/typec_mux/88e8000.phy-mux/waiting_for_supplier: 0
+
+/sys/class/typec_mux/88e8000.phy-switch/waiting_for_supplier: 0
+
+/sys/class/typec_mux/usb-1-sbu-mux-mux/waiting_for_supplier: 0
+
+/sys/class/typec_mux/usb-1-sbu-mux-switch/waiting_for_supplier: 0
+
+/sys/class/typec/port0/supplier:platform:88e0000.eud: cat: '/sys/class/typec/port0/supplier:platform:88e0000.eud': Is a directory
+
+/sys/class/typec/port0/supplier:platform:88e8000.phy: cat: '/sys/class/typec/port0/supplier:platform:88e8000.phy': Is a directory
+
+/sys/class/typec/port0/supplier:platform:usb-1-sbu-mux: cat: '/sys/class/typec/port0/supplier:platform:usb-1-sbu-mux': Is a directory
+
+/sys/class/typec/port0/waiting_for_supplier: 0
+
+0
+0
+0
+0
+=== usb role switch ===
+device
+=== device links ===

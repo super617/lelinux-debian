@@ -1,0 +1,86 @@
+=== final verification Sat Dec 19 03:50:28 PM CST 2026 ===
+DTB sha256: 367224c41ea52323f72df587003fa3d05791044d5e4c421f325ca7ed0de87f7b
+UKI sha256: ee20c2f8b94706bf5bf3b21c9ffdd8c982980ae610ed6c457768551136bff169
+rootfs.tar sha256: 1beeb79a77aa3257a0952be5051b7a6e287419a89aaf7bd021c477f190e0ac9a
+efi.img sha256: 30eec23ab9e46014af2ec483359f8689da4149e334f860593f8db67b8251ab19
+system-small.img sha256: 6196b919e1ec6b12ae6d23fa4eb5271e2914aba9bb725d053702372ae720746c
+topology tplg sha256: ac291154b401b252f6d9d8da69b8b59f5f99c5d8358b5d495507e051c1f4d99b size=22056 type=regular file
+lt9611uxd.ko sha256: 31592ccfef014f8d7f3ae72b71b9743784947996bd0b51ab0feaaf4e255fb124
+--- DTB checks ---
+hdmi-playback-dai-link count: 1
+dp-dai-link count: 0
+PRIMARY_MI2S phandle tuple: 
+mi2s0 pinctrl states: 5
+sbu mux nodes: 3
+dp-connector count: 0
+--- rootfs checks ---
+HDMI UCM lines:
+19:SectionDevice."HDMI" {
+23:		cset "name='PRIMARY_MI2S_RX Audio Mixer MultiMedia1' 1"
+27:		cset "name='PRIMARY_MI2S_RX Audio Mixer MultiMedia1' 0"
+topology device16/PRIMARY strings:
+device16.i2s_rx1
+device16.logger1
+PRIMARY_MI2S_RX Audio Mixer
+driver module strings:
+audio_only
+lt9611uxd_audio_get_eld
+--- UKI embedded payload match ---
+.dtb: embedded=367224c41ea52323f72df587003fa3d05791044d5e4c421f325ca7ed0de87f7b expected=367224c41ea52323f72df587003fa3d05791044d5e4c421f325ca7ed0de87f7b match=True
+.linux: embedded=01dff5fa5f95c3f78bda3d13a9c910da5560bbf3ac5c5970631f9b8ba4ae87d6 expected=01dff5fa5f95c3f78bda3d13a9c910da5560bbf3ac5c5970631f9b8ba4ae87d6 match=True
+.initrd: embedded=238a5f18a1c21c66a9e1771698f0dbefc20d21ed71cbd58d17a96c64c7765f08 expected=238a5f18a1c21c66a9e1771698f0dbefc20d21ed71cbd58d17a96c64c7765f08 match=True
+--- patch state during build ---
+  0001-drm-register-quectel-pi-h1-display-drivers.patch
+  0001-dsi-bind-allow-missing-ext-bridge.patch
+  0002-lt9611uxc-respect-panel-arbitration.patch
+  0003-lt9611uxc-settle-edid-before-drm.patch
+  0004-drm-dpu-split-modes-single-lm-clock.patch
+  0005-drm-dpu-no-assume-merged-datapath.patch
+  0006-drm-dpu-check-mode-pingpong-dsc-width.patch
+  0007-sound-soc-wcd937x-separate-hph-pa-off-from-clsh-collapse.patch
+--- 0007 present in built source ---
+638:		usleep_range(5000, 5100);
+709:		usleep_range(5000, 5100);
+--- patches restored now ---
+0001-drm-register-quectel-pi-h1-display-drivers.patch
+0001-dsi-bind-allow-missing-ext-bridge.patch
+0002-lt9611uxc-respect-panel-arbitration.patch
+0003-lt9611uxc-settle-edid-before-drm.patch
+0004-drm-dpu-split-modes-single-lm-clock.patch
+0005-drm-dpu-no-assume-merged-datapath.patch
+0006-drm-dpu-check-mode-pingpong-dsc-width.patch
+0007-sound-soc-wcd937x-separate-hph-pa-off-from-clsh-collapse.patch
+0008-sound-soc-wcd-mbhc-v2-add-plug-state-poll-fallback.patch
+0009-sound-soc-wcd-mbhc-v2-classify-jack-by-ADC-before-reporting.patch
+0010-sound-soc-wcd937x-add-MBHC-suspend-shutdown-lifecycle.patch
+--- DTB phandle detail ---
+sound pinctrl-0 = <0x19a 0x19b 0x19c 0x19d>
+0x19a mi2s0-mclk-state gpio96 pri_mi2s
+0x19b mi2s0-sclk-state gpio97 mi2s0_sck
+0x19c mi2s0-ws-state gpio100 mi2s0_ws
+0x19d mi2s0-data0-state gpio98 mi2s0_data0
+hdmi cpu sound-dai = <0x19f 0x10>; 0x19f is q6apm-lpass-dais (q6apmbedai)
+--- UCM verb route ---
+
+	EnableSequence [
+		cset "name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia3' 1"
+		cset "name='MultiMedia4 Mixer TX_CODEC_DMA_TX_3' 1"
+		cset "name='MultiMedia2 Mixer VA_CODEC_DMA_TX_0' 1"
+	]
+
+	DisableSequence [
+		cset "name='RX_CODEC_DMA_RX_0 Audio Mixer MultiMedia3' 0"
+		cset "name='MultiMedia4 Mixer TX_CODEC_DMA_TX_3' 0"
+		cset "name='MultiMedia2 Mixer VA_CODEC_DMA_TX_0' 0"
+--- local-repo versions ---
+linux-headers-7.2.0-qcom-next-20260826 7.2.0-qcom-next-20260826-16quecpih1
+linux-image-7.2.0-qcom-next-20260826 7.2.0-qcom-next-20260826-16quecpih1
+quectel-pi-h1-vendor 10+7.2.0-qcom-next-20260826-16quecpih1
+--- rootfs installed versions ---
+linux-image-7.2.0-qcom-next-20260826 7.2.0-qcom-next-20260826-16quecpih1
+linux-headers-7.2.0-qcom-next-20260826 7.2.0-qcom-next-20260826-16quecpih1
+quectel-pi-h1-vendor 10+7.2.0-qcom-next-20260826-16quecpih1
+quectel-pi-h1-kmod-goodix-ts 7.2.0-qcom-next-20260826-16quecpih1
+quectel-pi-h1-kmod-wlan 7.2.0-qcom-next-20260826-16quecpih1
+quectel-pi-h1-kmod-yt6801 7.2.0-qcom-next-20260826-16quecpih1
+deb DTB dp-dai-link=0 hdmi=1

@@ -1,0 +1,35 @@
+---host-date---
+Mon Dec 21 05:33:27 PM CST 2026
+---adb---
+List of devices attached
+
+---ssh---
+Warning: Permanently added '192.168.3.114' (ED25519) to the list of known hosts.
+---sys---
+ 17:33:11 up 0 min,  1 user,  load average: 3.23, 0.72, 0.24
+Linux debian 7.2.0-qcom-next-20260826 #18quecpih1 SMP PREEMPT Mon Dec 21 08:45:48 UTC 2026 aarch64 GNU/Linux
+e2d68ae0-0756-4ecd-b1f8-a3922b7f1d01
+---module---
+dwc3_qcom              20480  2
+qcom_eud               20480  1 dwc3_qcom
+ 04 00 00 00 14 00 00 00 03 00 00 00 47 4e 55 00
+ 13 fd c2 3a be ca 57 96 7f c3 f0 f6 c2 7e 80 a3
+ ae 09 af c9
+---net---
+eth0             UP             192.168.3.114/24 fe80::28e1:79df:d5ad:ac87/64 
+default via 192.168.3.1 dev eth0 proto dhcp src 192.168.3.114 metric 100 
+192.168.3.0/24 dev eth0 proto kernel scope link src 192.168.3.114 metric 100 
+active
+active
+---drm---
+card0-DP-1 status=disconnected enabled=disabled
+card0-HDMI-A-1 status=disconnected enabled=disabled
+---typec---
+host [device]
+source [sink]
+normal
+---dmesg---
+[    0.477790] thermal_sys: Registered thermal governor 'step_wise'
+[    0.477797] thermal_sys: Registered thermal governor 'power_allocator'
+---temp---
+TEMP_DONE

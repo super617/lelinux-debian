@@ -1,0 +1,29 @@
+boot_id=cc43c52e-9a2e-4e58-a380-2b09cc9e389b
+ 19:39:09 up 1 min,  0 users,  load average: 1.63, 0.72, 0.27
+7.2.0-qcom-next-20260826
+---card---
+ 0 [QuectelPiH1    ]: qcm6490 - Quectel-Pi-H1
+                      Quectel-Pi-H1
+---controls-jack---
+numid=97,iface=CARD,name='DP0 Jack'
+numid=102,iface=CARD,name='HDMI Jack'
+numid=96,iface=CARD,name='Headphone Jack'
+numid=95,iface=CARD,name='Mic Jack'
+---dmesg-audio---
+[    9.186174] panel not connected (-6), DSI stays on LT9611
+[    9.706797] lt9611uxd 0-0041: Failed to write unlock register: -6
+[    9.715922] lt9611uxd 0-0041: failed to read chip id.
+[    9.723233] lt9611uxc 0-002b: failed to parse device tree
+[   10.164271] lt9611uxc 0-002b: failed to parse device tree
+[   11.084228] lt9611uxc 0-002b: LT9611 revision: 0x17.04.93
+[   11.148709] lt9611uxc 0-002b: LT9611 version: 0x50
+[   12.775663] lt9611uxc 0-002b: HPD without EDID, resetting MCU (0)
+[   16.742308] qcom-apm gprsvc:service:2:1: CMD timeout for [1001021] opcode
+[   16.866910] snd-sc8280xp sound: ASoC: Parent card not yet available, widget card binding deferred
+[   16.887939] hdmi-audio-codec hdmi-audio-codec.2.auto: ASoC: sink widget TX overwritten
+[   16.973667] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0
+[   17.044781] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0
+[   17.162628] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0
+[   17.244005] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0
+[   17.354842] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0
+[   17.357681] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0

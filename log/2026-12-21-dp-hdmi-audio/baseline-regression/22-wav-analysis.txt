@@ -1,0 +1,11 @@
+FILE=log/2026-12-21-dp-hdmi-audio/baseline-regression/21-dmic-hw0,1-48k-s16le-c2-5s.wav
+CHANNELS=2 SAMPLE_WIDTH=2 RATE=48000 FRAMES=240000 DURATION=5.000s
+--- FULL RECORDING ---
+ch0: n=240000 rms_lsb=238.897 peak_lsb=8424 min=-1353 max=8424 mean=-3.487
+ch1: n=240000 rms_lsb=238.884 peak_lsb=8423 min=-1354 max=8423 mean=-3.487
+--- AFTER DROPPING FIRST 0.5s (frames >= 24000) ---
+ch0: n=216000 rms_lsb=191.861 peak_lsb=1059 min=-973 max=1059 mean=-0.527
+ch1: n=216000 rms_lsb=191.860 peak_lsb=1057 min=-972 max=1057 mean=-0.526
+--- 0.25s WINDOW MAX RMS (post 0.5s, per channel) ---
+ch0: max_quarter_sec_rms_lsb=248.551
+ch1: max_quarter_sec_rms_lsb=248.545

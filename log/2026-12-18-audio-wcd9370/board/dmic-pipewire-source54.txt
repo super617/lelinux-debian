@@ -1,0 +1,97 @@
+=== wpctl inspect 54 ===
+id 54, type PipeWire:Interface:Node
+    alsa.card = "0"
+    alsa.card_name = "Quectel-Pi-H1"
+    alsa.class = "generic"
+    alsa.device = "1"
+    alsa.driver_name = "snd_soc_sc8280xp"
+    alsa.id = "MultiMedia2 Capture (*)"
+    alsa.long_card_name = "Quectel-Pi-H1"
+    alsa.mixer_device = "_ucm0001.hw:QuectelPiH1"
+    alsa.name = ""
+    alsa.resolution_bits = "16"
+    alsa.subclass = "generic-mix"
+    alsa.subdevice = "0"
+    alsa.subdevice_name = "subdevice #0"
+    alsa.sync.id = "00000000:00000000:00000000:00000000"
+    api.alsa.card.longname = "Quectel-Pi-H1"
+    api.alsa.card.name = "Quectel-Pi-H1"
+    api.alsa.headroom = "1920"
+    api.alsa.open.ucm = "true"
+    api.alsa.path = "hw:QuectelPiH1,1"
+    api.alsa.pcm.card = "0"
+    api.alsa.pcm.stream = "capture"
+    api.alsa.period-num = "8"
+    api.alsa.period-size = "1920"
+  * client.id = "48"
+  * device.id = "49"
+    device.profile.description = "On-board digital microphone (LPI_DMIC1)"
+    device.profile.name = "HiFi: Mic: source"
+  * factory.id = "19"
+    factory.name = "api.alsa.pcm.source"
+  * media.class = "Audio/Source"
+  * node.description = "Built-in Audio On-board digital microphone (LPI_DMIC1)"
+  * node.name = "alsa_input.platform-sound.HiFi__Mic__source"
+    port.group = "capture"
+  * priority.session = "1728"
+=== pw-dump 54 ===
+      "change-mask": [ "input-ports", "output-ports", "state", "props", "params" ],
+      "state": "running",
+        "alsa.card": 0,
+        "alsa.card_name": "Quectel-Pi-H1",
+        "alsa.device": 1,
+        "api.alsa.card.longname": "Quectel-Pi-H1",
+        "api.alsa.card.name": "Quectel-Pi-H1",
+        "api.alsa.headroom": 1920,
+        "api.alsa.open.ucm": true,
+        "api.alsa.path": "hw:QuectelPiH1,1",
+        "api.alsa.pcm.card": 0,
+        "api.alsa.pcm.stream": "capture",
+        "api.alsa.period-num": 8,
+        "api.alsa.period-size": 1920,
+        "device.profile.description": "On-board digital microphone (LPI_DMIC1)",
+        "device.profile.name": "HiFi: Mic: source",
+        "factory.name": "api.alsa.pcm.source",
+        "media.class": "Audio/Source",
+        "node.description": "Built-in Audio On-board digital microphone (LPI_DMIC1)",
+        "node.name": "alsa_input.platform-sound.HiFi__Mic__source",
+        "object.path": "alsa:acp:QuectelPiH1:1:capture",
+            "name": "api.alsa.path",
+            "name": "api.alsa.period-size",
+            "name": "api.alsa.period-num",
+            "name": "api.alsa.headroom",
+            "name": "api.alsa.start-delay",
+            "name": "api.alsa.disable-mmap",
+            "name": "api.alsa.disable-batch",
+            "name": "api.alsa.disable-tsched",
+            "name": "api.alsa.use-chmap",
+            "name": "api.alsa.multi-rate",
+            "name": "api.alsa.htimestamp",
+            "type": "api.alsa.c-0",
+            "name": "api.alsa.htimestamp.max-errors",
+              "api.alsa.period-size",
+              "api.alsa.period-num",
+              "api.alsa.headroom",
+              "api.alsa.start-delay",
+              "api.alsa.disable-mmap",
+              "api.alsa.disable-batch",
+              "api.alsa.disable-tsched",
+              "api.alsa.use-chmap",
+              "api.alsa.multi-rate",
+              "api.alsa.htimestamp",
+              "api.alsa.htimestamp.max-errors",
+              "api.alsa.c-0"
+=== pcm1c status ===
+state: RUNNING
+owner_pid   : 2946
+trigger_time: 534.260139535
+tstamp      : 719.299931131
+delay       : 2815
+avail       : 2815
+avail_max   : 15359
+-----
+hw_ptr      : 8897279
+appl_ptr    : 8894464
+=== fd users ===
+                     USER        PID ACCESS COMMAND
+/dev/snd/pcmC0D1c:   p          2946 F...m pipewire

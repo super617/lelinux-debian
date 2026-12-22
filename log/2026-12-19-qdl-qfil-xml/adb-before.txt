@@ -1,0 +1,4 @@
+List of devices attached
+44afa12f	device
+ebaf82c6	device
+

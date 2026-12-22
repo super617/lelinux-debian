@@ -1,0 +1,10 @@
+--- out/quectel-pi-h1/kernel/src/sound/soc/codecs/Makefile
++++ /tmp/provider-state-kunit/src/sound/soc/codecs/Makefile
+@@ -644,6 +644,7 @@
+ obj-$(CONFIG_SND_SOC_NTP8918)	+= snd-soc-ntp8918.o
+ obj-$(CONFIG_SND_SOC_NTPFW)	+= snd-soc-ntpfw.o
+ obj-$(CONFIG_SND_SOC_HDMI_CODEC)	+= snd-soc-hdmi-codec.o
++obj-$(CONFIG_PROVIDER_STATE_KUNIT_TEST)	+= provider-state.o provider-state-kunit.o
+ obj-$(CONFIG_SND_SOC_PCM1681)	+= snd-soc-pcm1681.o
+ obj-$(CONFIG_SND_SOC_PCM1754)	+= snd-soc-pcm1754.o
+ obj-$(CONFIG_SND_SOC_PCM179X)	+= snd-soc-pcm179x-codec.o

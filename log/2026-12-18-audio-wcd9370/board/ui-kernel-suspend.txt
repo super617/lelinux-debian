@@ -1,0 +1,52 @@
+=== kernel dmesg suspend/PM ===
+[Tue Apr 14 03:38:02 2026] PM: genpd: Disabling unused power domains
+[Tue Apr 14 03:38:04 2026] pci 0000:01:00.0: ASPM: default states L1
+[Tue Apr 14 03:56:05 2026] PM: suspend entry (deep)
+[Tue Apr 14 03:56:05 2026] printk: Suspending console(s) (use no_console_suspend to debug)
+[Tue Apr 14 03:56:05 2026] hifDeviceSuspend: enter
+[Tue Apr 14 03:56:05 2026] fxpm, fxgmac_suspend callin
+[Tue Apr 14 03:56:05 2026] fxpm, fxgmac_suspend callout to sleep
+[Tue Apr 14 03:56:05 2026] fxpm, fxgmac_resume callin
+[Tue Apr 14 03:56:05 2026] fxpm, fxgmac_resume callout
+[Tue Apr 14 03:56:06 2026] PM: suspend exit
+=== systemd sleep units ===
+○ sleep.target - Sleep
+     Loaded: loaded (/usr/lib/systemd/system/sleep.target; static)
+     Active: inactive (dead)
+       Docs: man:systemd.special(7)
+
+Apr 14 03:56:05 debian systemd[1]: Reached target sleep.target - Sleep.
+Apr 14 03:56:06 debian systemd[1]: Stopped target sleep.target - Sleep.
+
+○ suspend.target - Suspend
+     Loaded: loaded (/usr/lib/systemd/system/suspend.target; static)
+     Active: inactive (dead)
+       Docs: man:systemd.special(7)
+
+Apr 14 03:56:06 debian systemd[1]: Reached target suspend.target - Suspend.
+Apr 14 03:56:06 debian systemd[1]: Stopped target suspend.target - Suspend.
+
+○ hibernate.target - System Hibernation
+     Loaded: loaded (/usr/lib/systemd/system/hibernate.target; static)
+     Active: inactive (dead)
+       Docs: man:systemd.special(7)
+
+○ hybrid-sleep.target - Hybrid Suspend+Hibernate
+     Loaded: loaded (/usr/lib/systemd/system/hybrid-sleep.target; static)
+     Active: inactive (dead)
+       Docs: man:systemd.special(7)
+=== wtmp/last suspend? ===
+Apr 14 03:38:10 debian systemd[1]: Starting systemd-logind.service - User Login Management...
+Apr 14 03:38:10 debian systemd-logind[675]: New seat seat0.
+Apr 14 03:38:10 debian systemd-logind[675]: Watching system buttons on /dev/input/event1 (pmic_pwrkey)
+Apr 14 03:38:10 debian systemd[1]: Started systemd-logind.service - User Login Management.
+Apr 14 03:38:11 debian systemd-logind[675]: New session c1 of user gnome-initial-setup.
+Apr 14 03:38:11 debian systemd-logind[675]: New session 1 of user gnome-initial-setup.
+Apr 14 03:38:32 debian systemd-logind[675]: New session 2 of user p.
+Apr 14 03:38:33 debian systemd-logind[675]: New session 3 of user p.
+Apr 14 03:38:36 debian systemd-logind[675]: Session c1 logged out. Waiting for processes to exit.
+Apr 14 03:38:36 debian systemd-logind[675]: Removed session c1.
+Apr 14 03:38:46 debian systemd-logind[675]: Removed session 1.
+Apr 14 03:56:05 debian systemd-logind[675]: Power key pressed short.
+Apr 14 03:56:05 debian systemd-logind[675]: The system will suspend now!
+Apr 14 03:56:06 debian systemd-logind[675]: Operation 'suspend' finished.

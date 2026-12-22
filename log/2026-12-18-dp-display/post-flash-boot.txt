@@ -1,0 +1,27 @@
+== wait for 44afa12f boot 2026-12-18T22:57:14+08:00 ==
+adb_device_after=31s
+--- adb devices ---
+List of devices attached
+44afa12f               device usb:4-2.2 transport_id:177
+ebaf82c6               device usb:4-2.4.1 transport_id:176
+
+--- boot_id / uname / dpkg / os-release ---
+bf154cb7-fa94-4b3d-81ef-594b8c9de653
+7.2.0-qcom-next-20260826
+#14quecpih1 SMP PREEMPT Fri Dec 18 14:48:34 UTC 2026
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+--- dpkg ---
+linux-headers-7.2.0-qcom-next-20260826	7.2.0-qcom-next-20260826-14quecpih1
+linux-image-7.2.0-qcom-next-20260826	7.2.0-qcom-next-20260826-14quecpih1
+quectel-pi-h1-kmod-goodix-ts	7.2.0-qcom-next-20260826-14quecpih1
+quectel-pi-h1-kmod-wlan	7.2.0-qcom-next-20260826-14quecpih1
+quectel-pi-h1-kmod-yt6801	7.2.0-qcom-next-20260826-14quecpih1
+quectel-pi-h1-vendor	9+7.2.0-qcom-next-20260826-14quecpih1
+--- sound ---
+ 0 [QuectelPiH1    ]: qcm6490 - Quectel-Pi-H1
+                      Quectel-Pi-H1
+--- autosuspend ---
+not-found
+      2 auto

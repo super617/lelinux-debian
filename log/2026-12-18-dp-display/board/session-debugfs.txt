@@ -1,0 +1,55 @@
+=== id/users ===
+uid=0(root) gid=0(root) groups=0(root)
+speech-dispatcher:x:105:29:Speech Dispatcher:/run/speech-dispatcher:/bin/false
+colord:x:106:112:colord colour management daemon:/var/lib/colord:/usr/sbin/nologin
+gnome-initial-setup:x:107:65534::/run/gnome-initial-setup/:/bin/false
+Debian-gdm:x:108:113:Gnome Display Manager:/var/lib/gdm3:/bin/false
+avahi:x:109:114:Avahi mDNS daemon:/run/avahi-daemon:/usr/sbin/nologin
+=== loginctl ===
+SESSION UID USER                SEAT  LEADER CLASS         TTY  IDLE SINCE
+      1 107 gnome-initial-setup -     864    manager-early -    no   -
+     c1 107 gnome-initial-setup seat0 852    greeter       tty1 no   -
+
+2 sessions listed.
+UID USER                LINGER STATE
+107 gnome-initial-setup no     active
+
+1 users listed.
+=== /run/user ===
+total 0
+drwxr-xr-x  3 root                root     60 Apr 13 19:38 .
+drwxr-xr-x 30 root                root    760 Apr 13 19:38 ..
+drwx------ 15 gnome-initial-setup nogroup 540 Apr 13 19:38 107
+=== debugfs mounts ===
+debugfs on /sys/kernel/debug type debugfs (rw,nosuid,nodev,noexec,relatime)
+drwx------ 55 root root 0 Jan  1  1970 /sys/kernel/debug
+asoc
+bdi
+block
+bluetooth
+cec
+cld
+clear_warn_once
+clk
+cmd-db
+debug_enabled
+devfreq
+device_component
+devices_deferred
+dma_buf
+dmaengine
+dma_pools
+dri
+energy_model
+extfrag
+fault_around_bytes
+fuxi_0
+gpio
+hid
+hte
+i2c
+ieee80211
+iio
+interconnect
+kprobes
+mailbox

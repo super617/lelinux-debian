@@ -1,0 +1,115 @@
+=== WPCTL STATUS (user p) ===
+PipeWire 'pipewire-0' [1.6.9, p@debian, cookie:1468281590]
+ └─ Clients:
+        38. pipewire                            [1.6.9, p@debian, pid:7825]
+        47. WirePlumber                         [1.6.9, p@debian, pid:9417]
+        54. gnome-shell                         [1.6.9, p@debian, pid:7939]
+        55. GNOME Shell Volume Control          [1.6.9, p@debian, pid:7939]
+        56. GNOME Volume Control Media Keys     [1.6.9, p@debian, pid:8071]
+        57. Blueman                             [1.6.9, p@debian, pid:8099]
+        58. xdg-desktop-portal                  [1.6.9, p@debian, pid:8352]
+        59. wpctl                               [1.6.9, p@debian, pid:9743]
+        66. WirePlumber [export]                [1.6.9, p@debian, pid:9417]
+
+Audio
+ ├─ Devices:
+ │      65. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   67. Built-in Audio Line Out playback (WCD9370 AUX) [vol: 0.40]
+ │  
+ ├─ Sources:
+ │  *   68. Built-in Audio On-board digital microphone (LPI_DMIC1) [vol: 1.00]
+ │      69. Built-in Audio Headset microphone   [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Video
+ ├─ Devices:
+ │      34. Iris Encoder                        [v4l2]
+ │      35. Iris Decoder                        [v4l2]
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:
+=== WPCTL RC=0 ===
+=== ALSACCM DUMP ===
+Verb.HiFi {
+	Comment "HiFi quality Music"
+	Device.Headphones {
+		Comment "Headphones playback"
+		ConflictingDevices [
+			"Line Out"
+		]
+		Values {
+			CaptureCTL "_ucm0001.hw:QuectelPiH1"
+			JackControl "Headphone Jack"
+			PlaybackCTL "_ucm0001.hw:QuectelPiH1"
+			PlaybackMixerElem HP
+			PlaybackPCM "_ucm0001.hw:QuectelPiH1,2"
+			PlaybackPriority 200
+			TQ HiFi
+		}
+	}
+	Device."Headset Mic" {
+		Comment "Headset microphone"
+		Values {
+			CaptureCTL "_ucm0001.hw:QuectelPiH1"
+			CaptureMixerElem ADC2
+			CapturePCM "_ucm0001.hw:QuectelPiH1,3"
+			CapturePriority 100
+			JackControl "Mic Jack"
+			PlaybackCTL "_ucm0001.hw:QuectelPiH1"
+			TQ HiFi
+		}
+	}
+	Device.Mic {
+		Comment "On-board digital microphone (LPI_DMIC1)"
+		Values {
+			CaptureCTL "_ucm0001.hw:QuectelPiH1"
+			CapturePCM "_ucm0001.hw:QuectelPiH1,1"
+			CapturePriority 100
+			PlaybackCTL "_ucm0001.hw:QuectelPiH1"
+			TQ HiFi
+		}
+	}
+	Device."Line Out" {
+		Comment "Line Out playback (WCD9370 AUX)"
+		ConflictingDevices [
+			Headphones
+		]
+		Values {
+			CaptureCTL "_ucm0001.hw:QuectelPiH1"
+			PlaybackCTL "_ucm0001.hw:QuectelPiH1"
+			PlaybackPCM "_ucm0001.hw:QuectelPiH1,2"
+			PlaybackPriority 100
+			TQ HiFi
+		}
+	}
+}
+=== AMIXER CGET KEY ===
+AUX_RDAC Switch = numid=139,iface=MIXER,name='AUX_RDAC Switch'   ; type=BOOLEAN,access=rw------,values=1   : values=on 
+LO Switch = numid=23,iface=MIXER,name='LO Switch'   ; type=BOOLEAN,access=rw------,values=1   : values=on 
+RX INT2_1 MIX1 INP0 = numid=169,iface=MIXER,name='RX INT2_1 MIX1 INP0'   ; type=ENUMERATED,access=rw------,values=1,items=11   : values=5 
+RX INT2_2 MUX = numid=162,iface=MIXER,name='RX INT2_2 MUX'   ; type=ENUMERATED,access=rw------,values=1,items=7   : values=2 
+RX_MACRO RX0 MUX = numid=142,iface=MIXER,name='RX_MACRO RX0 MUX'   ; type=ENUMERATED,access=rw------,values=1,items=5   : values=1 
+RX_MACRO RX1 MUX = numid=143,iface=MIXER,name='RX_MACRO RX1 MUX'   ; type=ENUMERATED,access=rw------,values=1,items=5   : values=1 
+Headphone Jack = 
+Mic Jack = 
+DP0 Jack = 
+HPHL Switch = numid=21,iface=MIXER,name='HPHL Switch'   ; type=BOOLEAN,access=rw------,values=1   : values=off 
+HPHR Switch = numid=22,iface=MIXER,name='HPHR Switch'   ; type=BOOLEAN,access=rw------,values=1   : values=off 
+=== ACTIVE CLIENT STREAMS ===
+ │  *   67. Built-in Audio Line Out playback (WCD9370 AUX) [vol: 0.40]
+ └─ Streams:
+ └─ Streams:
+Settings
