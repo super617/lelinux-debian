@@ -1,3 +1,6 @@
 <?xml version="1.0" ?>
 <patches>
+  <!-- QFIL rejects an empty <patches> packet. Rewrite the existing first
+       EFI boot-sector byte (0xeb) so the patch step is a no-op. -->
+  <patch start_sector="6" byte_offset="0" physical_partition_number="0" size_in_bytes="1" value="235" filename="DISK" SECTOR_SIZE_IN_BYTES="4096" what="No-op: preserve the existing EFI boot-sector byte."/>
 </patches>
