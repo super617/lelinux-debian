@@ -1,0 +1,74 @@
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index 49f1c5372..d2310aa79 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -1307,12 +1307,18 @@ static int ucsi_register_partner(struct ucsi_connector *con)
+ 	return 0;
+ }
+ 
++static void ucsi_set_mode(struct ucsi_connector *con, int mode)
++{
++	if (!(con->ucsi->quirks & UCSI_NO_MODE_CONTROL))
++		typec_set_mode(con->port, mode);
++}
++
+ static void ucsi_unregister_partner(struct ucsi_connector *con)
+ {
+ 	if (!con->partner)
+ 		return;
+ 
+-	typec_set_mode(con->port, TYPEC_STATE_SAFE);
++	ucsi_set_mode(con, TYPEC_STATE_SAFE);
+ 	if (con->ucsi->ops->remove_partner_altmodes)
+ 		con->ucsi->ops->remove_partner_altmodes(con);
+ 
+@@ -1349,14 +1355,14 @@ static void ucsi_partner_change(struct ucsi_connector *con)
+ 	if (UCSI_CONSTAT(con, CONNECTED)) {
+ 		switch (UCSI_CONSTAT(con, PARTNER_TYPE)) {
+ 		case UCSI_CONSTAT_PARTNER_TYPE_DEBUG:
+-			typec_set_mode(con->port, TYPEC_MODE_DEBUG);
++			ucsi_set_mode(con, TYPEC_MODE_DEBUG);
+ 			break;
+ 		case UCSI_CONSTAT_PARTNER_TYPE_AUDIO:
+-			typec_set_mode(con->port, TYPEC_MODE_AUDIO);
++			ucsi_set_mode(con, TYPEC_MODE_AUDIO);
+ 			break;
+ 		default:
+ 			if (UCSI_CONSTAT(con, PARTNER_FLAG_USB))
+-				typec_set_mode(con->port, TYPEC_STATE_USB);
++				ucsi_set_mode(con, TYPEC_STATE_USB);
+ 		}
+ 
+ 		if (((con->ucsi->version >= UCSI_VERSION_3_0 &&
+diff --git a/drivers/usb/typec/ucsi/ucsi.h b/drivers/usb/typec/ucsi/ucsi.h
+index 6e1608d88..4b91d5b3e 100644
+--- a/drivers/usb/typec/ucsi/ucsi.h
++++ b/drivers/usb/typec/ucsi/ucsi.h
+@@ -509,6 +509,7 @@ struct ucsi {
+ 
+ /* USB4 connection can imply that USB communcation is supported */
+ #define UCSI_USB4_IMPLIES_USB	BIT(2)
++#define UCSI_NO_MODE_CONTROL	BIT(3)	/* Typec mux owned by pmic_glink_altmode */
+ };
+ 
+ #define UCSI_MAX_DATA_LENGTH(u) (((u)->version < UCSI_VERSION_2_0) ? 0x10 : 0xff)
+diff --git a/drivers/usb/typec/ucsi/ucsi_glink.c b/drivers/usb/typec/ucsi/ucsi_glink.c
+index 7fa039f0a..f7106d33e 100644
+--- a/drivers/usb/typec/ucsi/ucsi_glink.c
++++ b/drivers/usb/typec/ucsi/ucsi_glink.c
+@@ -379,13 +379,14 @@ static void pmic_glink_ucsi_destroy(void *data)
+ 
+ static unsigned long quirk_sc8180x = UCSI_NO_PARTNER_PDOS;
+ static unsigned long quirk_sc8280xp = UCSI_NO_PARTNER_PDOS | UCSI_DELAY_DEVICE_PDOS;
++static unsigned long quirk_qcm6490 = UCSI_NO_PARTNER_PDOS | UCSI_DELAY_DEVICE_PDOS | UCSI_NO_MODE_CONTROL;
+ static unsigned long quirk_sm8450 = UCSI_DELAY_DEVICE_PDOS;
+ static unsigned long quirk_x1e80100 = UCSI_DELAY_DEVICE_PDOS | UCSI_USB4_IMPLIES_USB;
+ 
+ static const struct of_device_id pmic_glink_ucsi_of_quirks[] = {
+ 	{ .compatible = "qcom,glymur-pmic-glink", .data = &quirk_sm8450, },
+ 	{ .compatible = "qcom,kaanapali-pmic-glink", .data = &quirk_sm8450, },
+-	{ .compatible = "qcom,qcm6490-pmic-glink", .data = &quirk_sc8280xp, },
++	{ .compatible = "qcom,qcm6490-pmic-glink", .data = &quirk_qcm6490, },
+ 	{ .compatible = "qcom,sc8180x-pmic-glink", .data = &quirk_sc8180x, },
+ 	{ .compatible = "qcom,sc8280xp-pmic-glink", .data = &quirk_sc8280xp, },
+ 	{ .compatible = "qcom,sm8350-pmic-glink", .data = &quirk_sc8180x, },

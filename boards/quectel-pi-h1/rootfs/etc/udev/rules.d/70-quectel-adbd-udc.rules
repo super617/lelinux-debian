@@ -1,0 +1,2 @@
+# Restart adbd when the UDC reappears after a Type-C host->device role switch.
+ACTION=="add", SUBSYSTEM=="udc", KERNEL=="a600000.usb", TAG+="systemd", ENV{SYSTEMD_WANTS}+="quectel-adbd-rebind.service"
