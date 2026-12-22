@@ -1,0 +1,28 @@
+[   10.671380] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set state_mode=0 svid=0 cur=0 want=2 dp_on=0 usb=1 dp=0 init=1
+[   10.671401] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set: SWITCH 0 -> 2
+[   38.174413] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set state_mode=4 svid=65281 cur=2 want=1 dp_on=0 usb=1 dp=0 init=1
+[   38.174452] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set: SWITCH 2 -> 1
+[   40.335955] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set state_mode=4 svid=65281 cur=1 want=1 dp_on=0 usb=0 dp=0 init=1
+[   40.335991] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set: same mode bail
+[   40.834172] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set state_mode=4 svid=65281 cur=1 want=1 dp_on=0 usb=0 dp=1 init=2
+[   40.834211] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set: same mode bail
+[   41.331332] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set state_mode=4 svid=65281 cur=1 want=1 dp_on=0 usb=0 dp=1 init=2
+[   41.331371] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set: same mode bail
+[   46.126633] qcom-qmp-combo-phy 88e8000.phy: DBG dp_power_on mode=1 usb=0 dp=1 init=2
+[   50.602004] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set state_mode=0 svid=0 cur=1 want=2 dp_on=1 usb=0 dp=1 init=2
+[   50.602027] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set: DELAYED cur=1 want=2
+[   55.038392] qcom-qmp-combo-phy 88e8000.phy: DBG dp_power_off mode=1 usb=0 dp=1 init=2
+[   55.038424] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set: SWITCH 1 -> 2
+[  199.590907] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set state_mode=4 svid=65281 cur=2 want=1 dp_on=0 usb=1 dp=0 init=1
+[  199.590947] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set: SWITCH 2 -> 1
+[  201.752965] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set state_mode=4 svid=65281 cur=1 want=1 dp_on=0 usb=0 dp=0 init=1
+[  201.752988] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set: same mode bail
+[  202.250990] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set state_mode=4 svid=65281 cur=1 want=1 dp_on=0 usb=0 dp=1 init=2
+[  202.251029] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set: same mode bail
+[  202.748264] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set state_mode=4 svid=65281 cur=1 want=1 dp_on=0 usb=0 dp=1 init=2
+[  202.748304] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set: same mode bail
+[  207.524939] qcom-qmp-combo-phy 88e8000.phy: DBG dp_power_on mode=1 usb=0 dp=1 init=2
+[  213.015723] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set state_mode=0 svid=0 cur=1 want=2 dp_on=1 usb=0 dp=1 init=2
+[  213.015743] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set: DELAYED cur=1 want=2
+[  217.354949] qcom-qmp-combo-phy 88e8000.phy: DBG dp_power_off mode=1 usb=0 dp=1 init=2
+[  217.354974] qcom-qmp-combo-phy 88e8000.phy: DBG typec_mux_set: SWITCH 1 -> 2

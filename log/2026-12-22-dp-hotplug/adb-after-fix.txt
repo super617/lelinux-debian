@@ -1,0 +1,4 @@
+List of devices attached
+MUSHI0001              device usb:4-2.4.1 transport_id:10
+ebaf82c6               device usb:4-2.2 transport_id:9
+
