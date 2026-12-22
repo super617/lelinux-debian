@@ -55,9 +55,24 @@ Files
   log/2026-12-22-dp-hotplug/adb-after-fix.txt
 
 Not yet verified / next steps
-  - The clean 0017 patch has been built as a module only (no warnings).
-  - A full ./build-firmware.sh with 0015+0016+0017 and the new rootfs files
-    (board.env BOARD_KERNEL_REV=19quecpih1, VENDOR_VER=14) has not been run.
-    The new rootfs files were only copied onto the running board for the
-    behavioral test above.
   - adbd offline recovery is via udev restart service, not an adbd source fix.
+
+Final clean build and flash (2026-12-22 14:46-14:55)
+  ./build-firmware.sh quectel-pi-h1 -> rc=0
+  efi.img sha256 b285ba3dcde68e35872d828954c5dec9b24eda7094cc6dc07faeefb1239fd1cd
+  linux-quectel-pi-h1.efi sha256 10660c995e1dfa672ebb0829d409a6cb62d34150968d7fa80f5fb9f6d64970e9
+  Flashed both efi and system through EDL with qdl (qdl rc=0).
+  Booted: uname #19quecpih1, linux-image 19quecpih1, vendor 15+...,
+  /dev/disk/by-partlabel/system grew to 114G, adb ebaf82c6 device.
+  Runtime module build-ids matched the build:
+    phy_qcom_qmp_combo 495d06ef10ad969ec0a6b538ebb5267d06f0a934
+    typec_ucsi 75ad18be05844d4aae141199a05d92e25b0375bf
+    ucsi_glink f2fa92d750741cac722707c93108a50156cf1f64
+    msm 1ec1fc524328d9629b2fef65a503b0f4abb0ab0f
+  Final-image DP -> PC hot-switch:
+    dmesg 183-196 s: xhci host showed monitor hub and SW4101C touch,
+    then xhci removed cleanly; no assume-dead/dpu errors.
+    At 14:54:40 quectel-adbd-rebind.service restarted adbd;
+    at 14:54:45 host enumerated 18d1:0100 ebaf82c6; adb device online.
+  Evidence: final-image-dmesg.txt, final-image-state.txt,
+            final-image-host-usb.txt, final-image-adb.txt.

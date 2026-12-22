@@ -1,0 +1,120 @@
+[   16.613756] simple-amplifier audio-amplifier: supply VCC not found, using dummy regulator
+[   16.613961] hdmi-audio-codec hdmi-audio-codec.2.auto: ASoC: sink widget TX overwritten
+[   16.617590] ALSA: Control name 'stream0.vol_ctrl0 MultiMedia1 Playback Volume' truncated to 'stream0.vol_ctrl0 MultiMedia1 Playback Volu'
+[   16.617658] ALSA: Control name 'stream2.vol_ctrl2 MultiMedia3 Playback Volume' truncated to 'stream2.vol_ctrl2 MultiMedia3 Playback Volu'
+[   16.617679] ALSA: Control name 'stream4.vol_ctrl4 MultiMedia5 Playback Volume' truncated to 'stream4.vol_ctrl4 MultiMedia5 Playback Volu'
+[   16.628163] input: Quectel-Pi-H1 Headset Jack as /devices/platform/sound/sound/card0/input6
+[   16.628237] input: Quectel-Pi-H1 DP0 Jack as /devices/platform/sound/sound/card0/input7
+[   16.628291] input: Quectel-Pi-H1 HDMI Jack as /devices/platform/sound/sound/card0/input8
+[   16.630424] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   16.711839] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0
+[   16.769265] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0
+[   16.881505] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0
+[   16.965053] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0
+[   17.066355] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0
+[   17.068851] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0
+[   17.232771] file system registered
+[   17.313828] rfkill: input handler disabled
+[   17.315266] read descriptors
+[   17.315275] bcdVersion must be 0x0100, stored in Little Endian order. Userspace driver should be fixed, accepting 0x0001 for compatibility.
+[   17.315277] bcdVersion must be 0x0100, stored in Little Endian order. Userspace driver should be fixed, accepting 0x0001 for compatibility.
+[   17.315280] read strings
+[   17.346078] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   17.705137] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[   17.708992] Bridge firewalling registered
+[   17.897940] Initializing XFRM netlink socket
+[   19.773186] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[   24.778709] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[   31.779157] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[   31.780117] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+[   32.361660] ath11k 17a10040.wifi: wcn6750 hw1.0
+[   32.365906] platform 17a10040.wifi: deferred probe pending: ath11k: failed to get rproc
+[   32.365926] gcc-sc7280 100000.clock-controller: sync_state() pending due to 3d6a000.gmu
+[   32.365931] gpu_cc-sc7280 3d90000.clock-controller: sync_state() pending due to 3d6a000.gmu
+[   32.365939] gcc-sc7280 100000.clock-controller: sync_state() pending due to 88d3000.clock-controller
+[   32.365982] qnoc-sc7280 1500000.interconnect: sync_state() pending due to 98c000.spi
+[   32.365985] qnoc-sc7280 9100000.interconnect: sync_state() pending due to 98c000.spi
+[   32.365988] qnoc-sc7280 interconnect: sync_state() pending due to 98c000.spi
+[   32.365990] qcom-rpmhpd 18200000.rsc:power-controller: sync_state() pending due to 98c000.spi
+[   32.365992] gcc-sc7280 100000.clock-controller: sync_state() pending due to 98c000.spi
+[   34.455436] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[   40.957608] rfkill: input handler enabled
+[   41.041972] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0
+[   41.109862] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0
+[   41.236573] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0
+[   41.292157] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0
+[   41.323483] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0
+[   41.324775] hdmi-audio-codec hdmi-audio-codec.3.auto: HDMI: Unknown ELD version 0
+[   41.779614] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[   43.885172] rfkill: input handler disabled
+[   55.778633] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[   75.777126] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  104.792049] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  147.778981] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed
+[  147.779933] regdmn_map_country_to_vos_regdmn: get regdmn for DB failed
+[  183.040946] dwc3-qcom a600000.usb: request 00000000e9551cb7 was not queued to ep0out
+[  183.158790] xhci-hcd xhci-hcd.4.auto: xHCI Host Controller
+[  183.158836] xhci-hcd xhci-hcd.4.auto: new USB bus registered, assigned bus number 2
+[  183.160901] xhci-hcd xhci-hcd.4.auto: hcc params 0x0230fe65 hci version 0x110 quirks 0x000080a000000010
+[  183.160956] xhci-hcd xhci-hcd.4.auto: irq 165, io mem 0x0a600000
+[  183.161091] xhci-hcd xhci-hcd.4.auto: xHCI Host Controller
+[  183.161106] xhci-hcd xhci-hcd.4.auto: new USB bus registered, assigned bus number 3
+[  183.161120] xhci-hcd xhci-hcd.4.auto: Host supports USB 3.0 SuperSpeed
+[  183.164066] hub 2-0:1.0: USB hub found
+[  183.164113] hub 2-0:1.0: 1 port detected
+[  183.169733] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  183.170634] usb usb3: We don't know the algorithms for LPM for this host, disabling LPM.
+[  183.171205] hub 3-0:1.0: USB hub found
+[  183.171234] hub 3-0:1.0: 1 port detected
+[  183.176049] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  184.582665] usb 2-1: new high-speed USB device number 2 using xhci-hcd
+[  184.763376] hub 2-1:1.0: USB hub found
+[  184.764006] hub 2-1:1.0: 4 ports detected
+[  184.771889] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  184.813109] usbcore: registered new device driver onboard-usb-dev
+[  185.058448] usb 2-1.1: new full-speed USB device number 3 using xhci-hcd
+[  185.219347] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  185.286005] usb 2-1.4: new full-speed USB device number 4 using xhci-hcd
+[  185.440730] input: Silicon Works Multi-touch SW4101C Touchscreen as /devices/platform/soc@0/a600000.usb/xhci-hcd.4.auto/usb2/2-1/2-1.4/2-1.4:1.0/0003:29BD:4101.0005/input/input9
+[  185.441170] input: Silicon Works Multi-touch SW4101C Mouse as /devices/platform/soc@0/a600000.usb/xhci-hcd.4.auto/usb2/2-1/2-1.4/2-1.4:1.0/0003:29BD:4101.0005/input/input10
+[  185.442324] hid-generic 0003:29BD:4101.0005: input,hidraw4: USB HID v1.11 Mouse [Silicon Works Multi-touch SW4101C] on usb-xhci-hcd.4.auto-1.4/input0
+[  185.447042] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  185.452696] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  185.502928] input: Silicon Works Multi-touch SW4101C as /devices/platform/soc@0/a600000.usb/xhci-hcd.4.auto/usb2/2-1/2-1.4/2-1.4:1.0/0003:29BD:4101.0005/input/input11
+[  185.503384] input: Silicon Works Multi-touch SW4101C Mouse as /devices/platform/soc@0/a600000.usb/xhci-hcd.4.auto/usb2/2-1/2-1.4/2-1.4:1.0/0003:29BD:4101.0005/input/input12
+[  185.503914] hid-multitouch 0003:29BD:4101.0005: input,hidraw4: USB HID v1.11 Mouse [Silicon Works Multi-touch SW4101C] on usb-xhci-hcd.4.auto-1.4/input0
+[  185.510536] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  192.749838] usb 2-1: USB disconnect, device number 2
+[  192.749870] usb 2-1.1: USB disconnect, device number 3
+[  192.762342] usb 2-1.4: USB disconnect, device number 4
+[  193.138591] usb 2-1: new high-speed USB device number 5 using xhci-hcd
+[  193.339646] hub 2-1:1.0: USB hub found
+[  193.340067] hub 2-1:1.0: 4 ports detected
+[  193.345486] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  193.626745] usb 2-1.1: new full-speed USB device number 6 using xhci-hcd
+[  193.757644] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  193.829778] usb 2-1.4: new full-speed USB device number 7 using xhci-hcd
+[  193.985815] input: Silicon Works Multi-touch SW4101C as /devices/platform/soc@0/a600000.usb/xhci-hcd.4.auto/usb2/2-1/2-1.4/2-1.4:1.0/0003:29BD:4101.0006/input/input13
+[  193.987141] input: Silicon Works Multi-touch SW4101C Mouse as /devices/platform/soc@0/a600000.usb/xhci-hcd.4.auto/usb2/2-1/2-1.4/2-1.4:1.0/0003:29BD:4101.0006/input/input14
+[  193.988118] hid-multitouch 0003:29BD:4101.0006: input,hidraw4: USB HID v1.11 Mouse [Silicon Works Multi-touch SW4101C] on usb-xhci-hcd.4.auto-1.4/input0
+[  193.992113] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  195.758677] usb 2-1: USB disconnect, device number 5
+[  195.758709] usb 2-1.1: USB disconnect, device number 6
+[  195.770287] usb 2-1.4: USB disconnect, device number 7
+[  195.803222] xhci-hcd xhci-hcd.4.auto: remove, state 4
+[  195.803246] usb usb3: USB disconnect, device number 1
+[  195.805433] xhci-hcd xhci-hcd.4.auto: USB bus 3 deregistered
+[  195.805501] xhci-hcd xhci-hcd.4.auto: remove, state 1
+[  195.805514] usb usb2: USB disconnect, device number 1
+[  196.285080] xhci-hcd xhci-hcd.4.auto: USB bus 2 deregistered
+[  196.395431] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  200.162821] dwc3-qcom a600000.usb: request 00000000dd9596c0 was not queued to ep0out
+[  200.199140] ffs_data_put(): freeing
+[  200.208846] unloading
+[  200.243339] file system registered
+[  200.271092] read descriptors
+[  200.271101] bcdVersion must be 0x0100, stored in Little Endian order. Userspace driver should be fixed, accepting 0x0001 for compatibility.
+[  200.271103] bcdVersion must be 0x0100, stored in Little Endian order. Userspace driver should be fixed, accepting 0x0001 for compatibility.
+[  200.271106] read strings
+[  200.303882] ath11k 17a10040.wifi: wcn6750 hw1.0
+[  211.791432] regdmn_map_country_to_vos_regdmn: get regdmn for XX failed

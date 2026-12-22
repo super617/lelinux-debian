@@ -1,0 +1,8 @@
+Dec 22 14:54:22.944345 hf-d-l-001857b kernel: usb 4-2.2: USB disconnect, device number 72
+Dec 22 14:54:45.073349 hf-d-l-001857b kernel: usb 4-2.2: new SuperSpeed USB device number 73 using xhci_hcd
+Dec 22 14:54:45.087347 hf-d-l-001857b kernel: usb 4-2.2: LPM exit latency is zeroed, disabling LPM.
+Dec 22 14:54:45.088344 hf-d-l-001857b kernel: usb 4-2.2: New USB device found, idVendor=18d1, idProduct=0100, bcdDevice= 7.02
+Dec 22 14:54:45.088548 hf-d-l-001857b kernel: usb 4-2.2: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+Dec 22 14:54:45.088673 hf-d-l-001857b kernel: usb 4-2.2: Product: debian_SN:ebaf82c6
+Dec 22 14:54:45.088800 hf-d-l-001857b kernel: usb 4-2.2: Manufacturer: Debian
+Dec 22 14:54:45.088924 hf-d-l-001857b kernel: usb 4-2.2: SerialNumber: ebaf82c6

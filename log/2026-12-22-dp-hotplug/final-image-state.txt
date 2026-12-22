@@ -1,0 +1,7 @@
+HDMI-A-1: connected enabled=enabled dpms=On
+DP-1: disconnected enabled=disabled dpms=Off
+host [device]
+source [sink]
+udc=configured
+adbd=active
+adbd_start=Tue 2026-12-22 14:54:44 CST
