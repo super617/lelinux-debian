@@ -1,0 +1,32 @@
+From: Igni.Li <igni.li@quectel.com>
+Subject: [PATCH] ASoC: wcd-mbhc-v2: skip false cross-connection swap on poll boards
+
+Poll boards classify the jack from the ADC path, where the GND/MIC
+cross-connection check produces false positives and spuriously swaps the
+us-euro GPIO. Ignore the cross-connection loop result and its repeat in the
+correction loop whenever mbhc_plug_state is present; legacy IRQ boards keep
+the original behavior.
+
+---
+--- a/sound/soc/codecs/wcd-mbhc-v2.c
++++ b/sound/soc/codecs/wcd-mbhc-v2.c
+@@ -1272,6 +1272,9 @@
+ 		try++;
+ 	} while (try < mbhc->swap_thr);
+ 
++	if (mbhc->mbhc_cb->mbhc_plug_state)
++		cross_conn = 0;
++
+ 	if (cross_conn > 0) {
+ 		plug_type = MBHC_PLUG_TYPE_GND_MIC_SWAP;
+ 		dev_err(mbhc->dev, "cross connection found, Plug type %d\n",
+@@ -1370,7 +1373,8 @@
+ 			}
+ 		}
+ 
+-		if ((output_mv <= hs_threshold) && !is_pa_on) {
++		if ((output_mv <= hs_threshold) && !is_pa_on &&
++		    !mbhc->mbhc_cb->mbhc_plug_state) {
+ 			/* Check for cross connection*/
+ 			cross_conn = wcd_check_cross_conn(mbhc);
+ 			if (cross_conn > 0) { /* cross-connection */

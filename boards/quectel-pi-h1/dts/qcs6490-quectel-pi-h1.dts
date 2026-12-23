@@ -504,6 +504,7 @@
 		qcom,micbias4-microvolt = <1800000>;
 		qcom,rx-device = <&wcd937x_rx>;
 		qcom,tx-device = <&wcd937x_tx>;
+		qcom,mbhc-headset-vthreshold-microvolt = <2000000>;
 
 		#sound-dai-cells = <1>;
 	};

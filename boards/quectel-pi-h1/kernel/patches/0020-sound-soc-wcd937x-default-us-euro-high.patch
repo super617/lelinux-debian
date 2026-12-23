@@ -1,0 +1,20 @@
+From: Igni.Li <igni.li@quectel.com>
+Subject: [PATCH] ASoC: wcd937x: default us-euro GPIO to EU/OMTP state
+
+The board's OMTP/CTIA crossover is parked low at probe and only flips on
+a cross-connection detection, which leaves the earpieces wired in the
+mono/series state. Request the us-euro GPIO high initially so the stereo
+headphone path works on this board.
+
+---
+--- a/sound/soc/codecs/wcd937x.c
++++ b/sound/soc/codecs/wcd937x.c
+@@ -2918,7 +2918,7 @@
+ 		return dev_err_probe(dev, PTR_ERR(wcd937x->reset_gpio),
+ 				     "failed to reset wcd gpio\n");
+ 
+-	wcd937x->us_euro_gpio = devm_gpiod_get_optional(dev, "us-euro", GPIOD_OUT_LOW);
++	wcd937x->us_euro_gpio = devm_gpiod_get_optional(dev, "us-euro", GPIOD_OUT_HIGH);
+ 	if (IS_ERR(wcd937x->us_euro_gpio))
+ 		return dev_err_probe(dev, PTR_ERR(wcd937x->us_euro_gpio),
+ 				"us-euro swap Control GPIO not found\n");

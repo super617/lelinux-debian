@@ -1,0 +1,239 @@
+=== wpctl status ===
+PipeWire 'pipewire-0' [1.6.9, p@debian, cookie:3809087112]
+ └─ Clients:
+        33. xdg-desktop-portal                  [1.6.9, p@debian, pid:2023]
+        34. WirePlumber                         [1.6.9, p@debian, pid:6974]
+        38. pipewire                            [1.6.9, p@debian, pid:6975]
+        48. WirePlumber [export]                [1.6.9, p@debian, pid:6974]
+        71. Blueman                             [1.6.9, p@debian, pid:1765]
+        72. gnome-shell                         [1.6.9, p@debian, pid:1641]
+        73. GNOME Volume Control Media Keys     [1.6.9, p@debian, pid:1751]
+        74. GNOME Settings                      [1.6.9, p@debian, pid:8156]
+        75. GNOME Shell Volume Control          [1.6.9, p@debian, pid:1641]
+       110. wpctl                               [1.6.9, p@debian, pid:8571]
+
+Audio
+ ├─ Devices:
+ │      49. Built-in Audio                      [alsa]
+ │  
+ ├─ Sinks:
+ │  *   65. Built-in Audio HDMI Digital Stereo Output [vol: 1.00]
+ │      68. Built-in Audio Headphones playback  [vol: 1.00]
+ │      80. Built-in Audio DisplayPort (USB-C DP alt mode) digital stereo output [vol: 1.00]
+ │  
+ ├─ Sources:
+ │  *   53. Built-in Audio On-board digital microphone (LPI_DMIC1) [vol: 1.00]
+ │      82. Built-in Audio Headset microphone   [vol: 1.00]
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+        61. GNOME Settings                                              
+             91. monitor_FR     
+             93. monitor_FL     
+             95. input_FR       
+             96. input_FL       
+        85. GNOME Settings                                              
+             51. monitor_FL     
+             62. monitor_FR     
+             63. input_FR       
+             64. input_FL       
+        89. GNOME Settings                                              
+             78. input_FL        < On-board digital microphone (LPI_DMIC1):capture_FL	[active]
+             79. monitor_FL     
+             83. input_FR        < On-board digital microphone (LPI_DMIC1):capture_FR	[active]
+             90. monitor_FR     
+        97. GNOME Settings                                              
+             98. monitor_FR     
+             99. input_FR       
+            100. input_FL       
+            103. monitor_FL     
+       101. GNOME Settings                                              
+             60. monitor_FL     
+             70. input_FL        < Headphones playback:monitor_FL	[active]
+             88. monitor_FR     
+             92. input_FR        < Headphones playback:monitor_FR	[active]
+
+Video
+ ├─ Devices:
+ │      44. Iris Encoder                        [v4l2]
+ │      45. Iris Decoder                        [v4l2]
+ │  
+ ├─ Sinks:
+ │  
+ ├─ Sources:
+ │  
+ ├─ Filters:
+ │  
+ └─ Streams:
+
+Settings
+ └─ Default Configured Devices:
+         0. Audio/Sink    alsa_output.platform-sound.HiFi__Headphones__sink
+=== pw-dump 49 profile/routes ===
+Profile [(2, 'HiFi (DisplayPort, HDMI, Headset Mic, Line Out, Mic)', 'yes')]
+EnumProfile [(0, 'off', 'yes'), (1, 'HiFi (DisplayPort, HDMI, Headphones, Headset Mic, Mic)', 'yes'), (2, 'HiFi (DisplayPort, HDMI, Headset Mic, Line Out, Mic)', 'yes'), (3, 'pro-audio', 'unknown')]
+EnumRoute [(0, '[Out] Line Out', 'unknown'), (1, '[Out] DisplayPort', 'no'), (2, '[Out] HDMI', 'yes'), (3, '[In] Mic', 'unknown'), (4, '[In] Headset Mic', 'no'), (5, '[Out] Headphones', 'no')]
+Route [(1, '[Out] DisplayPort', 'no', 1), (2, '[Out] HDMI', 'yes', 1), (3, '[In] Mic', 'unknown', 1), (4, '[In] Headset Mic', 'no', 1), (5, '[Out] Headphones', 'no', 1)]
+=== nodes ===
+id=68 Audio/Sink alsa_output.platform-sound.HiFi__Headphones__sink device.id=49 profile.device=5 state=running
+id=80 Audio/Sink alsa_output.platform-sound.HiFi__DisplayPort__sink device.id=49 profile.device=1 state=suspended
+id=65 Audio/Sink alsa_output.platform-sound.HiFi__HDMI__sink device.id=49 profile.device=2 state=suspended
+id=53 Audio/Source alsa_input.platform-sound.HiFi__Mic__source device.id=49 profile.device=3 state=running
+id=82 Audio/Source alsa_input.platform-sound.HiFi__Headset_Mic__source device.id=49 profile.device=4 state=suspended
+=== jack ctl ===
+numid=95,iface=CARD,name='Mic Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=off
+numid=96,iface=CARD,name='Headphone Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=off
+numid=97,iface=CARD,name='DP0 Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=off
+numid=102,iface=CARD,name='HDMI Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=on
+=== key mixer names ===
+numid=18,iface=MIXER,name='ADC1 Volume'
+numid=19,iface=MIXER,name='ADC2 Volume'
+numid=20,iface=MIXER,name='ADC3 Volume'
+numid=49,iface=MIXER,name='AUX_HPF Switch'
+numid=142,iface=MIXER,name='AUX_RDAC Switch'
+numid=12,iface=MIXER,name='EAR_PA Volume'
+numid=141,iface=MIXER,name='EAR_RDAC Switch'
+numid=11,iface=MIXER,name='HPH Type'
+numid=9,iface=MIXER,name='HPHL Impedance'
+numid=21,iface=MIXER,name='HPHL Switch'
+numid=16,iface=MIXER,name='HPHL Volume'
+numid=14,iface=MIXER,name='HPHL_COMP Switch'
+numid=143,iface=MIXER,name='HPHL_RDAC Switch'
+numid=10,iface=MIXER,name='HPHR Impedance'
+numid=22,iface=MIXER,name='HPHR Switch'
+numid=17,iface=MIXER,name='HPHR Volume'
+numid=15,iface=MIXER,name='HPHR_COMP Switch'
+numid=144,iface=MIXER,name='HPHR_RDAC Switch'
+numid=50,iface=MIXER,name='IIR0 INP0 Volume'
+numid=51,iface=MIXER,name='IIR0 INP1 Volume'
+numid=52,iface=MIXER,name='IIR0 INP2 Volume'
+numid=53,iface=MIXER,name='IIR0 INP3 Volume'
+numid=54,iface=MIXER,name='IIR1 INP0 Volume'
+numid=55,iface=MIXER,name='IIR1 INP1 Volume'
+numid=56,iface=MIXER,name='IIR1 INP2 Volume'
+numid=57,iface=MIXER,name='IIR1 INP3 Volume'
+numid=23,iface=MIXER,name='LO Switch'
+numid=140,iface=MIXER,name='RDAC3_MUX'
+numid=13,iface=MIXER,name='RX HPH Mode'
+numid=162,iface=MIXER,name='RX INT0 DEM MUX'
+numid=181,iface=MIXER,name='RX INT0 MIX2 INP'
+numid=175,iface=MIXER,name='RX INT0_1 INTERP'
+numid=166,iface=MIXER,name='RX INT0_1 MIX1 INP0'
+numid=167,iface=MIXER,name='RX INT0_1 MIX1 INP1'
+numid=168,iface=MIXER,name='RX INT0_1 MIX1 INP2'
+numid=178,iface=MIXER,name='RX INT0_2 INTERP'
+numid=163,iface=MIXER,name='RX INT0_2 MUX'
+numid=184,iface=MIXER,name='RX INT1 DEM MUX'
+numid=182,iface=MIXER,name='RX INT1 MIX2 INP'
+numid=176,iface=MIXER,name='RX INT1_1 INTERP'
+numid=169,iface=MIXER,name='RX INT1_1 MIX1 INP0'
+numid=170,iface=MIXER,name='RX INT1_1 MIX1 INP1'
+numid=171,iface=MIXER,name='RX INT1_1 MIX1 INP2'
+numid=179,iface=MIXER,name='RX INT1_2 INTERP'
+numid=164,iface=MIXER,name='RX INT1_2 MUX'
+numid=183,iface=MIXER,name='RX INT2 MIX2 INP'
+numid=177,iface=MIXER,name='RX INT2_1 INTERP'
+numid=172,iface=MIXER,name='RX INT2_1 MIX1 INP0'
+numid=173,iface=MIXER,name='RX INT2_1 MIX1 INP1'
+numid=174,iface=MIXER,name='RX INT2_1 MIX1 INP2'
+numid=180,iface=MIXER,name='RX INT2_2 INTERP'
+numid=165,iface=MIXER,name='RX INT2_2 MUX'
+numid=46,iface=MIXER,name='RX_HPH HD2 Mode Switch'
+numid=47,iface=MIXER,name='RX_HPH PWR Mode'
+numid=145,iface=MIXER,name='RX_MACRO RX0 MUX'
+numid=146,iface=MIXER,name='RX_MACRO RX1 MUX'
+numid=147,iface=MIXER,name='RX_MACRO RX2 MUX'
+numid=148,iface=MIXER,name='RX_MACRO RX3 MUX'
+numid=149,iface=MIXER,name='RX_MACRO RX4 MUX'
+numid=150,iface=MIXER,name='RX_MACRO RX5 MUX'
+numid=41,iface=MIXER,name='RX_RX0 Digital Volume'
+numid=42,iface=MIXER,name='RX_RX0 Mix Digital Volume'
+numid=37,iface=MIXER,name='RX_RX1 Digital Volume'
+numid=39,iface=MIXER,name='RX_RX1 Mix Digital Volume'
+numid=38,iface=MIXER,name='RX_RX2 Digital Volume'
+numid=40,iface=MIXER,name='RX_RX2 Mix Digital Volume'
+numid=78,iface=MIXER,name='TX_DEC0 Volume'
+numid=79,iface=MIXER,name='TX_DEC1 Volume'
+numid=80,iface=MIXER,name='TX_DEC2 Volume'
+numid=81,iface=MIXER,name='TX_DEC3 Volume'
+numid=82,iface=MIXER,name='TX_DEC4 Volume'
+numid=83,iface=MIXER,name='TX_DEC5 Volume'
+numid=84,iface=MIXER,name='TX_DEC6 Volume'
+numid=85,iface=MIXER,name='TX_DEC7 Volume'
+numid=1,iface=MIXER,name='VA_DEC0 Volume'
+numid=2,iface=MIXER,name='VA_DEC1 Volume'
+numid=3,iface=MIXER,name='VA_DEC2 Volume'
+numid=4,iface=MIXER,name='VA_DEC3 Volume'
+=== key mixer values ===
+Simple mixer control 'RX_MACRO RX0 MUX',0
+  Capabilities: enum
+  Items: 'ZERO' 'AIF1_PB' 'AIF2_PB' 'AIF3_PB' 'AIF4_PB'
+  Item0: 'AIF1_PB'
+Simple mixer control 'RX_MACRO RX1 MUX',0
+  Capabilities: enum
+  Items: 'ZERO' 'AIF1_PB' 'AIF2_PB' 'AIF3_PB' 'AIF4_PB'
+  Item0: 'AIF1_PB'
+Simple mixer control 'RX INT0_1 MIX1 INP0',0
+  Capabilities: enum
+  Items: 'ZERO' 'DEC0' 'DEC1' 'IIR0' 'IIR1' 'RX0' 'RX1' 'RX2' 'RX3' 'RX4' 'RX5'
+  Item0: 'RX0'
+Simple mixer control 'RX INT1_1 MIX1 INP0',0
+  Capabilities: enum
+  Items: 'ZERO' 'DEC0' 'DEC1' 'IIR0' 'IIR1' 'RX0' 'RX1' 'RX2' 'RX3' 'RX4' 'RX5'
+  Item0: 'RX1'
+Simple mixer control 'RX INT2_1 MIX1 INP0',0
+  Capabilities: enum
+  Items: 'ZERO' 'DEC0' 'DEC1' 'IIR0' 'IIR1' 'RX0' 'RX1' 'RX2' 'RX3' 'RX4' 'RX5'
+  Item0: 'ZERO'
+Simple mixer control 'RX INT2_2 MUX',0
+  Capabilities: enum
+  Items: 'ZERO' 'RX0' 'RX1' 'RX2' 'RX3' 'RX4' 'RX5'
+  Item0: 'ZERO'
+Simple mixer control 'RX INT0 DEM MUX',0
+  Capabilities: enum
+  Items: 'NORMAL_DSM_OUT' 'CLSH_DSM_OUT'
+  Item0: 'CLSH_DSM_OUT'
+Simple mixer control 'RX INT1 DEM MUX',0
+  Capabilities: enum
+  Items: 'NORMAL_DSM_OUT' 'CLSH_DSM_OUT'
+  Item0: 'CLSH_DSM_OUT'
+Simple mixer control 'RX_HPH PWR Mode',0
+  Capabilities: enum
+  Items: 'ULP' 'LOHIFI'
+  Item0: 'LOHIFI'
+Simple mixer control 'RX HPH Mode',0
+  Capabilities: enum
+  Items: 'CLS_H_NORMAL' 'CLS_H_INVALID' 'CLS_H_HIFI' 'CLS_H_LP' 'CLS_AB' 'CLS_H_LOHIFI' 'CLS_H_ULP' 'CLS_AB_LP' 'CLS_AB_HIFI'
+  Item0: 'CLS_H_LOHIFI'
+numid=143,iface=MIXER,name='HPHL_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=24,iface=MIXER,name='CLSH PA Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=22,iface=MIXER,name='HPHR Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=23,iface=MIXER,name='LO Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=144,iface=MIXER,name='HPHR_RDAC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=145,iface=MIXER,name='RX_MACRO RX0 MUX'
+  ; type=ENUMERATED,access=rw------,values=1,items=5
+  ; Item #0 'ZERO'
+  ; Item #1 'AIF1_PB'
+  ; Item #2 'AIF2_PB'
+  ; Item #3 'AIF3_PB'
+  ; Item #4 'AIF4_PB'
+  : values=1

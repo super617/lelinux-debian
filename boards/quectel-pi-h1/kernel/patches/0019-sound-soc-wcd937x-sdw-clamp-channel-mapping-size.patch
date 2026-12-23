@@ -1,0 +1,33 @@
+From: Igni.Li <igni.li@quectel.com>
+Subject: [PATCH] ASoC: wcd937x-sdw: clamp channel mapping size to table bounds
+
+The DT may supply more channel mapping entries than the static tx/rx
+channel info tables hold. Clamp master_ch_mask_size to the matching
+table size before filling master_ch_mask.
+
+---
+ sound/soc/codecs/wcd937x-sdw.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/sound/soc/codecs/wcd937x-sdw.c b/sound/soc/codecs/wcd937x-sdw.c
+index 7a18bed7f..757368ae4 100644
+--- a/sound/soc/codecs/wcd937x-sdw.c
++++ b/sound/soc/codecs/wcd937x-sdw.c
+@@ -1023,6 +1023,8 @@ static int wcd9370_probe(struct sdw_slave *pdev,
+ 		pdev->prop.source_ports = GENMASK(WCD937X_MAX_TX_SWR_PORTS, 0);
+ 		pdev->prop.src_dpn_prop = wcd937x_dpn_prop;
+ 		wcd->ch_info = &wcd937x_sdw_tx_ch_info[0];
++		master_ch_mask_size = min(master_ch_mask_size,
++					 (int)ARRAY_SIZE(wcd937x_sdw_tx_ch_info));
+ 
+ 		for (i = 0; i < master_ch_mask_size; i++)
+ 			wcd->ch_info[i].master_ch_mask = WCD937X_SWRM_CH_MASK(master_ch_mask[i]);
+@@ -1040,6 +1042,8 @@ static int wcd9370_probe(struct sdw_slave *pdev,
+ 		pdev->prop.sink_ports = GENMASK(WCD937X_MAX_SWR_PORTS - 1, 0);
+ 		pdev->prop.sink_dpn_prop = wcd937x_dpn_prop;
+ 		wcd->ch_info = &wcd937x_sdw_rx_ch_info[0];
++		master_ch_mask_size = min(master_ch_mask_size,
++					 (int)ARRAY_SIZE(wcd937x_sdw_rx_ch_info));
+ 
+ 		for (i = 0; i < master_ch_mask_size; i++)
+ 			wcd->ch_info[i].master_ch_mask = WCD937X_SWRM_CH_MASK(master_ch_mask[i]);
