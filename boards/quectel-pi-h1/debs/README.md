@@ -6,10 +6,13 @@ build installs it through the local apt repository.
 
 | File | Package / version | SHA-256 |
 |---|---|---|
-| `camx-camera_1.7.0+1.0.13+7.2.0-qcom-next-20260826-20quecpih1_arm64.deb` | `camx-camera` `1.7.0+1.0.13+7.2.0-qcom-next-20260826-20quecpih1` (`arm64`) | `ed6cc437314f632d6e337e36a542bfefba4c9087540c5ef3b4f962a8131351a6` |
+| `camx-camera_1.7.0+1.0.13+7.2.0-qcom-next-20260826-20quecpih1_arm64.deb` | `camx-camera` `1.7.0+1.0.13+7.2.0-qcom-next-20260826-20quecpih1` (`arm64`) | `f4a6270dba6e5a427ffa45e712a1ab5d5e3e46490f075f2fcb74db7f29a5a87f` |
 
-- Origin: `/home/igni/Downloads/camx-standalone/debs/`, repackaged from the
-  Quectel Pi QCLinux 1.7 rootfs for the QCS6490 Debian 13 image.
+- Origin: built by `H1-QCS6490-CAMX` `build-debs.sh` from the Quectel Pi
+  QCLinux 1.7 rootfs for the QCS6490 Debian 13 image; this revision includes
+  the systemd sleep hook + delayed resume service that reloads
+  `camera_qcm6490` after suspend (verified on board `44afa12f` 2026-12-24:
+  no Oops/SOF recovery, IMX477 probe 0x477, real `/dev/video10` frames).
 - Exact kernel dependency: `linux-image-7.2.0-qcom-next-20260826 (=
   7.2.0-qcom-next-20260826-20quecpih1)`. `PREBUILT_DEBS_REQUIRE_KERNEL=yes`
   in `board.env` makes the SDK fail if a prebuilt deb does not pin the exact
