@@ -14,6 +14,7 @@
  */
 
 #include "qcs6490-rb3gen2.dts"
+#include "qcs6490-quectel-pi-h1-camera.dtsi"
 
 / {
 	model = "Quectel Pi H1";
