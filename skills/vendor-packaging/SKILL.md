@@ -36,7 +36,7 @@ Forbidden, in every case:
 |---|---|---|---|
 | kernel | `tools/build-kernel-deb.sh <board>` | `linux-image-$KVER`, `linux-headers-$KVER` | `vmlinuz`, **every** module, DTBs, headers (`linux-libc-dev` deliberately not published) |
 | driver | `tools/build-kmods.sh <board> [name…]` | `<board>-kmod-<module>` | one out-of-tree module per `boards/<board>/kmods/<name>.conf` |
-| vendor | `tools/build-vendor-debs.sh <board>` | `$VENDOR_PKG` (`quectel-pi-h1-vendor`) | `FIRMWARE_FILES` → `/lib/firmware/`, plus everything under `boards/<board>/rootfs/` |
+| vendor | `tools/build-vendor-debs.sh <board>` | `$VENDOR_PKG` (`quectel-pi-h1-vendor`) | `FIRMWARE_FILES` → `/lib/firmware/`, plus everything under `boards/<board>/rootfs/`; optional `PREBUILT_DEBS_DIR` debs are published unchanged |
 
 `build-firmware.sh <board>` runs all three in that order, then `repo_index`, then
 the rootfs. Running them by hand is fine and is how you iterate; the order
@@ -130,6 +130,15 @@ boards/quectel-pi-h1/firmware/lt9611uxc_fw.bin
 
 Debug or scratch `.bin` files must not live in those directories — everything
 found is packaged.
+
+### Prebuilt / third-party debs
+
+`PREBUILT_DEBS_DIR` in `board.env` is optional. When set, `build-vendor-debs.sh`
+requires the directory and publishes every `*.deb` in it unchanged with
+`repo_put`, then regenerates the index; `vendor_hash` includes the directory
+contents and variable value so changing a prebuilt triggers stages 3 and 5. A
+future fixed build of the same package should use a higher Debian version so
+apt upgrades to it normally.
 
 ## 5. What the recipe does with the repo
 

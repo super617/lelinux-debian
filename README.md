@@ -26,8 +26,9 @@ what it does not cover:
 2. **Board bring-up** — one `boards/<board>/` directory (DTS, config fragment,
    driver descriptors, systemd units, flash layout); the board DTB is embedded
    in the UKI so the vendor `dtb_a` partition does not have to be trusted.
-3. **Vendor resources as debs** — out-of-tree drivers, chip firmware and board
-   files all reach the rootfs through a local apt repo (`skills/vendor-packaging`).
+3. **Vendor resources as debs** — out-of-tree drivers, chip firmware, board
+   files and optional prebuilt/third-party debs all reach the rootfs through a
+   local apt repo (`skills/vendor-packaging`).
 4. **A safe flash path** — replace only `efi` and `system`; never rewrite GPT or
    the signed boot chain.
 5. **Rolling or pinned userland** — `DEBIAN_MODE` selects live apt mirrors or a
@@ -213,7 +214,7 @@ tools/                       the six build stages, image assembly, dockerfiles
   lib.sh                       sdk_init / kernel_pins / repo_put / repo_index
   build-kernel-deb.sh          kernel -> linux-image + linux-headers debs
   build-kmods.sh               one deb per boards/<board>/kmods/*.conf
-  build-vendor-debs.sh          chip firmware + boards/<board>/rootfs -> vendor deb
+  build-vendor-debs.sh          chip firmware + rootfs + optional prebuilt debs -> local repo
   make-uki.sh                  arm64 UKI with the embedded board DTB
   make-flash-image.sh          efi.img + system-small.img + rawprogram0.xml
   get-qdl.sh                   build + install the pinned qdl (EDL flasher)

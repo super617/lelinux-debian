@@ -95,15 +95,17 @@ kmod_hash() {
     "kernel=$(stamp_get kernel)" tools/build-kmods.sh tools/Dockerfile.kmod
 }
 
-# vendor_hash: blobs, boards/<board>/rootfs/, package identity; the deb Depends on
-# the exact kernel version, so KDEBVER is an input too
+# vendor_hash: blobs, boards/<board>/rootfs/, prebuilt debs, package identity;
+# the deb Depends on the exact kernel version, so KDEBVER is an input too
 vendor_hash() {
-  local -a fw=()
+  local -a fw=() prebuilt=()
   read -r -a fw <<<"$FIRMWARE_FILES"
+  local prebuilt_dir="${PREBUILT_DEBS_DIR:-}"
+  [ -n "$prebuilt_dir" ] && prebuilt+=("$prebuilt_dir")
   # shellcheck disable=SC2153  # VENDOR_VER comes from boards/<board>/board.env
-  inputs_hash "${fw[@]}" "$BOARD_DIR/rootfs" \
+  inputs_hash "${fw[@]}" "$BOARD_DIR/rootfs" "${prebuilt[@]}" \
     "VENDOR_PKG=$VENDOR_PKG" "VENDOR_VER=$VENDOR_VER" "KDEBVER=$KDEBVER" \
-    tools/build-vendor-debs.sh
+    "PREBUILT_DEBS_DIR=$prebuilt_dir" tools/build-vendor-debs.sh
 }
 
 # rootfs_stamp_hash: recipe files + variant + apt mode, i.e. what a full debos run bakes in

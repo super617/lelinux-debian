@@ -10,7 +10,7 @@
 #
 # Kernel modules are not here any more: in-tree drivers live in the kernel deb
 # (tools/build-kernel-deb.sh) and out-of-tree ones in boards/<board>/kmods/
-# (tools/build-kmods.sh).
+# (tools/build-kmods.sh). Optional PREBUILT_DEBS_DIR publishes prebuilt debs too.
 set -e
 TOOLS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=tools/lib.sh
@@ -77,3 +77,21 @@ say "artifact: $DEB"
 dpkg-deb -I "$DEB" | sed 's/^/    /'
 echo
 dpkg-deb -c "$DEB" | sed 's/^/    /'
+
+# ---- prebuilt/third-party debs -------------------------------------------
+if [ -n "${PREBUILT_DEBS_DIR:-}" ]; then
+    [ -d "$PREBUILT_DEBS_DIR" ] || die "PREBUILT_DEBS_DIR not found: $PREBUILT_DEBS_DIR"
+    shopt -s nullglob
+    prebuilt_debs=("$PREBUILT_DEBS_DIR"/*.deb)
+    shopt -u nullglob
+    if [ "${#prebuilt_debs[@]}" -gt 0 ]; then
+        say "publishing prebuilt debs from $PREBUILT_DEBS_DIR"
+        for deb in "${prebuilt_debs[@]}"; do
+            repo_put "$deb"
+            say "prebuilt artifact: $REPO/$(basename "$deb")"
+        done
+    else
+        say "no prebuilt debs in $PREBUILT_DEBS_DIR"
+    fi
+fi
+repo_index
