@@ -27,8 +27,8 @@ what it does not cover:
    driver descriptors, systemd units, flash layout); the board DTB is embedded
    in the UKI so the vendor `dtb_a` partition does not have to be trusted.
 3. **Vendor resources as debs** — out-of-tree drivers, chip firmware, board
-   files and optional prebuilt/third-party debs all reach the rootfs through a
-   local apt repo (`skills/vendor-packaging`).
+   files and optional prebuilt/third-party debs (kernel-pinned and validated)
+   all reach the rootfs through a local apt repo (`skills/vendor-packaging`).
 4. **A safe flash path** — replace only `efi` and `system`; never rewrite GPT or
    the signed boot chain.
 5. **Rolling or pinned userland** — `DEBIAN_MODE` selects live apt mirrors or a

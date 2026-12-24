@@ -26,6 +26,39 @@ trap 'rm -rf "$STAGE"' EXIT
 chmod 755 "$STAGE"
 mkdir -p "$STAGE/DEBIAN" "$STAGE/usr/lib/firmware"
 
+# Prebuilt debs are optional; validate before any repo_put so stale pins fail fast.
+prebuilt_debs=()
+validate_prebuilt_deb() {
+    local deb="$1" expected="linux-image-$KVER (= $KDEBVER)"
+    local depends dep found=0
+    local -a deps=()
+    depends=$(dpkg-deb -f "$deb" Depends 2>/dev/null || true)
+    depends="${depends//$'\n'/ }"
+    IFS=',' read -r -a deps <<<"$depends"
+    for dep in "${deps[@]}"; do
+        dep="${dep#"${dep%%[![:space:]]*}"}"
+        dep="${dep%"${dep##*[![:space:]]}"}"
+        case "$dep" in
+            linux-image-*)
+                found=1
+                [ "$dep" = "$expected" ] || die "prebuilt deb $deb pins '$dep'; expected exactly '$expected'"
+                ;;
+        esac
+    done
+    if [ "${PREBUILT_DEBS_REQUIRE_KERNEL:-no}" = "yes" ] && [ "$found" -eq 0 ]; then
+        die "prebuilt deb $deb must depend on exact '$expected' (PREBUILT_DEBS_REQUIRE_KERNEL=yes)"
+    fi
+}
+if [ -n "${PREBUILT_DEBS_DIR:-}" ]; then
+    [ -d "$PREBUILT_DEBS_DIR" ] || die "PREBUILT_DEBS_DIR not found: $PREBUILT_DEBS_DIR"
+    shopt -s nullglob
+    prebuilt_debs=("$PREBUILT_DEBS_DIR"/*.deb)
+    shopt -u nullglob
+    for deb in "${prebuilt_debs[@]}"; do
+        validate_prebuilt_deb "$deb"
+    done
+fi
+
 count=0
 
 # ---- chip firmware -------------------------------------------------------
@@ -80,10 +113,6 @@ dpkg-deb -c "$DEB" | sed 's/^/    /'
 
 # ---- prebuilt/third-party debs -------------------------------------------
 if [ -n "${PREBUILT_DEBS_DIR:-}" ]; then
-    [ -d "$PREBUILT_DEBS_DIR" ] || die "PREBUILT_DEBS_DIR not found: $PREBUILT_DEBS_DIR"
-    shopt -s nullglob
-    prebuilt_debs=("$PREBUILT_DEBS_DIR"/*.deb)
-    shopt -u nullglob
     if [ "${#prebuilt_debs[@]}" -gt 0 ]; then
         say "publishing prebuilt debs from $PREBUILT_DEBS_DIR"
         for deb in "${prebuilt_debs[@]}"; do

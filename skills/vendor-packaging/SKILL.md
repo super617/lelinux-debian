@@ -134,11 +134,21 @@ found is packaged.
 ### Prebuilt / third-party debs
 
 `PREBUILT_DEBS_DIR` in `board.env` is optional. When set, `build-vendor-debs.sh`
-requires the directory and publishes every `*.deb` in it unchanged with
-`repo_put`, then regenerates the index; `vendor_hash` includes the directory
-contents and variable value so changing a prebuilt triggers stages 3 and 5. A
-future fixed build of the same package should use a higher Debian version so
-apt upgrades to it normally.
+requires the directory, validates every `*.deb` before any `repo_put`, then
+publishes each unchanged with `repo_put` and regenerates the index;
+`vendor_hash` includes the directory contents, variable value and
+`PREBUILT_DEBS_REQUIRE_KERNEL` so changing them triggers stages 3 and 5.
+
+Prebuilt packages tied to the board/kernel must pin the exact kernel dependency
+`linux-image-$KVER (= $KDEBVER)`; any other `linux-image-*` dependency fails
+fast, naming the deb and expected value. Their version and filename should
+encode the kernel/board revision (for example
+`camx-camera_1.7.0+1.0.13+7.2.0-qcom-next-20260826-20quecpih1_arm64.deb`) and
+they must be rebuilt when `KVER` or `BOARD_KERNEL_REV` changes. Setting
+`PREBUILT_DEBS_REQUIRE_KERNEL=yes` additionally requires every prebuilt deb to
+carry that exact dependency; generic boards may omit the flag. A future fixed
+build of the same package should use a higher Debian version so apt upgrades
+to it normally.
 
 ## 5. What the recipe does with the repo
 

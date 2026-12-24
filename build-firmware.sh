@@ -105,7 +105,9 @@ vendor_hash() {
   # shellcheck disable=SC2153  # VENDOR_VER comes from boards/<board>/board.env
   inputs_hash "${fw[@]}" "$BOARD_DIR/rootfs" "${prebuilt[@]}" \
     "VENDOR_PKG=$VENDOR_PKG" "VENDOR_VER=$VENDOR_VER" "KDEBVER=$KDEBVER" \
-    "PREBUILT_DEBS_DIR=$prebuilt_dir" tools/build-vendor-debs.sh
+    "PREBUILT_DEBS_DIR=$prebuilt_dir" \
+    "PREBUILT_DEBS_REQUIRE_KERNEL=${PREBUILT_DEBS_REQUIRE_KERNEL:-}" \
+    tools/build-vendor-debs.sh
 }
 
 # rootfs_stamp_hash: recipe files + variant + apt mode, i.e. what a full debos run bakes in
