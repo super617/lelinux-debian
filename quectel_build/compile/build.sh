@@ -37,7 +37,7 @@ _q_cfg_get() {
 _q_need_config() {
     if [ ! -f "$QSDK_CONFIG_FILE" ]; then
         _q_err "no build configuration ($QSDK_CONFIG_FILE)"
-        _q_err "run 'buildconfig <ProjectName> <FirmwareVersion> [DEBIAN|LINUX] [STD|DBG]' first"
+        _q_err "run 'buildconfig <ProjectName> <FirmwareVersion> [DEBIAN|LINUX|UBUNTU] [STD|DBG]' first"
         return 1
     fi
     return 0
@@ -52,6 +52,28 @@ _q_valid_version() {
 
 _q_cfg_line() { printf "%s='%s'\n" "$1" "$2"; }
 
+# _q_out_dir <board>: artifact root for the configured OS dimension.
+_q_out_dir() {
+    local board="$1" os_dim
+    os_dim=$(_q_cfg_get QUECTEL_OS_DIM)
+    if [ "$os_dim" = "UBUNTU" ]; then
+        printf '%s/out/%s-ubuntu26.04' "$QSDK_ROOT" "$board"
+    else
+        printf '%s/out/%s' "$QSDK_ROOT" "$board"
+    fi
+}
+
+# _q_pkg_dir <version>: packaged output dir for the configured OS dimension.
+_q_pkg_dir() {
+    local version="$1" os_dim
+    os_dim=$(_q_cfg_get QUECTEL_OS_DIM)
+    if [ "$os_dim" = "UBUNTU" ]; then
+        printf '%s/quectel_build/%s-ubuntu26.04' "$QSDK_ROOT" "$version"
+    else
+        printf '%s/quectel_build/%s' "$QSDK_ROOT" "$version"
+    fi
+}
+
 buildconfig()
 {
     local project="${1-}" version="${2-}" os_dim="${3-}" build_type="${4-}" fifth="${5-}"
@@ -59,14 +81,14 @@ buildconfig()
 
     if [ -z "$project" ] || [ -z "$version" ]; then
         _q_err "buildconfig: missing arguments"
-        echo "usage: buildconfig <ProjectName> <FirmwareVersion> [DEBIAN|LINUX] [STD|DBG]" >&2
+        echo "usage: buildconfig <ProjectName> <FirmwareVersion> [DEBIAN|LINUX|UBUNTU] [STD|DBG]" >&2
         echo "   eg: buildconfig QSM565DWF v1.0.0 DEBIAN STD" >&2
         return 1
     fi
     if [ -n "$fifth" ]; then
         _q_err "buildconfig: '[SEC]' is not supported by this SDK"
-        _q_err "this wrapper builds Debian only and never rebuilds the signed boot chain"
-        echo "usage: buildconfig <ProjectName> <FirmwareVersion> [DEBIAN|LINUX] [STD|DBG]" >&2
+        _q_err "this wrapper builds Debian and Ubuntu rootfs images and never rebuilds the signed boot chain"
+        echo "usage: buildconfig <ProjectName> <FirmwareVersion> [DEBIAN|LINUX|UBUNTU] [STD|DBG]" >&2
         return 1
     fi
 
@@ -84,8 +106,8 @@ buildconfig()
         return 1
     fi
 
-    # OS dimension: this SDK is Debian-only. LINUX is a legacy alias, accepted
-    # with a warning so old command lines still work.
+    # OS dimension: DEBIAN is default, UBUNTU is the independent 26.04 rootfs path,
+    # LINUX stays a legacy alias for DEBIAN.
     os_dim="$(printf '%s' "${os_dim:-DEBIAN}" | tr '[:lower:]' '[:upper:]')"
     case "$os_dim" in
         DEBIAN)
@@ -95,8 +117,6 @@ buildconfig()
             os_dim="DEBIAN"
             ;;
         UBUNTU)
-            _q_err "buildconfig: UBUNTU is not supported by this SDK (Debian only)"
-            return 1
             ;;
         SEC)
             _q_err "buildconfig: SEC/SECBOOT is not supported by this SDK"
@@ -104,7 +124,7 @@ buildconfig()
             return 1
             ;;
         *)
-            _q_err "buildconfig: unknown OS dimension '$os_dim' (use DEBIAN, or LINUX as legacy alias)"
+            _q_err "buildconfig: unknown OS dimension '$os_dim' (use DEBIAN, UBUNTU, or LINUX as legacy alias)"
             return 1
             ;;
     esac
@@ -161,30 +181,41 @@ buildconfig()
 
 buildenv()
 {
+    local os_dim board os_label out_dir
     if [ ! -f "$QSDK_CONFIG_FILE" ]; then
         _q_err "no build configuration ($QSDK_CONFIG_FILE)"
-        _q_err "run 'buildconfig <ProjectName> <FirmwareVersion> [DEBIAN|LINUX] [STD|DBG]'"
+        _q_err "run 'buildconfig <ProjectName> <FirmwareVersion> [DEBIAN|LINUX|UBUNTU] [STD|DBG]'"
         return 1
+    fi
+    os_dim=$(_q_cfg_get QUECTEL_OS_DIM)
+    board=$(_q_cfg_get QUECTEL_BOARD)
+    if [ "$os_dim" = "UBUNTU" ]; then
+        os_label="Ubuntu 26.04 resolute arm64 rootfs"
+        out_dir="$QSDK_ROOT/out/${board}-ubuntu26.04"
+    else
+        os_label="Debian rootfs; LINUX is a legacy alias"
+        out_dir="$QSDK_ROOT/out/$board"
     fi
     _q_info "if you want to change these values, run 'buildconfig' again"
     printf '    config        = %s\n' "$QSDK_CONFIG_FILE"
     printf '    project       = %s\n' "$(_q_cfg_get QUECTEL_PROJECT_NAME)"
     printf '    version       = %s\n' "$(_q_cfg_get QUECTEL_PROJECT_REV)"
-    printf '    board         = %s\n' "$(_q_cfg_get QUECTEL_BOARD)"
-    printf '    os            = %s (Debian rootfs; LINUX is a legacy alias)\n' "$(_q_cfg_get QUECTEL_OS_DIM)"
+    printf '    board         = %s\n' "$board"
+    printf '    os            = %s (%s)\n' "$os_dim" "$os_label"
     printf '    build type    = %s\n' "$(_q_cfg_get QUECTEL_BUILD_TYPE)"
     printf '    git commit    = %s\n' "$(_q_cfg_get QUECTEL_GIT_COMMIT)"
     printf '    build time    = %s (UTC)\n' "$(_q_cfg_get QUECTEL_BUILD_TIME)"
-    printf '    out dir       = %s\n' "$QSDK_ROOT/out/$(_q_cfg_get QUECTEL_BOARD)"
+    printf '    out dir       = %s\n' "$out_dir"
     return 0
 }
 
 buildall()
 {
-    local board variant rc
+    local board variant rc os_dim
     _q_need_config || return 1
 
     board=$(_q_cfg_get QUECTEL_BOARD)
+    os_dim=$(_q_cfg_get QUECTEL_OS_DIM)
     if [ -z "$board" ] || [ ! -d "$QSDK_ROOT/boards/$board" ]; then
         _q_err "buildall: board '$board' has no boards/$board directory"
         return 1
@@ -199,6 +230,16 @@ buildall()
 
     _q_info "buildall: project=$(_q_cfg_get QUECTEL_PROJECT_NAME) version=$(_q_cfg_get QUECTEL_PROJECT_REV)"
     _q_info "buildall: board=$board variant=$VARIANT stamps_only=${STAMPS_ONLY:-0}"
+    if [ "$os_dim" = "UBUNTU" ]; then
+        ( cd "$QSDK_ROOT" && ./build-firmware-ubuntu.sh "$board" )
+        rc=$?
+        if [ "$rc" -ne 0 ]; then
+            _q_err "buildall: build-firmware-ubuntu.sh failed (rc=$rc)"
+            return "$rc"
+        fi
+        _q_info "buildall: done, artifacts in $QSDK_ROOT/out/$board-ubuntu26.04/"
+        return 0
+    fi
     ( cd "$QSDK_ROOT" && ./build-firmware.sh "$board" )
     rc=$?
     if [ "$rc" -ne 0 ]; then
@@ -228,12 +269,13 @@ buildkernel()
 # Kernel release of the last build, for build-info.txt. Never trusts a guess:
 # falls back to "unknown (not built yet)" instead of inventing a version.
 _q_kernel_release() {
-    local board="$1" f
-    if [ -s "$QSDK_ROOT/out/$board/kernel/kernelrelease.txt" ]; then
-        head -1 "$QSDK_ROOT/out/$board/kernel/kernelrelease.txt"
+    local board="$1" f out_dir
+    out_dir=$(_q_out_dir "$board")
+    if [ -s "$out_dir/kernel/kernelrelease.txt" ]; then
+        head -1 "$out_dir/kernel/kernelrelease.txt"
         return 0
     fi
-    for f in "$QSDK_ROOT/out/$board"/local-repo/linux-image-*_arm64.deb; do
+    for f in "$out_dir"/local-repo/linux-image-*_arm64.deb; do
         [ -e "$f" ] || continue
         f="$(basename "$f")"
         printf '%s\n' "${f#linux-image-}"
@@ -244,11 +286,12 @@ _q_kernel_release() {
 
 buildpackage()
 {
-    local board version src dst file firehose pkgtime kernel
+    local board version src dst out_dir file firehose pkgtime kernel
     _q_need_config || return 1
     board=$(_q_cfg_get QUECTEL_BOARD)
     version=$(_q_cfg_get QUECTEL_PROJECT_REV)
-    src="$QSDK_ROOT/out/$board/flash"
+    out_dir=$(_q_out_dir "$board")
+    src="$out_dir/flash"
 
     if [ -z "$version" ]; then
         _q_err "buildpackage: firmware version missing from $QSDK_CONFIG_FILE"
@@ -267,7 +310,7 @@ buildpackage()
         fi
     done
 
-    dst="$QSDK_ROOT/quectel_build/$version"
+    dst=$(_q_pkg_dir "$version")
     mkdir -p "$dst" || return 1
 
     for file in efi.img system-small.img rawprogram0.xml patch0.xml; do
@@ -290,9 +333,9 @@ buildpackage()
     fi
 
     # The 5G rootfs.tar is not part of the flash set; opt in explicitly.
-    if [ "${WITH_ROOTFS:-0}" = "1" ] && [ -f "$QSDK_ROOT/out/$board/rootfs.tar" ]; then
+    if [ "${WITH_ROOTFS:-0}" = "1" ] && [ -f "$out_dir/rootfs.tar" ]; then
         _q_info "buildpackage: WITH_ROOTFS=1, copying rootfs.tar"
-        cp -f "$QSDK_ROOT/out/$board/rootfs.tar" "$dst/rootfs.tar" || return 1
+        cp -f "$out_dir/rootfs.tar" "$dst/rootfs.tar" || return 1
     fi
 
     pkgtime=$(_q_cfg_get QUECTEL_BUILD_TIME)
@@ -351,7 +394,7 @@ flash()
     fi
     if [ -z "$dir" ]; then
         _q_need_config || return 1
-        dir="$QSDK_ROOT/quectel_build/$(_q_cfg_get QUECTEL_PROJECT_REV)"
+        dir=$(_q_pkg_dir "$(_q_cfg_get QUECTEL_PROJECT_REV)")
     fi
     if [ ! -d "$dir" ]; then
         _q_err "flash: no packaged directory $dir"
@@ -401,24 +444,25 @@ flash()
 help()
 {
     cat <<'EOF'
-Quectel-style wrapper over this Debian SDK (no bitbake, no Yocto).
+Quectel-style wrapper over this Debian/Ubuntu SDK (no bitbake, no Yocto).
 
   . quectel_build/compile/build.sh          source from the SDK root
 
-  buildconfig <ProjectName> <FirmwareVersion> [DEBIAN|LINUX] [STD|DBG]
+  buildconfig <ProjectName> <FirmwareVersion> [DEBIAN|LINUX|UBUNTU] [STD|DBG]
         Write quectel_build/config/buildconfig.sh + quectel-buildconfig-gen.h.
         Projects: QSM565DWF, quectel-pi-h1 -> boards/quectel-pi-h1.
-        DEBIAN builds the Debian rootfs; LINUX is a legacy alias (warns).
-        UBUNTU and SEC are rejected: this SDK is Debian-only and never touches
-        the signed boot chain.
+        DEBIAN (default) builds the Debian rootfs; LINUX is a legacy alias.
+        UBUNTU builds the independent Ubuntu 26.04 arm64 rootfs path.
+        SEC is rejected; the signed boot chain is never touched.
 
   buildenv
         Print the current configuration (project, version, board, os, build
         type, git commit, build time, output directory).
 
   buildall
-        Run ./build-firmware.sh <board>: kernel -> driver debs -> vendor deb ->
-        local apt repo -> rootfs -> UKI -> flash images.
+        Run ./build-firmware.sh <board> (DEBIAN) or ./build-firmware-ubuntu.sh
+        <board> (UBUNTU): kernel -> driver debs -> vendor deb -> local apt repo
+        -> rootfs -> UKI -> flash images.
         VARIANT=gnome by default; the usual switches pass through:
           STAMPS_ONLY=1  only report input hashes, build nothing
           FORCE_KERNEL=1 FORCE_ROOTFS=1 FORCE_ALL=1 USE_NATIVE=1
@@ -428,9 +472,9 @@ Quectel-style wrapper over this Debian SDK (no bitbake, no Yocto).
 
   buildpackage
         Copy the flashable set (efi.img, system-small.img, rawprogram*.xml,
-        prog_firehose*.elf) from out/<board>/flash/ into
-        quectel_build/<FirmwareVersion>/ plus build-info.txt.
-        rootfs.tar is not copied; WITH_ROOTFS=1 to include it.
+        prog_firehose*.elf) from out/<board>/flash/ (UBUNTU: out/<board>-ubuntu26.04/flash/)
+        into quectel_build/<FirmwareVersion>/ (UBUNTU: suffix -ubuntu26.04)
+        plus build-info.txt. rootfs.tar is not copied; WITH_ROOTFS=1 to include it.
 
   flash <serial> [packaged-dir]
         Guarded qdl wrapper. Explicit serial required; refuses the known-bad
@@ -440,6 +484,7 @@ Quectel-style wrapper over this Debian SDK (no bitbake, no Yocto).
         This text.
 
 Output: out/<board>/{local-repo,kernel,rootfs.tar,linux-<board>.efi,flash/}
+        UBUNTU: out/<board>-ubuntu26.04/{rootfs,rootfs.tar,linux-<board>.efi,flash/}
 Version is a packaging label: the kernel and vendor revisions stay in
 versions.env and boards/<board>/board.env.
 EOF
