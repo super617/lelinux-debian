@@ -6,7 +6,8 @@ is the Ubuntu 26.04 (resolute) build of the Qualcomm CamX camera stack.
 - Origin: `H1-QCS6490-CAMX/build-debs.sh` Ubuntu stage (same repo as the Debian
   camx-camera deb). It bundles compatibility libraries required on resolute:
   `libxml2.so.2`, `libcamera.so.0.4`, `libcamera-base.so.0.4`, `libcdsprpc.so.1`.
-- SHA256: `f22181e45582fa4748af8cdafe6e47d1e04d663c6ee403da4af9bd3eded2a544`
+- SHA256: `eef4be56ea580e13b70dec9e2d22b0460d47cf5f8eabc41900e1f9484380c76b`
+  (fixed `camera_qcm6490.ko` sha256 `983d1aa7...`, OF reference-count fix).
 - Version (from `dpkg-deb -f`): `1.7.0+1.0.13+7.2.0-qcom-next-20260826-20quecpih1+ubuntu26.04`
 
 `ubuntu/build-rootfs.sh` requires exactly one matching deb here, derives the
