@@ -79,7 +79,6 @@ actions:
     packages:
       - plymouth-label- # we probably don't need a boot splash
       # from gnome-core (meta-gnome3 source package)
-      # removing gnome-snapshot that would bring gstreamer1.0-plugins-bad
       # removing gnome-connections that would bring libfreerdp3 -> libavcodec61 -> libx265
       # after trixie, removing showtime that would bring gir1.2-gst-plugins-bad-1.0
       # and the gst-*-thumbnailers, as we don't want gstreamer plugins-bad
@@ -87,6 +86,8 @@ actions:
       - gnome-backgrounds
       - gnome-bluetooth-sendto
       - gnome-control-center
+      # camera app required by the CamX stack; pulls gstreamer1.0-plugins-bad
+      - gnome-snapshot
       # not pulled by gnome-core, but the first-boot wizard needs it
       - gnome-initial-setup
       - gnome-keyring
