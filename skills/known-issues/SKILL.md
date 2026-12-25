@@ -65,6 +65,9 @@ several things here are correct only for the Quectel Pi H1 display hardware.
 | F2 | Cached base rootfs (53 min -> ~3 min when only debs change) | researched and feasible: `log/2026-12-16-rootfs-cache/PLAN.md`; parked by the user |
 | F3 | Record installed package versions per build in rolling mode | needed to diff two rolling builds |
 | F4 | Skip the ~1 GB `linux-image-*-dbg` deb | most of the ~7 min incremental kernel time |
+| F5 | Package QAIRT/QNN userspace as debs (vendor-packaging) and run a model on HTP/CDSP | no QNN/QAIRT/QNN-EP deb in the image; pin one version (meta-qcom 2.50.0.260828 vs Pi-H1 2.47.0.260601 vs Edge Impulse .eim 2.47 ABI risk), QCS6490 = Hexagon/HTP V68; acceptance: `qnn-net-run` or `.eim` executes on HTP/CDSP with log. Evidence `log/2026-12-25-hackster-yolov5-analysis/README.txt`, `taskA-sdk-static.md` §2.3-2.4, `log/2026-12-23-npu-investigation/README.txt` §5, `le2.1/meta-qcom/recipes-ml/qairt/qairt-sdk_2.50.0.260828.bb` | build deb via `tools/build-vendor-debs.sh` / local repo per `skills/vendor-packaging/SKILL.md`, pin the version set |
+| F6 | Hexagon DSP lookup gap for `Quectel Pi H1` and QAIRT skel path mismatch | `/usr/share/hexagon-dsp/conf.d/*.yaml` has no machine entry for `Quectel Pi H1`, and QAIRT recipe installs skels under `/usr/share/qcom/qcm6490/...` while Debian fastrpc 1.0.10 searches `/usr/share/hexagon-dsp/...`; default `fastrpc_test -d 3` fails 0x80000600 (passes 3/3 only with /tmp symlinks). Evidence `log/2026-12-23-npu-investigation/README.txt` §3, `log/2026-12-23-npu-apt-trial/task1-fastcv.md`; acceptance: default `fastrpc_test -d 3` 3/3 PASS and FastCV default `FASTCV_OP_EXT_QDSP`/`EXT_CDSP` PASS without /tmp symlinks | add yaml mapping (e.g. `qcm6490/Thundercomm/RB3gen2/dsp`) and align skel install path; wait for backports `hexagon-dsp-binaries` 0~20261124 which still lacks the Quectel Pi H1 yaml |
+| F7 | Edge Impulse Linux runner + Python SDK/deps for the article workflow | none of edge-impulse runner, `edge_impulse_linux`, OpenCV/PyAudio/sox is in the current rootfs. Evidence `log/2026-12-25-hackster-yolov5-analysis/taskA-sdk-static.md` §2.3, `hackster-article.md`; acceptance: two `.eim` models run via runner/Python on NPU/CDSP with version-aligned QNN stack and logs | package via local repo, aligned with F5; treat as optional until F5/F6 pass |
 
 ## 5. Not yet verified
 
@@ -76,6 +79,7 @@ several things here are correct only for the Quectel Pi H1 display hardware.
 | LT9611UXC path (HDMI) | verified 2026-12-16 with the in-tree `lt9611uxc` driver: `card0-HDMI-A-1` connected/enabled at 1920x1080. The vendor UXC port was abandoned (it never enables HDMI TX), and `patches/0002` (panel arbitration, reads `lcd_info`) has not been exercised either |
 | LT9611UXD path on a UXD carrier | PASS 2026-12-16 19:50 on board 44AFA12F with the final image (`5quecpih1`, Debian-only layout): `lt9611uxd 0-0041: HDMI connected`, 2560x1440, GDM active, `eth0` up; UXC fails harmlessly (`0-002b: failed to read revision: -6`) |
 | Board EBAF82C6 | flashed OK, never powered back after qdl reset (no UART at all) |
+| NPU/QNN/Edge Impulse on QCS6490 | never verified: no QNN/QAIRT/Edge Impulse in image; FastRPC/CDSP/ADSP healthy and `fastrpc_test -d 3` pass only via /tmp symlink workaround (`log/2026-12-23-npu-investigation/README.txt`); FastCV test ran CPU mode only. Board currently offline/EDL (`adb` no device; last `lsusb` 05c6:9008 per `log/2026-12-23-npu-apt-trial/task1-fastcv.md` §9), so no on-board retest |
 
 ## 6. LT9611 adaptive detection (fixed 2026-12-16)
 
@@ -146,6 +150,13 @@ Open: this fix has not been booted on hardware yet (image rebuilt 2026-12-16).
    `./build-firmware.sh <board>` already chains all stages.
 4. I1, I2, B1–B3.
 5. F2–F4, then I3/I4 investigations.
+6. F6 first (yaml machine mapping / skel path): cheap config fix that unblocks
+   default `fastrpc_test -d 3` and F5/F7. Then F5 (QAIRT/QNN debs, pin one
+   V68 version: meta-qcom 2.50 vs Pi-H1 2.47 risk) and verify HTP/CDSP inference.
+7. F7 (Edge Impulse runner/Python stack) only if reproducing the article flow.
+   Never copy Pi-H1 Yocto `QCM6490_fw.zip`/`QCM6490_dspso.zip` into the image;
+   track backports `hexagon-dsp-binaries` (20261124 still has no Pi H1 yaml).
+   The article's LT9611 edits, suspend mask and Yocto build flow are not needed.
 
 Done and verified on hardware 2026-12-16: I5 (LT9611UXC display) and I6 (adb needs
 nothing but a data cable; not a defect).
