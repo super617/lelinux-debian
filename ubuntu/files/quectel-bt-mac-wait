@@ -1,0 +1,15 @@
+#!/bin/sh
+# Wait for BlueZ to expose the controller, then apply the factory BT MAC.
+set -eu
+
+dev=${1:?usage: quectel-bt-mac-wait hciN}
+i=0
+while [ "$i" -lt 30 ]; do
+    if bluetoothctl show 2>/dev/null | grep -q '^Controller '; then
+        sleep 1
+        exec /usr/libexec/quectel-bt-mac "$dev"
+    fi
+    sleep 1
+    i=$((i + 1))
+done
+exit 75

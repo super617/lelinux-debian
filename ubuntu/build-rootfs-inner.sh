@@ -222,6 +222,12 @@ ln -sf /usr/lib/systemd/system/systemd-timesyncd.service \
     || die "Ubuntu rootfs has no systemd-modules-load.service unit"
 ln -sf /usr/lib/systemd/system/systemd-modules-load.service \
     "$ROOTFS/etc/systemd/system/sysinit.target.wants/systemd-modules-load.service"
+install -D -m 0755 "$SDK/ubuntu/files/quectel-bt-mac-wait" \
+    "$ROOTFS/usr/libexec/quectel-bt-mac-wait"
+install -D -m 0644 "$SDK/ubuntu/files/quectel-bt-mac-wait.conf" \
+    "$ROOTFS/etc/systemd/system/quectel-bt-mac@.service.d/10-wait.conf"
+chown root:root "$ROOTFS/usr/libexec/quectel-bt-mac-wait" \
+    "$ROOTFS/etc/systemd/system/quectel-bt-mac@.service.d/10-wait.conf"
 "${CHROOT[@]}" systemctl disable qbootctl.service >/dev/null 2>&1 || true
 "${CHROOT[@]}" systemctl mask qbootctl.service >/dev/null 2>&1 || true
 find "$ROOTFS/etc/systemd/system" -mindepth 2 -type l -name 'qbootctl.service' -delete
@@ -281,6 +287,28 @@ first_mod=$(find "$ROOTFS/etc/modules-load.d" -maxdepth 1 -type f -name '*.conf'
     || die "systemd-modules-load.service is not enabled"
 [ "$(readlink "$ROOTFS/etc/systemd/system/qbootctl.service")" = "/dev/null" ] \
     || die "qbootctl.service is not masked"
+[ -x "$ROOTFS/usr/libexec/quectel-bt-mac-wait" ] \
+    || die "Ubuntu rootfs quectel-bt-mac-wait wrapper is not executable"
+bt_dropin="$ROOTFS/etc/systemd/system/quectel-bt-mac@.service.d/10-wait.conf"
+grep -q '^After=bluetooth.service$' "$bt_dropin" \
+    || die "quectel-bt-mac drop-in missing After=bluetooth.service"
+grep -q '^ExecStart=/usr/libexec/quectel-bt-mac-wait %i$' "$bt_dropin" \
+    || die "quectel-bt-mac drop-in missing wrapper ExecStart"
+[ -f "$ROOTFS/etc/systemd/system/quectel-bt-mac@.service" ] \
+    || die "vendor quectel-bt-mac@.service unit missing"
+[ -f "$ROOTFS/etc/udev/rules.d/90-quectel-bt-mac.rules" ] \
+    || die "vendor 90-quectel-bt-mac.rules missing"
+for bt_link in "$ROOTFS/etc/systemd/system/bluetooth.target.wants/bluetooth.service" \
+    "$ROOTFS/usr/lib/systemd/system/bluetooth.target.wants/bluetooth.service"; do
+    [ -L "$bt_link" ] && break
+done
+[ -L "$bt_link" ] || die "bluetooth.service is not enabled"
+for bt_mask in quectel-bt-mac@hci0.service quectel-bt-mac@.service; do
+    if [ -L "$ROOTFS/etc/systemd/system/$bt_mask" ]; then
+        [ "$(readlink "$ROOTFS/etc/systemd/system/$bt_mask")" != "/dev/null" ] \
+            || die "quectel-bt-mac is masked: $bt_mask"
+    fi
+done
 [ -f "$ROOTFS/usr/lib/systemd/system/gdm.service" ] \
     || die "gdm.service missing"
 grep -q '^LANG=en_US.UTF-8$' "$ROOTFS/etc/default/locale" \
