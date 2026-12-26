@@ -696,3 +696,16 @@
 		bias-pull-down;
 	};
 };
+
+/* Persistent ramoops ring in free System RAM 0xb0000000-0xb00fffff (1024 KiB). */
+&{/reserved-memory} {
+	ramoops@b0000000 {
+		compatible = "ramoops";
+		reg = <0x0 0xb0000000 0x0 0x100000>;
+		console-size = <0x80000>;
+		record-size = <0x20000>;
+		pmsg-size = <0x10000>;
+		ftrace-size = <0x10000>;
+		no-map;
+	};
+};
