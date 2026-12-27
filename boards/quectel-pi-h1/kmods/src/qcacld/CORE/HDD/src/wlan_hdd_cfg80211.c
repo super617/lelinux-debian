@@ -31612,6 +31612,124 @@ static void wlan_hdd_thermal_suspend(hdd_context_t *pHddCtx)
 extern bool hif_usb_check(void);
 #endif
 
+#ifdef QCA_CONFIG_SMP
+#define RX_TLSHIM_SUSPEND_TIMEOUT 500 /* msecs */
+#endif
+
+static void wlan_hdd_resume_mc_thread(hdd_context_t *pHddCtx,
+                                      pVosSchedContext vosSchedCtx)
+{
+    adf_os_spin_lock(&vosSchedCtx->McThreadLock);
+    clear_bit(MC_SUSPEND_EVENT, &vosSchedCtx->mcEventFlag);
+    vosSchedCtx->mc_thread_suspending = false;
+    if (vosSchedCtx->mc_thread_suspended) {
+        vosSchedCtx->mc_thread_suspended = false;
+        complete(&vosSchedCtx->ResumeMcEvent);
+    }
+    adf_os_spin_unlock(&vosSchedCtx->McThreadLock);
+    pHddCtx->isMcThreadSuspended = FALSE;
+}
+
+static VOS_STATUS wlan_hdd_suspend_mc_thread(pVosSchedContext vosSchedCtx,
+                                             hdd_context_t *pHddCtx)
+{
+    unsigned long rc;
+    unsigned int gen;
+
+    adf_os_spin_lock(&vosSchedCtx->McThreadLock);
+    clear_bit(MC_SUSPEND_EVENT, &vosSchedCtx->mcEventFlag);
+    gen = ++vosSchedCtx->mc_suspend_gen;
+    vosSchedCtx->mc_thread_suspending = true;
+    vosSchedCtx->mc_thread_suspended = false;
+    reinit_completion(&pHddCtx->mc_sus_event_var);
+    set_bit(MC_SUSPEND_EVENT, &vosSchedCtx->mcEventFlag);
+    adf_os_spin_unlock(&vosSchedCtx->McThreadLock);
+    wake_up_interruptible(&vosSchedCtx->mcWaitQueue);
+
+    rc = wait_for_completion_timeout(&pHddCtx->mc_sus_event_var,
+            msecs_to_jiffies(WLAN_WAIT_TIME_MCTHREAD_SUSPEND));
+    adf_os_spin_lock(&vosSchedCtx->McThreadLock);
+    if (rc && vosSchedCtx->mc_thread_suspended &&
+        vosSchedCtx->mc_suspend_gen == gen) {
+        vosSchedCtx->mc_thread_suspending = false;
+        adf_os_spin_unlock(&vosSchedCtx->McThreadLock);
+        pHddCtx->isMcThreadSuspended = TRUE;
+        return VOS_STATUS_SUCCESS;
+    }
+    clear_bit(MC_SUSPEND_EVENT, &vosSchedCtx->mcEventFlag);
+    vosSchedCtx->mc_thread_suspending = false;
+    if (vosSchedCtx->mc_thread_suspended &&
+        vosSchedCtx->mc_suspend_gen == gen) {
+        vosSchedCtx->mc_thread_suspended = false;
+        complete(&vosSchedCtx->ResumeMcEvent);
+    }
+    adf_os_spin_unlock(&vosSchedCtx->McThreadLock);
+    pHddCtx->isMcThreadSuspended = FALSE;
+    VOS_TRACE(VOS_MODULE_ID_HDD, VOS_TRACE_LEVEL_ERROR,
+              "%s: Failed to stop mc thread", __func__);
+    return VOS_STATUS_E_FAILURE;
+}
+
+static void wlan_hdd_resume_tlshim_rx_thread(hdd_context_t *pHddCtx,
+                                             pVosSchedContext vosSchedCtx)
+{
+#ifdef QCA_CONFIG_SMP
+    adf_os_spin_lock(&vosSchedCtx->TlshimRxThreadLock);
+    clear_bit(RX_SUSPEND_EVENT, &vosSchedCtx->tlshimRxEvtFlg);
+    vosSchedCtx->tlshim_rx_suspending = false;
+    if (vosSchedCtx->tlshim_rx_suspended) {
+        vosSchedCtx->tlshim_rx_suspended = false;
+        complete(&vosSchedCtx->ResumeTlshimRxEvent);
+    }
+    adf_os_spin_unlock(&vosSchedCtx->TlshimRxThreadLock);
+    pHddCtx->isTlshimRxThreadSuspended = FALSE;
+#endif
+}
+
+static VOS_STATUS wlan_hdd_suspend_tlshim_rx_thread(pVosSchedContext vosSchedCtx,
+                                                   hdd_context_t *pHddCtx)
+{
+#ifdef QCA_CONFIG_SMP
+    unsigned long rc;
+    unsigned int gen;
+
+    adf_os_spin_lock(&vosSchedCtx->TlshimRxThreadLock);
+    clear_bit(RX_SUSPEND_EVENT, &vosSchedCtx->tlshimRxEvtFlg);
+    gen = ++vosSchedCtx->tlshim_rx_suspend_gen;
+    vosSchedCtx->tlshim_rx_suspending = true;
+    vosSchedCtx->tlshim_rx_suspended = false;
+    reinit_completion(&vosSchedCtx->SuspndTlshimRxEvent);
+    set_bit(RX_SUSPEND_EVENT, &vosSchedCtx->tlshimRxEvtFlg);
+    adf_os_spin_unlock(&vosSchedCtx->TlshimRxThreadLock);
+    wake_up_interruptible(&vosSchedCtx->tlshimRxWaitQueue);
+
+    rc = wait_for_completion_timeout(&vosSchedCtx->SuspndTlshimRxEvent,
+            msecs_to_jiffies(RX_TLSHIM_SUSPEND_TIMEOUT));
+    adf_os_spin_lock(&vosSchedCtx->TlshimRxThreadLock);
+    if (rc && vosSchedCtx->tlshim_rx_suspended &&
+        vosSchedCtx->tlshim_rx_suspend_gen == gen) {
+        vosSchedCtx->tlshim_rx_suspending = false;
+        adf_os_spin_unlock(&vosSchedCtx->TlshimRxThreadLock);
+        pHddCtx->isTlshimRxThreadSuspended = TRUE;
+        return VOS_STATUS_SUCCESS;
+    }
+    clear_bit(RX_SUSPEND_EVENT, &vosSchedCtx->tlshimRxEvtFlg);
+    vosSchedCtx->tlshim_rx_suspending = false;
+    if (vosSchedCtx->tlshim_rx_suspended &&
+        vosSchedCtx->tlshim_rx_suspend_gen == gen) {
+        vosSchedCtx->tlshim_rx_suspended = false;
+        complete(&vosSchedCtx->ResumeTlshimRxEvent);
+    }
+    adf_os_spin_unlock(&vosSchedCtx->TlshimRxThreadLock);
+    pHddCtx->isTlshimRxThreadSuspended = FALSE;
+    VOS_TRACE(VOS_MODULE_ID_HDD, VOS_TRACE_LEVEL_ERROR,
+              "%s: Failed to stop tl_shim rx thread", __func__);
+    return VOS_STATUS_E_FAILURE;
+#else
+    return VOS_STATUS_SUCCESS;
+#endif
+}
+
 /*
  * FUNCTION: __wlan_hdd_cfg80211_resume_wlan
  * this is called when cfg80211 driver resume
@@ -31624,6 +31742,7 @@ int __wlan_hdd_cfg80211_resume_wlan(struct wiphy *wiphy, bool thermal)
     hdd_adapter_list_node_t *pAdapterNode, *pNext;
     VOS_STATUS status = VOS_STATUS_SUCCESS;
     int result;
+    bool need_hif_recovery = false;
     struct device *dev;
     pVosSchedContext vosSchedContext = get_vos_sched_ctxt();
 
@@ -31651,20 +31770,26 @@ int __wlan_hdd_cfg80211_resume_wlan(struct wiphy *wiphy, bool thermal)
 #ifdef WLAN_FEATURE_USB_RECOVERY
     if (hif_usb_check()) {
 #endif
-    if (!thermal && hif_is_80211_fw_wow_required()) {
-        result = wma_resume_fw();
-        if (result) {
-          /* SSR happened while we were waiting for this */
-          if (result == VOS_STATUS_E_ALREADY)
-              return 0;
+    if (!thermal && hif_is_80211_fw_suspend_supported()) {
+        if (hif_is_device_faulted()) {
+            hddLog(LOGE, FL("HIF faulted, skip FW resume and trigger recovery"));
+            need_hif_recovery = true;
+            result = 0;
+        } else {
+            result = wma_resume_fw();
+            if (result) {
+              /* SSR happened while we were waiting for this */
+              if (result == VOS_STATUS_E_ALREADY)
+                  return 0;
 
-          hddLog(LOGE, FL("Failed to resume FW err:%d"), result);
-          /* Do not panic (VOS_BUG(0)) if FW dump is in progress.
-           * Otherwise, the FW dump will be incomplete.
-           */
-          if (!vos_is_logp_in_progress(VOS_MODULE_ID_HDD, NULL))
-              VOS_BUG(0);
-          return -EBUSY;
+              hddLog(LOGE, FL("Failed to resume FW err:%d"), result);
+              /* Do not panic (VOS_BUG(0)) if FW dump is in progress.
+               * Otherwise, the FW dump will be incomplete.
+               */
+              if (!vos_is_logp_in_progress(VOS_MODULE_ID_HDD, NULL))
+                  VOS_BUG(0);
+              return -EBUSY;
+            }
         }
     }
 #ifdef WLAN_FEATURE_USB_RECOVERY
@@ -31679,31 +31804,22 @@ int __wlan_hdd_cfg80211_resume_wlan(struct wiphy *wiphy, bool thermal)
     vos_request_bus_bandwidth(dev, CNSS_BUS_WIDTH_MEDIUM);
 #endif
 
-    /* Resume MC thread */
-    if (pHddCtx->isMcThreadSuspended) {
-        complete(&vosSchedContext->ResumeMcEvent);
-        pHddCtx->isMcThreadSuspended = FALSE;
-    }
-
-#ifdef QCA_CONFIG_SMP
-    /* Resume tlshim Rx thread */
-    if (pHddCtx->isTlshimRxThreadSuspended) {
-        complete(&vosSchedContext->ResumeTlshimRxEvent);
-        pHddCtx->isTlshimRxThreadSuspended = FALSE;
-    }
-
-#endif
-
+    wlan_hdd_resume_tlshim_rx_thread(pHddCtx, vosSchedContext);
+    wlan_hdd_resume_mc_thread(pHddCtx, vosSchedContext);
     hdd_resume_wlan(thermal);
 
     MTRACE(vos_trace(VOS_MODULE_ID_HDD, TRACE_CODE_HDD_CFG80211_RESUME_WLAN,
                           NO_SESSION, pHddCtx->isWiphySuspended));
     adf_os_spin_lock(&pHddCtx->schedScan_lock);
     pHddCtx->isWiphySuspended = FALSE;
+    adf_os_spin_unlock(&pHddCtx->schedScan_lock);
+    if (need_hif_recovery)
+        vos_trigger_recovery(true);
+    adf_os_spin_lock(&pHddCtx->schedScan_lock);
     if (TRUE != pHddCtx->isSchedScanUpdatePending) {
         adf_os_spin_unlock(&pHddCtx->schedScan_lock);
         hddLog(LOG1, FL("Return resume is not due to PNO indication"));
-        return 0;
+        return result;
     }
     /* Reset flag to avoid updating cfg80211 data old results again */
     pHddCtx->isSchedScanUpdatePending = FALSE;
@@ -31776,30 +31892,6 @@ static bool wlan_hdd_is_thermal_suspended(hdd_context_t *pHddCtx)
 	return false;
 }
 #endif
-static VOS_STATUS wlan_hdd_suspend_mc_thread(pVosSchedContext vosSchedCtx,
-					hdd_context_t *pHddCtx)
-{
-	int rc;
-
-	/* Suspend MC thread */
-	set_bit(MC_SUSPEND_EVENT, &vosSchedCtx->mcEventFlag);
-	wake_up_interruptible(&vosSchedCtx->mcWaitQueue);
-
-	/* Wait for suspend confirmation from MC thread */
-	rc = wait_for_completion_timeout(&pHddCtx->mc_sus_event_var,
-			msecs_to_jiffies(WLAN_WAIT_TIME_MCTHREAD_SUSPEND));
-	if (!rc)
-	{
-		clear_bit(MC_SUSPEND_EVENT, &vosSchedCtx->mcEventFlag);
-		VOS_TRACE( VOS_MODULE_ID_HDD, VOS_TRACE_LEVEL_ERROR,
-				   "%s: Failed to stop mc thread", __func__);
-		return VOS_STATUS_E_FAILURE;
-	}
-
-	pHddCtx->isMcThreadSuspended = TRUE;
-	return VOS_STATUS_SUCCESS;
-}
-
 /*
  * FUNCTION: __wlan_hdd_cfg80211_suspend_wlan
  * this is called when cfg80211 driver suspends
@@ -31807,9 +31899,6 @@ static VOS_STATUS wlan_hdd_suspend_mc_thread(pVosSchedContext vosSchedCtx,
 int __wlan_hdd_cfg80211_suspend_wlan(struct wiphy *wiphy,
                                    struct cfg80211_wowlan *wow, bool thermal)
 {
-#ifdef QCA_CONFIG_SMP
-#define RX_TLSHIM_SUSPEND_TIMEOUT 200 /* msecs */
-#endif
     hdd_context_t *pHddCtx = wiphy_priv(wiphy);
     pVosSchedContext vosSchedContext = get_vos_sched_ctxt();
     hdd_adapter_list_node_t *pAdapterNode = NULL, *pNext = NULL;
@@ -31818,7 +31907,8 @@ int __wlan_hdd_cfg80211_suspend_wlan(struct wiphy *wiphy,
     VOS_STATUS status;
     struct device *dev;
     int rc;
-    bool ignore_fw_suspend_fail = false;
+    int ret_err = -ETIME;
+    bool hdd_suspend_started = false;
 
     ENTER();
 
@@ -31841,19 +31931,18 @@ int __wlan_hdd_cfg80211_suspend_wlan(struct wiphy *wiphy,
         return 0;
     }
 
-    /*
-     * WiFi is not used as a system wake source on this platform.
-     * Skip the FW WoW/suspend handshake entirely so that a hung FW, a
-     * stuck scan/roam state or a not-ready IPA can never block system
-     * suspend. The connection is left untouched and resume becomes a
-     * no-op (isWiphySuspended stays false).
-     */
-    if (!hif_is_80211_fw_wow_required()) {
-        hddLog(LOG1, FL("FW WoW not required, skip WLAN suspend"));
+    if (!hif_is_80211_fw_suspend_supported()) {
+        hddLog(LOGE, FL("System suspend not supported by HIF"));
+        return -EOPNOTSUPP;
+    }
+
+    /* Non-WoW thermal suspend remains a no-op until thermal pairing is tested. */
+    if (thermal && !hif_is_80211_fw_wow_required()) {
+        hddLog(LOG1, FL("FW WoW not required, skip thermal WLAN suspend"));
         return 0;
     }
 
-    if (pHddCtx->prevent_suspend) {
+    if (hif_is_80211_fw_wow_required() && pHddCtx->prevent_suspend) {
         hddLog(LOGE, FL("WOW is enabled in host while not supported in FW. Prevent suspend"));
         return -EOPNOTSUPP;
     }
@@ -31948,6 +32037,7 @@ int __wlan_hdd_cfg80211_suspend_wlan(struct wiphy *wiphy,
     /* Wait for the target to be ready for suspend */
     INIT_COMPLETION(pHddCtx->ready_to_suspend);
 
+    hdd_suspend_started = true;
     hdd_suspend_wlan(&wlan_hdd_cfg80211_ready_to_suspend, pHddCtx, thermal);
 
     rc = wait_for_completion_timeout(&pHddCtx->ready_to_suspend,
@@ -31956,14 +32046,16 @@ int __wlan_hdd_cfg80211_suspend_wlan(struct wiphy *wiphy,
     {
         VOS_TRACE( VOS_MODULE_ID_HDD, VOS_TRACE_LEVEL_ERROR,
                    "%s: Failed to get ready to suspend", __func__);
-        goto resume_tx;
+        ret_err = -ETIME;
+        goto resume_all;
     }
 
     if (!pHddCtx->suspended) {
        VOS_TRACE( VOS_MODULE_ID_HDD, VOS_TRACE_LEVEL_ERROR,
                    "%s: Faied as suspend_status is wrong:%d",
                            __func__, pHddCtx->suspended);
-       goto resume_tx;
+       ret_err = -ETIME;
+       goto resume_all;
     }
 
     /* Suspend MC thread. In thermal suspend, MC thread should be alive
@@ -31971,24 +32063,16 @@ int __wlan_hdd_cfg80211_suspend_wlan(struct wiphy *wiphy,
      */
     if (!thermal) {
         status = wlan_hdd_suspend_mc_thread(vosSchedContext, pHddCtx);
-        if (VOS_STATUS_SUCCESS != status)
-            goto resume_tx;
+        if (VOS_STATUS_SUCCESS != status) {
+            ret_err = -ETIME;
+            goto resume_all;
+        }
     }
-#ifdef QCA_CONFIG_SMP
-    /* Suspend tlshim rx thread */
-    set_bit(RX_SUSPEND_EVENT, &vosSchedContext->tlshimRxEvtFlg);
-    wake_up_interruptible(&vosSchedContext->tlshimRxWaitQueue);
-    rc = wait_for_completion_timeout(
-                     &vosSchedContext->SuspndTlshimRxEvent,
-                     msecs_to_jiffies(RX_TLSHIM_SUSPEND_TIMEOUT));
-    if (!rc) {
-        clear_bit(RX_SUSPEND_EVENT, &vosSchedContext->tlshimRxEvtFlg);
-        VOS_TRACE( VOS_MODULE_ID_HDD, VOS_TRACE_LEVEL_ERROR,
-                   "%s: Failed to stop tl_shim rx thread", __func__);
+    status = wlan_hdd_suspend_tlshim_rx_thread(vosSchedContext, pHddCtx);
+    if (VOS_STATUS_SUCCESS != status) {
+        ret_err = -ETIME;
         goto resume_all;
     }
-    pHddCtx->isTlshimRxThreadSuspended = TRUE;
-#endif
 
     MTRACE(vos_trace(VOS_MODULE_ID_HDD, TRACE_CODE_HDD_CFG80211_SUSPEND_WLAN,
                            NO_SESSION, pHddCtx->isWiphySuspended));
@@ -32001,19 +32085,12 @@ int __wlan_hdd_cfg80211_suspend_wlan(struct wiphy *wiphy,
     if (thermal) {
         wlan_hdd_thermal_suspend(pHddCtx);
     } else {
-        if (hif_is_80211_fw_wow_required()) {
-           rc = wma_suspend_fw();
-           if (rc) {
-              pr_err("%s: FW suspend failed (%d), ignore to keep system suspend\n",
-                     __func__, rc);
-              /*
-               * FW WoW/PDEV suspend failure must not abort system
-               * suspend: WiFi is not used as a wake source on this
-               * platform and the host side has been rolled back.
-               */
-              ignore_fw_suspend_fail = true;
-              goto fail_suspend;
-           }
+        rc = wma_suspend_fw(hif_is_80211_fw_wow_required());
+        if (rc) {
+            pr_err("%s: FW suspend failed (%d), abort suspend\n",
+                   __func__, rc);
+            ret_err = (rc < 0) ? rc : -EIO;
+            goto fail_suspend;
         }
     }
 
@@ -32024,24 +32101,12 @@ fail_suspend:
     vos_request_bus_bandwidth(dev, CNSS_BUS_WIDTH_MEDIUM);
 #endif
     pHddCtx->isWiphySuspended = FALSE;
-#ifdef QCA_CONFIG_SMP
-    complete(&vosSchedContext->ResumeTlshimRxEvent);
-    pHddCtx->isTlshimRxThreadSuspended = FALSE;
-#endif
-
-#ifdef QCA_CONFIG_SMP
 resume_all:
-#endif
-    if (pHddCtx->isMcThreadSuspended) {
-        complete(&vosSchedContext->ResumeMcEvent);
-        pHddCtx->isMcThreadSuspended = FALSE;
-    }
-
-resume_tx:
-
-    hdd_resume_wlan(thermal);
-
-    return ignore_fw_suspend_fail ? 0 : -ETIME;
+    wlan_hdd_resume_tlshim_rx_thread(pHddCtx, vosSchedContext);
+    wlan_hdd_resume_mc_thread(pHddCtx, vosSchedContext);
+    if (hdd_suspend_started)
+        hdd_resume_wlan(thermal);
+    return ret_err;
 }
 
 int wlan_hdd_cfg80211_suspend_wlan(struct wiphy *wiphy,
@@ -32052,7 +32117,7 @@ int wlan_hdd_cfg80211_suspend_wlan(struct wiphy *wiphy,
 
     vos_ssr_protect(__func__);
     ret = __wlan_hdd_cfg80211_suspend_wlan(wiphy, wow, false);
-    hdd_system_suspend_state_set(hdd_ctx, true);
+    hdd_system_suspend_state_set(hdd_ctx, ret == 0);
     vos_ssr_unprotect(__func__);
 
     return ret;

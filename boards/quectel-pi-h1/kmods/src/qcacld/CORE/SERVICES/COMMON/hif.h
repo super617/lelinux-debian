@@ -409,7 +409,7 @@ typedef int ( *HIF_MASK_UNMASK_RECV_EVENT)(HIF_DEVICE  *device,
 
 #ifdef HIF_MBOX_SLEEP_WAR
 /* This API is used to update the target sleep state */
-void
+A_STATUS
 HIFSetMboxSleep(HIF_DEVICE *device, bool sleep, bool wait, bool cache);
 #endif
 /*
@@ -830,12 +830,11 @@ void HIFSetMailboxSwap(HIF_DEVICE  *device);
 
 int hif_register_driver(void);
 void hif_unregister_driver(void);
-/* The API's check if FW can be suspended as part of cfg80211 suspend.
- * This is done for SDIO drivers, for other bus types it's NO OP, they
- * enable/disable wow in bus suspend callback.
- * In SDIO driver bus suspend host will configure 4 bit sdio mode to
- * 1 bit sdio mode and set the appropriate host flags.
- */
+/* Capability: the bus/HIF supports coordinated system suspend/resume. */
+bool hif_is_80211_fw_suspend_supported(void);
+/* True when a failed suspend rollback quarantined the HIF device. */
+bool hif_is_device_faulted(void);
+/* Policy: FW WoW must be used for suspend (WiFi is a wake source). */
 bool hif_is_80211_fw_wow_required(void);
 
 #ifdef FEATURE_PBM_MAGIC_WOW

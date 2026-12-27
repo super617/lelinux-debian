@@ -531,10 +531,16 @@ vos_sched_open
   init_completion(&pSchedContext->McStartEvent);
   init_completion(&pSchedContext->McShutdown);
   init_completion(&pSchedContext->ResumeMcEvent);
+  pSchedContext->mc_thread_suspending = false;
+  pSchedContext->mc_thread_suspended = false;
+  pSchedContext->mc_suspend_gen = 0;
 
   adf_os_spinlock_init(&pSchedContext->McThreadLock);
 #ifdef QCA_CONFIG_SMP
   adf_os_spinlock_init(&pSchedContext->TlshimRxThreadLock);
+  pSchedContext->tlshim_rx_suspending = false;
+  pSchedContext->tlshim_rx_suspended = false;
+  pSchedContext->tlshim_rx_suspend_gen = 0;
 #endif
 
   init_waitqueue_head(&pSchedContext->mcWaitQueue);
@@ -776,7 +782,8 @@ VosMCThread
     // This implements the execution model algorithm
     retWaitStatus = wait_event_interruptible(pSchedContext->mcWaitQueue,
        test_bit(MC_POST_EVENT, &pSchedContext->mcEventFlag) ||
-       test_bit(MC_SUSPEND_EVENT, &pSchedContext->mcEventFlag));
+       test_bit(MC_SUSPEND_EVENT, &pSchedContext->mcEventFlag) ||
+       test_bit(MC_SHUTDOWN_EVENT, &pSchedContext->mcEventFlag));
 
     if(retWaitStatus == -ERESTARTSYS)
     {
@@ -794,14 +801,16 @@ VosMCThread
         VOS_TRACE(VOS_MODULE_ID_VOSS, VOS_TRACE_LEVEL_INFO,
                 "%s: MC thread signaled to shutdown", __func__);
         shutdown = VOS_TRUE;
-        /* Check for any Suspend Indication */
-        if(test_bit(MC_SUSPEND_EVENT, &pSchedContext->mcEventFlag))
-        {
-           clear_bit(MC_SUSPEND_EVENT, &pSchedContext->mcEventFlag);
-
-           /* Unblock anyone waiting on suspend */
-           complete(&pHddCtx->mc_sus_event_var);
+        adf_os_spin_lock(&pSchedContext->McThreadLock);
+        clear_bit(MC_SUSPEND_EVENT, &pSchedContext->mcEventFlag);
+        pSchedContext->mc_thread_suspending = false;
+        if (pSchedContext->mc_thread_suspended) {
+            pSchedContext->mc_thread_suspended = false;
+            complete(&pSchedContext->ResumeMcEvent);
         }
+        /* Unblock anyone waiting on suspend */
+        complete(&pHddCtx->mc_sus_event_var);
+        adf_os_spin_unlock(&pSchedContext->McThreadLock);
         break;
       }
 
@@ -950,19 +959,23 @@ VosMCThread
         continue;
       }
       /* Check for any Suspend Indication */
-      if(test_bit(MC_SUSPEND_EVENT, &pSchedContext->mcEventFlag))
-      {
-        clear_bit(MC_SUSPEND_EVENT, &pSchedContext->mcEventFlag);
-        adf_os_spin_lock(&pSchedContext->McThreadLock);
+      adf_os_spin_lock(&pSchedContext->McThreadLock);
+      if (pSchedContext->mc_thread_suspending &&
+          test_and_clear_bit(MC_SUSPEND_EVENT,
+                             &pSchedContext->mcEventFlag)) {
+        unsigned int gen = pSchedContext->mc_suspend_gen;
 
-        INIT_COMPLETION(pSchedContext->ResumeMcEvent);
-        /* Mc Thread Suspended */
+        reinit_completion(&pSchedContext->ResumeMcEvent);
+        pSchedContext->mc_thread_suspended = true;
         complete(&pHddCtx->mc_sus_event_var);
-
         adf_os_spin_unlock(&pSchedContext->McThreadLock);
-
-        /* Wait foe Resume Indication */
-        wait_for_completion_interruptible(&pSchedContext->ResumeMcEvent);
+        wait_for_completion(&pSchedContext->ResumeMcEvent);
+        adf_os_spin_lock(&pSchedContext->McThreadLock);
+        if (pSchedContext->mc_suspend_gen == gen)
+            pSchedContext->mc_thread_suspended = false;
+        adf_os_spin_unlock(&pSchedContext->McThreadLock);
+      } else {
+        adf_os_spin_unlock(&pSchedContext->McThreadLock);
       }
       break; //All queues are empty now
     } // while message loop processing
@@ -1530,14 +1543,18 @@ static int VosTlshimRxThread(void *arg)
        while (true) {
            if (test_bit(RX_SHUTDOWN_EVENT,
                       &pSchedContext->tlshimRxEvtFlg)) {
+               adf_os_spin_lock(&pSchedContext->TlshimRxThreadLock);
                clear_bit(RX_SHUTDOWN_EVENT,
                          &pSchedContext->tlshimRxEvtFlg);
-               if (test_bit(RX_SUSPEND_EVENT,
-                            &pSchedContext->tlshimRxEvtFlg)) {
-                   clear_bit(RX_SUSPEND_EVENT,
-                             &pSchedContext->tlshimRxEvtFlg);
+               pSchedContext->tlshim_rx_suspending = false;
+               if (test_and_clear_bit(RX_SUSPEND_EVENT,
+                                      &pSchedContext->tlshimRxEvtFlg))
                    complete(&pSchedContext->SuspndTlshimRxEvent);
+               if (pSchedContext->tlshim_rx_suspended) {
+                   pSchedContext->tlshim_rx_suspended = false;
+                   complete(&pSchedContext->ResumeTlshimRxEvent);
                }
+               adf_os_spin_unlock(&pSchedContext->TlshimRxThreadLock);
                VOS_TRACE(VOS_MODULE_ID_VOSS, VOS_TRACE_LEVEL_ERROR,
                          "%s: Shutting down tl shim Tlshim rx thread", __func__);
                shutdown = true;
@@ -1545,16 +1562,23 @@ static int VosTlshimRxThread(void *arg)
            }
            vos_rx_from_queue(pSchedContext);
 
-           if (test_bit(RX_SUSPEND_EVENT,
-                        &pSchedContext->tlshimRxEvtFlg)) {
-               clear_bit(RX_SUSPEND_EVENT,
-                         &pSchedContext->tlshimRxEvtFlg);
-               adf_os_spin_lock(&pSchedContext->TlshimRxThreadLock);
-               INIT_COMPLETION(pSchedContext->ResumeTlshimRxEvent);
+           adf_os_spin_lock(&pSchedContext->TlshimRxThreadLock);
+           if (pSchedContext->tlshim_rx_suspending &&
+               test_and_clear_bit(RX_SUSPEND_EVENT,
+                                  &pSchedContext->tlshimRxEvtFlg)) {
+               unsigned int gen = pSchedContext->tlshim_rx_suspend_gen;
+
+               reinit_completion(&pSchedContext->ResumeTlshimRxEvent);
+               pSchedContext->tlshim_rx_suspended = true;
                complete(&pSchedContext->SuspndTlshimRxEvent);
                adf_os_spin_unlock(&pSchedContext->TlshimRxThreadLock);
-               wait_for_completion_interruptible(
-                              &pSchedContext->ResumeTlshimRxEvent);
+               wait_for_completion(&pSchedContext->ResumeTlshimRxEvent);
+               adf_os_spin_lock(&pSchedContext->TlshimRxThreadLock);
+               if (pSchedContext->tlshim_rx_suspend_gen == gen)
+                   pSchedContext->tlshim_rx_suspended = false;
+               adf_os_spin_unlock(&pSchedContext->TlshimRxThreadLock);
+           } else {
+               adf_os_spin_unlock(&pSchedContext->TlshimRxThreadLock);
            }
            break;
        }
@@ -1599,8 +1623,16 @@ VOS_STATUS vos_sched_close ( v_PVOID_t pVosContext )
     }
 
     // shut down MC Thread
+    adf_os_spin_lock(&gpVosSchedContext->McThreadLock);
+    clear_bit(MC_SUSPEND_EVENT, &gpVosSchedContext->mcEventFlag);
+    gpVosSchedContext->mc_thread_suspending = false;
+    if (gpVosSchedContext->mc_thread_suspended) {
+        gpVosSchedContext->mc_thread_suspended = false;
+        complete(&gpVosSchedContext->ResumeMcEvent);
+    }
     set_bit(MC_SHUTDOWN_EVENT, &gpVosSchedContext->mcEventFlag);
     set_bit(MC_POST_EVENT, &gpVosSchedContext->mcEventFlag);
+    adf_os_spin_unlock(&gpVosSchedContext->McThreadLock);
     wake_up_interruptible(&gpVosSchedContext->mcWaitQueue);
     //Wait for MC to exit
     wait_for_completion(&gpVosSchedContext->McShutdown);
@@ -1615,8 +1647,16 @@ VOS_STATUS vos_sched_close ( v_PVOID_t pVosContext )
 #ifdef QCA_CONFIG_SMP
     vos_lock_destroy(&gpVosSchedContext->affinity_lock);
     // Shut down Tlshim Rx thread
+    adf_os_spin_lock(&gpVosSchedContext->TlshimRxThreadLock);
+    clear_bit(RX_SUSPEND_EVENT, &gpVosSchedContext->tlshimRxEvtFlg);
+    gpVosSchedContext->tlshim_rx_suspending = false;
+    if (gpVosSchedContext->tlshim_rx_suspended) {
+        gpVosSchedContext->tlshim_rx_suspended = false;
+        complete(&gpVosSchedContext->ResumeTlshimRxEvent);
+    }
     set_bit(RX_SHUTDOWN_EVENT, &gpVosSchedContext->tlshimRxEvtFlg);
     set_bit(RX_POST_EVENT, &gpVosSchedContext->tlshimRxEvtFlg);
+    adf_os_spin_unlock(&gpVosSchedContext->TlshimRxThreadLock);
     wake_up_interruptible(&gpVosSchedContext->tlshimRxWaitQueue);
     wait_for_completion(&gpVosSchedContext->TlshimRxShutdown);
     gpVosSchedContext->TlshimRxThread = NULL;

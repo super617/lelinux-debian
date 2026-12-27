@@ -42,6 +42,7 @@
 #include <linux/scatterlist.h>
 #define HIF_LINUX_MMC_SCATTER_SUPPORT
 #endif
+#include <linux/wait.h>
 
 /**
  * struct bus_request_record - basic bus request struct
@@ -103,6 +104,12 @@ struct hif_device {
     struct semaphore sem_async;                 /* wake up for async task */
     int    async_shutdown;                      /* stop the async task */
     struct completion async_completion;          /* thread completion */
+    atomic_t suspend_gate;                      /* reject new HIF I/O during suspend */
+    atomic_t async_busy;                        /* async_task is processing */
+    atomic_t io_inflight;                       /* active HIF/SDIO I/O calls */
+    atomic_t io_fault;                          /* rollback failed, quarantine I/O */
+    struct task_struct *pm_task;                /* PM task allowed under gate */
+    wait_queue_head_t async_wq;                 /* suspend drain wait queue */
     BUS_REQUEST   *asyncreq;                    /* request for async tasklet */
     BUS_REQUEST *taskreq;                       /*  async tasklet data */
 #ifdef TX_COMPLETION_THREAD
@@ -150,7 +157,9 @@ struct hif_device {
 
 BUS_REQUEST *hifAllocateBusRequest(HIF_DEVICE *device);
 void hifFreeBusRequest(HIF_DEVICE *device, BUS_REQUEST *busrequest);
-void AddToAsyncList(HIF_DEVICE *device, BUS_REQUEST *busrequest);
+A_STATUS AddToAsyncList(HIF_DEVICE *device, BUS_REQUEST *busrequest);
+bool hif_io_enter(HIF_DEVICE *device);
+void hif_io_exit(HIF_DEVICE *device);
 void HIFDumpCCCR(HIF_DEVICE *hif_device);
 
 #ifdef HIF_LINUX_MMC_SCATTER_SUPPORT

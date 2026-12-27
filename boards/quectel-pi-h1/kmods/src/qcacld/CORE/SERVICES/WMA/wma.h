@@ -545,6 +545,7 @@ struct wma_wow {
 	v_BOOL_t magic_ptrn_enable;
 	v_BOOL_t wow_enable;
 	v_BOOL_t wow_enable_cmd_sent;
+	v_BOOL_t fw_suspended_with_wow;
 	v_BOOL_t deauth_enable;
 	v_BOOL_t disassoc_enable;
 	v_BOOL_t bmiss_enable;
@@ -1867,7 +1868,7 @@ static inline void wma_set_wifi_start_packet_stats(void *wma_handle,
  * by default HIF return failure, as we suspend FW in bus
  * suspend callbacks
  */
-int wma_suspend_fw(void);
+int wma_suspend_fw(bool wow_required);
 int wma_resume_fw(void);
 
 void wma_send_flush_logs_to_fw(tp_wma_handle wma_handle);

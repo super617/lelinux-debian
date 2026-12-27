@@ -1,0 +1,156 @@
+From: Igni.Li <igni.li@quectel.com>
+Subject: [PATCH] mmc: reject requests while the host is runtime/system suspended
+
+SDIO/host threads can submit a request after the SDHCI controller has
+gated its clocks during system suspend. Reject such requests with
+-ESHUTDOWN before any MMIO or retry loop instead of touching a suspended
+controller and triggering an SError.
+
+---
+diff --git a/drivers/mmc/core/core.c b/drivers/mmc/core/core.c
+index 29e80e5f9..38c95424e 100644
+--- a/drivers/mmc/core/core.c
++++ b/drivers/mmc/core/core.c
+@@ -213,10 +213,24 @@ void mmc_request_done(struct mmc_host *host, struct mmc_request *mrq)
+ 
+ EXPORT_SYMBOL(mmc_request_done);
+ 
++static bool mmc_host_suspended(struct mmc_host *host)
++{
++	struct device *dev = mmc_dev(host);
++
++	return dev && pm_runtime_status_suspended(dev);
++}
++
+ static void __mmc_start_request(struct mmc_host *host, struct mmc_request *mrq)
+ {
+ 	int err;
+ 
++	if (mmc_host_suspended(host)) {
++		mrq->cmd->error = -ESHUTDOWN;
++		mrq->cmd->retries = 0;
++		mmc_request_done(host, mrq);
++		return;
++	}
++
+ 	/* Assumes host controller has been runtime resumed by mmc_claim_host */
+ 	err = mmc_retune(host);
+ 	if (err) {
+@@ -336,6 +350,12 @@ int mmc_start_request(struct mmc_host *host, struct mmc_request *mrq)
+ {
+ 	int err;
+ 
++	if (mmc_host_suspended(host)) {
++		mrq->cmd->error = -ESHUTDOWN;
++		mrq->cmd->retries = 0;
++		return -ESHUTDOWN;
++	}
++
+ 	if (mrq->cmd->has_ext_addr)
+ 		mmc_send_ext_addr(host, mrq->cmd->ext_addr);
+ 
+diff --git a/drivers/mmc/host/sdhci.c b/drivers/mmc/host/sdhci.c
+index efb4c7742..446beae30 100644
+--- a/drivers/mmc/host/sdhci.c
++++ b/drivers/mmc/host/sdhci.c
+@@ -49,6 +49,19 @@ static unsigned int debug_quirks2;
+ 
+ static bool sdhci_send_command(struct sdhci_host *host, struct mmc_command *cmd);
+ 
++static bool sdhci_host_is_suspended(struct sdhci_host *host)
++{
++	struct device *dev;
++
++	if (READ_ONCE(host->runtime_suspended))
++		return true;
++	if (!host->mmc)
++		return false;
++	dev = mmc_dev(host->mmc);
++	return dev && pm_runtime_status_suspended(dev) &&
++	       !pm_runtime_enabled(dev);
++}
++
+ void sdhci_dumpregs(struct sdhci_host *host)
+ {
+ 	SDHCI_DUMP("============ SDHCI REGISTER DUMP ===========\n");
+@@ -1550,7 +1563,7 @@ void __sdhci_finish_mrq(struct sdhci_host *host, struct mmc_request *mrq)
+ 
+ 	sdhci_del_timer(host, mrq);
+ 
+-	if (!sdhci_has_requests(host))
++	if (!sdhci_has_requests(host) && !sdhci_host_is_suspended(host))
+ 		sdhci_led_deactivate(host);
+ }
+ EXPORT_SYMBOL_GPL(__sdhci_finish_mrq);
+@@ -1627,7 +1640,8 @@ static void __sdhci_finish_data(struct sdhci_host *host, bool sw_data_timeout)
+ 			/* Avoid triggering warning in sdhci_send_command() */
+ 			host->cmd = NULL;
+ 			if (!sdhci_send_command(host, data->stop)) {
+-				if (sw_data_timeout) {
++				if (sw_data_timeout ||
++				    data->stop->error == -ESHUTDOWN) {
+ 					/*
+ 					 * This is anyway a sw data timeout, so
+ 					 * give up now.
+@@ -1661,6 +1675,12 @@ static bool sdhci_send_command(struct sdhci_host *host, struct mmc_command *cmd)
+ 	/* Initially, a command has no error */
+ 	cmd->error = 0;
+ 
++	if (sdhci_host_is_suspended(host)) {
++		cmd->error = -ESHUTDOWN;
++		cmd->retries = 0;
++		return false;
++	}
++
+ 	if ((host->quirks2 & SDHCI_QUIRK2_STOP_WITH_TC) &&
+ 	    cmd->opcode == MMC_STOP_TRANSMISSION)
+ 		cmd->flags |= MMC_RSP_BUSY;
+@@ -1763,7 +1783,15 @@ static bool sdhci_send_command_retry(struct sdhci_host *host,
+ 	int timeout = 10; /* Approx. 10 ms */
+ 	bool present;
+ 
++	if (sdhci_host_is_suspended(host)) {
++		cmd->error = -ESHUTDOWN;
++		cmd->retries = 0;
++		return false;
++	}
++
+ 	while (!sdhci_send_command(host, cmd)) {
++		if (cmd->error == -ESHUTDOWN)
++			return false;
+ 		if (!timeout--) {
+ 			pr_err("%s: Controller never released inhibit bit(s).\n",
+ 			       mmc_hostname(host->mmc));
+@@ -1855,8 +1883,12 @@ static void sdhci_finish_command(struct sdhci_host *host)
+ 	/* Finished CMD23, now send actual command. */
+ 	if (cmd == cmd->mrq->sbc) {
+ 		if (!sdhci_send_command(host, cmd->mrq->cmd)) {
+-			WARN_ON(host->deferred_cmd);
+-			host->deferred_cmd = cmd->mrq->cmd;
++			if (cmd->mrq->cmd->error == -ESHUTDOWN)
++				__sdhci_finish_mrq(host, cmd->mrq);
++			else {
++				WARN_ON(host->deferred_cmd);
++				host->deferred_cmd = cmd->mrq->cmd;
++			}
+ 		}
+ 	} else {
+ 
+@@ -2215,6 +2247,17 @@ void sdhci_request(struct mmc_host *mmc, struct mmc_request *mrq)
+ 	unsigned long flags;
+ 	bool present;
+ 
++	if (sdhci_host_is_suspended(host)) {
++		mrq->cmd->error = -ESHUTDOWN;
++		mrq->cmd->retries = 0;
++		if (mrq->data)
++			mrq->data->error = -ESHUTDOWN;
++		if (mrq->stop)
++			mrq->stop->error = -ESHUTDOWN;
++		mmc_request_done(mmc, mrq);
++		return;
++	}
++
+ 	/* Firstly check card presence */
+ 	present = mmc->ops->get_cd(mmc);
+ 

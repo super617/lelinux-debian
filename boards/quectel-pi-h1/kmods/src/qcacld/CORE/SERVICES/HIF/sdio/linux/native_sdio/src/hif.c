@@ -77,6 +77,7 @@ struct bus_request_record bus_request_record_buf[BUS_REQ_RECORD_SIZE];
 #endif
 
 #define MAX_HIF_DEVICES 2
+#define HIF_SUSPEND_DRAIN_TIMEOUT_MS 2000
 
 #ifdef HIF_MBOX_SLEEP_WAR
 #define HIF_MIN_SLEEP_INACTIVITY_TIME_MS     50
@@ -387,8 +388,118 @@ A_STATUS HIFInit(OSDRV_CALLBACKS *callbacks)
     return A_OK;
 }
 
+static bool hif_io_enter_internal(HIF_DEVICE *device, bool force)
+{
+    bool ok = false;
+
+    if (!device)
+        return false;
+    adf_os_spin_lock_irqsave(&device->asynclock);
+    if (device->pm_task && device->pm_task == current)
+        force = true;
+    if (force || (!atomic_read(&device->suspend_gate) &&
+                  !atomic_read(&device->io_fault))) {
+        atomic_inc(&device->io_inflight);
+        ok = true;
+    }
+    adf_os_spin_unlock_irqrestore(&device->asynclock);
+    return ok;
+}
+
+bool hif_io_enter(HIF_DEVICE *device)
+{
+    return hif_io_enter_internal(device, false);
+}
+
+static bool hif_io_enter_force(HIF_DEVICE *device)
+{
+    return hif_io_enter_internal(device, true);
+}
+
+void hif_io_exit(HIF_DEVICE *device)
+{
+    if (device && atomic_dec_and_test(&device->io_inflight))
+        wake_up(&device->async_wq);
+}
+
+static void hif_suspend_pm_begin(HIF_DEVICE *device)
+{
+    adf_os_spin_lock_irqsave(&device->asynclock);
+    device->pm_task = current;
+    adf_os_spin_unlock_irqrestore(&device->asynclock);
+}
+
+static void hif_suspend_pm_end(HIF_DEVICE *device)
+{
+    adf_os_spin_lock_irqsave(&device->asynclock);
+    if (device->pm_task == current)
+        device->pm_task = NULL;
+    adf_os_spin_unlock_irqrestore(&device->asynclock);
+}
+
+static void hif_suspend_gate_set(HIF_DEVICE *device)
+{
+    adf_os_spin_lock_irqsave(&device->asynclock);
+    atomic_set(&device->suspend_gate, 1);
+    adf_os_spin_unlock_irqrestore(&device->asynclock);
+}
+
+static void hif_suspend_gate_clear(HIF_DEVICE *device)
+{
+    adf_os_spin_lock_irqsave(&device->asynclock);
+    atomic_set(&device->suspend_gate, 0);
+    device->pm_task = NULL;
+#ifdef HIF_MBOX_SLEEP_WAR
+    if (adf_os_atomic_read(&device->mbox_state) == HIF_MBOX_REQUEST_TO_SLEEP_STATE)
+        adf_os_atomic_set(&device->mbox_state, HIF_MBOX_AWAKE_STATE);
+#endif
+    adf_os_spin_unlock_irqrestore(&device->asynclock);
+    wake_up(&device->async_wq);
+}
+
+static bool hif_suspend_idle(HIF_DEVICE *device)
+{
+    bool empty;
+
+    adf_os_spin_lock_irqsave(&device->asynclock);
+    empty = (device->asyncreq == NULL);
+    adf_os_spin_unlock_irqrestore(&device->asynclock);
+    return empty && !atomic_read(&device->async_busy) &&
+           !atomic_read(&device->io_inflight) &&
+           !atomic_read(&device->irqHandling);
+}
+
+#ifdef HIF_MBOX_SLEEP_WAR
+static void hif_sleep_timer_cancel_sync(HIF_DEVICE *device)
+{
+    timer_delete_sync(&device->sleep_timer);
+}
+
+static void hif_sleep_timer_arm(HIF_DEVICE *device)
+{
+    if (!atomic_read(&device->suspend_gate) &&
+        !atomic_read(&device->io_fault))
+        adf_os_timer_start(&device->sleep_timer,
+                           HIF_MIN_SLEEP_INACTIVITY_TIME_MS);
+}
+#else
+static void hif_sleep_timer_cancel_sync(HIF_DEVICE *device)
+{
+}
+
+static void hif_sleep_timer_arm(HIF_DEVICE *device)
+{
+}
+#endif
+
+static bool hif_suspend_drain(HIF_DEVICE *device, unsigned long timeout_ms)
+{
+    return wait_event_timeout(device->async_wq, hif_suspend_idle(device),
+                              msecs_to_jiffies(timeout_ms)) > 0;
+}
+
 static A_STATUS
-__HIFReadWrite(HIF_DEVICE *device,
+__hif_readwrite_locked(HIF_DEVICE *device,
              A_UINT32 address,
              A_UCHAR *buffer,
              A_UINT32 length,
@@ -600,12 +711,39 @@ __HIFReadWrite(HIF_DEVICE *device,
     return status;
 }
 
-void AddToAsyncList(HIF_DEVICE *device, BUS_REQUEST *busrequest)
+static A_STATUS
+__HIFReadWrite(HIF_DEVICE *device,
+             A_UINT32 address,
+             A_UCHAR *buffer,
+             A_UINT32 length,
+             A_UINT32 request,
+             void *context)
+{
+    A_STATUS status;
+
+    if (device == NULL || device->func == NULL)
+        return A_ERROR;
+    if (!hif_io_enter(device)) {
+        AR_DEBUG_PRINTF(ATH_DEBUG_TRACE, ("__HIFReadWrite rejected during suspend\n"));
+        return A_ECANCELED;
+    }
+    status = __hif_readwrite_locked(device, address, buffer, length, request,
+                                    context);
+    hif_io_exit(device);
+    return status;
+}
+
+A_STATUS AddToAsyncList(HIF_DEVICE *device, BUS_REQUEST *busrequest)
 {
     BUS_REQUEST *async;
     BUS_REQUEST *active;
 
     adf_os_spin_lock_irqsave(&device->asynclock);
+    if (atomic_read(&device->suspend_gate) ||
+        atomic_read(&device->io_fault)) {
+        adf_os_spin_unlock_irqrestore(&device->asynclock);
+        return A_ECANCELED;
+    }
     active = device->asyncreq;
     if (active == NULL) {
         device->asyncreq = busrequest;
@@ -620,6 +758,7 @@ void AddToAsyncList(HIF_DEVICE *device, BUS_REQUEST *busrequest)
         busrequest->inusenext = NULL;
     }
     adf_os_spin_unlock_irqrestore(&device->asynclock);
+    return A_OK;
 }
 
 A_STATUS
@@ -634,6 +773,9 @@ HIFSyncRead(HIF_DEVICE *device,
 
        if (device == NULL || device->func == NULL)
            return A_ERROR;
+       if (!hif_io_enter(device))
+           return A_ECANCELED;
+       hif_io_exit(device);
 
        sdio_claim_host(device->func);
        status = __HIFReadWrite(device, address, buffer, length, request & ~HIF_SYNCHRONOUS, NULL);
@@ -660,6 +802,11 @@ HIFReadWrite(HIF_DEVICE *device,
         ("AR6000: device 0x%pK addr 0x%X buffer 0x%pK len %d req 0x%X context 0x%pK",
         device, address, buffer, length, request, context));
 
+    if (atomic_read(&device->suspend_gate) ||
+        atomic_read(&device->io_fault)) {
+        AR_DEBUG_PRINTF(ATH_DEBUG_TRACE, ("AR6000: reject io while suspending\n"));
+        return A_ECANCELED;
+    }
     /*sdio r/w action is not needed when suspend with cut power,so just return*/
     if((device->is_suspend == TRUE)&&(device->powerConfig == HIF_DEVICE_POWER_CUT)){
         AR_DEBUG_PRINTF(ATH_DEBUG_TRACE, ("skip io when suspending\n"));
@@ -684,7 +831,10 @@ HIFReadWrite(HIF_DEVICE *device,
             busrequest->request = request;
             busrequest->context = context;
 
-            AddToAsyncList(device, busrequest);
+            if (AddToAsyncList(device, busrequest) != A_OK) {
+                hifFreeBusRequest(device, busrequest);
+                return A_ECANCELED;
+            }
 
             if (request & HIF_SYNCHRONOUS) {
                 AR_DEBUG_PRINTF(ATH_DEBUG_TRACE, ("AR6000: queued sync req: 0x%lX\n", (unsigned long)busrequest));
@@ -1013,10 +1163,20 @@ static int async_task(void *param)
         /* No write request, and device state is sleep enter into sleep mode */
         if ((device->asyncreq == NULL) &&
             (adf_os_atomic_read(&device->mbox_state) == HIF_MBOX_REQUEST_TO_SLEEP_STATE)) {
-            HIFSetMboxSleep(device, true, true, false);
+            if (!atomic_read(&device->suspend_gate) &&
+                !atomic_read(&device->io_fault)) {
+                if (A_FAILED(HIFSetMboxSleep(device, true, true, false)))
+                    adf_os_atomic_set(&device->mbox_state, HIF_MBOX_AWAKE_STATE);
+            }
             continue;
         }
 #endif
+        adf_os_spin_lock_irqsave(&device->asynclock);
+        if (device->asyncreq != NULL)
+            atomic_set(&device->async_busy, 1);
+        adf_os_spin_unlock_irqrestore(&device->asynclock);
+        if (!atomic_read(&device->async_busy))
+            continue;
         /* we want to hold the host over multiple cmds if possible, but holding the host blocks card interrupts */
         sdio_claim_host(device->func);
         adf_os_spin_lock_irqsave(&device->asynclock);
@@ -1034,8 +1194,41 @@ static int async_task(void *param)
             /* write request pending for mailbox(1-3),
 	     * and the mbox state is sleep then awake the device */
             if (HIF_IS_WRITE_REQUEST_MBOX1_TO_3(request)) {
-                if (adf_os_atomic_read(&device->mbox_state) == HIF_MBOX_SLEEP_STATE) {
-                    HIFSetMboxSleep(device, false, true, false);
+                if (!atomic_read(&device->suspend_gate) &&
+                    !atomic_read(&device->io_fault) &&
+                    (adf_os_atomic_read(&device->mbox_state) == HIF_MBOX_SLEEP_STATE)) {
+                    A_STATUS wake_status = HIFSetMboxSleep(device, false,
+                                                          true, false);
+                    if (A_FAILED(wake_status)) {
+                        if (request->pScatterReq != NULL) {
+                            HIF_SCATTER_REQ_PRIV *pReqPriv = request->pScatterReq;
+                            HIF_SCATTER_REQ *pReq = pReqPriv->pHifScatterReq;
+
+                            if (pReq) {
+                                pReq->CompletionStatus = wake_status;
+                                if (pReq->Request & HIF_ASYNCHRONOUS) {
+                                    if (pReq->CompletionRoutine)
+                                        pReq->CompletionRoutine(pReq);
+                                } else {
+                                    up(&request->sem_req);
+                                }
+                            } else {
+                                request->status = wake_status;
+                                if (request->request & HIF_ASYNCHRONOUS)
+                                    hif_free_bus_request(device, request);
+                                else
+                                    up(&request->sem_req);
+                            }
+                        } else {
+                            request->status = wake_status;
+                            if (request->request & HIF_ASYNCHRONOUS)
+                                hif_free_bus_request(device, request);
+                            else
+                                up(&request->sem_req);
+                        }
+                        adf_os_spin_lock_irqsave(&device->asynclock);
+                        continue;
+                    }
                     adf_os_timer_cancel(&device->sleep_timer);
                     adf_os_timer_start(&device->sleep_timer, HIF_MIN_SLEEP_INACTIVITY_TIME_MS);
                 }
@@ -1066,6 +1259,8 @@ static int async_task(void *param)
         }
         adf_os_spin_unlock_irqrestore(&device->asynclock);
         sdio_release_host(device->func);
+        atomic_set(&device->async_busy, 0);
+        wake_up(&device->async_wq);
     }
 
 #if (LINUX_VERSION_CODE < KERNEL_VERSION(6,0,0))
@@ -1114,6 +1309,8 @@ A_STATUS ReinitSDIO(HIF_DEVICE *device)
     host = card->host;
 
     AR_DEBUG_PRINTF(ATH_DEBUG_TRACE, ("AR6000: +ReinitSDIO \n"));
+    if (!hif_io_enter(device))
+        return A_ECANCELED;
     sdio_claim_host(func);
 
     do {
@@ -1178,6 +1375,7 @@ A_STATUS ReinitSDIO(HIF_DEVICE *device)
     } while (0);
 
     sdio_release_host(func);
+    hif_io_exit(device);
     AR_DEBUG_PRINTF(ATH_DEBUG_TRACE, ("AR6000: -ReinitSDIO \n"));
 
     return (err) ? A_ERROR : A_OK;
@@ -1212,6 +1410,8 @@ static int SdioEnable4bits(HIF_DEVICE *device,  int enable)
     if (card->cccr.low_speed && !card->cccr.wide_bus)
         return 0;
 
+    if (!hif_io_enter(device))
+        return A_ECANCELED;
     sdio_claim_host(func);
     do {
         int setAsyncIRQ = 0;
@@ -1254,8 +1454,7 @@ static int SdioEnable4bits(HIF_DEVICE *device,  int enable)
             ret = Func0_CMD52ReadByte(func->card, CCCR_SDIO_IRQ_MODE_REG_AR6320, &data);
             if (ret) {
                 AR_DEBUG_PRINTF(ATH_DEBUG_ERR, ("AR6000: failed to read interrupt extension register %d \n",ret));
-                sdio_release_host(func);
-                return ret;
+                break;
             }
             if (enable)
                 data |= SDIO_IRQ_MODE_ASYNC_4BIT_IRQ_AR6320;
@@ -1272,6 +1471,7 @@ static int SdioEnable4bits(HIF_DEVICE *device,  int enable)
         }
     } while (0);
     sdio_release_host(func);
+    hif_io_exit(device);
     return ret;
 }
 
@@ -1284,21 +1484,25 @@ PowerStateChangeNotify(HIF_DEVICE *device, HIF_DEVICE_POWER_CHANGE_TYPE config)
     struct sdio_func *func = device->func;
     int old_reset_val;
     AR_DEBUG_PRINTF(ATH_DEBUG_TRACE, ("AR6000: +PowerStateChangeNotify %d\n", config));
+    if (!hif_io_enter(device))
+        return A_ECANCELED;
     switch (config) {
        case HIF_DEVICE_POWER_DOWN:
 #ifdef HIF_MBOX_SLEEP_WAR
-            adf_os_timer_cancel(&device->sleep_timer);
-            HIFSetMboxSleep(device, true, true, false);
+            hif_sleep_timer_cancel_sync(device);
+            status = HIFSetMboxSleep(device, true, true, false);
+            if (A_FAILED(status))
+                break;
 #endif
             /* Disable 4bits in order to let SDIO bus detect DAT1 as interrupt source */
-            SdioEnable4bits(device, 0);
+            status = (SdioEnable4bits(device, 0) == 0) ? A_OK : A_ERROR;
             break;
        case HIF_DEVICE_POWER_CUT:
             old_reset_val = reset_sdio_on_unload;
             reset_sdio_on_unload = 1;
             status = hifDisableFunc(device, func);
             reset_sdio_on_unload = old_reset_val;
-            if (!device->is_suspend) {
+            if (!device->is_suspend && status == A_OK) {
                 device->powerConfig = config;
                 mmc_detect_change(device->host, HZ/3);
             }
@@ -1308,13 +1512,14 @@ PowerStateChangeNotify(HIF_DEVICE *device, HIF_DEVICE_POWER_CHANGE_TYPE config)
                 if (device->is_suspend) {
                     status = ReinitSDIO(device);
                     /* set powerConfig before EnableFunc to passthrough sdio r/w action when resuming from cut power */
-                    device->powerConfig = config;
                     if (status == A_OK) {
+                        device->powerConfig = config;
                         status = hifEnableFunc(device, func);
                     }
                 } else {
                     /* device->func is bad pointer at this time */
                     mmc_detect_change(device->host, 0);
+                    hif_io_exit(device);
                     return A_PENDING; /* Don't change powerConfig status */
                 }
             } else if (device->powerConfig == HIF_DEVICE_POWER_DOWN) {
@@ -1323,7 +1528,9 @@ PowerStateChangeNotify(HIF_DEVICE *device, HIF_DEVICE_POWER_CHANGE_TYPE config)
             }
             break;
     }
-    device->powerConfig = config;
+    if (status == A_OK)
+        device->powerConfig = config;
+    hif_io_exit(device);
 
     AR_DEBUG_PRINTF(ATH_DEBUG_TRACE, ("AR6000: -PowerStateChangeNotify\n"));
 #endif
@@ -1508,6 +1715,9 @@ HIF_sleep_entry(void *arg)
 
     A_UINT32 idle_ms;
 
+    if (atomic_read(&device->suspend_gate) ||
+        atomic_read(&device->io_fault))
+        return;
     idle_ms = adf_os_ticks_to_msecs(adf_os_ticks()
                                     - device->sleep_ticks);
     if (idle_ms >= HIF_MIN_SLEEP_INACTIVITY_TIME_MS) {
@@ -1525,7 +1735,10 @@ static int HIFReadRTCState(HIF_DEVICE *device, unsigned char *state)
 	unsigned char rtc_state = 0;
 	int ret = 0;
 
+	if (!hif_io_enter(device))
+		return -ESHUTDOWN;
 	rtc_state = sdio_f0_readb(device->func, HIF_CIS_RTC_STATE_ADDR, &ret);
+	hif_io_exit(device);
 	if (ret)
 		return ret;
 	*state = rtc_state & 0x3;
@@ -1533,55 +1746,76 @@ static int HIFReadRTCState(HIF_DEVICE *device, unsigned char *state)
 	return ret;
 }
 
-void
+A_STATUS
 HIFSetMboxSleep(HIF_DEVICE *device, bool sleep, bool wait, bool cache)
 {
     unsigned char rtc_state = 0;
+    A_UINT32 init_sleep = 0;
+    A_STATUS status = A_OK;
     int ret = 0, retry = 0;
+    bool rtc_ready = false;
 
-    if (!device || !device->func|| !device->func->card) {
-        printk("HIFSetMboxSleep incorrect input arguments\n");
-        return;
+    if (!device || !device->func || !device->func->card)
+        return A_EINVAL;
+    if (!hif_io_enter(device)) {
+        AR_DEBUG_PRINTF(ATH_DEBUG_TRACE, ("HIFSetMboxSleep skipped during suspend\n"));
+        return A_ECANCELED;
     }
     sdio_claim_host(device->func);
+    init_sleep = device->init_sleep;
     if (cache) {
-       __HIFReadWrite(device, FIFO_TIMEOUT_AND_CHIP_CONTROL,
-                      (A_UCHAR*)(&device->init_sleep), 4,
-                      HIF_RD_SYNC_BYTE_INC, NULL);
+        status = __hif_readwrite_locked(device, FIFO_TIMEOUT_AND_CHIP_CONTROL,
+                                        (A_UCHAR *)(&init_sleep), 4,
+                                        HIF_RD_SYNC_BYTE_INC, NULL);
+        if (A_FAILED(status))
+            goto out;
     }
-    if (sleep) {
-        device->init_sleep &= FIFO_TIMEOUT_AND_CHIP_CONTROL_DISABLE_SLEEP_OFF;
-        adf_os_atomic_set(&device->mbox_state, HIF_MBOX_SLEEP_STATE);
-    } else {
-        device->init_sleep |=  FIFO_TIMEOUT_AND_CHIP_CONTROL_DISABLE_SLEEP_ON;
-        adf_os_atomic_set(&device->mbox_state, HIF_MBOX_AWAKE_STATE);
-    }
+    if (sleep)
+        init_sleep &= FIFO_TIMEOUT_AND_CHIP_CONTROL_DISABLE_SLEEP_OFF;
+    else
+        init_sleep |= FIFO_TIMEOUT_AND_CHIP_CONTROL_DISABLE_SLEEP_ON;
 
-    __HIFReadWrite(device, FIFO_TIMEOUT_AND_CHIP_CONTROL,
-                   (A_UCHAR*)&device->init_sleep, 4,
-                   HIF_WR_SYNC_BYTE_INC, NULL);
+    status = __hif_readwrite_locked(device, FIFO_TIMEOUT_AND_CHIP_CONTROL,
+                                    (A_UCHAR *)&init_sleep, 4,
+                                    HIF_WR_SYNC_BYTE_INC, NULL);
+    if (A_FAILED(status))
+        goto out;
+
+    device->init_sleep = init_sleep;
+    if (sleep)
+        adf_os_atomic_set(&device->mbox_state, HIF_MBOX_SLEEP_STATE);
+    else
+        adf_os_atomic_set(&device->mbox_state, HIF_MBOX_AWAKE_STATE);
+
     /* Check RTC state_on before sending data, only do this for wakeup */
     if (!sleep && wait) {
-        while(1) {
-            AR_DEBUG_ASSERT(retry < HIF_CIS_READ_RETRY);
-
-            /* Wait 4 RTC cycle before read CIS */
+        while (retry < HIF_CIS_READ_RETRY) {
             adf_os_udelay(HIF_CIS_READ_WAIT_4_RTC_CYCLE_IN_US);
 
             ret = HIFReadRTCState(device, &rtc_state);
-            if(ret) {
+            if (ret) {
                 printk("Read CIS failure\n");
                 break;
             }
-            if (rtc_state == HIF_CIS_RTC_STATE_ON)
+            if (rtc_state == HIF_CIS_RTC_STATE_ON) {
+                rtc_ready = true;
                 break;
-            /* Wait XTAL_SETTLE before read CIS next time */
+            }
             adf_os_udelay(HIF_CIS_XTAL_SETTLE_DURATION_IN_US);
             retry++;
         }
+        if (!rtc_ready) {
+            status = A_ERROR;
+            AR_DEBUG_PRINTF(ATH_DEBUG_ERROR,
+                            ("HIFSetMboxSleep: RTC not ready after %d retries\n", retry));
+        }
     }
+out:
     sdio_release_host(device->func);
-    return;
+    hif_io_exit(device);
+    if (A_FAILED(status))
+        AR_DEBUG_PRINTF(ATH_DEBUG_ERROR, ("HIFSetMboxSleep io failed: %d\n", status));
+    return status;
 }
 #endif
 
@@ -1608,7 +1842,8 @@ static int hifDeviceInserted(struct sdio_func *func, const struct sdio_device_id
             device = getHifDevice(func);
 
             if (device->is_suspend) {
-        AR_DEBUG_PRINTF(ATH_DEBUG_TRACE,("AR6000: hifDeviceInserted, Resume from suspend, need to ReinitSDIO.\n"));
+                AR_DEBUG_PRINTF(ATH_DEBUG_TRACE,("AR6000: hifDeviceInserted, Resume from suspend, need to ReinitSDIO.\n"));
+                hif_suspend_pm_begin(device);
                 ret = ReinitSDIO(device);
             }
             break;
@@ -1640,7 +1875,10 @@ TODO: MMC SDIO3.0 Setting should also be modified in ReInit() function when Powe
 */
         {
             A_UINT32 clock, clock_set = 12500000;
+            int init_ret = 0;
 
+            if (!hif_io_enter(device))
+                return -1;
             sdio_claim_host(func);
 
             /* force driver strength to type D */
@@ -1794,7 +2032,8 @@ TODO: MMC SDIO3.0 Setting should also be modified in ReInit() function when Powe
                     ret = Func0_CMD52WriteByte(func->card, SDIO_CCCR_IF, SDIO_BUS_CD_DISABLE|SDIO_BUS_WIDTH_1BIT);
                     if (ret){
                         AR_DEBUG_PRINTF(ATH_DEBUG_ERR,("%s: CMD52 to set bus width failed: %d \n", __func__, ret));
-                        return ret;
+                        init_ret = ret;
+                        goto sdio_init_out;
                     }
                     device->host->ios.bus_width = MMC_BUS_WIDTH_1;
                     device->host->ops->set_ios(device->host, &device->host->ios);
@@ -1802,7 +2041,8 @@ TODO: MMC SDIO3.0 Setting should also be modified in ReInit() function when Powe
                     ret = Func0_CMD52WriteByte(func->card, SDIO_CCCR_IF, SDIO_BUS_CD_DISABLE|SDIO_BUS_WIDTH_4BIT);
                     if (ret){
                         AR_DEBUG_PRINTF(ATH_DEBUG_ERR,("%s: CMD52 to set bus width failed: %d \n", __func__, ret));
-                        return ret;
+                        init_ret = ret;
+                        goto sdio_init_out;
                     }
                     device->host->ios.bus_width = MMC_BUS_WIDTH_4;
                     device->host->ops->set_ios(device->host, &device->host->ios);
@@ -1812,7 +2052,8 @@ TODO: MMC SDIO3.0 Setting should also be modified in ReInit() function when Powe
                     ret = Func0_CMD52WriteByte(func->card, SDIO_CCCR_IF, SDIO_BUS_CD_DISABLE|SDIO_BUS_WIDTH_8BIT);
                     if (ret){
                         AR_DEBUG_PRINTF(ATH_DEBUG_ERR,("%s: CMD52 to set bus width failed: %d \n", __func__, ret));
-                        return ret;
+                        init_ret = ret;
+                        goto sdio_init_out;
                     }
                     device->host->ios.bus_width = MMC_BUS_WIDTH_8;
                     device->host->ops->set_ios(device->host, &device->host->ios);
@@ -1820,7 +2061,8 @@ TODO: MMC SDIO3.0 Setting should also be modified in ReInit() function when Powe
 #endif /* SDIO_BUS_WIDTH_8BIT */
                 else {
                     AR_DEBUG_PRINTF(ATH_DEBUG_ERR,("%s: MMC bus width %d is not supported. \n", __func__, mmcbuswidth));
-                    return ret = -1;
+                    init_ret = -1;
+                    goto sdio_init_out;
                 }
                 AR_DEBUG_PRINTF(ATH_DEBUG_ANY,("%s: Set MMC bus width to %dBit. \n", __func__, mmcbuswidth));
             }
@@ -1829,10 +2071,13 @@ TODO: MMC SDIO3.0 Setting should also be modified in ReInit() function when Powe
             }
 
 #endif /* LINUX_VERSION_CODE >= KERNEL_VERSION(3,4,0) */
+sdio_init_out:
             sdio_release_host(func);
+            hif_io_exit(device);
+            if (init_ret)
+                return init_ret;
         }
 
-        adf_os_spinlock_init(&device->asynclock);
         adf_os_spinlock_init(&g_bus_request_record_lock);
 
         DL_LIST_INIT(&device->ScatterReqHead);
@@ -1900,6 +2145,8 @@ HIFUnMaskInterrupt(HIF_DEVICE *device)
 		return;
 
 	ENTER();
+	if (!hif_io_enter(device))
+		return;
 	/*
 	 * On some platform, interrupt mode is not stable in high
 	 * throughput, so polling method should be used instead of
@@ -1923,6 +2170,7 @@ HIFUnMaskInterrupt(HIF_DEVICE *device)
 	}
 
 	sdio_release_host(device->func);
+	hif_io_exit(device);
 	AR_DEBUG_ASSERT(ret == 0);
 	EXIT();
 }
@@ -1930,18 +2178,24 @@ HIFUnMaskInterrupt(HIF_DEVICE *device)
 void HIFMaskInterrupt(HIF_DEVICE *device)
 {
 	int ret;
+	int wait_retries = 100;
 
 	if (!device || !device->func)
 		return;
 	ENTER();
+	if (!hif_io_enter(device))
+		return;
 
 	/* Mask our function IRQ */
 	sdio_claim_host(device->func);
-	while (atomic_read(&device->irqHandling)) {
+	while (atomic_read(&device->irqHandling) && wait_retries--) {
 		sdio_release_host(device->func);
-		schedule_timeout_interruptible(HZ / 10);
+		schedule_timeout_interruptible(msecs_to_jiffies(10));
 		sdio_claim_host(device->func);
 	}
+	if (atomic_read(&device->irqHandling))
+		AR_DEBUG_PRINTF(ATH_DEBUG_ERROR,
+			("AR6000: IRQ handler still active while masking\n"));
 
 	if (device->hif_oob.oob_gpio_flag & GPIO_OOB_INTERRUPT_ENABLE) {
 		ret = hif_oob_release_irq(device);
@@ -1963,6 +2217,7 @@ void HIFMaskInterrupt(HIF_DEVICE *device)
 			AR_DEBUG_ASSERT(ret == 0);
 		}
 	}
+	hif_io_exit(device);
 	EXIT();
 }
 #else
@@ -1975,6 +2230,8 @@ HIFUnMaskInterrupt(HIF_DEVICE *device)
         return;
 
     ENTER();
+    if (!hif_io_enter(device))
+        return;
     /*
      * On HP Elitebook 8460P, interrupt mode is not stable in high throughput,
      * so polling method should be used instead of interrupt mode
@@ -1992,6 +2249,7 @@ HIFUnMaskInterrupt(HIF_DEVICE *device)
         ret = vos_register_oob_irq_handler(hif_oob_irq_handler,
                                 device->func);
     sdio_release_host(device->func);
+    hif_io_exit(device);
     AR_DEBUG_ASSERT(ret == 0);
     EXIT();
 }
@@ -1999,18 +2257,24 @@ HIFUnMaskInterrupt(HIF_DEVICE *device)
 void HIFMaskInterrupt(HIF_DEVICE *device)
 {
     int ret;
+    int wait_retries = 100;
 
     if (device == NULL || device->func == NULL)
         return;
     ENTER();
+    if (!hif_io_enter(device))
+        return;
 
     /* Mask our function IRQ */
     sdio_claim_host(device->func);
-    while (atomic_read(&device->irqHandling)) {
+    while (atomic_read(&device->irqHandling) && wait_retries--) {
         sdio_release_host(device->func);
-        schedule_timeout_interruptible(HZ/10);
+        schedule_timeout_interruptible(msecs_to_jiffies(10));
         sdio_claim_host(device->func);
     }
+    if (atomic_read(&device->irqHandling))
+        AR_DEBUG_PRINTF(ATH_DEBUG_ERROR,
+            ("AR6000: IRQ handler still active while masking\n"));
 
     if (false == vos_oob_enabled())
         ret = sdio_release_irq(device->func);
@@ -2028,6 +2292,7 @@ void HIFMaskInterrupt(HIF_DEVICE *device)
             AR_DEBUG_ASSERT(ret == 0);
         }
     }
+    hif_io_exit(device);
     EXIT();
 }
 #endif
@@ -2106,6 +2371,8 @@ static A_STATUS hifDisableFunc(HIF_DEVICE *device, struct sdio_func *func)
 
     ENTER();
     device = getHifDevice(func);
+    if (!device || !hif_io_enter_force(device))
+        return A_ERROR;
 
     hif_stop_tx_completion_thread(device);
 
@@ -2118,8 +2385,9 @@ static A_STATUS hifDisableFunc(HIF_DEVICE *device, struct sdio_func *func)
         sema_init(&device->sem_async, 0);
     }
 #ifdef HIF_MBOX_SLEEP_WAR
-    adf_os_timer_cancel(&device->sleep_timer);
-    HIFSetMboxSleep(device, true, true, false);
+    hif_sleep_timer_cancel_sync(device);
+    if (A_FAILED(HIFSetMboxSleep(device, true, true, false)))
+        status = A_ERROR;
 #endif
     /* Disable the card */
     sdio_claim_host(device->func);
@@ -2150,6 +2418,12 @@ static A_STATUS hifDisableFunc(HIF_DEVICE *device, struct sdio_func *func)
         device->is_disabled = TRUE;
     }
     CleanupHIFScatterResources(device);
+    hif_io_exit(device);
+    if (!device->is_suspend) {
+        atomic_set(&device->io_fault, 0);
+        hif_suspend_gate_clear(device);
+    }
+    wake_up(&device->async_wq);
 
     EXIT();
     return status;
@@ -2167,6 +2441,8 @@ static A_STATUS hifEnableFunc(HIF_DEVICE *device, struct sdio_func *func)
         AR_DEBUG_PRINTF(ATH_DEBUG_ERR, ("HIF device is NULL\n"));
         return A_EINVAL;
     }
+    if (!hif_io_enter_force(device))
+        return A_ERROR;
 
     if (device->is_disabled) {
         int setAsyncIRQ = 0;
@@ -2187,7 +2463,8 @@ static A_STATUS hifEnableFunc(HIF_DEVICE *device, struct sdio_func *func)
             if (ret) {
                 AR_DEBUG_PRINTF(ATH_DEBUG_ERR, ("AR6000: failed to read interrupt extension register %d \n",ret));
                 sdio_release_host(func);
-                return A_ERROR;
+                ret = A_ERROR;
+                goto out;
             }
             data |= SDIO_IRQ_MODE_ASYNC_4BIT_IRQ_AR6320;
             ret = Func0_CMD52WriteByte(func->card, CCCR_SDIO_IRQ_MODE_REG_AR6320, data);
@@ -2196,7 +2473,8 @@ static A_STATUS hifEnableFunc(HIF_DEVICE *device, struct sdio_func *func)
             if (ret) {
                 AR_DEBUG_PRINTF(ATH_DEBUG_ERR, ("AR6000: failed to enable 4-bit ASYNC IRQ mode %d \n",ret));
                 sdio_release_host(func);
-                return A_ERROR;
+                ret = A_ERROR;
+                goto out;
             }
             AR_DEBUG_PRINTF(ATH_DEBUG_TRACE, ("AR6000: 4-bit ASYNC IRQ mode enabled\n"));
         }
@@ -2209,7 +2487,8 @@ static A_STATUS hifEnableFunc(HIF_DEVICE *device, struct sdio_func *func)
                 AR_DEBUG_PRINTF(ATH_DEBUG_ERR, ("AR6000: failed to read CCCR %d, result is %d \n",
                         CCCR_SDIO_ASYNC_INT_DELAY_ADDRESS, ret));
                 sdio_release_host(func);
-                return A_ERROR;
+                ret = A_ERROR;
+                goto out;
             }
             data  = (data & ~CCCR_SDIO_ASYNC_INT_DELAY_MASK) |
                     ((asyncintdelay << CCCR_SDIO_ASYNC_INT_DELAY_LSB) & CCCR_SDIO_ASYNC_INT_DELAY_MASK);
@@ -2218,7 +2497,8 @@ static A_STATUS hifEnableFunc(HIF_DEVICE *device, struct sdio_func *func)
                 AR_DEBUG_PRINTF(ATH_DEBUG_ERR, ("AR6000: failed to write CCCR %d, result is %d \n",
                         CCCR_SDIO_ASYNC_INT_DELAY_ADDRESS, ret));
                 sdio_release_host(func);
-                return A_ERROR;
+                ret = A_ERROR;
+                goto out;
             }
         }
 
@@ -2231,7 +2511,8 @@ static A_STATUS hifEnableFunc(HIF_DEVICE *device, struct sdio_func *func)
             AR_DEBUG_PRINTF(ATH_DEBUG_ERROR, ("AR6000: %s(), Unable to enable AR6K: 0x%X\n",
                       __FUNCTION__, ret));
             sdio_release_host(func);
-            return A_ERROR;
+            ret = A_ERROR;
+            goto out;
         }
         ret = sdio_set_block_size(func, HIF_MBOX_BLOCK_SIZE);
 
@@ -2257,7 +2538,8 @@ static A_STATUS hifEnableFunc(HIF_DEVICE *device, struct sdio_func *func)
         if (ret) {
             AR_DEBUG_PRINTF(ATH_DEBUG_ERROR, ("AR6000: %s(), Unable to set block size 0x%x  AR6K: 0x%X\n",
                       __FUNCTION__, HIF_MBOX_BLOCK_SIZE, ret));
-            return A_ERROR;
+            ret = A_ERROR;
+            goto out;
         }
         device->is_disabled = FALSE;
         hif_start_tx_completion_thread(device);
@@ -2275,7 +2557,8 @@ static A_STATUS hifEnableFunc(HIF_DEVICE *device, struct sdio_func *func)
            if (IS_ERR(device->async_task)) {
                AR_DEBUG_PRINTF(ATH_DEBUG_ERROR, ("AR6000: %s(), to create async task\n", __FUNCTION__));
                device->async_task = NULL;
-               return A_ERROR;
+               ret = A_ERROR;
+               goto out;
            }
            AR_DEBUG_PRINTF(ATH_DEBUG_TRACE, ("AR6000: start async task\n"));
            wake_up_process(device->async_task );
@@ -2312,6 +2595,10 @@ static A_STATUS hifEnableFunc(HIF_DEVICE *device, struct sdio_func *func)
                     ("AR6k: Device rejected error:%d \n", ret));
 #endif /* CONFIG_PM */
     }
+out:
+    if (ret == A_OK)
+        atomic_set(&device->io_fault, 0);
+    hif_io_exit(device);
     AR_DEBUG_PRINTF(ATH_DEBUG_TRACE, ("AR6000: -hifEnableFunc\n"));
 
     /* task will call the enable func, indicate pending */
@@ -2384,12 +2671,52 @@ static int hifRestartAllVap(struct ol_ath_softc_net80211 *scn)
 }
 #endif
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,27) && defined(CONFIG_PM)
+static int hif_suspend_rollback(HIF_DEVICE *device, bool power_down_done,
+                                bool mask_done, int err)
+{
+    HIF_DEVICE_POWER_CHANGE_TYPE config;
+    A_STATUS st = A_OK;
+    bool fault = false;
+
+    if (power_down_done) {
+        config = HIF_DEVICE_POWER_UP;
+        st = HIFConfigureDevice(device, HIF_DEVICE_POWER_STATE_CHANGE,
+                                &config, sizeof(config));
+        if (A_FAILED(st)) {
+            pr_err("%s: rollback POWER_UP failed: %d\n", __func__, st);
+            fault = true;
+        } else {
+            st = HIFSetMboxSleep(device, false, true, false);
+            if (A_FAILED(st)) {
+                pr_err("%s: rollback mailbox wake failed: %d\n", __func__, st);
+                fault = true;
+            }
+        }
+    }
+    device->is_suspend = FALSE;
+    device->DeviceState = HIF_DEVICE_STATE_ON;
+    if (fault) {
+        atomic_set(&device->io_fault, 1);
+        hif_suspend_gate_clear(device);
+        return -EIO;
+    }
+    hif_suspend_gate_clear(device);
+    if (mask_done) {
+        hif_set_wow_maskint(device, false);
+        HIFUnMaskInterrupt(device);
+    }
+    hif_sleep_timer_arm(device);
+    return err;
+}
+
 static int hifDeviceSuspend(struct device *dev)
 {
     struct sdio_func *func=dev_to_sdio_func(dev);
     A_STATUS status = A_OK;
     int ret = A_OK;
     int scan_wait_ms = 0;
+    bool power_down_done = false;
+    bool mask_done = false;
 #if defined(MMC_PM_KEEP_POWER) || (LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,34))
     mmc_pm_flag_t pm_flag = 0;
     HIF_DEVICE_POWER_CHANGE_TYPE  config;
@@ -2445,7 +2772,15 @@ static int hifDeviceSuspend(struct device *dev)
     AR_DEBUG_PRINTF(ATH_DEBUG_TRACE, ("AR6000: +hifDeviceSuspend\n"));
     if (device && device->claimedContext && osdrvCallbacks.deviceSuspendHandler) {
         device->is_suspend = TRUE; /* set true first for PowerStateChangeNotify(..) */
+        hif_suspend_gate_set(device);
+        hif_suspend_pm_begin(device);
+        hif_sleep_timer_cancel_sync(device);
         status = osdrvCallbacks.deviceSuspendHandler(device->claimedContext);
+        if (A_FAILED(status)) {
+            pr_err("%s: deviceSuspendHandler status=%d, abort suspend\n",
+                   __func__, status);
+            return hif_suspend_rollback(device, false, false, -1);
+        }
 
 #if defined(MMC_PM_KEEP_POWER) || (LINUX_VERSION_CODE >= KERNEL_VERSION(2,6,34))
         switch(forcesleepmode){
@@ -2465,8 +2800,14 @@ static int hifDeviceSuspend(struct device *dev)
         }
         if(!(pm_flag & MMC_PM_KEEP_POWER)){
             /* cut power support */
-            /*setting powerConfig before HIFConfigureDevice to skip sdio r/w action when suspending with cut power*/
             AR_DEBUG_PRINTF(ATH_DEBUG_INFO, ("hifDeviceSuspend: cut power enter\n"));
+            HIFMaskInterrupt(device);
+            mask_done = true;
+            if (!hif_suspend_drain(device, HIF_SUSPEND_DRAIN_TIMEOUT_MS)) {
+                pr_err("%s: async HIF drain timeout after %u ms, abort suspend\n",
+                       __func__, HIF_SUSPEND_DRAIN_TIMEOUT_MS);
+                return hif_suspend_rollback(device, false, mask_done, -EBUSY);
+            }
             config = HIF_DEVICE_POWER_CUT;
             device->powerConfig = config;
             if ((device->claimedContext != NULL)&&osdrvCallbacks.deviceRemovedHandler) {
@@ -2478,60 +2819,58 @@ static int hifDeviceSuspend(struct device *dev)
                     sizeof(HIF_DEVICE_POWER_CHANGE_TYPE));
             if(ret){
                 AR_DEBUG_PRINTF(ATH_DEBUG_ERROR, ("AR6000: HIFConfigureDevice failed: %d\n",ret));
-                return ret;
+                device->powerConfig = HIF_DEVICE_POWER_UP;
+                return hif_suspend_rollback(device, false, mask_done, ret);
             }
-
-            HIFMaskInterrupt(device);
             device->DeviceState = HIF_DEVICE_STATE_CUTPOWER;
+            hif_suspend_pm_end(device);
             AR_DEBUG_PRINTF(ATH_DEBUG_INFO, ("hifDeviceSuspend: cut power success\n"));
             return ret;
         } else {
             ret = sdio_set_host_pm_flags(func, MMC_PM_KEEP_POWER);
             if (ret) {
                 AR_DEBUG_PRINTF(ATH_DEBUG_ERROR, ("AR6000: set sdio pm flags MMC_PM_KEEP_POWER failed: %d\n",ret));
-                return ret;
+                return hif_suspend_rollback(device, false, false, ret);
+            }
+            hif_set_wow_maskint(device, true);
+            HIFMaskInterrupt(device);
+            mask_done = true;
+            if (!hif_suspend_drain(device, HIF_SUSPEND_DRAIN_TIMEOUT_MS)) {
+                pr_err("%s: async HIF drain timeout after %u ms, abort suspend\n",
+                       __func__, HIF_SUSPEND_DRAIN_TIMEOUT_MS);
+                return hif_suspend_rollback(device, false, mask_done, -EBUSY);
             }
 
             if (pm_flag & MMC_PM_WAKE_SDIO_IRQ){
                 AR_DEBUG_PRINTF(ATH_DEBUG_INFO, ("hifDeviceSuspend: wow enter\n"));
                 config = HIF_DEVICE_POWER_DOWN;
+                power_down_done = true;
                 ret = HIFConfigureDevice(device,
                         HIF_DEVICE_POWER_STATE_CHANGE,
                         &config,
                         sizeof(HIF_DEVICE_POWER_CHANGE_TYPE));
-
                 if(ret){
                     AR_DEBUG_PRINTF(ATH_DEBUG_ERROR, ("AR6000: HIFConfigureDevice failed: %d\n",ret));
-                    return ret;
+                    return hif_suspend_rollback(device, power_down_done,
+                                                mask_done, ret);
                 }
                 ret = sdio_set_host_pm_flags(func, MMC_PM_WAKE_SDIO_IRQ);
                 if (ret){
                     AR_DEBUG_PRINTF(ATH_DEBUG_ERROR, ("AR6000: set sdio pm flags MMC_PM_WAKE_SDIO_IRQ failed: %d\n",ret));
-                    return ret;
+                    return hif_suspend_rollback(device, power_down_done,
+                                                mask_done, ret);
                 }
-                hif_set_wow_maskint(device, true);
-                HIFMaskInterrupt(device);
                 device->DeviceState = HIF_DEVICE_STATE_WOW;
+                hif_suspend_pm_end(device);
                 AR_DEBUG_PRINTF(ATH_DEBUG_INFO, ("hifDeviceSuspend: wow success\n"));
-                return ret;
-            }
-            else{
+                return 0;
+            } else {
                 /* deep sleep support */
                 AR_DEBUG_PRINTF(ATH_DEBUG_INFO, ("hifDeviceSuspend: deep sleep enter\n"));
-//                hifStopAllVap((struct ol_ath_softc_net80211 *)device->claimedContext);
-
-                /*
-                 * Wait for some async clean handler finished.
-                 * These clean handlers are part of vdev disconnect flow.
-                 * As these handlers are async,sleep wait is not a good method, some block kernel method may be a good choice.
-                 * But before adding finishe callback function to these handler, sleep wait is a simple method.
-                 */
-                msleep(100);
-                hif_set_wow_maskint(device, true);
-                HIFMaskInterrupt(device);
                 device->DeviceState = HIF_DEVICE_STATE_DEEPSLEEP;
+                hif_suspend_pm_end(device);
                 AR_DEBUG_PRINTF(ATH_DEBUG_INFO, ("hifDeviceSuspend: deep sleep success\n"));
-                return ret;
+                return 0;
             }
         }
 #endif
@@ -2562,6 +2901,7 @@ static int hifDeviceSuspend(struct device *dev)
         /* handler 返回了非 A_OK/A_EBUSY 值, 打出具体码才能对上是哪一步失败 */
         pr_err("%s: deviceSuspendHandler status=%d, abort suspend\n", __func__, status);
         device->is_suspend = FALSE;
+        hif_suspend_gate_clear(device);
         return -1;
     }
 }
@@ -2571,57 +2911,90 @@ static int hifDeviceResume(struct device *dev)
     struct sdio_func *func=dev_to_sdio_func(dev);
     A_STATUS status = A_OK;
     HIF_DEVICE_POWER_CHANGE_TYPE  config;
-    HIF_DEVICE *device;
+    HIF_DEVICE *device = getHifDevice(func);
+    HIF_DEVICE_STATE old_state;
     void *vos = vos_get_global_context(VOS_MODULE_ID_HIF, NULL);
     v_VOID_t * temp_module;
 
-    if (vos == NULL)
+    if (vos == NULL) {
+        if (device)
+            hif_suspend_gate_clear(device);
         return 0;
+    }
 
     temp_module = vos_get_context(VOS_MODULE_ID_WDA, vos);
     if (!temp_module) {
         AR_DEBUG_PRINTF(ATH_DEBUG_ERROR, ("%s: WDA module is NULL\n", __func__));
+        if (device)
+            hif_suspend_gate_clear(device);
         return (-1);
     }
 
-    device = getHifDevice(func);
     if (device == NULL) {
         AR_DEBUG_PRINTF(ATH_DEBUG_ERROR, ("%s: device is NULL\n", __func__));
         return (-1);
     }
 
-    if(device->DeviceState == HIF_DEVICE_STATE_CUTPOWER){
+    hif_suspend_pm_begin(device);
+    old_state = device->DeviceState;
+
+    if (atomic_read(&device->io_fault)) {
+        if (device->powerConfig != HIF_DEVICE_POWER_UP) {
+            config = HIF_DEVICE_POWER_UP;
+            status = HIFConfigureDevice(device,
+                    HIF_DEVICE_POWER_STATE_CHANGE, &config,
+                    sizeof(HIF_DEVICE_POWER_CHANGE_TYPE));
+            if (A_FAILED(status))
+                goto out_fault;
+        }
+        status = HIFSetMboxSleep(device, false, true, false);
+        if (A_FAILED(status))
+            goto out_fault;
+        atomic_set(&device->io_fault, 0);
+        device->is_suspend = FALSE;
+        device->DeviceState = HIF_DEVICE_STATE_ON;
+        hif_suspend_gate_clear(device);
+        hif_set_wow_maskint(device, false);
+        HIFUnMaskInterrupt(device);
+        hif_sleep_timer_arm(device);
+        status = A_OK;
+        goto resume_handler;
+    }
+
+    if (old_state == HIF_DEVICE_STATE_CUTPOWER ||
+        old_state == HIF_DEVICE_STATE_WOW) {
         config = HIF_DEVICE_POWER_UP;
         status = HIFConfigureDevice(device,
                 HIF_DEVICE_POWER_STATE_CHANGE,
                 &config,
                 sizeof(HIF_DEVICE_POWER_CHANGE_TYPE));
-        if(status){
-            AR_DEBUG_PRINTF(ATH_DEBUG_ERROR, ("AR6000: HIFConfigureDevice failed\n"));
-            return status;
+        if (status) {
+            AR_DEBUG_PRINTF(ATH_DEBUG_ERROR,
+                ("AR6000: HIFConfigureDevice failed status:%d\n", status));
+            goto out_fault;
         }
-    }
-    else if(device->DeviceState == HIF_DEVICE_STATE_DEEPSLEEP){
-        hif_set_wow_maskint(device, false);
-        HIFUnMaskInterrupt(device);
-//        hifRestartAllVap((struct ol_ath_softc_net80211 *)device->claimedContext);
-    }
-    else if(device->DeviceState == HIF_DEVICE_STATE_WOW){
-        config = HIF_DEVICE_POWER_UP;
-        status = HIFConfigureDevice(device,
-                          HIF_DEVICE_POWER_STATE_CHANGE,
-                          &config,
-                          sizeof(HIF_DEVICE_POWER_CHANGE_TYPE));
-        if(status){
-          AR_DEBUG_PRINTF(ATH_DEBUG_ERROR,
-              ("AR6000: HIFConfigureDevice failed status:%d\n", status));
-          return status;
+        if (old_state == HIF_DEVICE_STATE_WOW) {
+            status = HIFSetMboxSleep(device, false, true, false);
+            if (A_FAILED(status)) {
+                AR_DEBUG_PRINTF(ATH_DEBUG_ERROR,
+                    ("AR6000: HIFSetMboxSleep resume failed:%d\n", status));
+                goto out_fault;
+            }
         }
-        /*TODO:WOW support*/
-        hif_set_wow_maskint(device, false);
-        HIFUnMaskInterrupt(device);
     }
 
+    device->is_suspend = FALSE;
+    device->DeviceState = HIF_DEVICE_STATE_ON;
+    hif_suspend_gate_clear(device);
+
+    if (old_state == HIF_DEVICE_STATE_DEEPSLEEP ||
+        old_state == HIF_DEVICE_STATE_WOW) {
+        hif_set_wow_maskint(device, false);
+        HIFUnMaskInterrupt(device);
+    }
+    hif_sleep_timer_arm(device);
+
+resume_handler:
     /*
      * deviceResumeHandler do nothing now.
      * If some operation should be added to this handler in power cut resume flow,
@@ -2629,15 +3002,19 @@ static int hifDeviceResume(struct device *dev)
      * depent on what startup_task has done,or the resume flow will block.
      */
     AR_DEBUG_PRINTF(ATH_DEBUG_TRACE, ("AR6000: +hifDeviceResume\n"));
-    if (device && device->claimedContext && osdrvCallbacks.deviceSuspendHandler) {
+    if (device->claimedContext && osdrvCallbacks.deviceResumeHandler) {
         status = osdrvCallbacks.deviceResumeHandler(device->claimedContext);
-        device->is_suspend = FALSE;
     }
 
     AR_DEBUG_PRINTF(ATH_DEBUG_TRACE, ("AR6000: -hifDeviceResume\n"));
-    device->DeviceState = HIF_DEVICE_STATE_ON;
-
     return A_SUCCESS(status) ? 0 : status;
+
+out_fault:
+    atomic_set(&device->io_fault, 1);
+    device->is_suspend = FALSE;
+    device->DeviceState = HIF_DEVICE_STATE_ON;
+    hif_suspend_gate_clear(device);
+    return status;
 }
 #endif /* CONFIG_PM */
 
@@ -2666,6 +3043,11 @@ static void hifDeviceRemoved(struct sdio_func *func)
             }
         }
     }
+
+    hif_sleep_timer_cancel_sync(device);
+    atomic_set(&device->io_fault, 0);
+    hif_suspend_gate_clear(device);
+    wake_up(&device->async_wq);
 
     if (device->claimedContext != NULL) {
         status = osdrvCallbacks.deviceRemovedHandler(device->claimedContext, device);
@@ -2698,10 +3080,14 @@ A_STATUS hifWaitForPendingRecv(HIF_DEVICE *device)
     A_STATUS status = A_OK;
 
     do {
-        while (atomic_read(&device->irqHandling)) {
+        int wait_retries = 50;
+
+        while (atomic_read(&device->irqHandling) && wait_retries--) {
             /* wait until irq handler finished all the jobs */
-            schedule_timeout_interruptible(HZ / 10);
+            schedule_timeout_interruptible(msecs_to_jiffies(10));
         }
+        if (atomic_read(&device->irqHandling))
+            break;
         /* check if there is any pending irq due to force done */
         host_int_status = 0;
         status = HIFReadWrite(device, HOST_INT_STATUS_ADDRESS,
@@ -2751,6 +3137,13 @@ addHifDevice(struct sdio_func *func)
     hifdevice->powerConfig = HIF_DEVICE_POWER_UP;
     hifdevice->DeviceState = HIF_DEVICE_STATE_ON;
     adf_os_spinlock_init(&hifdevice->lock);
+    adf_os_spinlock_init(&hifdevice->asynclock);
+    atomic_set(&hifdevice->suspend_gate, 0);
+    atomic_set(&hifdevice->async_busy, 0);
+    atomic_set(&hifdevice->io_inflight, 0);
+    atomic_set(&hifdevice->io_fault, 0);
+    hifdevice->pm_task = NULL;
+    init_waitqueue_head(&hifdevice->async_wq);
 
     if (dynamic_busreq) {
         for (count = 0; count < BUS_REQUEST_MAX_NUM; count++) {
@@ -2845,6 +3238,12 @@ static void hif_flush_async_task(HIF_DEVICE *device)
         device->async_task = NULL;
         sema_init(&device->sem_async, 0);
     }
+    hif_sleep_timer_cancel_sync(device);
+    if (!device->is_suspend) {
+        atomic_set(&device->io_fault, 0);
+        hif_suspend_gate_clear(device);
+    }
+    wake_up(&device->async_wq);
 }
 
 /**
@@ -2968,10 +3367,12 @@ void HIFDumpCCCR(HIF_DEVICE *hif_device)
    A_UINT8 cccr_val;
    A_UINT32 err;
 
-   if (!hif_device || !hif_device->func|| !hif_device->func->card) {
+   if (!hif_device || !hif_device->func || !hif_device->func->card) {
       printk("HIFDumpCCCR incorrect input arguments\n");
       return;
    }
+   if (!hif_io_enter(hif_device))
+      return;
 
    printk("HIFDumpCCCR ");
    for (i = 0; i <= 0x16; i ++) {
@@ -2994,6 +3395,7 @@ void HIFDumpCCCR(HIF_DEVICE *hif_device)
    }
 */
    printk("\n");
+   hif_io_exit(hif_device);
 }
 
 void HIFsuspendwow(HIF_DEVICE *hif_device)
@@ -3006,10 +3408,26 @@ A_BOOL HIFIsMailBoxSwapped(HIF_DEVICE *hd)
     return ((struct hif_device *)hd)->swap_mailbox;
 }
 
-/*
- * WiFi is not a system wake source on this platform, so skip FW WoW
- * suspend/resume and only quiesce the host side.
- */
+/* SDIO supports coordinated host+firmware system suspend/resume. */
+bool hif_is_80211_fw_suspend_supported(void)
+{
+	return true;
+}
+
+bool hif_is_device_faulted(void)
+{
+	int i;
+
+	for (i = 0; i < MAX_HIF_DEVICES; i++) {
+		HIF_DEVICE *device = READ_ONCE(hif_devices[i]);
+
+		if (device && atomic_read(&device->io_fault))
+			return true;
+	}
+	return false;
+}
+
+/* Platform policy: WiFi is not a system wake source here. */
 bool hif_is_80211_fw_wow_required(void)
 {
 	return false;

@@ -53,6 +53,18 @@
             (((address) & 0x1FFFF) << 9)        | \
             ((bytes_blocks) & 0x1FF)
 
+static void ReleaseScatterBusRequest(HIF_DEVICE *device,
+                                    HIF_SCATTER_REQ_PRIV *pReqPriv)
+{
+    BUS_REQUEST *busrequest = pReqPriv->busrequest;
+
+    if (!busrequest)
+        return;
+    pReqPriv->busrequest = NULL;
+    busrequest->pScatterReq = NULL;
+    hifFreeBusRequest(device, busrequest);
+}
+
 static void FreeScatterReq(HIF_DEVICE *device, HIF_SCATTER_REQ *pReq)
 {
     adf_os_spin_lock_irqsave(&device->lock);
@@ -102,6 +114,18 @@ A_STATUS DoHifReadWriteScatter(HIF_DEVICE *device, BUS_REQUEST *busrequest)
         return A_ERROR;
 
     pReq = pReqPriv->pHifScatterReq;
+
+    if (!hif_io_enter(device)) {
+        pReq->CompletionStatus = A_ECANCELED;
+        if (pReq->Request & HIF_ASYNCHRONOUS) {
+            ReleaseScatterBusRequest(device, pReqPriv);
+            if (pReq->CompletionRoutine != NULL)
+                pReq->CompletionRoutine(pReq);
+        } else {
+            up(&busrequest->sem_req);
+        }
+        return A_ECANCELED;
+    }
 
     memset(&mmcreq, 0, sizeof(struct mmc_request));
     memset(&cmd, 0, sizeof(struct mmc_command));
@@ -200,6 +224,7 @@ A_STATUS DoHifReadWriteScatter(HIF_DEVICE *device, BUS_REQUEST *busrequest)
         up(&busrequest->sem_req);
     }
     EXIT();
+    hif_io_exit(device);
 
     return status;
 }
@@ -210,11 +235,19 @@ static A_STATUS HifReadWriteScatter(HIF_DEVICE *device, HIF_SCATTER_REQ *pReq)
     A_STATUS             status = A_EINVAL;
     A_UINT32             request = pReq->Request;
     HIF_SCATTER_REQ_PRIV *pReqPriv = (HIF_SCATTER_REQ_PRIV *)pReq->HIFPrivate[0];
+    bool                 release_busreq = true;
 
     do {
 
         if (NULL == pReqPriv) {
             return A_ERROR;
+        }
+
+        if (NULL == pReqPriv->busrequest) {
+            pReqPriv->busrequest = hifAllocateBusRequest(device);
+            if (NULL == pReqPriv->busrequest)
+                return A_NO_MEMORY;
+            pReqPriv->busrequest->pScatterReq = pReqPriv;
         }
 
         AR_DEBUG_PRINTF(ATH_DEBUG_SCATTER, ("HIF-SCATTER: total len: %d Scatter Entries: %d\n",
@@ -250,19 +283,21 @@ static A_STATUS HifReadWriteScatter(HIF_DEVICE *device, HIF_SCATTER_REQ *pReq)
         }
 
             /* add bus request to the async list for the async I/O thread to process */
-        AddToAsyncList(device, pReqPriv->busrequest);
+        if (AddToAsyncList(device, pReqPriv->busrequest) != A_OK) {
+            status = A_ECANCELED;
+            break;
+        }
+        release_busreq = false;
 
         if (request & HIF_SYNCHRONOUS) {
             AR_DEBUG_PRINTF(ATH_DEBUG_SCATTER, ("HIF-SCATTER: queued sync req: 0x%lX\n", (unsigned long)pReqPriv->busrequest));
             /* signal thread and wait */
             up(&device->sem_async);
-            if (down_interruptible(&pReqPriv->busrequest->sem_req) != 0) {
-                AR_DEBUG_PRINTF(ATH_DEBUG_ERROR,("HIF-SCATTER: interrupted! \n"));
-                /* interrupted, exit */
-                status = A_ERROR;
-                break;
-            } else {
-                status = pReq->CompletionStatus;
+            down(&pReqPriv->busrequest->sem_req);
+            status = pReq->CompletionStatus;
+            if (status == A_ECANCELED) {
+                ReleaseScatterBusRequest(device, pReqPriv);
+                release_busreq = false;
             }
         } else {
             AR_DEBUG_PRINTF(ATH_DEBUG_SCATTER, ("HIF-SCATTER: queued async req: 0x%lX\n", (unsigned long)pReqPriv->busrequest));
@@ -272,6 +307,9 @@ static A_STATUS HifReadWriteScatter(HIF_DEVICE *device, HIF_SCATTER_REQ *pReq)
         }
 
     } while (FALSE);
+
+    if (release_busreq)
+        ReleaseScatterBusRequest(device, pReqPriv);
 
     if (A_FAILED(status) && (request & HIF_ASYNCHRONOUS)) {
         pReq->CompletionStatus = status;

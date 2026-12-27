@@ -43769,11 +43769,10 @@ uint32_t wma_get_vht_ch_width(void)
  * Return : int
  */
 
-int wma_suspend_fw(void)
+int wma_suspend_fw(bool wow_required)
 {
 	int ret = 0;
 	int is_wow_enabled;
-
 	tp_wma_handle wma = vos_get_context(VOS_MODULE_ID_WDA,
 			vos_get_global_context(VOS_MODULE_ID_VOSS, NULL));
 
@@ -43785,8 +43784,9 @@ int wma_suspend_fw(void)
 		return -EBUSY;
 	}
 
+	wma->wow.fw_suspended_with_wow = false;
 	wma_wow_pbm_mp_clear(wma);
-	is_wow_enabled = wma_is_wow_mode_selected(wma);
+	is_wow_enabled = wow_required && wma_is_wow_mode_selected(wma);
 	if (is_wow_enabled) {
 		ret = wma_enable_wow_in_fw(wma, 0);
 		/*
@@ -43812,6 +43812,7 @@ int wma_suspend_fw(void)
 		return ret;
 	}
 
+	wma->wow.fw_suspended_with_wow = is_wow_enabled ? true : false;
 	pr_debug("%s: %s suspend successful\n", __func__,
 				is_wow_enabled ? "wow" : "pdev");
 
@@ -43839,7 +43840,7 @@ int wma_resume_fw(void)
 	if (!wma)
 		return -EINVAL;
 
-	is_wow_enabled = wma_is_wow_mode_selected(wma);
+	is_wow_enabled = wma->wow.fw_suspended_with_wow;
 	if (is_wow_enabled)
 		ret = wma_disable_wow_in_fw(wma, 0);
 	else
@@ -43851,6 +43852,7 @@ int wma_resume_fw(void)
 		return ret;
 	}
 
+	wma->wow.fw_suspended_with_wow = false;
 	pr_debug("%s: %s resume successful\n", __func__,
 			is_wow_enabled ? "wow" : "pdev");
 

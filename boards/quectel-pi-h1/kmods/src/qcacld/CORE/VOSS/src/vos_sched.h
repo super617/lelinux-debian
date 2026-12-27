@@ -196,10 +196,20 @@ typedef struct _VosSchedContext
    /* Completion object to resume Mc thread */
    struct completion ResumeMcEvent;
 
+   /* Suspend handshake state, protected by McThreadLock. */
+   bool mc_thread_suspending;
+   bool mc_thread_suspended;
+   unsigned int mc_suspend_gen;
+
    /* lock to make sure that McThread and TxThread Suspend/resume mechanism is in sync*/
    adf_os_spinlock_t McThreadLock;
 #ifdef QCA_CONFIG_SMP
    adf_os_spinlock_t TlshimRxThreadLock;
+
+   /* Suspend handshake state, protected by TlshimRxThreadLock. */
+   bool tlshim_rx_suspending;
+   bool tlshim_rx_suspended;
+   unsigned int tlshim_rx_suspend_gen;
 
    /* Tlshim Rx thread handle */
    struct task_struct *TlshimRxThread;
