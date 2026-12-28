@@ -3,7 +3,8 @@
 #   1. kernel deb    tools/build-kernel-deb.sh   (meta-qcom pin, never the QLI deb)
 #   2. driver debs   tools/build-kmods.sh        (out-of-tree, boards/<board>/kmods)
 #   3. vendor deb    tools/build-vendor-debs.sh  (chip firmware + boards/<board>/rootfs)
-#   4. local apt repo index, 5. rootfs, 6. UKI + flash images
+#   4. source debs   tools/build-source-debs.sh  (boards/<board>/sources/*/build.sh)
+#   5. local apt repo index, 6. rootfs, 7. UKI + flash images
 #
 # Every stage is stamp-driven: it runs only when the hash of its inputs changed,
 # so touching a driver no longer costs a kernel build.
@@ -110,6 +111,11 @@ vendor_hash() {
     tools/build-vendor-debs.sh
 }
 
+# source_hash: every board-owned source package tree and its build runner
+source_hash() {
+  inputs_hash "$BOARD_DIR/sources" tools/build-source-debs.sh
+}
+
 # rootfs_stamp_hash: recipe files + variant + apt mode, i.e. what a full debos run bakes in
 rootfs_stamp_hash() {
   {
@@ -191,6 +197,7 @@ if [ "${STAMPS_ONLY:-0}" = "1" ]; then
       kernel)      h=$(kernel_hash) ;;
       kmod-*)      h=$(kmod_hash "${name#kmod-}") ;;
       vendor)      h=$(vendor_hash) ;;
+      source-debs) h=$(source_hash) ;;
       rootfs-pkgs) h=$(rootfs_pkgs_hash) ;;
       images)      h=$(images_hash) ;;
       *)           continue ;;
@@ -201,7 +208,7 @@ if [ "${STAMPS_ONLY:-0}" = "1" ]; then
     printf 'kernel\n'
     mapfile -t _k < <(kmod_names)
     for _n in "${_k[@]}"; do printf 'kmod-%s\n' "$_n"; done
-    printf 'vendor\nrootfs-pkgs\nimages\n'
+    printf 'vendor\nsource-debs\nrootfs-pkgs\nimages\n'
   )
   # Stage 5 has its own decision (full debos vs incremental); report it, because
   # the rootfs-pkgs hash alone cannot say which path a real run takes.
@@ -219,10 +226,10 @@ if [ "${STAMPS_ONLY:-0}" = "1" ]; then
   exit 0
 fi
 
-# ---- 1/6 kernel deb -----------------------------------------------------
+# ---- 1/7 kernel deb -----------------------------------------------------
 # Runs only when a kernel input changed (or a deb is missing): a kernel build is
 # the long step. FORCE_KERNEL=1 rebuilds anyway.
-say "1/6 kernel deb ($KDEBVER)"
+say "1/7 kernel deb ($KDEBVER)"
 IMG_DEB="$REPO/linux-image-${KVER}_${KDEBVER}_arm64.deb"
 HDR_DEB="$REPO/linux-headers-${KVER}_${KDEBVER}_arm64.deb"
 KERNEL_H=$(kernel_hash)
@@ -236,8 +243,8 @@ else
   stamp_write kernel "$KERNEL_H"
 fi
 
-# ---- 2/6 out-of-tree driver debs ---------------------------------------
-say "2/6 out-of-tree driver debs"
+# ---- 2/7 out-of-tree driver debs ---------------------------------------
+say "2/7 out-of-tree driver debs"
 mapfile -t KMODS < <(kmod_names)
 if [ "${#KMODS[@]}" -eq 0 ]; then
   say "     no out-of-tree drivers in $BOARD_DIR/kmods"
@@ -262,8 +269,8 @@ if [ "${#STALE[@]}" -gt 0 ]; then
   done
 fi
 
-# ---- 3/6 vendor deb ----------------------------------------------------
-say "3/6 vendor deb ($VENDOR_PKG $VENDOR_VER)"
+# ---- 3/7 vendor deb ----------------------------------------------------
+say "3/7 vendor deb ($VENDOR_PKG $VENDOR_VER)"
 VENDOR_DEB="$(vendor_deb || true)"
 VENDOR_H=$(vendor_hash)
 if stamp_fresh vendor "$VENDOR_H" && [ -n "$VENDOR_DEB" ] && [ -f "$VENDOR_DEB" ]; then
@@ -274,8 +281,23 @@ else
   stamp_write vendor "$VENDOR_H"
 fi
 
-# ---- 4/6 local apt repo ------------------------------------------------
-say "4/6 indexing $REPO"
+# ---- 4/7 board source debs ----------------------------------------------
+say "4/7 board source debs"
+SOURCE_H=$(source_hash)
+if stamp_fresh source-debs "$SOURCE_H"; then
+  say "     source packages unchanged, skipped"
+else
+  if compgen -G "$BOARD_DIR/sources/*/build.sh" >/dev/null; then
+    say "     building (inputs changed or a package is missing)"
+    "$HERE/tools/build-source-debs.sh" "$BOARD"
+  else
+    say "     no source packages in $BOARD_DIR/sources"
+  fi
+  stamp_write source-debs "$SOURCE_H"
+fi
+
+# ---- 5/7 local apt repo ------------------------------------------------
+say "5/7 indexing $REPO"
 repo_index
 [ -f "$REPO/Packages" ] || die "no $REPO/Packages"
 awk -v p="linux-image-$KVER" -v v="$KDEBVER" '
@@ -292,8 +314,8 @@ for p in $(repo_packages | tr ',' ' '); do
 done
 say "     packages = $KPKGS"
 
-# ---- 5/6 rootfs --------------------------------------------------------
-say "5/6 Debian rootfs ($VARIANT)"
+# ---- 6/7 rootfs --------------------------------------------------------
+say "6/7 Debian rootfs ($VARIANT)"
 # Full debos run unless rootfs.tar carries this recipe's stamp; then only the
 # local-repo debs are installed into it. FORCE_ROOTFS=1 forces the full run.
 ROOTFS_STAMP="$(rootfs_stamp_hash)"
@@ -346,8 +368,8 @@ else
   fi
 fi
 
-# ---- 6/6 UKI + flash assets --------------------------------------------
-say "6/6 UKI and flash images"
+# ---- 7/7 UKI + flash assets --------------------------------------------
+say "7/7 UKI and flash images"
 IMAGES_H=$(images_hash)
 if stamp_fresh images "$IMAGES_H" \
    && [ -f "$OUT/$UKI_NAME" ] && [ -f "$OUT/flash/efi.img" ] \

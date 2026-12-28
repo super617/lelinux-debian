@@ -1,0 +1,41 @@
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -37,6 +37,11 @@
+  */
+ #define UCSI_SWAP_TIMEOUT_MS	5000
+ 
++/* Factory test mode: force the port to client, the 3-wire cable reports no partner. */
++static bool fct_client;
++module_param(fct_client, bool, 0644);
++MODULE_PARM_DESC(fct_client, "Always act as the USB device, factory test mode (default 0)");
++
+ void ucsi_notify_common(struct ucsi *ucsi, u32 cci)
+ {
+ 	/* Ignore bogus data in CCI if busy indicator is set. */
+@@ -1378,6 +1383,14 @@
+ 		UCSI_CONSTAT(con, PARTNER_FLAG_USB4_GEN4)))))
+ 		u_role = USB_ROLE_NONE;
+ 
++	/* Keep a real detach visible so the next attach rebuilds the USB core. */
++	if (fct_client) {
++		if (con->partner && !UCSI_CONSTAT(con, CONNECTED))
++			u_role = USB_ROLE_NONE;
++		else
++			u_role = USB_ROLE_DEVICE;
++	}
++
+ 	ret = usb_role_switch_set_role(con->usb_role_sw, u_role);
+ 	if (ret)
+ 		dev_err(con->ucsi->dev, "con:%d: failed to set usb role:%d\n",
+@@ -1960,6 +1973,10 @@
+ 	if (!(UCSI_CONSTAT(con, PARTNER_FLAG_USB)))
+ 		u_role = USB_ROLE_NONE;
+ 
++	/* Factory test mode forces client even without a USB partner. */
++	if (fct_client)
++		u_role = USB_ROLE_DEVICE;
++
+ 	ret = usb_role_switch_set_role(con->usb_role_sw, u_role);
+ 	if (ret) {
+ 		dev_err(ucsi->dev, "con:%d: failed to set usb role:%d\n",

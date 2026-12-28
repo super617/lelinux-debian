@@ -1,0 +1,13 @@
+[Unit]
+Description=ATCI normal-mode restore (undo factory screen/sleep hold)
+ConditionPathExists=/var/persist/fct_done_flag
+After=graphical.target local-fs.target
+Wants=local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/atci_pre.sh --restore
+
+[Install]
+WantedBy=multi-user.target

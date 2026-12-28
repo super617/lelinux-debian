@@ -1,0 +1,16 @@
+[Unit]
+Description=Fan PWM Control by CPU Temperature
+After=local-fs.target var-persist.mount
+ConditionPathExists=/var/persist/fct_done_flag
+Before=shutdown.target poweroff.target halt.target reboot.target
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/fan_ctrl.sh
+ExecStop=/usr/sbin/fan_ctrl.sh --stop
+Restart=always
+RestartSec=10
+User=root
+
+[Install]
+WantedBy=multi-user.target

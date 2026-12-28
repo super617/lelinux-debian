@@ -1,0 +1,51 @@
+#!/bin/sh
+# Wrap the Debian adbd gadget helper and add ACM AT function in factory mode.
+set -u
+
+BASE=/usr/lib/android-sdk/platform-tools/adbd-usb-gadget
+FLAG=/var/persist/fct_done_flag
+GADGET=/sys/kernel/config/usb_gadget/g1
+ACM_FUNC=functions/acm.usb0
+ACM_LINK=configs/c.1/acm.usb0
+
+add_acm() {
+    if [ -e "$FLAG" ]; then
+        return 0
+    fi
+    modprobe usb_f_acm 2>/dev/null || true
+    mkdir -p "$GADGET/$ACM_FUNC"
+    if [ ! -L "$GADGET/$ACM_LINK" ] && [ ! -e "$GADGET/$ACM_LINK" ]; then
+        (cd "$GADGET" && ln -s functions/acm.usb0 configs/c.1/acm.usb0) 2>/dev/null || true
+    fi
+}
+
+clean_acm() {
+    if [ -L "$GADGET/$ACM_LINK" ]; then
+        rm -f "$GADGET/$ACM_LINK"
+    fi
+    if [ -e "$GADGET/$ACM_FUNC" ]; then
+        rmdir "$GADGET/$ACM_FUNC" 2>/dev/null || true
+    fi
+}
+
+case "${1:-}" in
+    setup)
+        "$BASE" setup
+        add_acm
+        ;;
+    activate)
+        "$BASE" activate
+        ;;
+    reset)
+        if [ -e "$GADGET/UDC" ]; then
+            echo "" > "$GADGET/UDC" 2>/dev/null || true
+        fi
+        clean_acm
+        "$BASE" reset || true
+        clean_acm
+        ;;
+    *)
+        echo "Usage: $0 [setup|activate|reset]" >&2
+        exit 1
+        ;;
+esac

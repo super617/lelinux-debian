@@ -695,6 +695,40 @@
 		drive-strength = <2>;
 		bias-pull-down;
 	};
+
+	fanfan_tach_default: fanfan-tach-state {
+		pins = "gpio112";
+		function = "gpio";
+		input-enable;
+		bias-disable;
+	};
+};
+
+&pm8350c_gpios {
+	fanfan_pwm_ctrl_default: fanfan-pwm-ctrl-state {
+		pins = "gpio9";
+		function = "func1";
+		input-disable;
+		output-high;
+		bias-disable;
+		power-source = <0>;
+		qcom,drive-strength = <3>;
+	};
+};
+
+&soc {
+	fanfan: pwm-fan {
+		compatible = "pwm-fan";
+		pinctrl-names = "default";
+		pinctrl-0 = <&fanfan_pwm_ctrl_default>, <&fanfan_tach_default>;
+		pwms = <&pm8350c_pwm 3 65535>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <112 IRQ_TYPE_EDGE_FALLING>;
+		pulses-per-revolution = <2>;
+		cooling-levels = <0 85 128 170 212 255>;
+		#cooling-cells = <2>;
+		status = "okay";
+	};
 };
 
 /* Persistent ramoops ring in free System RAM 0xb0000000-0xb00fffff (1024 KiB). */

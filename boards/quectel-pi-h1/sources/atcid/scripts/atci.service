@@ -1,0 +1,15 @@
+[Unit]
+Description=ATCID Daemon (Quectel Pi H1 factory mode)
+After=local-fs.target var-persist.mount
+ConditionPathExists=!/var/persist/fct_done_flag
+
+[Service]
+Type=simple
+Restart=on-failure
+RestartSec=1s
+StandardOutput=journal
+ExecStartPre=/usr/sbin/atci_pre.sh
+ExecStart=/usr/sbin/atci_init.sh
+
+[Install]
+WantedBy=multi-user.target

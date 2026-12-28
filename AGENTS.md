@@ -18,6 +18,7 @@ also read `skills/known-issues/SKILL.md`: open defects, unverified paths, work o
 | full build, rootfs, UKI, flash images | `skills/build/SKILL.md` |
 | kernel, patches, config fragments | `skills/kernel-build/SKILL.md` |
 | one driver, fast loop: build just the modules, push the `.ko`, reload | `skills/kernel-driver-debug/SKILL.md` |
+| multi-step swarm work: task split, delegation contract, independent review, acceptance gates, failed-fix loop, handoff | `skills/reliable-swarm-workflow/SKILL.md` |
 | out-of-tree driver, module will not load | `skills/kmod-integrate/SKILL.md` |
 | any resource into the image (driver/firmware/unit) | `skills/vendor-packaging/SKILL.md` |
 | rolling vs pinned userland, `apt upgrade` on the board | `skills/rootfs-update/SKILL.md` |
@@ -26,6 +27,7 @@ also read `skills/known-issues/SKILL.md`: open defects, unverified paths, work o
 | flash, EDL, recovery | `skills/flash/SKILL.md` |
 | display / LT9611 / no `/dev/dri` | `skills/display/SKILL.md` |
 | audio / WCD9370 / AW8010 line out / UCM / q6apm topology | `skills/audio-wcd9370/SKILL.md` |
+| AT/ATCI factory debug: no AT port, `ATI`/`AT+QMAC`/`AT+QFCT`, `fct_done_flag`, ACM gadget, `fan_ctrl`/`pwmfan` | `skills/atci-factory-debug/SKILL.md` |
 | editing any tracked file | `skills/surgical-edits/SKILL.md` |
 | writing a new skill | `skills/skill-authoring/SKILL.md` |
 | inside `debian/qcom-deb-images/` (its flash board list, boot binaries, ptool/metadata pins) | upstream `debian/qcom-deb-images/skills/qcom-deb-*/SKILL.md` and its `AGENTS.md`; do not copy them here |

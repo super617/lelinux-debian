@@ -1,0 +1,14 @@
+[Unit]
+Description=Force Type-C port into device role while FCT flag is missing
+After=local-fs.target var-persist.mount
+Before=atci.service
+ConditionPathExists=!/var/persist/fct_done_flag
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/fct_usb_client.sh
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=multi-user.target
