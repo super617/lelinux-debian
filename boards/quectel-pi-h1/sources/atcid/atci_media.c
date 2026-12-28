@@ -868,6 +868,40 @@ static int run_user_program(uid_t uid, gid_t gid, const char *home,
     }
 }
 
+/* Run wpctl without g_stop interference so restore always completes. */
+static int wpctl_run(uid_t uid, gid_t gid, const char *home,
+                     const char *runtime, char *const argv[])
+{
+    char *out = NULL;
+    size_t len = 0;
+    int rc = run_user_capture(uid, gid, home, runtime, argv, &out, &len);
+    free(out);
+    return rc;
+}
+
+static int parse_wpctl_volume(const char *text, char *vol, size_t volsz,
+                              int *muted)
+{
+    vol[0] = '\0';
+    *muted = 0;
+    const char *p = strstr(text, "Volume:");
+    if (!p)
+        return -1;
+    p += 7;
+    while (*p == ' ' || *p == '\t')
+        p++;
+    size_t n = 0;
+    while (*p && *p != ' ' && *p != '\t' && *p != '\n' && *p != '\r' &&
+           n + 1 < volsz)
+        vol[n++] = *p++;
+    vol[n] = '\0';
+    if (!n)
+        return -1;
+    if (strstr(text, "[MUTED]"))
+        *muted = 1;
+    return 0;
+}
+
 /* Parse wpctl status output into dynamic source/sink IDs. */
 static void parse_wpctl_status(const char *text, int *src_id, int *sink_id)
 {
@@ -930,7 +964,8 @@ static uint16_t rd_le16(const uint8_t *p)
 }
 
 static int analyze_wav(const char *path, int *peak_out, double *rms_out,
-                       size_t *samples_out)
+                       size_t *samples_out, size_t *data_off_out,
+                       size_t *data_len_out)
 {
     int fd = open(path, O_RDONLY);
     if (fd < 0) {
@@ -1027,6 +1062,107 @@ static int analyze_wav(const char *path, int *peak_out, double *rms_out,
     *peak_out = peak;
     *rms_out = rms;
     *samples_out = nsamples;
+    if (data_off_out)
+        *data_off_out = data_off;
+    if (data_len_out)
+        *data_len_out = data_len;
+    return 0;
+}
+
+static double wav_rms(const uint8_t *data, size_t nsamples)
+{
+    double sumsq = 0.0;
+    for (size_t i = 0; i < nsamples; i++) {
+        int16_t v = (int16_t)rd_le16(data + i * 2);
+        sumsq += (double)v * (double)v;
+    }
+    double mean = nsamples ? sumsq / (double)nsamples : 0.0;
+    double x = mean;
+    if (mean > 0.0) {
+        for (int i = 0; i < 32; i++)
+            x = 0.5 * (x + mean / x);
+        return x;
+    }
+    return 0.0;
+}
+
+static int apply_wav_gain(const char *path, size_t data_off, size_t data_len,
+                          double gain, int *peak_out, double *rms_out)
+{
+    int fd = open(path, O_RDWR);
+    if (fd < 0) {
+        media_log("[HEADSET] WAV reopen failed: %s", strerror(errno));
+        return -1;
+    }
+    uint8_t *data = malloc(data_len);
+    if (!data) {
+        close(fd);
+        return -1;
+    }
+    size_t got = 0;
+    while (got < data_len) {
+        ssize_t n = pread(fd, data + got, data_len - got,
+                          (off_t)(data_off + got));
+        if (n < 0) {
+            if (errno == EINTR)
+                continue;
+            media_log("[HEADSET] WAV read failed: %s", strerror(errno));
+            free(data);
+            close(fd);
+            return -1;
+        }
+        if (n == 0)
+            break;
+        got += (size_t)n;
+    }
+    if (got != data_len) {
+        media_log("[HEADSET] WAV short read %zu/%zu", got, data_len);
+        free(data);
+        close(fd);
+        return -1;
+    }
+    size_t nsamples = data_len / 2;
+    int peak = 0;
+    for (size_t i = 0; i < nsamples; i++) {
+        int16_t v = (int16_t)rd_le16(data + i * 2);
+        double s = (double)v * gain;
+        long x = s >= 0.0 ? (long)(s + 0.5) : (long)(s - 0.5);
+        if (x > 32767)
+            x = 32767;
+        if (x < -32768)
+            x = -32768;
+        int16_t w = (int16_t)x;
+        data[i * 2] = (uint8_t)(w & 0xff);
+        data[i * 2 + 1] = (uint8_t)((uint16_t)w >> 8);
+        int a = w < 0 ? -(int)w : (int)w;
+        if (a > peak)
+            peak = a;
+    }
+    size_t sent = 0;
+    while (sent < data_len) {
+        ssize_t n = pwrite(fd, data + sent, data_len - sent,
+                           (off_t)(data_off + sent));
+        if (n < 0) {
+            if (errno == EINTR)
+                continue;
+            media_log("[HEADSET] WAV write failed: %s", strerror(errno));
+            free(data);
+            close(fd);
+            return -1;
+        }
+        if (n == 0) {
+            media_log("[HEADSET] WAV write returned 0");
+            free(data);
+            close(fd);
+            return -1;
+        }
+        sent += (size_t)n;
+    }
+    double rms = wav_rms(data, nsamples);
+    free(data);
+    close(fd);
+    *peak_out = peak;
+    *rms_out = rms;
     return 0;
 }
 
@@ -1103,8 +1239,8 @@ static int headset_main(void)
     }
     int peak = 0;
     double rms = 0.0;
-    size_t samples = 0;
-    if (analyze_wav(REC_PATH, &peak, &rms, &samples) != 0) {
+    size_t samples = 0, data_off = 0, data_len = 0;
+    if (analyze_wav(REC_PATH, &peak, &rms, &samples, &data_off, &data_len) != 0) {
         media_log("[HEADSET] FAIL WAV analysis failed");
         unlink(REC_PATH);
         return 1;
@@ -1116,11 +1252,83 @@ static int headset_main(void)
         unlink(REC_PATH);
         return 5;
     }
+    double gain = 8.0;
+    if (peak > 0) {
+        double gp = 20000.0 / (double)peak;
+        if (gp < gain)
+            gain = gp;
+    }
+    if (rms > 0.0) {
+        double gr = 2000.0 / rms;
+        if (gr < gain)
+            gain = gr;
+    }
+    if (gain < 0.1)
+        gain = 0.1;
+    int peak_after = 0;
+    double rms_after = 0.0;
+    if (apply_wav_gain(REC_PATH, data_off, data_len, gain,
+                       &peak_after, &rms_after) != 0) {
+        media_log("[HEADSET] FAIL WAV gain failed");
+        unlink(REC_PATH);
+        return 1;
+    }
+    media_log("[HEADSET] gain=%.2f peak_after=%d rms_after=%.1f",
+              gain, peak_after, rms_after);
+
+    char orig_vol[32] = "";
+    int orig_muted = 0, vol_saved = 0;
+    char *const getvol_argv[] = {
+        "wpctl", "get-volume", sinkbuf, NULL
+    };
+    char *vol_out = NULL;
+    size_t vol_len = 0;
+    if (run_user_capture(uid, gid, home, session, getvol_argv,
+                         &vol_out, &vol_len) == 0 && vol_out &&
+        parse_wpctl_volume(vol_out, orig_vol, sizeof(orig_vol),
+                           &orig_muted) == 0) {
+        vol_saved = 1;
+        media_log("[HEADSET] saved sink %d volume=%s muted=%d",
+                  sink_id, orig_vol, orig_muted);
+    } else {
+        media_log("[HEADSET] WARN could not read sink %d volume", sink_id);
+    }
+    free(vol_out);
+    if (vol_saved) {
+        char *const setvol_argv[] = {
+            "wpctl", "set-volume", sinkbuf, "1.0", NULL
+        };
+        if (wpctl_run(uid, gid, home, session, setvol_argv) != 0)
+            media_log("[HEADSET] WARN set-volume 1.0 failed");
+        if (orig_muted) {
+            char *const unmute_argv[] = {
+                "wpctl", "set-mute", sinkbuf, "0", NULL
+            };
+            if (wpctl_run(uid, gid, home, session, unmute_argv) != 0)
+                media_log("[HEADSET] WARN unmute failed");
+        }
+    }
+
     char *const play_argv[] = {
         "pw-play", "--target", sinkbuf, (char *)REC_PATH, NULL
     };
     media_log("[HEADSET] playing back to sink %d", sink_id);
     rc = run_user_program(uid, gid, home, session, play_argv, 30);
+    if (vol_saved) {
+        char *const rvol_argv[] = {
+            "wpctl", "set-volume", sinkbuf, orig_vol, NULL
+        };
+        int r1 = wpctl_run(uid, gid, home, session, rvol_argv);
+        int r2 = 0;
+        if (orig_muted) {
+            char *const rmute_argv[] = {
+                "wpctl", "set-mute", sinkbuf, "1", NULL
+            };
+            r2 = wpctl_run(uid, gid, home, session, rmute_argv);
+        }
+        media_log("[HEADSET] restore sink %d volume=%s muted=%d rc=%d/%d",
+                  sink_id, orig_vol, orig_muted, r1, r2);
+    }
     if (rc != 0) {
         media_log("[HEADSET] FAIL pw-play failed (rc=%d)", rc);
         unlink(REC_PATH);
