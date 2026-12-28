@@ -18,6 +18,10 @@ kernel `7.2.0-qcom-next-20260826`): WCD9370 on SoundWire RX/TX, in-tree
 The headset, headset mic, stereo line out and on-board DMIC
 (`LPI_DMIC1`) are verified on hardware (2026-12-18, commits `dc1bae0`,
 `e147e9c`, `fa50c54`); everything in §7 is explicitly unverified.
+Caveat 2026-12-28: headset-mic capture measured broken on board 44afa12f
+(`hw:0,3` all-zero or DC, peak=32768/rms~5264/zc=2), see known-issues I8 and
+`log/2026-12-28-mic-compare/`. The 2026-12-18 verification stands for the
+other paths (including DMIC); no fix yet.
 
 Board wiring, GPIOs and part numbers live in
 [`boards/quectel-pi-h1/README.md`](../../boards/quectel-pi-h1/README.md).
