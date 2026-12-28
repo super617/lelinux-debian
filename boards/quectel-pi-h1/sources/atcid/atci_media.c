@@ -702,7 +702,8 @@ static int check_headset_jack(void)
         int mic = bit_set(sw, SW_MICROPHONE_INSERT);
         media_log("[HEADSET] jack %s (%s) headphone=%d mic=%d",
                   path, name, hp, mic);
-        if (hp && mic)
+        /* A 4-pole headset can be classified as HEADPHONE with mic=0. */
+        if (hp || mic)
             plugged = 1;
         close(fd);
     }

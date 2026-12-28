@@ -169,8 +169,9 @@ Media helper notes: `atci_media` is compiled C (no Python or shell helper).
 on its own, but its pidfile is cleaned only by `HEADSET_STOP` (or camera stop
 for the camera pidfile). PipeWire node/session IDs are looked up at runtime,
 never hardcoded. The helper's WAV normalization gain and headphone sink-volume
-save/restore logic works, but headset-mic capture is an open defect
-(known-issues I8). Camera visuals and audible playback are not visually/audibly
+save/restore logic works, and headset-mic capture is fixed with caveats
+(known-issues I8; jack `hp=1 mic=0` is expected under HEADPHONE
+classification). Camera visuals and audible playback are not visually/audibly
 verified; logs report `window ready` and measured peak/RMS.
 
 Unknown or unported commands return `ERROR` immediately (no backend socket can
@@ -439,7 +440,8 @@ Flashing notes (mechanics in `flash`):
 | ACM remains after `AT+QFCT="done"` | The transition restarts `adbd`, and the wrapper `reset` removes the symlink/function. Check `quectel-atci-done.service` status and journal; if the flag was created manually without restarting adbd, run `systemctl restart adbd` or reboot. |
 | `AT` works but `ATI` is empty | Handler accepted only `OP_BASIC`, not bare `OP_ACTION`. Fixed in `23quecpih1`; confirm installed deb and `ATI` output (`Revision: QSM565DWFPARL1A01`). |
 | `HEADSET_START` returns `OK` but helper logs `FAIL wpctl status failed` | Inherited `SIGCHLD=SIG_IGN` from `atcid`; `atci_media` resets `SIGCHLD` to `SIG_DFL` in its main, so rebuild/reinstall the deb if `wpctl`/`pw-record`/`pw-play` `waitpid()` fails. Verify `Headset Jack` evdev and PipeWire nodes. |
-| `AT+HEADSET_START` logs `FAIL` silence or records a DC/zero WAV | Known open headset-mic capture defect on board 44afa12f, 7.2.0-qcom-next #23quecpih1 (`hw:0,3` all-zero or peak=32768/rms~5264/zc=2; round1 DC, round2 `FAIL` silence). Helper gain/sink-volume restore works; the mic capture itself is unresolved. See known-issues I8 and `log/2026-12-28-mic-compare/`; do not change mixer defaults. |
+| `AT+HEADSET_START` logs `FAIL headset jack unplugged` | Old `atci_media` required `hp && mic`; with the fixed DTB the 4-pole headset is classified HEADPHONE (`hp=1 mic=0`), so rebuild/reinstall the updated atci deb (`hp \|\| mic`) or check `EVIOCGSW` on the `Headset Jack` event. |
+| `AT+HEADSET_START` logs `FAIL` silence or records a DC/zero WAV | Fixed with caveats 2026-12-28 via DTS MBHC threshold change + helper jack acceptance (known-issues I8, `log/2026-12-28-mic-compare/`). If it recurs, verify the flashed DTB has `qcom,mbhc-headphone-vthreshold-microvolt` and NOT the old `qcom,mbhc-headset-vthreshold-microvolt`, check installed atci deb, and run `log/2026-12-28-mic-compare/e2e/VERIFICATION.txt`; do not change mixer defaults. |
 | `atci-screen-hold` inactive at factory boot | Boot ordering cycle from `After=graphical.target`; the unit must depend only on `local-fs.target`/`systemd-logind.service`. Check `systemctl status atci-screen-hold` for `Start job deleted`. |
 | Sleep targets still `masked-runtime` after restore | `atci_pre.sh --restore` must unmask with `systemctl unmask --runtime`; plain `systemctl unmask` leaves `/run/systemd/system/*.target` symlinks. Check `/run/systemd/system`, `systemctl is-enabled sleep.target`, then restart `atci-pre-restore` or reboot. |
 | `AT+QMAC` returns `ERROR` | Read path requires `/var/persist/mac_addr` with 12 hex digits; ACTION was not accepted before the 23 fix. Check `ls -l /var/persist/mac_addr`, `cat`, and installed version. |
@@ -472,9 +474,13 @@ Acceptance (all verified on `23quecpih1` unless marked):
 - [ ] `AT+CAMERA{0,1,2}_START` → `OK` with `/run/atci-camera.pid` and
       `/tmp/atci_camera.log` `window ready`; `AT+CAMERA_STOP` → `OK`, helper and
       pidfile gone.
-- [ ] `AT+HEADSET_START` → `OK`; `/tmp/atci_headset.log` records jack present,
-      source/sink IDs, measured peak/RMS and `PASS`; helper exits, pidfile stays
-      until `AT+HEADSET_STOP` → `OK` removes it.
+- [ ] `AT+HEADSET_START` → `OK`; `/tmp/atci_headset.log` records jack
+      `headphone=1 mic=0`, source/sink IDs, measured peak/RMS, gain, restore
+      sink volume, and `PASS`; helper exits, pidfile stays until
+      `AT+HEADSET_STOP` → `OK` removes it. Run two full START/STOP rounds plus
+      the checks in `log/2026-12-28-mic-compare/e2e/VERIFICATION.txt`
+      (`Headphone Jack=on`, `Headphones` sink, capture stats, 1 kHz probe,
+      camera/version/QTEMP/QMAC/QFCT normal restore, user audible confirmation).
 - [ ] `AT+QTEMP` lists thermal zones; `AT+FANON`/`AT+FANOFF` set `pwm1` to 255/0.
 - [ ] `AT+QFCT="done"` → `OK`; within seconds flag recreated, `fct_client=N`,
       `atci`/`atci-screen-hold`/`fct-usb-client` inactive, `fan_ctrl` active,
