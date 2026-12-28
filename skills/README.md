@@ -28,6 +28,7 @@ renaming one.
 | debug display: black screen, no `/dev/dri`, LT9611 | [display](display/SKILL.md) |
 | audio: no sound, `No UCM verb is valid`, Dummy Output, WCD9370/AW8010 line out | [audio-wcd9370](audio-wcd9370/SKILL.md) |
 | AT/ATCI factory debug: no AT response, `ATI`/`AT+QMAC`/`AT+QFCT`, factory flag / 产测, ACM gadget, fan/pwmfan control | [atci-factory-debug](atci-factory-debug/SKILL.md) |
+| collect/parse a crash ramdump with `qdl ramdump`, recover panic dmesg, read SBL1/PMIC OCP/LDO17 reset evidence | [ramdump-parse](ramdump-parse/SKILL.md) |
 | modify a tracked file without breaking it | [surgical-edits](surgical-edits/SKILL.md) |
 | add or edit a skill | [skill-authoring](skill-authoring/SKILL.md) |
 
@@ -72,6 +73,9 @@ tools/run-debos.sh                  debos container entry (called by build-firmw
 tools/get-qdl.sh                    build + install qdl (flash/SKILL.md)
 tools/get-bootaa64.sh               extract the vendor-signed ESP loader
 tools/bench-ethernet.sh             iperf3 NIC benchmark (kmod-integrate)
+tools/ramparse.sh <dump> [vmlinux]   parse a QCS6490 ramdump (ramdump-parse)
+tools/ramdump_pmic_check.py <dump>  scan DDR segments for SBL1/OCP/LDO lines
+qdl ramdump -o <dir> [filter,...]   collect crash dump from 05c6:900e (ramdump-parse)
 tools/check-skills.sh               skill discovery lint (skill-authoring)
 qdl -s ufs -i . <firehose> rawprogram0.xml     flashing (flash/SKILL.md)
 ```

@@ -1,0 +1,15 @@
+# Default toolchain paths for manual runs. tools/ramparse.sh regenerates this
+# file with paths probed from the host before every run.
+gdb_path = "/usr/bin/gdb"
+gdb64_path = "/usr/bin/gdb"
+nm_path = "/usr/bin/aarch64-linux-gnu-nm"
+nm64_path = "/usr/bin/aarch64-linux-gnu-nm"
+objdump_path = "/usr/bin/aarch64-linux-gnu-objdump"
+objdump64_path = "/usr/bin/aarch64-linux-gnu-objdump"
+qtf_path = ""
+scandump_parser_path = ""
+cpuss_parser_path = ""
+cpuss_parser_json = ""
+crashtool = ""
+trace_ext = ""
+tracecmdtool = ""

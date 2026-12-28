@@ -28,6 +28,7 @@ also read `skills/known-issues/SKILL.md`: open defects, unverified paths, work o
 | display / LT9611 / no `/dev/dri` | `skills/display/SKILL.md` |
 | audio / WCD9370 / AW8010 line out / UCM / q6apm topology | `skills/audio-wcd9370/SKILL.md` |
 | AT/ATCI factory debug: no AT port, `ATI`/`AT+QMAC`/`AT+QFCT`, `fct_done_flag`, ACM gadget, `fan_ctrl`/`pwmfan` | `skills/atci-factory-debug/SKILL.md` |
+| collect/parse a crash ramdump with `qdl ramdump`, recover panic dmesg, read SBL1/PMIC OCP/LDO17 reset evidence | `skills/ramdump-parse/SKILL.md` |
 | editing any tracked file | `skills/surgical-edits/SKILL.md` |
 | writing a new skill | `skills/skill-authoring/SKILL.md` |
 | inside `debian/qcom-deb-images/` (its flash board list, boot binaries, ptool/metadata pins) | upstream `debian/qcom-deb-images/skills/qcom-deb-*/SKILL.md` and its `AGENTS.md`; do not copy them here |
