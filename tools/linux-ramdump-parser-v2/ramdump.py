@@ -1047,8 +1047,8 @@ class RamDump():
                     self.kimage_voffset = self.kimage_vaddr - self.phys_offset
                 else:
                     self.kimage_voffset = self.phys_offset
-                # --kimage-voffset: 手动指定 KASLR offset(用于自动推算失败的 KASLR dump)
-                # 用法: (linux_banner vaddr) - (linux_banner 物理地址)
+                # --kimage-voffset: manual KASLR offset when auto-detection fails
+                # Compute: linux_banner virtual address - linux_banner physical address
                 if getattr(options, 'kimage_voffset', None) is not None:
                     self.kimage_voffset = options.kimage_voffset
                 print_out_str("The kimage_voffset extracted is: {:x}".format(self.kimage_voffset))

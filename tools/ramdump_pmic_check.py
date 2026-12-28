@@ -27,6 +27,8 @@ ANCHORS = [
 RESET_RE = re.compile(r"^PM: (?:Reset by|Reset Type:|Warm reset count:|PON)")
 LDO_RE = re.compile(r"LDO:\s*[0-9]+")
 SECTIONS = ("sbl1", "reset", "ocp", "ldo")
+RAW_SEGMENTS = ("RST_STAT.BIN", "PMIC_PON.BIN", "PMON_HIS.BIN",
+                "sbl_pmic_dump.bin")
 
 
 def collect_files(paths):
@@ -93,6 +95,21 @@ def scan_file(path, max_unique, scan_limit):
     return size, totals, unique
 
 
+def print_raw_segments(paths, max_bytes=32):
+    """Print the first bytes of the small PMIC/PON register segments."""
+    for p in paths:
+        if os.path.isdir(p):
+            for name in RAW_SEGMENTS:
+                f = os.path.join(p, name)
+                if not os.path.isfile(f):
+                    continue
+                size = os.path.getsize(f)
+                with open(f, "rb") as fh:
+                    head = fh.read(max_bytes)
+                print("Raw: %s (%d bytes, first %d: %s)" %
+                      (name, size, len(head), head.hex()))
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="Extract SBL1/PON reset and PMIC OCP/LDO lines from ramdump DDR segments.")
@@ -105,6 +122,7 @@ def main():
     args = ap.parse_args()
 
     files = collect_files(args.paths)
+    print_raw_segments(args.paths)
     if not files:
         print("No DDRCS*.BIN or input files found.")
         return 0

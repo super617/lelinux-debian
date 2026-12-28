@@ -23,7 +23,7 @@ It does not cover flashing (`skills/flash/SKILL.md`).
 After a panic/watchdog reset the board enumerates as Qualcomm crash dump:
 
 - USB ID `05c6:900e`, QUSB_BULK (crash dump mode), not EDL `05c6:9008`.
-- `qdl list` detects the device, e.g. serial `44AFA12F` with PID `0x900e`.
+- `qdl list` detects the device, e.g. serial `<serial>` with PID `0x900e`.
 - **Do not power cycle, reset, or unplug the board before running `qdl
   ramdump`.** The dump lives in RAM until collected; a reset loses it.
 - Lesson (2026-12-28): a `900e` dump was lost because the board was power
@@ -32,11 +32,11 @@ After a panic/watchdog reset the board enumerates as Qualcomm crash dump:
 
 ```bash
 qdl list
-# expect: 05c6:900e (QUSB_BULK), serial 44AFA12F, PID 0x900e
+# expect: 05c6:900e (QUSB_BULK), serial <serial>, PID 0x900e
 
 mkdir -p /tmp/ramdump_$(date +%Y%m%d)
 qdl ramdump -o /tmp/ramdump_$(date +%Y%m%d)
-# log: Collecting crash dump from device (PID 0x900e, serial: 44AFA12F)
+# log: Collecting crash dump from device (PID 0x900e, serial: <serial>)
 #      DDRCS0_0.BIN dumped successfully ...
 ```
 
@@ -53,9 +53,21 @@ qdl ramdump -o /tmp/ramdump_ddr0 DDRCS0_0.BIN
 qdl ramdump -o /tmp/ramdump_full
 ```
 
-A complete dump directory contains `DDRCS0_0.BIN`, `DDRCS0_1.BIN`,
-`DDRCS1_0.BIN`, `DDRCS1_1.BIN`, `OCIMEM.BIN`, `PMIC_PON.BIN`,
-`sbl_pmic_dump.bin`, `RST_STAT.BIN`, `dump_info.txt`, and `qdl.log`.
+`qdl ramdump` writes one file per offered segment. A complete dump directory
+(46 segments, ~8.0 GiB for 8 GiB DDR) contains at least:
+
+| Segment | Contents / use |
+|---|---|
+| `DDRCS0_0.BIN`, `DDRCS0_1.BIN`, `DDRCS1_0.BIN`, `DDRCS1_1.BIN` | 2 GiB each; physical base from `dump_info.txt` / `load.cmm` (0x80000000, 0x100000000, 0x180000000, 0x200000000) |
+| `load.cmm` | Trace32 address map for the DDR segments |
+| `OCIMEM.BIN`, `PIMEM.BIN`, `CODERAM.BIN`, `DATARAM.BIN`, `MSGRAM*.BIN` | internal RAM, TZ/AOP/modem logs and firmware data |
+| `PMIC_PON.BIN` | raw PON status (8 bytes; 0x80791000) |
+| `RST_STAT.BIN` | raw reset status (4 bytes; 0x80791198) |
+| `PMON_HIS.BIN` | raw PON history (400 bytes in one capture, all zero) |
+| `sbl_pmic_dump.bin` | SBL1 PMIC dump (512 KiB opaque structure; no parser in this SDK) |
+| `dump_info.txt` | segment address map used by the parser |
+| `qdl.log` | one `dumped successfully` line per segment |
+
 The segment filter names are glob patterns matched against segment names;
 verify the file list after a filtered collection before assuming a segment is
 present. (Filtered runs were not re-tested on hardware while writing this
@@ -211,16 +223,29 @@ identifies a PMIC/LDO over-current root cause. `PM: Reset by PSHOLD` and
 cause is not established by SBL1. When LDO17 is confirmed, look up what
 LDO17 supplies in the board DTS/schematic and check that load for a short.
 
+On the QCS6490 Quectel Pi H1, PM7325 `LDO17` is `vreg_l17b_1p7` (1.7 V);
+the DTS loads are WCD9370 `vdd-buck` and the LT9611 1.2 V rail. The 1.7 SDK
+five-dump OCP evidence records `RST_STAT=0x42`, `PMIC_PON=0x10400185`,
+and the three SBL1 lines above; that association is from the 1.7 SDK logs,
+not re-observed in this SDK's dumps.
+
 Measured state of existing local dumps (read-only scans):
 
 - `/tmp/ramdump_20261225/DDRCS0_0.BIN`: SBL1 log present (`SBL1, Start`,
   `Format: Log Type`), reset lines are only `PM: Reset by PSHOLD`,
   `PM: Reset Type: Warm Reset`, and warm reset counts 0x1..0x3. No
   `OCP Occured` / `LDO: 17` matches.
-- `out/ramdump-44afa12f-2026-12-18/`: the same PSHOLD/Warm Reset result was
-  observed during the earlier scan; no OCP/LDO17 strings were found.
+- `out/ramdump-<serial>-2026-12-18/segments/`: the same PSHOLD/Warm Reset result was
+  observed during the earlier scan; no OCP/LDO17 strings were found. Raw
+  `RST_STAT.BIN` = `02 02 00 00`, `PMIC_PON.BIN` = `85 10 40 10 80 00 40 00`,
+  `PMON_HIS.BIN` all zero; these byte formats are recorded but not decoded
+  (unverified).
 - The 2026-12-28 `900e` dump was lost to a power cycle before collection, so
   no LDO17/OCP claim can be made from it.
+
+Unverified in this SDK: CLIs that decode `PMIC_PON.BIN`, `RST_STAT.BIN`,
+`PMON_HIS.BIN` or `sbl_pmic_dump.bin` into named fields, and an OCP/LDO17
+reproduction on the current Debian image.
 
 ## 7. Pitfalls
 
