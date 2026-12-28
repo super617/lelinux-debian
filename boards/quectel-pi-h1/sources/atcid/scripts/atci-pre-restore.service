@@ -1,7 +1,7 @@
 [Unit]
 Description=ATCI normal-mode restore (undo factory screen/sleep hold)
 ConditionPathExists=/var/persist/fct_done_flag
-After=graphical.target local-fs.target
+After=local-fs.target
 Wants=local-fs.target
 
 [Service]

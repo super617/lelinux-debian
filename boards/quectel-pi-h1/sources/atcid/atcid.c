@@ -23,15 +23,15 @@
 #include <time.h>
 #include <unistd.h>
 
+/* Identity macros come from quectel-buildconfig-gen.h generated in build.sh. */
+#include "quectel-buildconfig-gen.h"
+
 #define TTY_GS0 "/dev/ttyGS0"
 #define FCT_FLAG "/var/persist/fct_done_flag"
 #define MAC_FILE "/var/persist/mac_addr"
 #define QCOM_DLOAD_MODE "/sys/module/qcom_scm/parameters/download_mode"
 #define UDC_SPEED "/sys/class/udc/a600000.usb/current_speed"
-
-#define PROJ_NAME "QCS6490"
-#define PROJ_REV "PIH1DEBIAN_V01"
-#define CUST_NAME "DEBIAN/STD"
+#define MEDIA_HELPER "/usr/lib/quectel-pi-h1/atci_media"
 
 #define RESP_MAX 8192
 
@@ -563,6 +563,81 @@ static int cardget_handle(char *resp, size_t sz)
     return RSP_OK;
 }
 
+static void media_pid_path(const char *mode, char *buf, size_t sz)
+{
+    snprintf(buf, sz, "/run/atci-%s.pid", mode);
+}
+
+static int media_stop(const char *mode)
+{
+    char path[64], pidbuf[32];
+    media_pid_path(mode, path, sizeof(path));
+    if (read_trim(path, pidbuf, sizeof(pidbuf)) != 0)
+        return RSP_OK;
+    pid_t pid = (pid_t)atoi(pidbuf);
+    if (pid > 1) {
+        kill(-pid, SIGTERM);
+        kill(pid, SIGTERM);
+        log_msg("stopped %s helper pid %d", mode, (int)pid);
+    }
+    unlink(path);
+    return RSP_OK;
+}
+
+static int media_start(const char *mode)
+{
+    char pidpath[64], logpath[64], pidbuf[32];
+    media_pid_path(mode, pidpath, sizeof(pidpath));
+    snprintf(logpath, sizeof(logpath), "/tmp/atci_%s.log", mode);
+    if (access(MEDIA_HELPER, X_OK) != 0) {
+        log_msg("media helper %s missing", MEDIA_HELPER);
+        return RSP_ERROR;
+    }
+    if (read_trim(pidpath, pidbuf, sizeof(pidbuf)) == 0) {
+        pid_t old = (pid_t)atoi(pidbuf);
+        if (old > 1) {
+            kill(-old, SIGTERM);
+            kill(old, SIGTERM);
+            log_msg("killed stale %s helper pid %d", mode, (int)old);
+            usleep(100000);
+        }
+        unlink(pidpath);
+    }
+    pid_t pid = fork();
+    if (pid < 0) {
+        log_msg("fork %s helper failed: %s", mode, strerror(errno));
+        return RSP_ERROR;
+    }
+    if (pid == 0) {
+        setsid();
+        int nullfd = open("/dev/null", O_RDONLY);
+        if (nullfd >= 0) {
+            dup2(nullfd, STDIN_FILENO);
+            if (nullfd > 2)
+                close(nullfd);
+        }
+        int logfd = open(logpath, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+        if (logfd < 0)
+            _exit(127);
+        dup2(logfd, STDOUT_FILENO);
+        dup2(logfd, STDERR_FILENO);
+        if (logfd > 2)
+            close(logfd);
+        execl(MEDIA_HELPER, MEDIA_HELPER, mode, (char *)NULL);
+        _exit(127);
+    }
+    FILE *fp = fopen(pidpath, "w");
+    if (!fp) {
+        log_msg("cannot write %s: %s", pidpath, strerror(errno));
+        kill(pid, SIGTERM);
+        return RSP_ERROR;
+    }
+    fprintf(fp, "%d\n", (int)pid);
+    fclose(fp);
+    log_msg("started %s helper pid %d", mode, (int)pid);
+    return RSP_OK;
+}
+
 static int echo_handle(const char *cmd, int *echo)
 {
     if (strcmp(cmd, "ATE0") == 0)
@@ -572,6 +647,76 @@ static int echo_handle(const char *cmd, int *echo)
     else if (strcmp(cmd, "ATQ0V1E") == 0 || strcmp(cmd, "ATQ0V1E1") == 0)
         *echo = 1;
     return RSP_OK;
+}
+
+/* Copy trailing V<digits> from the project revision; fallback "V01". */
+static void rev_subversion(const char *rev, char *out, size_t sz)
+{
+    size_t len = strlen(rev);
+    const char *p = rev + len;
+
+    while (p > rev && p[-1] >= '0' && p[-1] <= '9')
+        p--;
+    if (p > rev && p < rev + len && p[-1] == 'V') {
+        snprintf(out, sz, "%s", p - 1);
+        return;
+    }
+    snprintf(out, sz, "V01");
+}
+
+/* Short revision: prefix before first '_' if present, else full revision. */
+static void rev_short(const char *rev, char *out, size_t sz)
+{
+    const char *p = strchr(rev, '_');
+    size_t len = p ? (size_t)(p - rev) : strlen(rev);
+
+    if (len >= sz)
+        len = sz - 1;
+    memcpy(out, rev, len);
+    out[len] = '\0';
+}
+
+struct version_info {
+    char mainversion[128];
+    char subversion[32];
+    char ati_version[128];
+};
+
+/* Load version fields from /etc/build_version_wf once, with compiled fallbacks. */
+static const struct version_info *version_get(void)
+{
+    static struct version_info v;
+    static int loaded;
+
+    if (loaded)
+        return &v;
+    loaded = 1;
+    snprintf(v.mainversion, sizeof(v.mainversion), "%s", QUECTEL_PROJECT_REV);
+    rev_subversion(QUECTEL_PROJECT_REV, v.subversion, sizeof(v.subversion));
+    rev_short(QUECTEL_PROJECT_REV, v.ati_version, sizeof(v.ati_version));
+
+    FILE *fp = fopen("/etc/build_version_wf", "r");
+    if (!fp)
+        return &v;
+    char line[256];
+    while (fgets(line, sizeof(line), fp)) {
+        line[strcspn(line, "\r\n")] = '\0';
+        char *eq = strchr(line, '=');
+        if (!eq || eq == line)
+            continue;
+        *eq = '\0';
+        const char *val = eq + 1;
+        if (!*val)
+            continue;
+        if (strcmp(line, "mainversion") == 0)
+            snprintf(v.mainversion, sizeof(v.mainversion), "%s", val);
+        else if (strcmp(line, "subversion") == 0)
+            snprintf(v.subversion, sizeof(v.subversion), "%s", val);
+        else if (strcmp(line, "ati_vesion") == 0)
+            snprintf(v.ati_version, sizeof(v.ati_version), "%s", val);
+    }
+    fclose(fp);
+    return &v;
 }
 
 static int dispatch(char *line, char *resp, size_t sz, int *echo)
@@ -597,9 +742,11 @@ static int dispatch(char *line, char *resp, size_t sz, int *echo)
     if (strcmp(cmd, "AT") == 0) {
         return RSP_OK;
     } else if (strcmp(cmd, "ATI") == 0) {
-        if (op == OP_BASIC || op == OP_ACTION)
-            snprintf(resp, sz, "Quectel\r\n%s\r\nRevision: %s",
-                     PROJ_NAME, PROJ_REV);
+        if (op == OP_BASIC || op == OP_ACTION) {
+            const struct version_info *v = version_get();
+            snprintf(resp, sz, "Quectel\r\nQCS6490\r\nRevision: %s",
+                     v->ati_version);
+        }
         return RSP_OK;
     } else if (strcmp(cmd, "AT+GMI") == 0 || strcmp(cmd, "AT+CGMI") == 0) {
         if (op == OP_ACTION || op == OP_READ)
@@ -607,12 +754,13 @@ static int dispatch(char *line, char *resp, size_t sz, int *echo)
         return RSP_OK;
     } else if (strcmp(cmd, "AT+GMM") == 0 || strcmp(cmd, "AT+CGMM") == 0) {
         if (op == OP_ACTION || op == OP_READ)
-            snprintf(resp, sz, "%s", PROJ_NAME);
+            snprintf(resp, sz, "%s", QUECTEL_PROJECT_NAME);
         return RSP_OK;
     } else if (strcmp(cmd, "AT+GMR") == 0 || strcmp(cmd, "AT+CGMR") == 0 ||
                strcmp(cmd, "AT+QGMR") == 0) {
-        snprintf(resp, sz, "Quectel\r\n%s\r\nRevision: %s",
-                 PROJ_NAME, PROJ_REV);
+        const struct version_info *v = version_get();
+        snprintf(resp, sz, "Quectel\r\nQCS6490\r\nRevision: %s",
+                 v->mainversion);
         return RSP_OK;
     } else if (strcmp(cmd, "AT+QHVN") == 0) {
         if (op == OP_ACTION || op == OP_READ)
@@ -620,15 +768,16 @@ static int dispatch(char *line, char *resp, size_t sz, int *echo)
         return RSP_OK;
     } else if (strcmp(cmd, "AT+QSVN") == 0) {
         if (op == OP_ACTION || op == OP_READ)
-            snprintf(resp, sz, "+QSVN: %s", CUST_NAME);
+            snprintf(resp, sz, "+QSVN: %s", QUECTEL_CUSTOM_NAME);
         return RSP_OK;
     } else if (strcmp(cmd, "AT+CSUB") == 0) {
         if (op == OP_READ || op == OP_ACTION)
-            snprintf(resp, sz, "SubEdition: V01");
+            snprintf(resp, sz, "SubEdition: %s", version_get()->subversion);
         return RSP_OK;
     } else if (strcmp(cmd, "AT+QAPSUB") == 0) {
         if (op == OP_ACTION || op == OP_READ || op == OP_TEST)
-            snprintf(resp, sz, "APSubEdition: V01");
+            snprintf(resp, sz, "APSubEdition: %s",
+                     version_get()->subversion);
         return RSP_OK;
     } else if (strcmp(cmd, "AT+CFUN") == 0) {
         if (op == OP_TEST) {
@@ -673,6 +822,30 @@ static int dispatch(char *line, char *resp, size_t sz, int *echo)
         return RSP_OK;
     } else if (strcmp(cmd, "AT+CARDGET") == 0) {
         return cardget_handle(resp, sz);
+    } else if (strcmp(cmd, "AT+HEADSET_START") == 0) {
+        if (op == OP_TEST)
+            return RSP_OK;
+        if (op != OP_ACTION)
+            return RSP_ERROR;
+        return media_start("headset");
+    } else if (strcmp(cmd, "AT+HEADSET_STOP") == 0) {
+        if (op != OP_ACTION)
+            return RSP_ERROR;
+        return media_stop("headset");
+    } else if (strcmp(cmd, "AT+CAMERA0_START") == 0 ||
+               strcmp(cmd, "AT+CAMERA1_START") == 0 ||
+               strcmp(cmd, "AT+CAMERA2_START") == 0) {
+        if (op == OP_TEST)
+            return RSP_OK;
+        if (op != OP_ACTION)
+            return RSP_ERROR;
+        return media_start("camera");
+    } else if (strcmp(cmd, "AT+CAMERA_STOP") == 0) {
+        if (op == OP_TEST)
+            return RSP_OK;
+        if (op != OP_ACTION)
+            return RSP_ERROR;
+        return media_stop("camera");
     } else if (strcmp(cmd, "AT+CCLK") == 0) {
         return cclk_handle(op, args, resp, sz);
     } else if (strcmp(cmd, "AT+CSDF") == 0) {
@@ -775,6 +948,8 @@ int main(void)
     char line[2048];
 
     signal(SIGPIPE, SIG_IGN);
+    signal(SIGCHLD, SIG_IGN);
+    version_get();
     log_msg("atcid-daemon start");
 
     while (1) {

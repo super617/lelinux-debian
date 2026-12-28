@@ -18,7 +18,7 @@ description: >-
 ## 1. Scope
 
 This skill covers the Debian implementation under `boards/quectel-pi-h1/sources/atcid/`:
-the trimmed `atcid` AT daemon, `fct_done_flag` service gating, the conditional
+the trimmed `atcid` AT daemon, the C-only `atci_media` helper, `fct_done_flag` service gating, the conditional
 USB ACM function added to the `adbd-usb-gadget` flow, `fct_client` Type-C lock,
 and `fan_ctrl` PWM control. It answers: why no `/dev/ttyACM*` appears, why an AT
 command returns `ERROR` or empty, how to enter/exit factory mode safely, and why
@@ -140,9 +140,13 @@ syntax has no parameter.
 | Command | Verified behavior on Debian H1 |
 |---|---|
 | `AT` | `OK` |
-| `ATI` | `Quectel` / `QCS6490` / `Revision: PIH1DEBIAN_V01` / `OK` |
-| `AT+GMI`/`AT+GMM`/`AT+GMR`/`AT+QGMR` | `Quectel` / `QCS6490` / revision block |
-| `AT+QHVN` / `AT+QSVN` / `AT+CSUB` / `AT+QAPSUB` | static version strings (`R1.0`, `DEBIAN/STD`, `V01`) |
+| `ATI` | `Quectel` / `QCS6490` / `Revision: <ati_vesion>` (default `QSM565DWFPARL1A01`) / `OK` |
+| `AT+GMI` / `AT+CGMI` | `Quectel` |
+| `AT+GMM` / `AT+CGMM` | project name (default `QSM565DWF`) |
+| `AT+GMR` / `AT+CGMR` / `AT+QGMR` | `Quectel` / `QCS6490` / `Revision: <full rev>` (default `QSM565DWFPARL1A01_BP01.001_Linux6.6.38_V01`) / `OK` |
+| `AT+QHVN` | `+QHVN: R1.0` |
+| `AT+QSVN` | `+QSVN: DEBIAN/STD` (custom name) |
+| `AT+QAPSUB` / `AT+CSUB` | `APSubEdition: V01` / `SubEdition: V01` (subversion) |
 | `AT+QTEMP` | one `+QTEMP:"<zone>","<tenths C>"` line per thermal zone, then `OK` |
 | `AT+QMAC` or `AT+QMAC?` | `+QMAC: <12 hex no colons>` read from `/var/persist/mac_addr` |
 | `AT+QMAC="MACR",0` | `MACR: "<12 hex>"` |
@@ -157,6 +161,15 @@ syntax has no parameter.
 | `AT+CSDF?` / `AT+CSDF=...`, `AT+CMEC?` / `AT+CMEC=...`, `AT+VZWATCICFG?` / `=...` | local configuration values |
 | `AT+CARDGET` | `df -h` filtered for `/media` and `/mnt` |
 | `ATE0` / `ATE1` / `ATQ0V1E` | toggles echo on the AT port |
+| `AT+HEADSET_START` / `AT+HEADSET_STOP` | `OK` spawns/stops the C helper `/usr/lib/quectel-pi-h1/atci_media`; checks `Headset Jack` evdev, resolves PipeWire `Headset microphone`/`Headphones` node IDs dynamically via `wpctl`, records 3 s with `pw-record`, computes peak/RMS in C, plays with `pw-play`; log `/tmp/atci_headset.log`, pidfile `/run/atci-headset.pid` |
+| `AT+CAMERA0_START` / `AT+CAMERA1_START` / `AT+CAMERA2_START` / `AT+CAMERA_STOP` | `OK` spawns/stops `atci_media`: V4L2 `/dev/video10` NV12 1280x720 30 fps into an xdg-shell Wayland window; H1 has one camera so all three aliases use it; log `/tmp/atci_camera.log`, pidfile `/run/atci-camera.pid` |
+
+Media helper notes: `atci_media` is compiled C (no Python or shell helper).
+`HEADSET_START` returns `OK` after spawning; the helper logs `PASS` and exits
+on its own, but its pidfile is cleaned only by `HEADSET_STOP` (or camera stop
+for the camera pidfile). PipeWire node/session IDs are looked up at runtime,
+never hardcoded. Camera visuals and audible playback are not visually/audibly
+verified; logs report `window ready` and measured peak/RMS.
 
 Unknown or unported commands return `ERROR` immediately (no backend socket can
 block). Bare `AT+CSDF`, `AT+CMEC`, `AT+VZWATCICFG`, `AT+CCLK` without `?` or
@@ -165,10 +178,29 @@ arguments return `ERROR`; use the `?`/value forms.
 Deferred or dropped in `boards/quectel-pi-h1/sources/atcid/TODO.md`:
 `AT+QNVW`/`AT+QNVR` (NV MAC persistence; verify Debian persist paths),
 `AT+QADC`, `AT+QSCLK`, `AT+QTEST`, `AT+QPCIE`, `AT+QFTCMD`, `AT+IPR`,
-`AT+QBASELINE`, `AT+EGMR`, `AT+QWSETMAC`, `AT+QUIMSLOT`; QLI camera, headset,
-LED, 40-pin, `AT+SSDTEST`, hardware `AT+KEYGET` paths and the `AT+QFCT`
+`AT+QBASELINE`, `AT+EGMR`, `AT+QWSETMAC`, `AT+QUIMSLOT`; QLI LED, 40-pin,
+`AT+SSDTEST`, hardware `AT+KEYGET` paths and the `AT+QFCT`
 WiFi/BT/ETH/BLE branches are deliberately dropped (Yocto binaries, unsafe or
 no Debian backend). `AT+KEYGET` currently reports zero keys.
+
+### 5.1 Version queries and buildconfig
+
+Version strings come from `boards/quectel-pi-h1/sources/atcid/buildconfig.env`
+(defaults `QUECTEL_PROJECT_NAME=QSM565DWF`,
+`QUECTEL_PROJECT_REV=QSM565DWFPARL1A01_BP01.001_Linux6.6.38_V01`,
+`QUECTEL_CUSTOM_NAME=DEBIAN/STD`) compiled into generated
+`quectel-buildconfig-gen.h`; override any of these environment variables at
+build time, e.g. `QUECTEL_PROJECT_NAME=TESTPROJ \
+QUECTEL_PROJECT_REV=TEST_BD01_V09 QUECTEL_CUSTOM_NAME=LINUX/DBG \
+tools/build-source-debs.sh quectel-pi-h1`.
+
+The deb installs `/etc/build_version_wf` (0644), matching the RK version-query
+convention with fields `mainversion=<full rev>` (AT+GMR/QGMR),
+`subversion=<trailing V<digits>, fallback V01>` (AT+QAPSUB/CSUB), and
+`ati_vesion=<rev before first '_', else full rev>` (ATI). `atcid` reads this
+file at startup with compiled-header fallbacks. Note the ATI/GMR split: ATI
+shows only the short `Revision: QSM565DWFPARL1A01`, while GMR/CGMR/QGMR show
+the full `QSM565DWFPARL1A01_BP01.001_Linux6.6.38_V01`.
 
 ## 6. Factory mode enter / exit and ACM gadget internals
 
@@ -226,34 +258,41 @@ mode; state lives under `/var/lib/quectel-atci-pre/` (`masked`,
   only when factory mode starts (`ConditionPathExists=!flag`). Default mode
   runtime-masks `sleep.target`, `suspend.target`, `hibernate.target` and
   `hybrid-sleep.target` (`systemctl mask --runtime`, recorded in `masked`), sets
-  `/sys/module/kernel/parameters/consoleblank` to `0` (saving the original),
-  and for each active `loginctl` session with a `/run/user/<uid>/bus` applies
-  GNOME `gsettings` (saving originals in `gs-values`):
+  `/sys/module/kernel/parameters/consoleblank` to `0` when writable (the sysfs
+  parameter is read-only `0444` on the current kernel and already reads `0`, so
+  the write is suppressed, without a Permission denied log), and for each active
+  `loginctl` session with a `/run/user/<uid>/bus` applies GNOME `gsettings`
+  (saving originals in `gs-values`):
   `org.gnome.desktop.session idle-delay=uint32 0`,
   `org.gnome.desktop.screensaver lock-enabled=false`,
   `idle-activation-enabled=false`,
   `org.gnome.settings-daemon.plugins.power sleep-inactive-ac-timeout=0`,
   `sleep-inactive-battery-timeout=0`.
-- `atci-screen-hold.service` (`ConditionPathExists=!flag`, `After=graphical.target`)
-  runs `atci_pre.sh --loop`: every 5 s it reapplies the screen/consoleblank
-  settings (`--screen-only`) and exits once `fct_done_flag` appears, so late or
+- `atci-screen-hold.service` (`ConditionPathExists=!flag`, `After=local-fs.target
+  systemd-logind.service`, deliberately **not** `After=graphical.target` to
+  avoid a boot ordering cycle) runs `atci_pre.sh --loop`; it becomes active at
+  factory boot and every 5 s reapplies the screen/consoleblank settings
+  (`--screen-only`), exiting once `fct_done_flag` appears, so late or
   re-logged-in sessions are covered.
 - Exit via `AT+QFCT="done"`: `quectel-atci-done` stops
   `atci-screen-hold.service`, `fct-usb-client.service` and `atci.service`, runs
-  `atci_pre.sh --restore` (unmask the recorded targets, restore original
-  `consoleblank`, restore/reset recorded gsettings, remove
-  `/var/lib/quectel-atci-pre`), restarts `adbd.service`, and starts
-  `fan_ctrl.service`.
+  `atci_pre.sh --restore` (unmask the recorded targets with `systemctl unmask
+  --runtime`, restore original `consoleblank`, restore/reset recorded gsettings
+  — waiting up to 30 s for a user session bus and leaving pending entries in
+  `gs-values` otherwise — remove `/var/lib/quectel-atci-pre` when fully
+  restored), restarts `adbd.service`, and starts `fan_ctrl.service`.
 - Normal boot with the flag present runs `atci-pre-restore.service`
-  (`ConditionPathExists=flag`, `After=graphical.target local-fs.target`,
-  oneshot `atci_pre.sh --restore`), undoing leftover persistent state after
-  manual flag edits or an unclean shutdown.
+  (`ConditionPathExists=flag`, `After=local-fs.target`, oneshot
+  `atci_pre.sh --restore`), undoing leftover persistent state after manual flag
+  edits or an unclean shutdown; it also waits up to 30 s for the user bus
+  before restoring gsettings.
 
 Verify in factory mode (after flag removal + reboot or unit restart):
 
 ```sh
 systemctl is-active atci-screen-hold atci
 systemctl is-enabled sleep.target suspend.target hibernate.target hybrid-sleep.target 2>&1  # masked-runtime
+ls -l /sys/module/kernel/parameters/consoleblank                                   # 0444 root r--r--r--
 cat /sys/module/kernel/parameters/consoleblank                                    # 0
 ls -l /var/lib/quectel-atci-pre/                                                  # masked, gs-values, consoleblank.orig
 runuser -u <user> -- env XDG_RUNTIME_DIR=/run/user/<uid> \
@@ -396,7 +435,10 @@ Flashing notes (mechanics in `flash`):
 | No host `/dev/ttyACM*` appears in factory mode | Host may already have other ACM devices; map `readlink -f /sys/class/tty/ttyACM*/device` to the board USB port. On-board check: `flag absent`, `fct_client=Y`, `atci` active, `/dev/ttyGS0` exists. If `ttyGS0` is absent, check `10-quectel-atci.conf` drop-in, wrapper `setup` logs, `modprobe usb_f_acm`, and `configs/c.1/acm.usb0` symlink. |
 | Board has no `/dev/ttyGS0` | `atci` waits for it in `atci_init.sh`; it exists only when the gadget has `acm.usb0`. Check `ls /sys/kernel/config/usb_gadget/g1/configs/c.1/`, `dmesg | grep -i acm`, `systemctl status adbd`. |
 | ACM remains after `AT+QFCT="done"` | The transition restarts `adbd`, and the wrapper `reset` removes the symlink/function. Check `quectel-atci-done.service` status and journal; if the flag was created manually without restarting adbd, run `systemctl restart adbd` or reboot. |
-| `AT` works but `ATI` is empty | Handler accepted only `OP_BASIC`, not bare `OP_ACTION`. Fixed in `23quecpih1`; confirm installed deb and `ATI` output. |
+| `AT` works but `ATI` is empty | Handler accepted only `OP_BASIC`, not bare `OP_ACTION`. Fixed in `23quecpih1`; confirm installed deb and `ATI` output (`Revision: QSM565DWFPARL1A01`). |
+| `HEADSET_START` returns `OK` but helper logs `FAIL wpctl status failed` | Inherited `SIGCHLD=SIG_IGN` from `atcid`; `atci_media` resets `SIGCHLD` to `SIG_DFL` in its main, so rebuild/reinstall the deb if `wpctl`/`pw-record`/`pw-play` `waitpid()` fails. Verify `Headset Jack` evdev and PipeWire nodes. |
+| `atci-screen-hold` inactive at factory boot | Boot ordering cycle from `After=graphical.target`; the unit must depend only on `local-fs.target`/`systemd-logind.service`. Check `systemctl status atci-screen-hold` for `Start job deleted`. |
+| Sleep targets still `masked-runtime` after restore | `atci_pre.sh --restore` must unmask with `systemctl unmask --runtime`; plain `systemctl unmask` leaves `/run/systemd/system/*.target` symlinks. Check `/run/systemd/system`, `systemctl is-enabled sleep.target`, then restart `atci-pre-restore` or reboot. |
 | `AT+QMAC` returns `ERROR` | Read path requires `/var/persist/mac_addr` with 12 hex digits; ACTION was not accepted before the 23 fix. Check `ls -l /var/persist/mac_addr`, `cat`, and installed version. |
 | `AT` returns nothing / no `OK` | Wrong host `ttyACM` (another device), wrong permissions (join `dialout`), port busy (`lsof`), or `atci` not running. Check `systemctl status atci` and `journalctl -b -u atci`. |
 | Unknown command hangs or waits | Should return `ERROR` immediately; only local tables exist on Debian (no rild/atci-service/battery sockets). Unported commands are listed in `TODO.md`. |
@@ -418,18 +460,30 @@ Acceptance (all verified on `23quecpih1` unless marked):
 - [ ] Factory (after backup+remove+reboot): flag absent, `fct_client=Y`, role
       `device`, `atci`/`fct-usb-client` active, `fan_ctrl` inactive,
       `/dev/ttyGS0` exists, host board `ttyACM*` enumerates.
-- [ ] `AT` → `OK`; `ATI` → `Quectel` / `QCS6490` / `Revision: PIH1DEBIAN_V01`.
+- [ ] `AT` → `OK`; `ATI` → `Quectel` / `QCS6490` / `Revision: QSM565DWFPARL1A01`;
+      `AT+GMR`/`AT+QGMR` → full `QSM565DWFPARL1A01_BP01.001_Linux6.6.38_V01`;
+      `AT+GMM` → `QSM565DWF`; `AT+QSVN` → `DEBIAN/STD`;
+      `AT+QAPSUB`/`AT+CSUB` → `V01`; `AT+QHVN` → `R1.0`;
+      `/etc/build_version_wf` matches `mainversion`/`subversion`/`ati_vesion`.
 - [ ] `AT+QMAC` returns the 12-hex MAC from `/var/persist/mac_addr`.
+- [ ] `AT+CAMERA{0,1,2}_START` → `OK` with `/run/atci-camera.pid` and
+      `/tmp/atci_camera.log` `window ready`; `AT+CAMERA_STOP` → `OK`, helper and
+      pidfile gone.
+- [ ] `AT+HEADSET_START` → `OK`; `/tmp/atci_headset.log` records jack present,
+      source/sink IDs, measured peak/RMS and `PASS`; helper exits, pidfile stays
+      until `AT+HEADSET_STOP` → `OK` removes it.
 - [ ] `AT+QTEMP` lists thermal zones; `AT+FANON`/`AT+FANOFF` set `pwm1` to 255/0.
 - [ ] `AT+QFCT="done"` → `OK`; within seconds flag recreated, `fct_client=N`,
       `atci`/`atci-screen-hold`/`fct-usb-client` inactive, `fan_ctrl` active,
       `/dev/ttyGS0` gone, host board ACM gone, adb still works, `pwm1=85`;
       sleep targets unmasked, `consoleblank` restored,
       `/var/lib/quectel-atci-pre` removed.
-- [ ] Factory mode: `atci-screen-hold` active, sleep targets
-      runtime-masked, `consoleblank=0`, GNOME idle/lock/power gsettings set for
-      active sessions; normal mode boot with flag present runs
-      `atci-pre-restore` and restores leftovers.
+- [ ] Factory mode boot: `atci-screen-hold` active/enabled (no ordering
+      cycle), sleep targets runtime-masked, `consoleblank=0`, GNOME
+      idle/lock/power gsettings set for active sessions; normal mode boot with
+      flag present runs `atci-pre-restore` (waits up to 30 s for user bus) and
+      restores leftovers, leaving `systemctl is-enabled sleep.target` = `static`
+      and `/var/lib/quectel-atci-pre` removed.
 - [ ] Kernel deb has `fct_client` in `typec_ucsi.ko`; DTB has the `pwm-fan`
       node; `pwm-fan.ko` exists.
 - [ ] `rootfs.tar`, UKI, `efi.img`, `system-small.img` come from the same build
@@ -443,9 +497,12 @@ Unverified / limits (do not overclaim):
 - Serial-console boot capture on the test board produced NUL bytes after the
   reflash; boot evidence came from adb (`uname`, `dmesg`, `dpkg-query`), not
   the serial console.
+- Visual Camera Preview window content and audible headset playback were not
+  confirmed on hardware; logs show `window ready` and measured peak/RMS with
+  `PASS`.
 - QLI-only commands (NV MAC `QNVW`/`QNVR`, `AT+EGMR`, QFCT WiFi/BT/ETH,
-  camera/headset/LED/40-pin/SSDTEST) are out of scope and intentionally not
-  ported; `TODO.md` is the list.
+  LED/40-pin/SSDTEST) are out of scope and intentionally not ported; `TODO.md`
+  is the list.
 - The `AT+QCFG="dumpenable"` sysfs write works, but persistence across boot
   relies on the kernel `qcom_scm` parameter; no Debian boot restore hook is
   shipped (documented in `TODO.md`).

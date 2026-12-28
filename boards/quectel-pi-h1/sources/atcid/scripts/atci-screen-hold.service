@@ -1,7 +1,8 @@
 [Unit]
 Description=ATCI factory-mode screen/sleep hold
 ConditionPathExists=!/var/persist/fct_done_flag
-After=graphical.target
+After=local-fs.target systemd-logind.service
+Wants=local-fs.target
 
 [Service]
 Type=simple
