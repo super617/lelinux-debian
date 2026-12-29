@@ -1,0 +1,109 @@
+#!/bin/bash
+# Select a WiFi regulatory country from system settings; no hardcoded timezone table.
+# Sources: /etc/default/wifi-country, tzdata zone.tab, GNOME AccountsService, locale, CN fallback.
+
+valid_country() {
+    [[ "${1:-}" =~ ^[A-Z]{2}$ ]]
+}
+
+country_from_timezone() {
+    local tz="" cc=""
+    [ -r /usr/share/zoneinfo/zone.tab ] || return 0
+    if [ -L /etc/localtime ]; then
+        tz=$(readlink -f /etc/localtime | sed -n 's|.*/zoneinfo/||p')
+    fi
+    if [ -z "$tz" ] && [ -r /etc/timezone ]; then
+        tz=$(head -n1 /etc/timezone | tr -d '[:space:]')
+    fi
+    [ -n "$tz" ] || return 0
+    cc=$(awk -v z="$tz" '!/^#/ && $3==z {print $1; exit}' /usr/share/zoneinfo/zone.tab)
+    valid_country "$cc" && echo "$cc"
+}
+
+locale_to_country() {
+    printf '%s\n' "$1" | sed -n 's/.*_\([A-Z][A-Z]\).*/\1/p' | head -n1
+}
+
+country_from_locale() {
+    local lang="" cc=""
+    if [ -r /etc/locale.conf ]; then
+        lang=$(sed -n 's/^[[:space:]]*LC_ALL=//p' /etc/locale.conf | tr -d "\"'" | head -n1)
+        [ -n "$lang" ] || lang=$(sed -n 's/^[[:space:]]*LANG=//p' /etc/locale.conf | tr -d "\"'" | head -n1)
+    fi
+    [ -n "$lang" ] || lang="${LC_ALL:-${LANG:-}}"
+    cc=$(locale_to_country "$lang")
+    valid_country "$cc" && echo "$cc"
+}
+
+country_from_gnome() {
+    local f lang cc
+    [ -d /var/lib/AccountsService/users ] || return 0
+    while IFS= read -r f; do
+        [ -f "$f" ] || continue
+        lang=$(sed -n -E 's/^[[:space:]]*Languages?=//p' "$f" | tr -d "\"'[:space:]" | head -n1)
+        lang=${lang%%;*}
+        [ -n "$lang" ] || continue
+        cc=$(locale_to_country "$lang")
+        valid_country "$cc" && { echo "$cc"; return 0; }
+    done < <(find /var/lib/AccountsService/users -maxdepth 1 -type f 2>/dev/null | LC_ALL=C sort)
+}
+
+country_from_override() {
+    local raw val
+    [ -r /etc/default/wifi-country ] || return 0
+    raw=$(sed -n 's/^[[:space:]]*WIFI_COUNTRY=//p' /etc/default/wifi-country | head -n1)
+    [ -n "$raw" ] || return 0
+    val=${raw%%#*}
+    val=$(printf '%s' "$val" | tr -d "\"'[:space:]")
+    printf '%s\n' "$val"
+}
+
+cc=""
+# Optional explicit override: WIFI_COUNTRY=XX in /etc/default/wifi-country
+override=$(country_from_override)
+if valid_country "$override"; then
+    cc="$override"
+elif [ -n "$override" ]; then
+    echo "Ignoring invalid WIFI_COUNTRY in /etc/default/wifi-country" >&2
+fi
+[ -n "$cc" ] || cc=$(country_from_timezone)
+[ -n "$cc" ] || cc=$(country_from_gnome)
+[ -n "$cc" ] || cc=$(country_from_locale)
+# 1.7 fallback when no setting maps to a country
+[ -n "$cc" ] || cc="CN"
+
+# Skip no-op path events when the active phy or global regdomain already matches
+iw_out=$(iw reg get 2>/dev/null || true)
+current=$(printf '%s\n' "$iw_out" | awk '
+/^phy#/ { inphy=1; next }
+$1=="country" {
+    c=$2; sub(":", "", c)
+    if (c ~ /^[A-Z][A-Z]$/) {
+        if (inphy) phy=c
+        else if (!any) any=c
+    }
+}
+END { if (phy) print phy; else if (any) print any }')
+if [ "$current" = "$cc" ]; then
+    exit 0
+fi
+
+echo "Detected country: $cc"
+
+# Wait up to 10 s for the wlan interface to appear
+for _ in $(seq 1 10); do
+    ls /sys/class/net/wl* >/dev/null 2>&1 && break
+    sleep 1
+done
+
+# Retry briefly in case the wiphy is still registering
+for attempt in $(seq 1 5); do
+    if iw reg set "$cc" 2>/dev/null; then
+        echo "WiFi regdomain set to $cc"
+        exit 0
+    fi
+    [ "$attempt" -lt 5 ] && sleep 1
+done
+
+echo "Failed to set regdomain to $cc"
+exit 0

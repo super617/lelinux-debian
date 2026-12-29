@@ -1,0 +1,13 @@
+[Unit]
+Description=Re-apply the WiFi regulatory domain when locale or timezone changes
+StartLimitIntervalSec=0
+
+[Path]
+# /etc/localtime is a symlink and systemd follows it, so watch /etc for the swap
+PathChanged=/etc
+PathChanged=/etc/locale.conf
+PathChanged=/var/lib/AccountsService/users
+Unit=quectel-wifi-country.service
+
+[Install]
+WantedBy=multi-user.target

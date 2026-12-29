@@ -384,7 +384,8 @@ void regdmn_map_country_to_vos_regdmn(const unsigned char *alpha2,
 	regdmn_enum = regdmn_get_regdmn_for_country(alpha2);
 
 	if (regdmn_enum == 0) {
-		adf_os_print("%s: get regdmn for %s failed\n", __func__, alpha2);
+		/* Trace instead of printk: unknown AP Country IE codes are untrusted input. */
+		WMA_LOGW("%s: get regdmn for %s failed\n", __func__, alpha2);
 		return;
 	}
 

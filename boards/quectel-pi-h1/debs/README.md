@@ -4,7 +4,56 @@
 directory into `out/quectel-pi-h1/local-repo/` via `repo_put`, so the rootfs
 build installs it through the local apt repository.
 
-## Current 23quecpih1 revision
+## Current 25quecpih1 revision
+
+`BOARD_KERNEL_REV=25quecpih1` keeps every 24quecpih1 change and adds the qcacld
+regulatory-domain log suppression for the bogus AP Country IE `"XX"`:
+- `boards/quectel-pi-h1/kmods/src/qcacld/CORE/SERVICES/WMA/regdomain.c`:
+  `regdmn_map_country_to_vos_regdmn()` returns `REGDOMAIN_COUNT` unchanged; the
+  unknown-country failure line uses `WMA_LOGW` trace instead of `adf_os_print`;
+- camera deb rebuilt for `25quecpih1` from the unchanged CamX 1.0.13 driver
+  source (`camera_qcm6490.ko` srcversion `CB82F67930E138A19CCEC40`, vermagic
+  `7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64`); the 24 deb was
+  removed from this directory.
+
+| Artifact path | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `boards/quectel-pi-h1/debs/camx-camera_1.7.0+1.0.13+7.2.0-qcom-next-20260826-25quecpih1_arm64.deb` | 92740222 | `631ed85b71e339e77caa030b9b7eb72521fd38644bdfc5a51ce8cd0a43c8248e` |
+
+Exact kernel dependency: `linux-image-7.2.0-qcom-next-20260826 (=
+7.2.0-qcom-next-20260826-25quecpih1)`. Evidence and on-board status:
+`log/2026-12-29-regdmn-1.7-port/README.txt`. The 24/23quecpih1 sections below
+are historical; the `quectel-pi-h1-atci` fallback default in
+`boards/quectel-pi-h1/sources/atcid/build.sh` is `1.0.0+25quecpih1`.
+
+## Previous 24quecpih1 revision (superseded)
+
+`BOARD_KERNEL_REV=24quecpih1` keeps every 23quecpih1 change and adds the WiFi
+regulatory-domain fix ported from QCLinux 1.7 commit `d9a6d1dc53`:
+- `boards/quectel-pi-h1/kernel/firmware/regulatory.db` (6192 bytes, md5
+  `3fa1cfccf9d124208c61fe0a1aa7c948`) and `regulatory.db.p7s` (1085 bytes, md5
+  `b7a38b75bec3993d22881087eeda908d`) copied verbatim from 1.7 into the kernel
+  tree and embedded with `CONFIG_EXTRA_FIRMWARE="regulatory.db regulatory.db.p7s"`,
+  `CONFIG_EXTRA_FIRMWARE_DIR="firmware"`;
+- `CONFIG_CFG80211_REQUIRE_SIGNED_REGDB=n` and
+  `CONFIG_CFG80211_USE_KERNEL_REGDB_KEYS=n` in `boards/quectel-pi-h1/kernel/board.config`.
+  Evidence and on-board status: `log/2026-12-29-regdmn-1.7-port/README.txt`.
+- camera deb rebuilt for `24quecpih1` from the unchanged CamX 1.0.13 driver
+  source (`camera_qcm6490.ko` srcversion `CB82F67930E138A19CCEC40`, vermagic
+  `7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64`; module sha256
+  `035a62fde64dcd926a42f02297b6072eb9686481ececac0def7035e9987bec53`);
+  the 23 deb was removed from this directory.
+
+| Artifact path | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `boards/quectel-pi-h1/debs/camx-camera_1.7.0+1.0.13+7.2.0-qcom-next-20260826-24quecpih1_arm64.deb` | 92739436 | `5d9c844c126a925f6d1785ec664dfc8110ae3d6bbd43885b28776fa528e871a9` |
+
+Exact kernel dependency: `linux-image-7.2.0-qcom-next-20260826 (=
+7.2.0-qcom-next-20260826-24quecpih1)`. The 23quecpih1 tables below are
+historical; the `quectel-pi-h1-atci` fallback default in
+`boards/quectel-pi-h1/sources/atcid/build.sh` is `1.0.0+24quecpih1`.
+
+## Previous 23quecpih1 revision (superseded)
 
 `BOARD_KERNEL_REV=23quecpih1` includes:
 - kernel patch `boards/quectel-pi-h1/kernel/patches/0022-usb-typec-ucsi-add-fct-client-mode.patch`

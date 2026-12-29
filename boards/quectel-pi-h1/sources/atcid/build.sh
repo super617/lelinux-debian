@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build boards/<board>/sources/atcid into quectel-pi-h1-atci_<ver>_arm64.deb.
 # Usage: build.sh [outdir]
-# Env: CROSS_COMPILE / CC, PKG_VERSION (default: KDEBVER if set, else 1.0.0+23quecpih1)
+# Env: CROSS_COMPILE / CC, PKG_VERSION (default: KDEBVER if set, else 1.0.0+25quecpih1)
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -9,7 +9,7 @@ SDK="$(cd "$HERE/../../../.." && pwd)"
 BOARD="${BOARD:-$(basename "$(cd "$HERE/../.." && pwd)")}"
 OUTDIR="${1:-${REPO:-$SDK/out/$BOARD/local-repo}}"
 CC="${CC:-${CROSS_COMPILE:-aarch64-linux-gnu-}gcc}"
-VERSION="${PKG_VERSION:-${KDEBVER:-1.0.0+23quecpih1}}"
+VERSION="${PKG_VERSION:-${KDEBVER:-1.0.0+25quecpih1}}"
 PKG=quectel-pi-h1-atci
 
 BUILD="$(mktemp -d)"

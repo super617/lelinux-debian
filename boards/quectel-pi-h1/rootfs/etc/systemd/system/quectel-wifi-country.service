@@ -1,0 +1,13 @@
+[Unit]
+Description=Set WiFi regulatory domain from the system locale
+StartLimitIntervalSec=0
+Wants=quectel-wlan-load.service
+After=quectel-wlan-load.service
+
+[Service]
+Type=oneshot
+StandardInput=null
+ExecStart=/usr/sbin/quectel-wifi-country
+
+[Install]
+WantedBy=multi-user.target

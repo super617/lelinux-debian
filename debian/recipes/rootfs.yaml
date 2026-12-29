@@ -435,6 +435,8 @@ actions:
       - udev
       # database of radio emission regulations; needed for WiFi
       - wireless-regdb
+      # apply the local WiFi regulatory domain from the board country script
+      - iw
       # WPA / WPA2 / WPA3 client support
       - wpasupplicant
 
