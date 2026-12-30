@@ -31,6 +31,7 @@ also read `skills/known-issues/SKILL.md`: open defects, unverified paths, work o
 | collect/parse a crash ramdump with `qdl ramdump`, recover panic dmesg, read SBL1/PMIC OCP/LDO17 reset evidence | `skills/ramdump-parse/SKILL.md` |
 | editing any tracked file | `skills/surgical-edits/SKILL.md` |
 | writing a new skill | `skills/skill-authoring/SKILL.md` |
+| FAQ / 已知结论 / lessons learned / troubleshooting, camx-v4l2 经验 (zero-copy), `cam-server` crash, imbalanced dma-buf put | `skills/sdk-faq/SKILL.md` |
 | inside `debian/qcom-deb-images/` (its flash board list, boot binaries, ptool/metadata pins) | upstream `debian/qcom-deb-images/skills/qcom-deb-*/SKILL.md` and its `AGENTS.md`; do not copy them here |
 
 Skills are discovered through `.agents/skills` and `.claude/skills` (both link to

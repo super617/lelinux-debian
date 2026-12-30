@@ -196,6 +196,7 @@ English and follow [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKIL
 | [skills/audio-wcd9370/SKILL.md](skills/audio-wcd9370/SKILL.md) | Audio bring-up: WCD9370 headset/headset mic, AW8010 line out, board UCM, q6apm topology alias, rootfs repack |
 | [skills/surgical-edits/SKILL.md](skills/surgical-edits/SKILL.md) | How to modify a tracked file: `edit` tool, English-only, ≤2-line comments |
 | [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKILL.md) | How to add a skill here: required path, English-only, frontmatter contract, body structure. **Read before writing another skill.** |
+| [skills/sdk-faq/SKILL.md](skills/sdk-faq/SKILL.md) | FAQ / lessons learned: measured conclusions, abandoned approaches and vendor traps (first entry: CamX to V4L2 zero-copy) |
 
 ---
 

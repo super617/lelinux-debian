@@ -31,6 +31,7 @@ renaming one.
 | collect/parse a crash ramdump with `qdl ramdump`, recover panic dmesg, read SBL1/PMIC OCP/LDO17 reset evidence | [ramdump-parse](ramdump-parse/SKILL.md) |
 | modify a tracked file without breaking it | [surgical-edits](surgical-edits/SKILL.md) |
 | add or edit a skill | [skill-authoring](skill-authoring/SKILL.md) |
+| FAQ / lessons learned / known conclusions, CamX to V4L2 zero-copy, `cam-server` crash, imbalanced dma-buf put, PipeWire/Snapshot MPLANE issues | [sdk-faq](sdk-faq/SKILL.md) |
 
 ### Upstream skills (owned by `qcom-deb-images`, not copied here)
 
