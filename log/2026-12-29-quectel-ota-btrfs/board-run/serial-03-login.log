@@ -1,0 +1,13 @@
+root
+Password: [   29.131418] qcom_q6v5_pas 3700000.remoteproc: Handover signaled, but it already happened
+[   29.583113] Bluetooth: hci0: Frame reassembly failed (-84)
+[   29.981017] Bluetooth: hci0: Frame reassembly failed (-84)
+
+Linux debian 7.2.0-qcom-next-20260826 #26quecpih1 SMP PREEMPT Thu Dec 31 12:31:05 UTC 2026 aarch64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.

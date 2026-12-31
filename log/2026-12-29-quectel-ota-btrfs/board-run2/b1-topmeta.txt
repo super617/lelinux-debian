@@ -1,0 +1,7 @@
+total 20
+drwxr-xr-x 1 root root  22 Dec 31 15:35 .
+drwxr-xr-x 1 root root 166 Apr 13  2026 ..
+-rw-r--r-- 1 root root   8 Apr 13  2026 current_vol
+@system
+NO_ATTEMPTS
+NO_FAILVOL

@@ -1,0 +1,28 @@
+--- journalctl init/boot ---
+Apr 13 19:38:10 debian systemd[1]: Starting quectel-ota-init.service - Initialize quectel OTA btrfs subvolumes on first boot...
+Apr 13 19:38:10 debian ota_run[814]: ota_run: already initialized: current_vol=@system
+Apr 13 19:38:11 debian systemd[1]: Finished quectel-ota-init.service - Initialize quectel OTA btrfs subvolumes on first boot.
+Apr 13 19:38:11 debian systemd[1]: Starting quectel-ota-boot.service - Confirm quectel OTA boot or restore from backup subvolume...
+Apr 13 19:38:11 debian ota_run[1018]: ota_run: boot confirmed for @system
+Apr 13 19:38:11 debian systemd[1]: Finished quectel-ota-boot.service - Confirm quectel OTA boot or restore from backup subvolume.
+--- top-level ota-meta ---
+total 20
+drwxr-xr-x 1 root root  22 Apr 13  2026 .
+drwxr-xr-x 1 root root 166 Apr 13  2026 ..
+-rw-r--r-- 1 root root   8 Apr 13  2026 current_vol
+== /mnt/ota-top/ota-meta/current_vol
+@system
+--- grow service / rootfs state ---
+○ quectel-pi-h1-grow-rootfs.service - Grow root filesystem to fill the system partition (quectel-pi-h1)
+     Loaded: loaded (/etc/systemd/system/quectel-pi-h1-grow-rootfs.service; enabled; preset: enabled)
+     Active: inactive (dead)
+  Condition: start condition unmet at Mon 2026-04-13 19:38:10 UTC; 8 months 18 days ago
+             └─ ConditionPathExists=!/var/lib/.rootfs-grown was not met
+
+Apr 13 19:38:10 debian systemd[1]: quectel-pi-h1-grow-rootfs.service - Grow root filesystem to fill the system partition (quectel-pi-h1) skipped, unmet condition check ConditionPathExists=!/var/lib/.rootfs-grown
+-rw-r--r-- 1 root root  0 Apr 13  2026 /var/lib/.rootfs-grown
+
+/var/lib/quectel-ota/:
+total 32768
+-rwxr-xr-x 1 root root 33549312 Apr 13  2026 current.efi
+-rw-r--r-- 1 root root       33 Apr 13  2026 current.efi.md5

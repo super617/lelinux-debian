@@ -29,8 +29,8 @@ mkdir -p "$STAGE/DEBIAN" "$STAGE/usr/lib/firmware"
 # Prebuilt debs are optional; validate before any repo_put so stale pins fail fast.
 prebuilt_debs=()
 validate_prebuilt_deb() {
-    local deb="$1" expected="linux-image-$KVER (= $KDEBVER)"
-    local depends dep found=0
+    local deb="$1" expected="linux-image-$KVER"
+    local depends dep name op ver found=0
     local -a deps=()
     depends=$(dpkg-deb -f "$deb" Depends 2>/dev/null || true)
     depends="${depends//$'\n'/ }"
@@ -41,12 +41,26 @@ validate_prebuilt_deb() {
         case "$dep" in
             linux-image-*)
                 found=1
-                [ "$dep" = "$expected" ] || die "prebuilt deb $deb pins '$dep'; expected exactly '$expected'"
+                # Accept bare name or any version constraint satisfied by $KDEBVER.
+                # Revert to exact pin by requiring name and "= $KDEBVER" again.
+                name="$dep"; op=""; ver=""
+                case "$dep" in
+                    *'('*)
+                        [[ "$dep" =~ ^([^[:space:]]+)[[:space:]]*\([[:space:]]*(<<|<=|=|>=|>>)[[:space:]]*([^[:space:]()]+)[[:space:]]*\)$ ]] \
+                            || die "prebuilt deb $deb has malformed linux-image dependency '$dep'; expected '$expected' with an optional (=, >=, >>, <=, <<) constraint"
+                        name="${BASH_REMATCH[1]}"; op="${BASH_REMATCH[2]}"; ver="${BASH_REMATCH[3]}"
+                        ;;
+                esac
+                [ "$name" = "$expected" ] || die "prebuilt deb $deb depends on '$dep'; expected package '$expected'"
+                if [ -n "$op" ]; then
+                    dpkg --compare-versions "$KDEBVER" "$op" "$ver" \
+                        || die "prebuilt deb $deb requires '$dep'; current kernel version '$KDEBVER' does not satisfy it"
+                fi
                 ;;
         esac
     done
     if [ "${PREBUILT_DEBS_REQUIRE_KERNEL:-no}" = "yes" ] && [ "$found" -eq 0 ]; then
-        die "prebuilt deb $deb must depend on exact '$expected' (PREBUILT_DEBS_REQUIRE_KERNEL=yes)"
+        die "prebuilt deb $deb must depend on '$expected' (PREBUILT_DEBS_REQUIRE_KERNEL=yes)"
     fi
 }
 if [ -n "${PREBUILT_DEBS_DIR:-}" ]; then

@@ -4,6 +4,7 @@
 #
 # After sdk_init the following are set (environment always wins):
 #   SDK BOARD BOARD_DIR OUT REPO          paths (OUT=out/<board>, REPO=$OUT/local-repo)
+#   ROOTFS_FS                             ext4|btrfs (config.env > built-in default btrfs)
 #   board.env variables                   see boards/<board>/board.env
 #   KERNEL_TAG KERNEL_SRCREV KERNEL_LOCALVERSION LINUX_VERSION KVER KDEBVER
 #                                         derived from meta-qcom by kernel_pins
@@ -48,12 +49,22 @@ sdk_init() {
     [ -f "$SDK/versions.env" ] || die "missing $SDK/versions.env"
     # shellcheck source=../versions.env
     . "$SDK/versions.env"
+    # Optional repo-wide defaults; missing file is ignored, environment wins.
+    if [ -f "$SDK/config.env" ]; then
+        # shellcheck disable=SC1091
+        . "$SDK/config.env"
+    fi
     # shellcheck disable=SC1090
     . "$BOARD_DIR/board.env"
+    ROOTFS_FS="${ROOTFS_FS:-btrfs}"
+    case "$ROOTFS_FS" in
+        ext4|btrfs) ;;
+        *) die "ROOTFS_FS must be ext4 or btrfs (got '$ROOTFS_FS')" ;;
+    esac
     OUT="${OUT:-$SDK/out/$BOARD}"
     case "$OUT" in /*) ;; *) OUT="$SDK/$OUT" ;; esac
     REPO="${REPO:-$OUT/local-repo}"
-    export SDK BOARD BOARD_DIR OUT REPO KMOD_IMAGE DEBOS_IMAGE
+    export SDK BOARD BOARD_DIR OUT REPO KMOD_IMAGE DEBOS_IMAGE ROOTFS_FS
     kernel_pins
 }
 

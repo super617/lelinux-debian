@@ -49,6 +49,7 @@ echo "    kernel   = $KVER (deb version $KDEBVER)"
 echo "    mode     = $DEBIAN_MODE"
 [ "$DEBIAN_MODE" = "pinned" ] && echo "    snapshot = $SNAPSHOT"
 echo "    variant  = $VARIANT"
+echo "    rootfs fs= $ROOTFS_FS"
 echo "    out      = $OUT"
 
 # ---- component hashes ---------------------------------------------------
@@ -121,6 +122,7 @@ rootfs_stamp_hash() {
   {
     printf 'variant=%s\n' "$VARIANT"
     printf 'debian_mode=%s\n' "$DEBIAN_MODE"
+    printf 'rootfs_fs=%s\n' "$ROOTFS_FS"
     [ "$DEBIAN_MODE" = "pinned" ] && printf 'snapshot=%s\n' "$SNAPSHOT"
     sha256sum debian/recipes/*.yaml
   } | sha256sum | cut -d' ' -f1
@@ -135,7 +137,7 @@ rootfs_full_reason() {
   elif [ ! -f "$OUT/rootfs.stamp" ]; then
     echo "no rootfs.stamp (first build after this change)"
   elif [ "$(cat "$OUT/rootfs.stamp")" != "$(rootfs_stamp_hash)" ]; then
-    echo "recipe/variant/apt mode changed since the last full build"
+    echo "recipe/variant/apt mode/rootfs fs changed since the last full build"
   fi
 }
 
@@ -159,7 +161,8 @@ rootfs_id() {
 # images_hash: the rootfs.tar identity (rootfs_id), UKI/flash inputs
 images_hash() {
   inputs_hash "rootfs_tar=$(rootfs_id)" \
-    tools/make-uki.sh tools/make-flash-image.sh "$BOARD_DIR/flash" "$BOARD_DIR/board.env"
+    tools/make-uki.sh tools/make-flash-image.sh "$BOARD_DIR/flash" "$BOARD_DIR/board.env" \
+    "rootfs_fs=$ROOTFS_FS"
 }
 
 # vendor_deb: the deb repo_index publishes for $VENDOR_PKG, so the version scheme
@@ -343,6 +346,7 @@ if [ -n "$ROOTFS_FULL" ]; then
     -t "variant:$VARIANT"
     -t "kernelpackages:$KPKGS"
     -t "aptlocalrepo:$APTLOCALREPO"
+    -t "rootfsfs:$ROOTFS_FS"
   )
   # The recipe defaults to no snapshot (rolling); pinned mode rewrites the sources.
   if [ "$DEBIAN_MODE" = "pinned" ]; then

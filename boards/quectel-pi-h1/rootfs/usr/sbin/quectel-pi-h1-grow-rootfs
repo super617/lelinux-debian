@@ -1,0 +1,9 @@
+#!/bin/sh
+# Grow the mounted root filesystem once, branching on its runtime type.
+set -e
+fstype=$(findmnt -n -o FSTYPE / 2>/dev/null || awk '$2 == "/" { print $3; exit }' /proc/mounts)
+case "$fstype" in
+    ext4)  exec resize2fs /dev/disk/by-partlabel/system ;;
+    btrfs) exec btrfs filesystem resize max / ;;
+    *) echo "quectel-pi-h1-grow-rootfs: unsupported root fs '$fstype'" >&2; exit 1 ;;
+esac

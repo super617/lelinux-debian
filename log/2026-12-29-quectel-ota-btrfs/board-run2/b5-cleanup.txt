@@ -1,0 +1,47 @@
+===== B5 cleanup =====
+Thu Dec 31 03:42:38 PM UTC 2026
++ ota_run delete @vtest
+ota_run: deleted @vtest
++ ota_run delete @vtest2
+ota_run: deleted @vtest2
++ ota_run current
+/@system
++ ota_run list
+ota_run: current_vol: @system
+@backup (backup)
+@system (current)
++ btrfs subvolume list /
+ID 256 gen 132 top level 5 path @system
+ID 258 gen 107 top level 5 path @backup
++ findmnt -no FSTYPE,OPTIONS /
+btrfs rw,noatime,ssd,discard=async,space_cache=v2,subvolid=256,subvol=/@system
++ systemctl --failed --no-pager
+  UNIT                   LOAD   ACTIVE SUB    DESCRIPTION
+● tee-supplicant.service loaded failed failed TEE Supplicant
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
++ echo ---
+---
++ mkdir -p /mnt/ota-top
++ mount -t btrfs -o subvolid=5 /dev/disk/by-partlabel/system /mnt/ota-top
++ ls -la /mnt/ota-top/ota-meta
+total 20
+drwxr-xr-x 1 root root  22 Dec 31 15:36 .
+drwxr-xr-x 1 root root 166 Dec 31 15:42 ..
+-rw-rw-rw- 1 root root   8 Dec 31 15:41 current_vol
++ cat /mnt/ota-top/ota-meta/current_vol
+@system
++ test -e /mnt/ota-top/ota-meta/boot_attempts
++ echo NO_ATTEMPTS
+NO_ATTEMPTS
++ test -e /mnt/ota-top/ota-meta/boot_fail_vol
++ echo NO_FAILVOL
+NO_FAILVOL
++ btrfs subvolume list /mnt/ota-top
+ID 256 gen 132 top level 5 path @system
+ID 258 gen 107 top level 5 path @backup
++ umount /mnt/ota-top

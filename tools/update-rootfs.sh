@@ -30,7 +30,7 @@ if [ "${UPDATE_ROOTFS_IN_CONTAINER:-0}" != "1" ] && [ "${USE_NATIVE:-0}" != "1" 
     command -v docker >/dev/null || die "no docker; set USE_NATIVE=1 and run as root instead"
     exec docker run --rm --privileged --entrypoint /bin/bash \
         -v "$SDK_ROOT:$SDK_ROOT" -w "$SDK_ROOT" \
-        -e KPKGS -e VARIANT -e DEBIAN_MODE -e http_proxy -e https_proxy \
+        -e KPKGS -e VARIANT -e DEBIAN_MODE -e ROOTFS_FS -e http_proxy -e https_proxy \
         -e UPDATE_ROOTFS_IN_CONTAINER=1 -e UPDATE_ROOTFS_KEEP -e DEBOS_IMAGE \
         "$DEBOS_IMAGE" \
         "$SDK_ROOT/tools/update-rootfs.sh" "$BOARD_ARG"
@@ -97,6 +97,14 @@ tar --xattrs --xattrs-include='*' --acls --numeric-owner -xf "$TAR" -C "$R"
 chroot "$R" /bin/true || die "chroot failed: no arm64 binfmt/qemu-aarch64 on this host"
 [ -x "$R/usr/sbin/update-initramfs" ] \
     || die "no /usr/sbin/update-initramfs in the tar (dracut rootfs?); use FORCE_ROOTFS=1"
+if [ "$ROOTFS_FS" = "btrfs" ]; then
+    btrfs_status=$(chroot "$R" dpkg-query -W -f='${Status}' btrfs-progs 2>/dev/null) \
+        || btrfs_status=""
+    [ "$btrfs_status" = "install ok installed" ] \
+        || die "ROOTFS_FS=btrfs but btrfs-progs is not installed in $TAR; use FORCE_ROOTFS=1"
+    grep -qx btrfs "$R/etc/initramfs-tools/modules" 2>/dev/null \
+        || die "ROOTFS_FS=btrfs but /etc/initramfs-tools/modules lacks btrfs; use FORCE_ROOTFS=1"
+fi
 
 if [ -e "$R/etc/resolv.conf" ] || [ -L "$R/etc/resolv.conf" ]; then
     cp -a "$R/etc/resolv.conf" "$WORK/resolv.conf.orig"

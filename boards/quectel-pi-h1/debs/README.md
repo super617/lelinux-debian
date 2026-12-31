@@ -4,7 +4,29 @@
 directory into `out/quectel-pi-h1/local-repo/` via `repo_put`, so the rootfs
 build installs it through the local apt repository.
 
-## Current 25quecpih1 revision
+## Current 26quecpih1 revision
+
+`BOARD_KERNEL_REV=26quecpih1` keeps every 25quecpih1 change; the `camx-camera`
+prebuilt deb was rebuilt for `26quecpih1` from the unchanged CamX 1.0.13 driver
+source (`camera_qcm6490.ko` srcversion `CB82F67930E138A19CCEC40`, vermagic
+`7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64`) and then repacked at
+the same version without rebuilding the module to relax its kernel dependency
+from `=` to `>=`; the 25 deb was removed from this directory.
+
+| Artifact path | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `boards/quectel-pi-h1/debs/camx-camera_1.7.0+1.0.13+7.2.0-qcom-next-20260826-26quecpih1_arm64.deb` | 92738440 | `83e651f6f18fce9c503a0b26887268b5564cbb54132f94f4fdf48941ff932fa3` |
+
+Kernel dependency: `linux-image-7.2.0-qcom-next-20260826 (>=
+7.2.0-qcom-next-20260826-26quecpih1)`. The flexible floor means bumping
+`BOARD_KERNEL_REV` alone no longer requires rebuilding this deb; rebuild only
+when `KVER` changes or the kernel ABI breaks `camera_qcm6490.ko`. Evidence:
+`log/2026-12-29-quectel-ota-btrfs/17-camx26-full-build.md` and
+`log/2026-12-29-quectel-ota-btrfs/18-flexible-kernel-dep.md`. The 25/24/23quecpih1
+sections below are historical; the `quectel-pi-h1-atci` fallback default in
+`boards/quectel-pi-h1/sources/atcid/build.sh` is `1.0.0+26quecpih1`.
+
+## Previous 25quecpih1 revision (superseded)
 
 `BOARD_KERNEL_REV=25quecpih1` keeps every 24quecpih1 change and adds the qcacld
 regulatory-domain log suppression for the bogus AP Country IE `"XX"`:
@@ -142,13 +164,13 @@ Not yet board-validated for 23 (unverified; requires flash/test).
   intermittent; four non-draining group-2 libudev listener sockets (~14 MB
   bounded); `gnome-shell` growth over A2 cycles unproven; Ubuntu camera deb is
   not updated/shipped in this SDK revision.
-- Exact kernel dependency: `linux-image-7.2.0-qcom-next-20260826 (=
-  7.2.0-qcom-next-20260826-23quecpih1)`. `PREBUILT_DEBS_REQUIRE_KERNEL=yes`
-  in `board.env` makes the SDK fail if a prebuilt deb does not pin the exact
-  `linux-image-$KVER (= $KDEBVER)` dependency.
-- Rebuild and re-copy this deb whenever the kernel version (`KVER`) or
-  `BOARD_KERNEL_REV` changes; a stale kernel pin is rejected by
-  `tools/build-vendor-debs.sh`.
+- Exact kernel dependency at the time: `linux-image-7.2.0-qcom-next-20260826
+  (= 7.2.0-qcom-next-20260826-23quecpih1)`. The validator rule was relaxed to
+  a satisfied `linux-image-$KVER` constraint in the 26quecpih1 revision (see
+  above); the 23 deb itself was not repacked.
+- Rebuild and re-copy this deb whenever the kernel version (`KVER`) changes or
+  the kernel ABI breaks the module; a wrong `KVER` or unsatisfied constraint is
+  rejected by `tools/build-vendor-debs.sh`.
 - This is a temporary drop until a private apt repository for the CamX/Camera
   stack exists. When that repository is available, remove this directory entry
   and stop setting `PREBUILT_DEBS_DIR` in `boards/quectel-pi-h1/board.env`.

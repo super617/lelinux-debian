@@ -1,0 +1,277 @@
+=== rootfs.yaml ===
+diff --git a/debian/recipes/rootfs.yaml b/debian/recipes/rootfs.yaml
+index e67afa3..d37290e 100644
+--- a/debian/recipes/rootfs.yaml
++++ b/debian/recipes/rootfs.yaml
+@@ -14,6 +14,10 @@
+ # recipe pins QLI out of the kernel and installs the board debs from the local repo.
+ {{- $snapshot := or .snapshot "" }}
+ {{- $suite := or .suite "trixie" }}
++{{- $rootfsfs := or .rootfsfs "btrfs" }}
++{{- if not (or (eq $rootfsfs "ext4") (eq $rootfsfs "btrfs")) }}
++{{- fail (printf "rootfsfs must be ext4 or btrfs, got %q" $rootfsfs) }}
++{{- end }}
+ {{- $extract_dbg_vmlinux := or .extract_dbg_vmlinux "false" }}
+ 
+ # xfcedesktop, gnomedesktop, westonsession and multimedia (booleans) are
+@@ -414,6 +418,10 @@ actions:
+       - dosfstools
+       # ext4 tools, notably e2fsck for the root filesystem
+       - e2fsprogs
++{{- if eq $rootfsfs "btrfs" }}
++      # btrfs tools for the root filesystem
++      - btrfs-progs
++{{- end }}
+       # defaults to "systemd-sysv"; perhaps not needed
+       - init
+       # Ethernet, Wi-Fi, WWAN; built-in DHCP client
+@@ -872,6 +880,18 @@ actions:
+   # All packages are installed by this point, so re-enable initramfs
+   # generation (see "Disable initramfs generation until all packages are
+   # installed" above) and generate it once here, for every installed kernel.
++{{- if eq $rootfsfs "btrfs" }}
++  - action: run
++    description: Ensure btrfs is in the initramfs module list
++    chroot: true
++    command: |
++      set -eux
++      mkdir -p /etc/initramfs-tools
++      if ! grep -qx btrfs /etc/initramfs-tools/modules 2>/dev/null; then
++          printf 'btrfs\n' >> /etc/initramfs-tools/modules
++      fi
++{{- end }}
++
+   - action: run
+     description: Generate the initramfs for all installed kernels
+     chroot: true
+=== build.sh ===
+diff --git a/quectel_build/compile/build.sh b/quectel_build/compile/build.sh
+index b713b9e..21fc8b8 100755
+--- a/quectel_build/compile/build.sh
++++ b/quectel_build/compile/build.sh
+@@ -52,6 +52,16 @@ _q_valid_version() {
+ 
+ _q_cfg_line() { printf "%s='%s'\n" "$1" "$2"; }
+ 
++# _q_rootfs_fs: resolve ROOTFS_FS (env > config.env > default) in a subshell.
++_q_rootfs_fs() {
++    (
++        if [ -f "$QSDK_ROOT/config.env" ]; then
++            . "$QSDK_ROOT/config.env"
++        fi
++        printf '%s' "${ROOTFS_FS:-btrfs}"
++    )
++}
++
+ # _q_out_dir <board>: artifact root for the configured OS dimension.
+ _q_out_dir() {
+     local board="$1" os_dim
+@@ -181,7 +191,7 @@ buildconfig()
+ 
+ buildenv()
+ {
+-    local os_dim board os_label out_dir
++    local os_dim board os_label out_dir rootfs_fs
+     if [ ! -f "$QSDK_CONFIG_FILE" ]; then
+         _q_err "no build configuration ($QSDK_CONFIG_FILE)"
+         _q_err "run 'buildconfig <ProjectName> <FirmwareVersion> [DEBIAN|LINUX|UBUNTU] [STD|DBG]'"
+@@ -189,6 +199,7 @@ buildenv()
+     fi
+     os_dim=$(_q_cfg_get QUECTEL_OS_DIM)
+     board=$(_q_cfg_get QUECTEL_BOARD)
++    rootfs_fs=$(_q_rootfs_fs)
+     if [ "$os_dim" = "UBUNTU" ]; then
+         os_label="Ubuntu 26.04 resolute arm64 rootfs"
+         out_dir="$QSDK_ROOT/out/${board}-ubuntu26.04"
+@@ -205,13 +216,14 @@ buildenv()
+     printf '    build type    = %s\n' "$(_q_cfg_get QUECTEL_BUILD_TYPE)"
+     printf '    git commit    = %s\n' "$(_q_cfg_get QUECTEL_GIT_COMMIT)"
+     printf '    build time    = %s (UTC)\n' "$(_q_cfg_get QUECTEL_BUILD_TIME)"
++    printf '    rootfs fs     = %s\n' "$rootfs_fs"
+     printf '    out dir       = %s\n' "$out_dir"
+     return 0
+ }
+ 
+ buildall()
+ {
+-    local board variant rc os_dim
++    local board variant rc os_dim rootfs_fs
+     _q_need_config || return 1
+ 
+     board=$(_q_cfg_get QUECTEL_BOARD)
+@@ -227,9 +239,15 @@ buildall()
+ 
+     variant="${VARIANT:-gnome}"
+     export VARIANT="$variant"
++    rootfs_fs=$(_q_rootfs_fs)
++    case "$rootfs_fs" in
++        ext4|btrfs) ;;
++        *) _q_err "buildall: ROOTFS_FS must be ext4 or btrfs (got '$rootfs_fs')"; return 1 ;;
++    esac
++    export ROOTFS_FS="$rootfs_fs"
+ 
+     _q_info "buildall: project=$(_q_cfg_get QUECTEL_PROJECT_NAME) version=$(_q_cfg_get QUECTEL_PROJECT_REV)"
+-    _q_info "buildall: board=$board variant=$VARIANT stamps_only=${STAMPS_ONLY:-0}"
++    _q_info "buildall: board=$board variant=$VARIANT rootfs_fs=$ROOTFS_FS stamps_only=${STAMPS_ONLY:-0}"
+     if [ "$os_dim" = "UBUNTU" ]; then
+         ( cd "$QSDK_ROOT" && ./build-firmware-ubuntu.sh "$board" )
+         rc=$?
+=== board.config ===
+diff --git a/boards/quectel-pi-h1/kernel/board.config b/boards/quectel-pi-h1/kernel/board.config
+index 5fab9f2..d7cf5c6 100644
+--- a/boards/quectel-pi-h1/kernel/board.config
++++ b/boards/quectel-pi-h1/kernel/board.config
+@@ -15,3 +15,5 @@ CONFIG_EXTRA_FIRMWARE="regulatory.db regulatory.db.p7s"
+ CONFIG_EXTRA_FIRMWARE_DIR="firmware"
+ CONFIG_CFG80211_REQUIRE_SIGNED_REGDB=n
+ CONFIG_CFG80211_USE_KERNEL_REGDB_KEYS=n
++# Built-in btrfs (no btrfs.ko in the image); POSIX ACL is already y upstream.
++CONFIG_BTRFS_FS=y
+=== rawprogram0 ===
+diff --git a/boards/quectel-pi-h1/flash/rawprogram0.xml b/boards/quectel-pi-h1/flash/rawprogram0.xml
+index bc9d4d4..c7a3f2f 100644
+--- a/boards/quectel-pi-h1/flash/rawprogram0.xml
++++ b/boards/quectel-pi-h1/flash/rawprogram0.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" ?>
+ <data>
+   <program start_sector="6" size_in_KB="524288.0" physical_partition_number="0" partofsingleimage="false" file_sector_offset="0" num_partition_sectors="131072" readbackverify="false" filename="efi.img" sparse="false" start_byte_hex="0x6000" SECTOR_SIZE_IN_BYTES="4096" label="efi"/>
+-  <program start_sector="138758" size_in_KB="8388608.0" physical_partition_number="0" partofsingleimage="false" file_sector_offset="0" num_partition_sectors="2097152" readbackverify="false" filename="system-small.img" sparse="false" start_byte_hex="0x21e06000" SECTOR_SIZE_IN_BYTES="4096" label="system"/>
++  <program start_sector="138758" size_in_KB="12582912.0" physical_partition_number="0" partofsingleimage="false" file_sector_offset="0" num_partition_sectors="3145728" readbackverify="false" filename="system-small.img" sparse="false" start_byte_hex="0x21e06000" SECTOR_SIZE_IN_BYTES="4096" label="system"/>
+ </data>
+=== grow-rootfs.service ===
+diff --git a/boards/quectel-pi-h1/rootfs/etc/systemd/system/quectel-pi-h1-grow-rootfs.service b/boards/quectel-pi-h1/rootfs/etc/systemd/system/quectel-pi-h1-grow-rootfs.service
+index 809857d..a57dbde 100644
+--- a/boards/quectel-pi-h1/rootfs/etc/systemd/system/quectel-pi-h1-grow-rootfs.service
++++ b/boards/quectel-pi-h1/rootfs/etc/systemd/system/quectel-pi-h1-grow-rootfs.service
+@@ -5,7 +5,7 @@ ConditionPathExists=!/var/lib/.rootfs-grown
+ 
+ [Service]
+ Type=oneshot
+-ExecStart=-/usr/sbin/resize2fs /dev/disk/by-partlabel/system
++ExecStart=-/usr/sbin/quectel-pi-h1-grow-rootfs
+ ExecStartPost=/usr/bin/touch /var/lib/.rootfs-grown
+ RemainAfterExit=yes
+ 
+=== skills ===
+diff --git a/skills/atci-factory-debug/SKILL.md b/skills/atci-factory-debug/SKILL.md
+index 41d60ed..3678763 100644
+--- a/skills/atci-factory-debug/SKILL.md
++++ b/skills/atci-factory-debug/SKILL.md
+@@ -410,10 +410,10 @@ not exist here — use the `pwmfan` hwmon directly.
+   `tar tf out/quectel-pi-h1/rootfs.tar | grep -E 'atcid|atci_init|adbd.service.d'`
+   and extract `/var/lib/dpkg/status` to check the installed version.
+ - Kernel revision coupling: `PREBUILT_DEBS_REQUIRE_KERNEL=yes` requires the
+-  prebuilt `camx-camera` deb in `boards/quectel-pi-h1/debs/` to pin the exact
+-  `linux-image-$KVER (= $KDEBVER)`. Bumping `BOARD_KERNEL_REV` (e.g. 22 → 23)
+-  requires repacking that camera deb for the new revision; otherwise
+-  `tools/build-vendor-debs.sh` rejects it.
++  prebuilt `camx-camera` deb in `boards/quectel-pi-h1/debs/` to depend on
++  `linux-image-$KVER`; the recommended form is `(>= $KDEBVER-at-build)`.
++  Bumping `BOARD_KERNEL_REV` alone does not require repacking the camera deb;
++  rebuild it only when `KVER` changes or the kernel ABI breaks the module.
+ - Verify kernel/DTS before flashing: `dpkg-deb -x` the kernel deb and check
+   `modinfo` of `typec_ucsi.ko` for `fct_client`, `pwm-fan.ko` presence, and
+   `dtc -I dtb -O dts` for the `pwm-fan` node.
+diff --git a/skills/vendor-packaging/SKILL.md b/skills/vendor-packaging/SKILL.md
+index 220cd08..c1f9522 100644
+--- a/skills/vendor-packaging/SKILL.md
++++ b/skills/vendor-packaging/SKILL.md
+@@ -139,16 +139,21 @@ publishes each unchanged with `repo_put` and regenerates the index;
+ `vendor_hash` includes the directory contents, variable value and
+ `PREBUILT_DEBS_REQUIRE_KERNEL` so changing them triggers stages 3 and 5.
+ 
+-Prebuilt packages tied to the board/kernel must pin the exact kernel dependency
+-`linux-image-$KVER (= $KDEBVER)`; any other `linux-image-*` dependency fails
+-fast, naming the deb and expected value. Their version and filename should
+-encode the kernel/board revision (for example
+-`camx-camera_1.7.0+1.0.13+7.2.0-qcom-next-20260826-20quecpih1_arm64.deb`) and
+-they must be rebuilt when `KVER` or `BOARD_KERNEL_REV` changes. Setting
+-`PREBUILT_DEBS_REQUIRE_KERNEL=yes` additionally requires every prebuilt deb to
+-carry that exact dependency; generic boards may omit the flag. A future fixed
+-build of the same package should use a higher Debian version so apt upgrades
+-to it normally.
++Prebuilt packages tied to the board/kernel should depend on
++`linux-image-$KVER (>= $KDEBVER-at-build)`. The validator accepts that package
++name with a bare name or any version constraint (`=`, `>=`, `>>`, `<=`, `<<`)
++that the current `$KDEBVER` satisfies; a wrong `KVER`, an unsatisfied
++constraint or any other `linux-image-*` dependency fails fast, naming the deb
++and expected package. Setting `PREBUILT_DEBS_REQUIRE_KERNEL=yes` additionally
++requires every prebuilt deb to carry a `linux-image-$KVER` dependency; generic
++boards may omit the flag. Because the constraint is a floor, bumping
++`BOARD_KERNEL_REV` alone does not require rebuilding the prebuilt deb; rebuild
++it only when `KVER` changes or when a kernel ABI change breaks the existing
++module. Their version and filename should encode the kernel/board revision at
++build time (for example
++`camx-camera_1.7.0+1.0.13+7.2.0-qcom-next-20260826-26quecpih1_arm64.deb`). A
++future fixed build of the same package should use a higher Debian version so
++apt upgrades to it normally.
+ 
+ ## 5. What the recipe does with the repo
+ 
+@@ -180,7 +185,7 @@ reflash territory, see `rootfs-update §3`.
+ |---|---|---|
+ | ownership | `dpkg-deb -c out/<board>/local-repo/*.deb \| grep -v 'root/root'` | no output |
+ | symlinks kept | `dpkg-deb -c out/<board>/local-repo/*vendor.deb \| grep '^l'` | the `multi-user.target.wants` links, still relative |
+-| kernel dep | `dpkg-deb -I out/<board>/local-repo/*.deb \| grep Depends` | `linux-image-$KVER (= $KDEBVER)` |
++| kernel dep | `dpkg-deb -I out/<board>/local-repo/*.deb \| grep Depends` | `linux-image-$KVER` (`= $KDEBVER` for kmod/vendor debs; `>=` or bare allowed for prebuilt debs) |
+ | index fresh | `grep -c '^Package:' out/<board>/local-repo/Packages` | equals the number of debs |
+ | no stray copies | `git grep -n 'install .*\.ko' -- build-firmware.sh tools/make-flash-image.sh` | no output |
+ | in the image | `dpkg -l 'quectel-pi-h1-*'` on the board | vendor + kmod debs `ii` |
+=== debs README ===
+diff --git a/boards/quectel-pi-h1/debs/README.md b/boards/quectel-pi-h1/debs/README.md
+index d2990da..ceb6eb9 100644
+--- a/boards/quectel-pi-h1/debs/README.md
++++ b/boards/quectel-pi-h1/debs/README.md
+@@ -4,7 +4,29 @@
+ directory into `out/quectel-pi-h1/local-repo/` via `repo_put`, so the rootfs
+ build installs it through the local apt repository.
+ 
+-## Current 25quecpih1 revision
++## Current 26quecpih1 revision
++
++`BOARD_KERNEL_REV=26quecpih1` keeps every 25quecpih1 change; the `camx-camera`
++prebuilt deb was rebuilt for `26quecpih1` from the unchanged CamX 1.0.13 driver
++source (`camera_qcm6490.ko` srcversion `CB82F67930E138A19CCEC40`, vermagic
++`7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64`) and then repacked at
++the same version without rebuilding the module to relax its kernel dependency
++from `=` to `>=`; the 25 deb was removed from this directory.
++
++| Artifact path | Size (bytes) | SHA-256 |
++|---|---:|---|
++| `boards/quectel-pi-h1/debs/camx-camera_1.7.0+1.0.13+7.2.0-qcom-next-20260826-26quecpih1_arm64.deb` | 92738440 | `83e651f6f18fce9c503a0b26887268b5564cbb54132f94f4fdf48941ff932fa3` |
++
++Kernel dependency: `linux-image-7.2.0-qcom-next-20260826 (>=
++7.2.0-qcom-next-20260826-26quecpih1)`. The flexible floor means bumping
++`BOARD_KERNEL_REV` alone no longer requires rebuilding this deb; rebuild only
++when `KVER` changes or the kernel ABI breaks `camera_qcm6490.ko`. Evidence:
++`log/2026-12-29-quectel-ota-btrfs/17-camx26-full-build.md` and
++`log/2026-12-29-quectel-ota-btrfs/18-flexible-kernel-dep.md`. The 25/24/23quecpih1
++sections below are historical; the `quectel-pi-h1-atci` fallback default in
++`boards/quectel-pi-h1/sources/atcid/build.sh` is `1.0.0+26quecpih1`.
++
++## Previous 25quecpih1 revision (superseded)
+ 
+ `BOARD_KERNEL_REV=25quecpih1` keeps every 24quecpih1 change and adds the qcacld
+ regulatory-domain log suppression for the bogus AP Country IE `"XX"`:
+@@ -142,13 +164,13 @@ Not yet board-validated for 23 (unverified; requires flash/test).
+   intermittent; four non-draining group-2 libudev listener sockets (~14 MB
+   bounded); `gnome-shell` growth over A2 cycles unproven; Ubuntu camera deb is
+   not updated/shipped in this SDK revision.
+-- Exact kernel dependency: `linux-image-7.2.0-qcom-next-20260826 (=
+-  7.2.0-qcom-next-20260826-23quecpih1)`. `PREBUILT_DEBS_REQUIRE_KERNEL=yes`
+-  in `board.env` makes the SDK fail if a prebuilt deb does not pin the exact
+-  `linux-image-$KVER (= $KDEBVER)` dependency.
+-- Rebuild and re-copy this deb whenever the kernel version (`KVER`) or
+-  `BOARD_KERNEL_REV` changes; a stale kernel pin is rejected by
+-  `tools/build-vendor-debs.sh`.
++- Exact kernel dependency at the time: `linux-image-7.2.0-qcom-next-20260826
++  (= 7.2.0-qcom-next-20260826-23quecpih1)`. The validator rule was relaxed to
++  a satisfied `linux-image-$KVER` constraint in the 26quecpih1 revision (see
++  above); the 23 deb itself was not repacked.
++- Rebuild and re-copy this deb whenever the kernel version (`KVER`) changes or
++  the kernel ABI breaks the module; a wrong `KVER` or unsatisfied constraint is
++  rejected by `tools/build-vendor-debs.sh`.
+ - This is a temporary drop until a private apt repository for the CamX/Camera
+   stack exists. When that repository is available, remove this directory entry
+   and stop setting `PREBUILT_DEBS_DIR` in `boards/quectel-pi-h1/board.env`.

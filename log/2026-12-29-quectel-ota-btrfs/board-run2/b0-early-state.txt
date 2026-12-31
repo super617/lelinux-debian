@@ -1,0 +1,8 @@
+uid=0(root) gid=0(root) groups=0(root)
+Linux debian 7.2.0-qcom-next-20260826 #26quecpih1 SMP PREEMPT Thu Dec 31 12:31:05 UTC 2026 aarch64 GNU/Linux
+btrfs rw,noatime,ssd,discard=async,space_cache=v2,subvolid=256,subvol=/@system
+/@system
+ota_run: current_vol: @system
+@backup (backup)
+@system (current)
+root=/dev/disk/by-partlabel/system rw rootwait console=tty0 console=ttyMSM0,115200n8 earlycon qcom_geni_serial.con_enabled=1 pcie_pme=nomsi rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off kasan=off kasan.stacktrace=off no-steal-acc nokaslr swiotlb=128 mitigations=auto net.ifnames=0 pm_debug_messages no_console_suspend

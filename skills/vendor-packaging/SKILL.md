@@ -139,16 +139,21 @@ publishes each unchanged with `repo_put` and regenerates the index;
 `vendor_hash` includes the directory contents, variable value and
 `PREBUILT_DEBS_REQUIRE_KERNEL` so changing them triggers stages 3 and 5.
 
-Prebuilt packages tied to the board/kernel must pin the exact kernel dependency
-`linux-image-$KVER (= $KDEBVER)`; any other `linux-image-*` dependency fails
-fast, naming the deb and expected value. Their version and filename should
-encode the kernel/board revision (for example
-`camx-camera_1.7.0+1.0.13+7.2.0-qcom-next-20260826-20quecpih1_arm64.deb`) and
-they must be rebuilt when `KVER` or `BOARD_KERNEL_REV` changes. Setting
-`PREBUILT_DEBS_REQUIRE_KERNEL=yes` additionally requires every prebuilt deb to
-carry that exact dependency; generic boards may omit the flag. A future fixed
-build of the same package should use a higher Debian version so apt upgrades
-to it normally.
+Prebuilt packages tied to the board/kernel should depend on
+`linux-image-$KVER (>= $KDEBVER-at-build)`. The validator accepts that package
+name with a bare name or any version constraint (`=`, `>=`, `>>`, `<=`, `<<`)
+that the current `$KDEBVER` satisfies; a wrong `KVER`, an unsatisfied
+constraint or any other `linux-image-*` dependency fails fast, naming the deb
+and expected package. Setting `PREBUILT_DEBS_REQUIRE_KERNEL=yes` additionally
+requires every prebuilt deb to carry a `linux-image-$KVER` dependency; generic
+boards may omit the flag. Because the constraint is a floor, bumping
+`BOARD_KERNEL_REV` alone does not require rebuilding the prebuilt deb; rebuild
+it only when `KVER` changes or when a kernel ABI change breaks the existing
+module. Their version and filename should encode the kernel/board revision at
+build time (for example
+`camx-camera_1.7.0+1.0.13+7.2.0-qcom-next-20260826-26quecpih1_arm64.deb`). A
+future fixed build of the same package should use a higher Debian version so
+apt upgrades to it normally.
 
 ## 5. What the recipe does with the repo
 
@@ -180,7 +185,7 @@ reflash territory, see `rootfs-update §3`.
 |---|---|---|
 | ownership | `dpkg-deb -c out/<board>/local-repo/*.deb \| grep -v 'root/root'` | no output |
 | symlinks kept | `dpkg-deb -c out/<board>/local-repo/*vendor.deb \| grep '^l'` | the `multi-user.target.wants` links, still relative |
-| kernel dep | `dpkg-deb -I out/<board>/local-repo/*.deb \| grep Depends` | `linux-image-$KVER (= $KDEBVER)` |
+| kernel dep | `dpkg-deb -I out/<board>/local-repo/*.deb \| grep Depends` | `linux-image-$KVER` (`= $KDEBVER` for kmod/vendor debs; `>=` or bare allowed for prebuilt debs) |
 | index fresh | `grep -c '^Package:' out/<board>/local-repo/Packages` | equals the number of debs |
 | no stray copies | `git grep -n 'install .*\.ko' -- build-firmware.sh tools/make-flash-image.sh` | no output |
 | in the image | `dpkg -l 'quectel-pi-h1-*'` on the board | vendor + kmod debs `ii` |

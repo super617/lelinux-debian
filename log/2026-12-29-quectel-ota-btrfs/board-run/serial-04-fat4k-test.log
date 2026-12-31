@@ -1,0 +1,17 @@
+mkdir -p /mnt/tfat; dd if=/dev/zero of=/tmp/tfat.img bs=1M count=40 status=none; mkfs.vfat -F 32 -S 4096 -n t /tmp/tfat.img >/dev/null 2>&1; echo mkfs_rc=$?; mount -t vfat -o loop /tmp/tfat.img /mnt/tfat; echo mount_rc=$?; findmnt /mnt/tfat -o FSTYPE,OPTIONS; umount /mnt/tfat 2>/dev/null; rm -f /tmp/tfat.img; rmdir /mnt/tfat; echo __MARK_0__
+[?2004lmkfs_rc=0
+mount: (hint) your fstab has been modified, but systemd still uses
+       the old version; use 'systemctl daemon-reload' to reload.
+mount_rc=0
+FSTYPE OPTIONS
+vfat   rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortn
+__MARK_0__
+[?2004hroot@debian:~# dmesg | grep -i -E "FAT-fs|loop" | tail -8; echo __MARK_1__
+[?2004l[    0.022978] Calibrating delay loop (skipped), value calculated using timer frequency.. 38.40 BogoMIPS (lpj=76800)
+[    4.050914] loop: module loaded
+[   15.782412] FAT-fs (sda1): logical sector size too small for device (logical sector size = 512)
+[   15.876547] v4l2loopback driver version 0.13.2 loaded
+[   51.581358] FAT-fs (sda1): logical sector size too small for device (logical sector size = 512)
+[  100.877300] loop0: detected capacity change from 0 to 81920
+__MARK_1__
+[?2004hroot@debian:~# 

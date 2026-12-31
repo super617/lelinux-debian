@@ -1,0 +1,16 @@
+=== date ===
+Thu Dec 31 03:28:30 PM UTC 2026
+=== id ===
+uid=0(root) gid=0(root) groups=0(root)
+=== uname ===
+Linux debian 7.2.0-qcom-next-20260826 #26quecpih1 SMP PREEMPT Thu Dec 31 12:31:05 UTC 2026 aarch64 GNU/Linux
+=== findmnt ===
+btrfs rw,noatime,ssd,discard=async,space_cache=v2,subvolid=5,subvol=/
+=== ota current ===
+/
+ota_run: current_vol: <none>
+@system
+=== ls ota-meta ===
+total 16
+drwxr-xr-x 1 root root   0 Apr 13  2026 .
+drwxr-xr-x 1 root root 152 Dec 31 15:23 ..

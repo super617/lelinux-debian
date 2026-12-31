@@ -14,6 +14,10 @@
 # recipe pins QLI out of the kernel and installs the board debs from the local repo.
 {{- $snapshot := or .snapshot "" }}
 {{- $suite := or .suite "trixie" }}
+{{- $rootfsfs := or .rootfsfs "btrfs" }}
+{{- if not (or (eq $rootfsfs "ext4") (eq $rootfsfs "btrfs")) }}
+{{- fail (printf "rootfsfs must be ext4 or btrfs, got %q" $rootfsfs) }}
+{{- end }}
 {{- $extract_dbg_vmlinux := or .extract_dbg_vmlinux "false" }}
 
 # xfcedesktop, gnomedesktop, westonsession and multimedia (booleans) are
@@ -414,6 +418,10 @@ actions:
       - dosfstools
       # ext4 tools, notably e2fsck for the root filesystem
       - e2fsprogs
+{{- if eq $rootfsfs "btrfs" }}
+      # btrfs tools for the root filesystem
+      - btrfs-progs
+{{- end }}
       # defaults to "systemd-sysv"; perhaps not needed
       - init
       # Ethernet, Wi-Fi, WWAN; built-in DHCP client
@@ -872,6 +880,18 @@ actions:
   # All packages are installed by this point, so re-enable initramfs
   # generation (see "Disable initramfs generation until all packages are
   # installed" above) and generate it once here, for every installed kernel.
+{{- if eq $rootfsfs "btrfs" }}
+  - action: run
+    description: Ensure btrfs is in the initramfs module list
+    chroot: true
+    command: |
+      set -eux
+      mkdir -p /etc/initramfs-tools
+      if ! grep -qx btrfs /etc/initramfs-tools/modules 2>/dev/null; then
+          printf 'btrfs\n' >> /etc/initramfs-tools/modules
+      fi
+{{- end }}
+
   - action: run
     description: Generate the initramfs for all installed kernels
     chroot: true

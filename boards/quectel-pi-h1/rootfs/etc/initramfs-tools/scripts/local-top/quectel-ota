@@ -1,0 +1,15 @@
+#!/bin/sh
+# initramfs local-top selector: picks the btrfs subvolume root and sets ROOTFLAGS.
+# Runs as a subprocess; results reach stock local via /conf/param.conf.
+
+case "${1:-}" in
+prereqs)
+	# No prerequisites: depends only on the kernel btrfs driver and busybox.
+	echo ""
+	exit 0
+	;;
+esac
+
+IMPL="${OTA_INITRAMFS_IMPL:-/usr/lib/quectel-ota/ota-initramfs}"
+[ -x "$IMPL" ] && "$IMPL" "$@"
+exit 0

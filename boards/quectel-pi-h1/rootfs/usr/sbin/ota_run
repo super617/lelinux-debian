@@ -1,0 +1,669 @@
+#!/bin/sh
+# quectel-ota control tool: btrfs subvolume boot/rollback helpers.
+# Metadata lives on the btrfs top-level (subvolid=5); see 03-integration-plan.md.
+
+OTA_CONFIG="${OTA_CONFIG:-/etc/default/quectel-ota}"
+: "${SYS_PARTLABEL:=system}"
+: "${ESP_PARTLABEL:=efi}"
+: "${ESP_MOUNT:=/boot/efi}"
+: "${ESP_UKI_NAME:=linux-qcm6490-idp.efi}"
+: "${OTA_META_DIR:=ota-meta}"
+: "${TOP_MOUNT:=/mnt/ota-top}"
+: "${INIT_SUBVOL:=@system}"
+: "${BACKUP_SUBVOL:=@backup}"
+: "${BOOT_FAIL_THRESHOLD:=3}"
+: "${STATE_DIR:=/var/lib/quectel-ota}"
+
+if [ -f "$OTA_CONFIG" ]; then
+	# shellcheck disable=SC1090
+	. "$OTA_CONFIG"
+fi
+
+OTA_SYS_DEV="${OTA_SYS_DEV:-/dev/disk/by-partlabel/$SYS_PARTLABEL}"
+OTA_ESP_DEV="${OTA_ESP_DEV:-/dev/disk/by-partlabel/$ESP_PARTLABEL}"
+OTA_PROC_MOUNTS="${OTA_PROC_MOUNTS:-/proc/mounts}"
+OTA_REBOOT_CMD="${OTA_REBOOT_CMD:-reboot}"
+OTA_ROOT_DIR="${OTA_ROOT_DIR:-/}"
+OTA_NO_REBOOT="${OTA_NO_REBOOT:-0}"
+
+TOP_MOUNTED=0
+ESP_MOUNTED=0
+META=""
+INIT_STAGE_UKI=""
+
+info()
+{
+	echo "ota_run: $*"
+}
+
+die()
+{
+	echo "ota_run: error: $*" >&2
+	exit 1
+}
+
+cleanup()
+{
+	if [ "${ESP_MOUNTED:-0}" = 1 ]; then
+		umount "$ESP_MOUNT" 2>/dev/null || true
+		ESP_MOUNTED=0
+	fi
+	if [ "${TOP_MOUNTED:-0}" = 1 ]; then
+		umount "$TOP_MOUNT" 2>/dev/null || true
+		TOP_MOUNTED=0
+	fi
+}
+trap cleanup EXIT INT TERM HUP
+
+is_mounted()
+{
+	local _dir="$1"
+	[ -r "$OTA_PROC_MOUNTS" ] || return 1
+	while read -r _d _m _r; do
+		[ "$_m" = "$_dir" ] && return 0
+	done < "$OTA_PROC_MOUNTS"
+	return 1
+}
+
+trim()
+{
+	printf '%s' "$1" | tr -d ' \t\r\n'
+}
+
+valid_vol_name()
+{
+	case "$1" in
+	@)
+		return 1
+		;;
+	@*)
+		;;
+	*)
+		return 1
+		;;
+	esac
+	case "${1#@}" in
+	*[!A-Za-z0-9._-]*)
+		return 1
+		;;
+	esac
+	return 0
+}
+
+root_path()
+{
+	local _rel="/${1#/}"
+	if [ "$OTA_ROOT_DIR" = "/" ]; then
+		echo "$_rel"
+	else
+		echo "${OTA_ROOT_DIR%/}$_rel"
+	fi
+}
+
+md5_file()
+{
+	md5sum "$1" 2>/dev/null | {
+		read -r _h _rest
+		echo "$_h"
+	}
+}
+
+mount_top()
+{
+	if [ "$TOP_MOUNTED" = 1 ]; then
+		return 0
+	fi
+	mkdir -p "$TOP_MOUNT" || die "cannot create $TOP_MOUNT"
+	if ! is_mounted "$TOP_MOUNT"; then
+		mount -t btrfs -o subvolid=5 "$OTA_SYS_DEV" "$TOP_MOUNT" ||
+			die "failed to mount top-level of $OTA_SYS_DEV at $TOP_MOUNT"
+		TOP_MOUNTED=1
+	fi
+	META="$TOP_MOUNT/$OTA_META_DIR"
+}
+
+try_mount_esp()
+{
+	if [ "$ESP_MOUNTED" = 1 ]; then
+		return 0
+	fi
+	if is_mounted "$ESP_MOUNT"; then
+		return 0
+	fi
+	mkdir -p "$ESP_MOUNT" || return 1
+	mount -t vfat "$OTA_ESP_DEV" "$ESP_MOUNT" || return 1
+	ESP_MOUNTED=1
+	return 0
+}
+
+mount_esp()
+{
+	try_mount_esp || die "failed to mount ESP $OTA_ESP_DEV at $ESP_MOUNT"
+}
+
+meta_read()
+{
+	local _f="$META/$1"
+	local _v
+	[ -f "$_f" ] || return 0
+	IFS= read -r _v < "$_f" || true
+	trim "$_v"
+}
+
+meta_write()
+{
+	local _f="$META/$1"
+	local _t="$_f.tmp.$$"
+	printf '%s\n' "$2" > "$_t" || { rm -f "$_t"; return 1; }
+	sync
+	mv -f "$_t" "$_f" || { rm -f "$_t"; return 1; }
+	sync
+	return 0
+}
+
+current_root_subvol()
+{
+	local _opts="" _d _m _t _opt _f _p _oldifs _o _v
+	[ -r "$OTA_PROC_MOUNTS" ] || return 0
+	while read -r _d _m _t _opt _f _p; do
+		if [ "$_m" = "/" ]; then
+			_opts="$_opt"
+			break
+		fi
+	done < "$OTA_PROC_MOUNTS"
+	[ -n "$_opts" ] || return 0
+	_oldifs="$IFS"
+	IFS=,
+	for _o in $_opts; do
+		case "$_o" in
+		subvol=*)
+			_v="${_o#subvol=}"
+			IFS="$_oldifs"
+			echo "${_v#/}"
+			return 0
+			;;
+		esac
+	done
+	IFS="$_oldifs"
+	return 0
+}
+
+remove_subvol_or_dir()
+{
+	local _p="$1"
+	[ -e "$_p" ] || return 0
+	if [ "$(stat -c %i "$_p" 2>/dev/null)" = 256 ]; then
+		command -v btrfs >/dev/null 2>&1 || {
+			info "btrfs command not found; cannot delete subvolume $_p"
+			return 1
+		}
+		btrfs subvolume delete "$_p" >/dev/null 2>&1 || {
+			info "failed to delete subvolume $_p"
+			return 1
+		}
+		return 0
+	fi
+	rm -rf "$_p"
+}
+
+write_esp_uki()
+{
+	local _src="$1"
+	local _dst="$ESP_MOUNT/EFI/Linux/$ESP_UKI_NAME"
+	local _want _tmp _got
+	[ -f "$_src" ] || {
+		info "UKI backup source missing: $_src"
+		return 1
+	}
+	_want=$(md5_file "$_src")
+	[ -n "$_want" ] || {
+		info "cannot hash $_src"
+		return 1
+	}
+	mount_esp
+	mkdir -p "$ESP_MOUNT/EFI/Linux" || {
+		info "cannot create EFI/Linux on ESP"
+		return 1
+	}
+	_tmp="${_dst}.tmp.$$"
+	cp "$_src" "$_tmp" || {
+		rm -f "$_tmp"
+		info "failed to copy UKI to $_tmp"
+		return 1
+	}
+	_got=$(md5_file "$_tmp")
+	if [ "$_got" != "$_want" ]; then
+		rm -f "$_tmp"
+		info "UKI copy checksum mismatch"
+		return 1
+	fi
+	sync
+	mv -f "$_tmp" "$_dst" || {
+		rm -f "$_tmp"
+		info "failed to replace $_dst"
+		return 1
+	}
+	sync
+	_got=$(md5_file "$_dst")
+	[ "$_got" = "$_want" ] || {
+		info "UKI checksum mismatch after replace"
+		return 1
+	}
+	info "UKI written to $_dst (md5 $_want)"
+}
+
+sync_esp_uki_to_state_dir()
+{
+	local _dir="$1"
+	local _src="${2:-}"
+	local _target="$_dir/current.efi"
+	local _esp _h
+	if [ -s "$_target" ]; then
+		return 0
+	fi
+	if [ -n "$_src" ]; then
+		_esp="$_src"
+	else
+		mount_esp
+		_esp="$ESP_MOUNT/EFI/Linux/$ESP_UKI_NAME"
+		if [ ! -f "$_esp" ]; then
+			info "warning: ESP UKI $_esp not found"
+			return 1
+		fi
+	fi
+	mkdir -p "$_dir" || return 1
+	cp "$_esp" "$_target.tmp.$$" || {
+		rm -f "$_target.tmp.$$"
+		return 1
+	}
+	sync
+	mv -f "$_target.tmp.$$" "$_target" || return 1
+	_h=$(md5_file "$_target")
+	[ -n "$_h" ] || return 1
+	printf '%s\n' "$_h" > "$_target.md5.tmp.$$" || return 1
+	sync
+	mv -f "$_target.md5.tmp.$$" "$_target.md5" || return 1
+	sync
+	return 0
+}
+
+copy_top_level_content()
+{
+	local _src="$1"
+	local _dst="$2"
+	local _top_rel="${TOP_MOUNT#/}"
+	command -v tar >/dev/null 2>&1 || {
+		info "tar not found; cannot copy top-level into $INIT_SUBVOL"
+		return 1
+	}
+	# Skip the secondary top-level mountpoint itself to avoid recursing into it.
+	set -- -C "$_src" --one-file-system \
+		--exclude="./$INIT_SUBVOL" \
+		--exclude="./$BACKUP_SUBVOL" \
+		--exclude="./$OTA_META_DIR"
+	if [ -n "$_top_rel" ] && [ "$TOP_MOUNT" != "/" ]; then
+		set -- "$@" --exclude="./$_top_rel"
+	fi
+	tar "$@" -cf - . | tar -C "$_dst" -xpf -
+	return $?
+}
+
+init_cleanup_partial()
+{
+	if [ -n "$INIT_STAGE_UKI" ]; then
+		rm -f "$INIT_STAGE_UKI"
+		INIT_STAGE_UKI=""
+	fi
+	[ -z "$(meta_read current_vol)" ] || return 0
+	[ -z "$(current_root_subvol)" ] || return 0
+	remove_subvol_or_dir "$TOP_MOUNT/$INIT_SUBVOL" >/dev/null 2>&1 || true
+	remove_subvol_or_dir "$TOP_MOUNT/$BACKUP_SUBVOL" >/dev/null 2>&1 || true
+}
+
+init_mark_failed()
+{
+	local msg="$1"
+	init_cleanup_partial
+	printf 'failed: %s\n' "$msg" > "$META/init_failed.tmp.$$" 2>/dev/null &&
+		sync &&
+		mv -f "$META/init_failed.tmp.$$" "$META/init_failed" 2>/dev/null || true
+	sync 2>/dev/null || true
+	die "$msg"
+}
+
+cmd_init()
+{
+	local _force=0
+	local _cur _snap
+	[ "${1:-}" = "--force" ] && _force=1
+
+	mount_top
+	mkdir -p "$META" || die "cannot create $META"
+
+	_cur=$(meta_read current_vol)
+	if [ -n "$_cur" ]; then
+		if [ -z "$(current_root_subvol)" ]; then
+			info "already initialized (current_vol=$_cur); reboot to switch away from top-level"
+		else
+			info "already initialized: current_vol=$_cur"
+		fi
+		return 0
+	fi
+
+	if [ -n "$(current_root_subvol)" ]; then
+		die "root is a btrfs subvolume but current_vol is missing; refusing to init"
+	fi
+
+	if [ -f "$META/init_failed" ]; then
+		if [ "$_force" = 1 ]; then
+			rm -f "$META/init_failed"
+		else
+			info "previous init failed ($META/init_failed); remove it or run 'ota_run init --force'"
+			return 0
+		fi
+	fi
+
+	remove_subvol_or_dir "$TOP_MOUNT/$INIT_SUBVOL" || init_mark_failed "cannot remove stale $INIT_SUBVOL"
+	remove_subvol_or_dir "$TOP_MOUNT/$BACKUP_SUBVOL" || init_mark_failed "cannot remove stale $BACKUP_SUBVOL"
+
+	# Validate and stage the ESP UKI before creating any subvolume.
+	try_mount_esp || init_mark_failed "failed to mount ESP $OTA_ESP_DEV at $ESP_MOUNT"
+	_init_uki="$ESP_MOUNT/EFI/Linux/$ESP_UKI_NAME"
+	[ -f "$_init_uki" ] || init_mark_failed "ESP UKI missing: $_init_uki"
+	INIT_STAGE_UKI="$META/init_uki.$$"
+	cp "$_init_uki" "$INIT_STAGE_UKI" || init_mark_failed "cannot stage ESP UKI"
+	[ -n "$(md5_file "$INIT_STAGE_UKI")" ] || init_mark_failed "cannot hash ESP UKI"
+	[ "$(md5_file "$_init_uki")" = "$(md5_file "$INIT_STAGE_UKI")" ] ||
+		init_mark_failed "ESP UKI staged copy checksum mismatch"
+
+	_snap=0
+	if command -v btrfs >/dev/null 2>&1; then
+		if btrfs subvolume snapshot "$TOP_MOUNT" "$TOP_MOUNT/$INIT_SUBVOL" >/dev/null 2>&1 &&
+			[ -d "$TOP_MOUNT/$INIT_SUBVOL" ]; then
+			_snap=1
+		fi
+	fi
+	if [ "$_snap" != 1 ]; then
+		info "top-level snapshot unavailable; creating $INIT_SUBVOL and copying"
+		remove_subvol_or_dir "$TOP_MOUNT/$INIT_SUBVOL" >/dev/null 2>&1 || true
+		command -v btrfs >/dev/null 2>&1 || init_mark_failed "btrfs command not found"
+		btrfs subvolume create "$TOP_MOUNT/$INIT_SUBVOL" >/dev/null 2>&1 ||
+			init_mark_failed "cannot create subvolume $INIT_SUBVOL"
+		copy_top_level_content "$TOP_MOUNT" "$TOP_MOUNT/$INIT_SUBVOL" ||
+			init_mark_failed "failed to copy top-level content into $INIT_SUBVOL"
+	fi
+
+	if [ ! -f "$TOP_MOUNT/$INIT_SUBVOL/etc/os-release" ] &&
+		[ ! -e "$TOP_MOUNT/$INIT_SUBVOL/usr/lib/systemd/systemd" ]; then
+		init_mark_failed "initialized $INIT_SUBVOL looks incomplete"
+	fi
+
+	rm -rf "$TOP_MOUNT/$INIT_SUBVOL/$OTA_META_DIR" ||
+		init_mark_failed "cannot remove $OTA_META_DIR from $INIT_SUBVOL"
+
+	sync_esp_uki_to_state_dir "$TOP_MOUNT/$INIT_SUBVOL/${STATE_DIR#/}" "$INIT_STAGE_UKI" ||
+		init_mark_failed "cannot back up ESP UKI into $INIT_SUBVOL${STATE_DIR}"
+	rm -f "$INIT_STAGE_UKI"
+	INIT_STAGE_UKI=""
+
+	command -v btrfs >/dev/null 2>&1 || init_mark_failed "btrfs command not found"
+	btrfs subvolume snapshot "$TOP_MOUNT/$INIT_SUBVOL" "$TOP_MOUNT/$BACKUP_SUBVOL" >/dev/null 2>&1 ||
+		init_mark_failed "cannot create $BACKUP_SUBVOL snapshot"
+
+	rm -f "$TOP_MOUNT/$BACKUP_SUBVOL/restore_flag"
+	rm -f "$META/boot_attempts" "$META/boot_fail_vol"
+
+	meta_write current_vol "$INIT_SUBVOL" || init_mark_failed "cannot write current_vol"
+	sync
+	info "initialized: current_vol=$INIT_SUBVOL, backup=$BACKUP_SUBVOL"
+
+	if [ "$OTA_NO_REBOOT" = 1 ]; then
+		info "reboot skipped (OTA_NO_REBOOT=1)"
+	else
+		info "rebooting into $INIT_SUBVOL"
+		$OTA_REBOOT_CMD
+	fi
+	return 0
+}
+
+cmd_current()
+{
+	local _sub
+	_sub=$(current_root_subvol)
+	if [ -n "$_sub" ]; then
+		echo "/$_sub"
+	else
+		echo "/"
+	fi
+	return 0
+}
+
+cmd_list()
+{
+	local _cur _found _d _b
+	mount_top
+	_cur=$(meta_read current_vol)
+	info "current_vol: ${_cur:-<none>}"
+	_found=0
+	for _d in "$TOP_MOUNT"/@*; do
+		[ -d "$_d" ] || continue
+		_b="${_d##*/}"
+		_found=1
+		case "$_b" in
+		"$_cur")
+			echo "$_b (current)"
+			;;
+		"$BACKUP_SUBVOL")
+			echo "$_b (backup)"
+			;;
+		*)
+			echo "$_b"
+			;;
+		esac
+	done
+	[ "$_found" = 1 ] || info "(no subvolumes)"
+	[ -f "$META/boot_attempts" ] && info "boot_attempts: $(meta_read boot_attempts)"
+	[ -f "$META/boot_fail_vol" ] && info "boot_fail_vol: $(meta_read boot_fail_vol)"
+	[ -f "$META/init_failed" ] && info "init_failed: yes"
+	return 0
+}
+
+cmd_backup()
+{
+	local _cur
+	mount_top
+	_cur=$(meta_read current_vol)
+	valid_vol_name "$_cur" || die "no valid current_vol; run 'ota_run init' first"
+	[ "$_cur" != "$BACKUP_SUBVOL" ] || die "current_vol points at $BACKUP_SUBVOL"
+	[ -d "$TOP_MOUNT/$_cur" ] || die "current subvolume $_cur is missing"
+
+	sync_esp_uki_to_state_dir "$TOP_MOUNT/$_cur/${STATE_DIR#/}" ||
+		die "cannot ensure UKI backup in $_cur$STATE_DIR"
+
+	remove_subvol_or_dir "$TOP_MOUNT/$BACKUP_SUBVOL" ||
+		die "cannot remove old $BACKUP_SUBVOL"
+	command -v btrfs >/dev/null 2>&1 || die "btrfs command not found (install btrfs-progs)"
+	btrfs subvolume snapshot "$TOP_MOUNT/$_cur" "$TOP_MOUNT/$BACKUP_SUBVOL" >/dev/null ||
+		die "snapshot $_cur -> $BACKUP_SUBVOL failed"
+	rm -f "$TOP_MOUNT/$BACKUP_SUBVOL/restore_flag"
+	sync
+	info "backup refreshed: $BACKUP_SUBVOL <- $_cur"
+}
+
+restore_from_backup()
+{
+	local _target _src _uki
+	_target=$(meta_read current_vol)
+	if ! valid_vol_name "$_target" || [ "$_target" = "$BACKUP_SUBVOL" ]; then
+		info "no valid non-backup current_vol target for restore"
+		return 1
+	fi
+	_src="$TOP_MOUNT/$BACKUP_SUBVOL"
+	[ -d "$_src" ] || {
+		info "backup subvolume $BACKUP_SUBVOL is missing"
+		return 1
+	}
+	command -v btrfs >/dev/null 2>&1 || {
+		info "btrfs command not found"
+		return 1
+	}
+	if [ -e "$TOP_MOUNT/$_target" ]; then
+		remove_subvol_or_dir "$TOP_MOUNT/$_target" || return 1
+	fi
+	btrfs subvolume snapshot "$_src" "$TOP_MOUNT/$_target" >/dev/null || {
+		info "snapshot $BACKUP_SUBVOL -> $_target failed"
+		return 1
+	}
+	rm -f "$TOP_MOUNT/$_target/restore_flag"
+	_uki="$_src/${STATE_DIR#/}/current.efi"
+	if [ -f "$_uki" ]; then
+		write_esp_uki "$_uki" || return 1
+	else
+		info "warning: no UKI backup at $_uki; ESP UKI left unchanged"
+	fi
+	rm -f "$META/boot_attempts" "$META/boot_fail_vol"
+	meta_write current_vol "$_target" || return 1
+	sync
+	info "restored $_target from $BACKUP_SUBVOL"
+	return 0
+}
+
+cmd_restore()
+{
+	mount_top
+	restore_from_backup || die "restore from $BACKUP_SUBVOL failed"
+}
+
+cmd_rollback()
+{
+	[ $# -eq 1 ] || die "usage: ota_run rollback <vol>"
+	local _vol _uki
+	_vol=$(trim "$1")
+	valid_vol_name "$_vol" || die "invalid subvolume name '$_vol'"
+	[ "$_vol" != "$BACKUP_SUBVOL" ] || die "refusing to roll back to $BACKUP_SUBVOL"
+	mount_top
+	[ -d "$TOP_MOUNT/$_vol" ] || die "subvolume $_vol does not exist"
+	_uki="$TOP_MOUNT/$_vol/${STATE_DIR#/}/current.efi"
+	[ -f "$_uki" ] || die "missing UKI backup $_uki; refusing rollback"
+	write_esp_uki "$_uki" || die "UKI restore failed"
+	rm -f "$TOP_MOUNT/$_vol/restore_flag"
+	rm -f "$META/boot_attempts" "$META/boot_fail_vol"
+	meta_write current_vol "$_vol" || die "cannot write current_vol"
+	sync
+	info "current_vol set to $_vol (reboot to switch)"
+}
+
+cmd_delete()
+{
+	[ $# -eq 1 ] || die "usage: ota_run delete <vol>"
+	local _vol _cur
+	_vol=$(trim "$1")
+	valid_vol_name "$_vol" || die "invalid subvolume name '$_vol'"
+	mount_top
+	_cur=$(meta_read current_vol)
+	[ "$_vol" != "$_cur" ] || die "refusing to delete current_vol $_vol"
+	[ "$_vol" != "$INIT_SUBVOL" ] || die "refusing to delete $INIT_SUBVOL"
+	[ "$_vol" != "$BACKUP_SUBVOL" ] || die "refusing to delete $BACKUP_SUBVOL"
+	[ -e "$TOP_MOUNT/$_vol" ] || die "subvolume $_vol does not exist"
+	remove_subvol_or_dir "$TOP_MOUNT/$_vol" || die "failed to delete $_vol"
+	sync
+	info "deleted $_vol"
+}
+
+cmd_boot_confirm()
+{
+	local _sub
+	_sub=$(current_root_subvol)
+	if [ -z "$_sub" ]; then
+		info "root is btrfs top-level; leaving first-boot init to quectel-ota-init"
+		return 0
+	fi
+
+	if [ "$_sub" = "$BACKUP_SUBVOL" ]; then
+		info "root is $BACKUP_SUBVOL; restoring previous target"
+		mount_top
+		restore_from_backup || die "restore from $BACKUP_SUBVOL failed"
+		sync
+		if [ "$OTA_NO_REBOOT" = 1 ]; then
+			info "reboot skipped (OTA_NO_REBOOT=1)"
+		else
+			info "rebooting after restore"
+			$OTA_REBOOT_CMD
+		fi
+		return 0
+	fi
+
+	mount_top
+	rm -f "$META/boot_attempts" "$META/boot_fail_vol"
+	rm -f "$(root_path /restore_flag)"
+	sync
+	if sync_esp_uki_to_state_dir "$(root_path "$STATE_DIR")" >/dev/null 2>&1; then
+		:
+	else
+		info "warning: could not refresh UKI backup in $(root_path "$STATE_DIR")"
+	fi
+	info "boot confirmed for $_sub"
+}
+
+cmd_upgrade()
+{
+	echo "ota_run: upgrade is not implemented yet (Stage 3 payload support pending)" >&2
+	exit 1
+}
+
+usage()
+{
+	cat <<'EOF'
+Usage: ota_run <command>
+
+Commands:
+  current                 Show the subvolume of the running root
+  list                    List subvolumes and boot metadata on the top-level
+  init [--force]          First-boot conversion: create @system and @backup
+  backup                  Refresh @backup from current_vol
+  restore                 Rebuild current_vol from @backup and restore UKI
+  rollback <vol>          Switch current_vol to <vol> and restore its UKI
+  delete <vol>            Delete a subvolume (not current/@system/@backup)
+  boot-confirm            Confirm a successful boot or restore from @backup
+  upgrade                 Not implemented in this stage
+EOF
+}
+
+cmd="${1:-}"
+[ $# -gt 0 ] && shift
+case "$cmd" in
+current)
+	cmd_current
+	;;
+list)
+	cmd_list
+	;;
+init)
+	cmd_init "$@"
+	;;
+backup)
+	cmd_backup
+	;;
+restore)
+	cmd_restore
+	;;
+rollback)
+	cmd_rollback "$@"
+	;;
+delete)
+	cmd_delete "$@"
+	;;
+boot-confirm)
+	cmd_boot_confirm
+	;;
+upgrade)
+	cmd_upgrade
+	;;
+-h|--help|help)
+	usage
+	;;
+*)
+	usage >&2
+	exit 2
+	;;
+esac

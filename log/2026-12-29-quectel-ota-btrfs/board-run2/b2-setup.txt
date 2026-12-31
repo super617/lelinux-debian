@@ -1,0 +1,28 @@
+===== B2 setup =====
+Thu Dec 31 03:36:23 PM UTC 2026
++ ota_run backup
+ota_run: backup refreshed: @backup <- @system
++ mkdir -p /mnt/ota-top
++ mount -t btrfs -o subvolid=5 /dev/disk/by-partlabel/system /mnt/ota-top
++ btrfs subvolume snapshot /mnt/ota-top/@system /mnt/ota-top/@vtest
+Create snapshot of '/mnt/ota-top/@system' in '/mnt/ota-top/@vtest'
++ touch /mnt/ota-top/@vtest/restore_flag
++ ls -l /mnt/ota-top/@vtest/restore_flag
+-rw-rw-rw- 1 root root 0 Dec 31 15:36 /mnt/ota-top/@vtest/restore_flag
++ printf @vtest\n
++ sync
++ mv -f /mnt/ota-top/ota-meta/current_vol.tmp /mnt/ota-top/ota-meta/current_vol
++ sync
++ cat /mnt/ota-top/ota-meta/current_vol
+@vtest
++ ls -la /mnt/ota-top/ota-meta
+total 20
+drwxr-xr-x 1 root root  22 Dec 31 15:36 .
+drwxr-xr-x 1 root root 178 Dec 31 15:36 ..
+-rw-rw-rw- 1 root root   7 Dec 31 15:36 current_vol
++ btrfs subvolume list /mnt/ota-top
+ID 256 gen 48 top level 5 path @system
+ID 258 gen 47 top level 5 path @backup
+ID 259 gen 49 top level 5 path @vtest
++ sync
++ umount /mnt/ota-top

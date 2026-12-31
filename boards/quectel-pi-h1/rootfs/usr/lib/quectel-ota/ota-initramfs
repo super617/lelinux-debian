@@ -1,0 +1,246 @@
+#!/bin/sh
+# Initramfs btrfs subvolume selector for the quectel-ota boot/rollback loop:
+# reads top-level ota-meta, applies fail thresholds, writes /conf/param.conf.
+
+: "${SYS_PARTLABEL:=system}"
+: "${OTA_META_DIR:=ota-meta}"
+: "${TOP_MOUNT:=/mnt/ota-top}"
+: "${INIT_SUBVOL:=@system}"
+: "${BACKUP_SUBVOL:=@backup}"
+: "${BOOT_FAIL_THRESHOLD:=3}"
+
+OTA_CONFIG="${OTA_CONFIG:-/etc/default/quectel-ota}"
+if [ -f "$OTA_CONFIG" ]; then
+	# shellcheck disable=SC1090
+	. "$OTA_CONFIG"
+fi
+
+DEV="${OTA_SYS_DEV:-/dev/disk/by-partlabel/$SYS_PARTLABEL}"
+TOP="${OTA_TOP:-$TOP_MOUNT}"
+PARAM="${OTA_PARAM_CONF:-/conf/param.conf}"
+WAIT="${OTA_WAIT_SECS:-20}"
+PROC_MOUNTS="${OTA_PROC_MOUNTS:-/proc/mounts}"
+
+TOP_MOUNTED=0
+
+kmsg()
+{
+	if [ "${OTA_KMSG_DISABLE:-0}" = 1 ]; then
+		echo "quectel-ota: $*"
+		return 0
+	fi
+	if [ -e /dev/kmsg ]; then
+		echo "quectel-ota: $*" > /dev/kmsg 2>/dev/null || echo "quectel-ota: $*"
+	else
+		echo "quectel-ota: $*"
+	fi
+}
+
+umount_top()
+{
+	if [ "${TOP_MOUNTED:-0}" = 1 ]; then
+		umount "$TOP" 2>/dev/null || true
+		TOP_MOUNTED=0
+	fi
+}
+trap umount_top EXIT INT TERM HUP
+
+is_mounted()
+{
+	local _dir="$1"
+	local _d _m _r
+	[ -r "$PROC_MOUNTS" ] || return 1
+	while read -r _d _m _r; do
+		[ "$_m" = "$_dir" ] && return 0
+	done < "$PROC_MOUNTS"
+	return 1
+}
+
+valid_name()
+{
+	case "$1" in
+	@)
+		return 1
+		;;
+	@*)
+		;;
+	*)
+		return 1
+		;;
+	esac
+	case "${1#@}" in
+	*[!A-Za-z0-9._-]*)
+		return 1
+		;;
+	esac
+	return 0
+}
+
+trim()
+{
+	printf '%s' "$1" | tr -d ' \t\r\n'
+}
+
+read_num()
+{
+	local _v=""
+	[ -f "$1" ] || {
+		echo 0
+		return 0
+	}
+	IFS= read -r _v < "$1" || true
+	_v=$(trim "$_v")
+	case "$_v" in
+	''|*[!0-9]*)
+		_v=0
+		;;
+	esac
+	echo "$_v"
+}
+
+write_meta()
+{
+	local _f="$META/$1"
+	local _t="$_f.tmp.$$"
+	local _content="$2"
+	printf '%s\n' "$_content" > "$_t" || { rm -f "$_t"; return 1; }
+	sync
+	mv -f "$_t" "$_f" || { rm -f "$_t"; return 1; }
+	sync
+	return 0
+}
+
+TARGET=""
+select_fallback()
+{
+	local _reason="$1"
+	local _exclude="${2:-}"
+	kmsg "fallback: $_reason"
+	if [ -d "$TOP/$BACKUP_SUBVOL" ] && [ "$BACKUP_SUBVOL" != "$_exclude" ]; then
+		TARGET="$BACKUP_SUBVOL"
+		return 0
+	fi
+	if [ -d "$TOP/$INIT_SUBVOL" ] && [ "$INIT_SUBVOL" != "$_exclude" ]; then
+		TARGET="$INIT_SUBVOL"
+		return 0
+	fi
+	TARGET=""
+	return 1
+}
+
+if [ ! -e "$DEV" ] && [ "$WAIT" != 0 ]; then
+	kmsg "waiting up to ${WAIT}s for $DEV"
+	_i=0
+	while [ ! -e "$DEV" ] && [ "$_i" -lt "$WAIT" ]; do
+		sleep 1
+		_i=$((_i + 1))
+	done
+fi
+
+if [ ! -e "$DEV" ]; then
+	kmsg "device $DEV not found; leaving stock mount untouched"
+	exit 0
+fi
+
+mkdir -p "$TOP" 2>/dev/null || {
+	kmsg "cannot create $TOP; leaving stock mount untouched"
+	exit 0
+}
+
+if is_mounted "$TOP"; then
+	TOP_MOUNTED=0
+else
+	if ! mount -t btrfs -o subvolid=5 "$DEV" "$TOP"; then
+		kmsg "top-level mount of $DEV failed; leaving stock mount untouched"
+		exit 0
+	fi
+	TOP_MOUNTED=1
+fi
+
+META="$TOP/$OTA_META_DIR"
+
+VOL=""
+if [ -f "$META/current_vol" ]; then
+	IFS= read -r VOL < "$META/current_vol" || true
+	VOL=$(trim "$VOL")
+fi
+
+if [ -z "$VOL" ]; then
+	kmsg "no current_vol on top-level (first boot); leaving stock mount untouched"
+	exit 0
+fi
+
+THRESHOLD="$BOOT_FAIL_THRESHOLD"
+case "$THRESHOLD" in
+''|*[!0-9]*|0)
+	THRESHOLD=3
+	;;
+esac
+
+if ! valid_name "$VOL"; then
+	kmsg "invalid current_vol '$VOL'"
+	select_fallback "invalid current_vol" || {
+		kmsg "no usable fallback subvolume; using top-level"
+		exit 0
+	}
+elif [ ! -d "$TOP/$VOL" ]; then
+	kmsg "current_vol $VOL is missing on top-level"
+	select_fallback "missing subvolume $VOL" "$VOL" || {
+		kmsg "no usable fallback subvolume; using top-level"
+		exit 0
+	}
+else
+	RESTORE_FLAG=0
+	[ -f "$TOP/$VOL/restore_flag" ] && RESTORE_FLAG=1
+
+	FAIL_VOL=""
+	if [ -f "$META/boot_fail_vol" ]; then
+		IFS= read -r FAIL_VOL < "$META/boot_fail_vol" || true
+		FAIL_VOL=$(trim "$FAIL_VOL")
+	fi
+
+	ATTEMPTS=$(read_num "$META/boot_attempts")
+
+	if [ "$RESTORE_FLAG" = 1 ]; then
+		kmsg "restore_flag present in $VOL; selecting recovery subvolume"
+		select_fallback "restore_flag in $VOL" "$VOL" || {
+			kmsg "no recovery subvolume available; using top-level"
+			exit 0
+		}
+	elif [ -n "$FAIL_VOL" ] && [ "$FAIL_VOL" = "$VOL" ]; then
+		kmsg "boot_fail_vol matches $VOL; selecting recovery subvolume"
+		select_fallback "boot_fail_vol=$VOL" "$VOL" || {
+			kmsg "no recovery subvolume available; using top-level"
+			exit 0
+		}
+	elif [ $((ATTEMPTS + 1)) -ge "$THRESHOLD" ]; then
+		write_meta boot_fail_vol "$VOL" || kmsg "warning: cannot write boot_fail_vol"
+		write_meta boot_attempts 0 || kmsg "warning: cannot reset boot_attempts"
+		kmsg "boot attempts threshold reached for $VOL (attempts=$ATTEMPTS threshold=$THRESHOLD); marking failed"
+		select_fallback "boot attempts exceeded for $VOL" "$VOL" || {
+			kmsg "no recovery subvolume available; using top-level"
+			exit 0
+		}
+	else
+		NEW_ATTEMPTS=$((ATTEMPTS + 1))
+		write_meta boot_attempts "$NEW_ATTEMPTS" || kmsg "warning: cannot write boot_attempts"
+		TARGET="$VOL"
+		kmsg "booting subvolume $VOL (attempt $NEW_ATTEMPTS/$THRESHOLD)"
+	fi
+fi
+
+if [ -n "$TARGET" ]; then
+	mkdir -p "${PARAM%/*}" 2>/dev/null || true
+	_tmp="$PARAM.tmp.$$"
+	if printf 'ROOTFLAGS="-o subvol=%s"\nROOTFSTYPE=btrfs\n' "$TARGET" > "$_tmp" &&
+		sync && mv -f "$_tmp" "$PARAM"; then
+		kmsg "selected subvolume $TARGET"
+	else
+		rm -f "$_tmp" 2>/dev/null || true
+		kmsg "failed to write $PARAM; leaving stock mount untouched"
+	fi
+else
+	kmsg "no subvolume selected; using btrfs top-level"
+fi
+
+exit 0

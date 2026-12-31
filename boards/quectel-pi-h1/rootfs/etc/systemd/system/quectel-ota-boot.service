@@ -1,0 +1,12 @@
+[Unit]
+Description=Confirm quectel OTA boot or restore from backup subvolume
+After=local-fs.target quectel-ota-init.service
+Before=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/ota_run boot-confirm
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

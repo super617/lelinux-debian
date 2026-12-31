@@ -52,6 +52,16 @@ _q_valid_version() {
 
 _q_cfg_line() { printf "%s='%s'\n" "$1" "$2"; }
 
+# _q_rootfs_fs: resolve ROOTFS_FS (env > config.env > default) in a subshell.
+_q_rootfs_fs() {
+    (
+        if [ -f "$QSDK_ROOT/config.env" ]; then
+            . "$QSDK_ROOT/config.env"
+        fi
+        printf '%s' "${ROOTFS_FS:-btrfs}"
+    )
+}
+
 # _q_out_dir <board>: artifact root for the configured OS dimension.
 _q_out_dir() {
     local board="$1" os_dim
@@ -181,7 +191,7 @@ buildconfig()
 
 buildenv()
 {
-    local os_dim board os_label out_dir
+    local os_dim board os_label out_dir rootfs_fs
     if [ ! -f "$QSDK_CONFIG_FILE" ]; then
         _q_err "no build configuration ($QSDK_CONFIG_FILE)"
         _q_err "run 'buildconfig <ProjectName> <FirmwareVersion> [DEBIAN|LINUX|UBUNTU] [STD|DBG]'"
@@ -189,6 +199,7 @@ buildenv()
     fi
     os_dim=$(_q_cfg_get QUECTEL_OS_DIM)
     board=$(_q_cfg_get QUECTEL_BOARD)
+    rootfs_fs=$(_q_rootfs_fs)
     if [ "$os_dim" = "UBUNTU" ]; then
         os_label="Ubuntu 26.04 resolute arm64 rootfs"
         out_dir="$QSDK_ROOT/out/${board}-ubuntu26.04"
@@ -205,13 +216,14 @@ buildenv()
     printf '    build type    = %s\n' "$(_q_cfg_get QUECTEL_BUILD_TYPE)"
     printf '    git commit    = %s\n' "$(_q_cfg_get QUECTEL_GIT_COMMIT)"
     printf '    build time    = %s (UTC)\n' "$(_q_cfg_get QUECTEL_BUILD_TIME)"
+    printf '    rootfs fs     = %s\n' "$rootfs_fs"
     printf '    out dir       = %s\n' "$out_dir"
     return 0
 }
 
 buildall()
 {
-    local board variant rc os_dim
+    local board variant rc os_dim rootfs_fs
     _q_need_config || return 1
 
     board=$(_q_cfg_get QUECTEL_BOARD)
@@ -227,9 +239,15 @@ buildall()
 
     variant="${VARIANT:-gnome}"
     export VARIANT="$variant"
+    rootfs_fs=$(_q_rootfs_fs)
+    case "$rootfs_fs" in
+        ext4|btrfs) ;;
+        *) _q_err "buildall: ROOTFS_FS must be ext4 or btrfs (got '$rootfs_fs')"; return 1 ;;
+    esac
+    export ROOTFS_FS="$rootfs_fs"
 
     _q_info "buildall: project=$(_q_cfg_get QUECTEL_PROJECT_NAME) version=$(_q_cfg_get QUECTEL_PROJECT_REV)"
-    _q_info "buildall: board=$board variant=$VARIANT stamps_only=${STAMPS_ONLY:-0}"
+    _q_info "buildall: board=$board variant=$VARIANT rootfs_fs=$ROOTFS_FS stamps_only=${STAMPS_ONLY:-0}"
     if [ "$os_dim" = "UBUNTU" ]; then
         ( cd "$QSDK_ROOT" && ./build-firmware-ubuntu.sh "$board" )
         rc=$?

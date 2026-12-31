@@ -1,0 +1,40 @@
+===== B3 verify =====
+Thu Dec 31 03:41:27 PM UTC 2026
+btrfs rw,noatime,ssd,discard=async,space_cache=v2,subvolid=262,subvol=/@vtest2
+/@vtest2
+ota_run: current_vol: @vtest2
+@backup (backup)
+@system
+@vtest
+@vtest2 (current)
+lrwxrwxrwx 1 root root 22 Apr 13  2026 /sbin/init -> ../lib/systemd/systemd
+NO_FLAG
+  UNIT                   LOAD   ACTIVE SUB    DESCRIPTION
+● tee-supplicant.service loaded failed failed TEE Supplicant
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
+Dec 31 15:36:23 debian systemd[1]: Starting quectel-ota-init.service - Initialize quectel OTA btrfs subvolumes on first boot...
+Dec 31 15:36:23 debian ota_run[788]: ota_run: already initialized: current_vol=@vtest2
+Dec 31 15:36:23 debian systemd[1]: Finished quectel-ota-init.service - Initialize quectel OTA btrfs subvolumes on first boot.
+Dec 31 15:36:23 debian systemd[1]: Starting quectel-ota-boot.service - Confirm quectel OTA boot or restore from backup subvolume...
+Dec 31 15:36:24 debian ota_run[1005]: ota_run: boot confirmed for @vtest2
+Dec 31 15:36:24 debian systemd[1]: Finished quectel-ota-boot.service - Confirm quectel OTA boot or restore from backup subvolume.
+---
+total 20
+drwxr-xr-x 1 root root  22 Dec 31 15:36 .
+drwxr-xr-x 1 root root 192 Dec 31 15:36 ..
+-rw-r--r-- 1 root root   8 Dec 31 15:36 current_vol
+== current_vol
+@vtest2
+== boot_attempts
+cat: /mnt/ota-top/ota-meta/boot_attempts: No such file or directory
+== boot_fail_vol
+cat: /mnt/ota-top/ota-meta/boot_fail_vol: No such file or directory
+ID 256 gen 55 top level 5 path @system
+ID 258 gen 107 top level 5 path @backup
+ID 260 gen 82 top level 5 path @vtest
+ID 262 gen 115 top level 5 path @vtest2

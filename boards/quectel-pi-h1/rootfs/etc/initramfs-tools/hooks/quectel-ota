@@ -1,0 +1,32 @@
+#!/bin/sh
+# initramfs-tools hook: add btrfs driver plus the subvolume selector and config.
+
+PREREQ=""
+prereqs()
+{
+	echo "$PREREQ"
+}
+
+case "${1:-}" in
+prereqs)
+	prereqs
+	exit 0
+	;;
+esac
+
+. /usr/share/initramfs-tools/hook-functions
+
+# Built-in btrfs ships no btrfs.ko; only request the module when it exists.
+if [ -n "${version:-}" ] && [ -n "$(find "/lib/modules/${version}" -name 'btrfs.ko*' 2>/dev/null | head -n1)" ]; then
+	manual_add_modules btrfs
+fi
+
+if [ -f /etc/default/quectel-ota ]; then
+	copy_file config /etc/default/quectel-ota /etc/default/quectel-ota || true
+fi
+
+if [ -f /usr/lib/quectel-ota/ota-initramfs ]; then
+	copy_exec /usr/lib/quectel-ota/ota-initramfs /usr/lib/quectel-ota/ota-initramfs || true
+fi
+
+exit 0

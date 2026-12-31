@@ -410,10 +410,10 @@ not exist here — use the `pwmfan` hwmon directly.
   `tar tf out/quectel-pi-h1/rootfs.tar | grep -E 'atcid|atci_init|adbd.service.d'`
   and extract `/var/lib/dpkg/status` to check the installed version.
 - Kernel revision coupling: `PREBUILT_DEBS_REQUIRE_KERNEL=yes` requires the
-  prebuilt `camx-camera` deb in `boards/quectel-pi-h1/debs/` to pin the exact
-  `linux-image-$KVER (= $KDEBVER)`. Bumping `BOARD_KERNEL_REV` (e.g. 22 → 23)
-  requires repacking that camera deb for the new revision; otherwise
-  `tools/build-vendor-debs.sh` rejects it.
+  prebuilt `camx-camera` deb in `boards/quectel-pi-h1/debs/` to depend on
+  `linux-image-$KVER`; the recommended form is `(>= $KDEBVER-at-build)`.
+  Bumping `BOARD_KERNEL_REV` alone does not require repacking the camera deb;
+  rebuild it only when `KVER` changes or the kernel ABI breaks the module.
 - Verify kernel/DTS before flashing: `dpkg-deb -x` the kernel deb and check
   `modinfo` of `typec_ucsi.ko` for `fct_client`, `pwm-fan.ko` presence, and
   `dtc -I dtb -O dts` for the `pwm-fan` node.

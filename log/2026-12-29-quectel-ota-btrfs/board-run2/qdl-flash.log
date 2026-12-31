@@ -1,0 +1,8 @@
+Thu Dec 31 03:28:45 PM UTC 2026
+Flashing device (PID 0x9008, serial: 44AFA12F)
+Sahara: sending prog_firehose_Qcm6490_ddr.elf (1040384 bytes)
+waiting for Firehose programmer...
+flashed "efi" successfully at 174762kB/s
+flashed "system" successfully at 165564kB/s
+QDL_RC=0
+Thu Dec 31 03:30:07 PM UTC 2026

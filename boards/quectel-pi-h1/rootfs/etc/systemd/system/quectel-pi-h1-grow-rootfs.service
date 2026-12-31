@@ -5,7 +5,7 @@ ConditionPathExists=!/var/lib/.rootfs-grown
 
 [Service]
 Type=oneshot
-ExecStart=-/usr/sbin/resize2fs /dev/disk/by-partlabel/system
+ExecStart=-/usr/sbin/quectel-pi-h1-grow-rootfs
 ExecStartPost=/usr/bin/touch /var/lib/.rootfs-grown
 RemainAfterExit=yes
 

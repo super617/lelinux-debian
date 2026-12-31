@@ -1,0 +1,12 @@
+# quectel-ota defaults for Quectel Pi H1; ESP_UKI_NAME must match board.env.
+# Environment variables override these defaults (used by ota_run and initramfs).
+SYS_PARTLABEL="${SYS_PARTLABEL:-system}"
+ESP_PARTLABEL="${ESP_PARTLABEL:-efi}"
+ESP_MOUNT="${ESP_MOUNT:-/boot/efi}"
+ESP_UKI_NAME="${ESP_UKI_NAME:-linux-qcm6490-idp.efi}"
+OTA_META_DIR="${OTA_META_DIR:-ota-meta}"
+TOP_MOUNT="${TOP_MOUNT:-/mnt/ota-top}"
+INIT_SUBVOL="${INIT_SUBVOL:-@system}"
+BACKUP_SUBVOL="${BACKUP_SUBVOL:-@backup}"
+BOOT_FAIL_THRESHOLD="${BOOT_FAIL_THRESHOLD:-3}"
+STATE_DIR="${STATE_DIR:-/var/lib/quectel-ota}"

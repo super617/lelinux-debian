@@ -1,0 +1,49 @@
+===== B0 =====
+Thu Dec 31 03:35:08 PM UTC 2026
+--- findmnt ---
+btrfs rw,noatime,ssd,discard=async,space_cache=v2,subvolid=256,subvol=/@system
+--- ota_run current ---
+/@system
+--- ota_run list ---
+ota_run: current_vol: @system
+@backup (backup)
+@system (current)
+--- btrfs subvolume list ---
+ID 256 gen 33 top level 5 path @system
+ID 257 gen 17 top level 5 path @backup
+--- ls /ota-meta ---
+ls: cannot access '/ota-meta': No such file or directory
+rc=2
+--- uname ---
+Linux debian 7.2.0-qcom-next-20260826 #26quecpih1 SMP PREEMPT Thu Dec 31 12:31:05 UTC 2026 aarch64 GNU/Linux
+Linux version 7.2.0-qcom-next-20260826 (build@sdk) (aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #26quecpih1 SMP PREEMPT Thu Dec 31 12:31:05 UTC 2026
+--- os-release ---
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.8
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+--- df -h / ---
+Filesystem                     Size  Used Avail Use% Mounted on
+/dev/disk/by-partlabel/system  116G  6.5G  109G   6% /
+--- systemctl --failed ---
+  UNIT                   LOAD   ACTIVE SUB    DESCRIPTION
+● tee-supplicant.service loaded failed failed TEE Supplicant
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
+--- drm ---
+card0
+card0-DP-1
+card0-HDMI-A-1
+card0-Writeback-1
+renderD128
+version
