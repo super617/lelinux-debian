@@ -1,0 +1,8 @@
+List of devices attached
+44afa12f               device usb:4-2.2 transport_id:6
+
+--- entering EDL ---
+EDL_READY after ~10s
+Bus 004 Device 024: ID 05c6:9008 Qualcomm, Inc. Gobi Wireless Modem (QDL mode)
+List of devices attached
+

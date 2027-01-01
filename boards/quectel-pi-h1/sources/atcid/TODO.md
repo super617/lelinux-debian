@@ -23,9 +23,13 @@ Unknown commands return `ERROR` immediately (no missing backend blocking).
   or modem-backed; `AT+QUIMSLOT` had a NULL `sim_slot` crash in QLI.
 - `AT+QFCT` WiFi/BT/ETH/BLE/RF branches (`btconfig`, `Qcmbr`, `Btdiag`,
   `qcom-hciattach`, `wlan.ko` reload): Yocto-only binaries, dropped.
-- `AT+LED*`, `AT+40PINLED*`, `AT+SSDTEST`, `AT+KEYGET` hardware path,
-  `AT+UANT` radio tests: Yocto/GNOME/unsafe or hardware-key grabbing;
-  `AT+KEYGET` currently reports zero keys.
+- `AT+40PINLED*`: BLOCKED. 1.7 drives 28 40-pin GPIOs with the Yocto `rgs`
+  helper after `quecpi_config 40pin set`; Debian has no `rgs`/`quecpi_config`,
+  no DTS pinctrl mapping for those pins and no `CONFIG_GPIO_SYSFS`. Raw
+  gpio-cdev on unconfigured header pins is unsafe.
+- `AT+SSDTEST`, `AT+KEYGET` hardware path, `AT+UANT` radio tests:
+  Yocto/GNOME/unsafe or hardware-key grabbing; `AT+KEYGET` currently reports
+  zero keys.
 - Generic/RIL/battery tables (`AT%*`, `AT+CM*`, `AT@*`, `AT+CPIN`, `AT+CFUN`
   modem modes): no rild/atci-service/battery sysfs backend on Debian.
 - `AT+QUSBMODE` expects `/sys/class/udc/a600000.usb/current_speed`; adapt if

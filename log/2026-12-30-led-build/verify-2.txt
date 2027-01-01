@@ -1,0 +1,91 @@
+=== 1. kernel deb DTB decompile ===
+-rw-r--r-- 1 igni igni 200227 Dec 30 23:25 /tmp/verify-led/kdeb/usr/lib/linux-image-7.2.0-qcom-next-20260826/qcom/qcs6490-quectel-pi-h1.dtb
+5688-					phandle = <0x1da>;
+5689-
+5690:					led@1 {
+5691-						reg = <0x01>;
+5692-						color = <0x01>;
+5693-						default-state = "off";
+5694-						label = "red";
+5695-					};
+5696-
+5697:					led@2 {
+5698-						reg = <0x02>;
+5699-						color = <0x02>;
+5700-						default-state = "off";
+5701-						label = "green";
+5702-					};
+5703-
+5704:					led@3 {
+5705-						reg = <0x03>;
+5706-						color = <0x03>;
+5707-						default-state = "off";
+5708-						label = "blue";
+5709-					};
+5710-				};
+5711-			};
+5712-
+5713-			pmic@0 {
+5714-				compatible = "qcom,pmk8350\0qcom,spmi-pmic";
+5715-				reg = <0x00 0x00>;
+5716-				#address-cells = <0x01>;
+5717-				#size-cells = <0x00>;
+5718-
+
+=== 2. UKI .dtb section ===
+objcopy: out/quectel-pi-h1/linux-quectel-pi-h1.efi: file format not recognized
+8f33b5d942c7617d99cb69fad338dfe6  /tmp/verify-led/kdeb/usr/lib/linux-image-7.2.0-qcom-next-20260826/qcom/qcs6490-quectel-pi-h1.dtb
+md5sum: /tmp/verify-led/uki/uki.dtb: No such file or directory
+PE machine:
+PE=0xaa64
+
+=== 3. atci deb ===
+source AT+LED count: 6
+src names:
+AT+LEDBLUEOFF
+AT+LEDBLUEON
+AT+LEDGREENOFF
+AT+LEDGREENON
+AT+LEDREDOFF
+AT+LEDREDON
+deb atcid strings:
+AT+LEDBLUEOFF
+AT+LEDBLUEON
+AT+LEDGREENOFF
+AT+LEDGREENON
+AT+LEDREDOFF
+AT+LEDREDON
+deb atcid AT+LED string count: 0
+
+=== 4. vendor deb & rootfs ===
+-rw-r--r-- root/root       201 2026-12-30 22:37 ./etc/systemd/system/quectel-led.service
+-rwxr-xr-x root/root       869 2026-12-30 22:37 ./usr/sbin/quectel-led-init.sh
+lrwxrwxrwx root/root         0 2026-12-30 22:37 ./etc/systemd/system/multi-user.target.wants/quectel-led.service -> ../quectel-led.service
+--- rootfs.tar ---
+-rw-r--r-- 0/0             201 2026-12-30 22:37 ./etc/systemd/system/quectel-led.service
+lrwxrwxrwx 0/0               0 2026-12-30 22:37 ./etc/systemd/system/multi-user.target.wants/quectel-led.service -> ../quectel-led.service
+-rwxr-xr-x 0/0             869 2026-12-30 22:37 ./usr/sbin/quectel-led-init.sh
+--- rootfs.tar atcid AT+LED strings ---
+AT+LEDBLUEOFF
+AT+LEDBLUEON
+AT+LEDGREENOFF
+AT+LEDGREENON
+AT+LEDREDOFF
+AT+LEDREDON
+--- compare rootfs LED files md5 vs source ---
+aa86e75886d450924bc1e57b6b303b76  /tmp/verify-led/rootfs-led/quectel-led-init.sh
+aa86e75886d450924bc1e57b6b303b76  boards/quectel-pi-h1/rootfs/usr/sbin/quectel-led-init.sh
+f407c48b5fb2322dcfb83a0bcb65ebd0  /tmp/verify-led/rootfs-led/quectel-led.service
+f407c48b5fb2322dcfb83a0bcb65ebd0  boards/quectel-pi-h1/rootfs/etc/systemd/system/quectel-led.service
+
+=== 5. rawprogram0.xml ===
+<?xml version="1.0" ?>
+<data>
+  <program start_sector="6" size_in_KB="524288.0" physical_partition_number="0" partofsingleimage="false" file_sector_offset="0" num_partition_sectors="131072" readbackverify="false" filename="efi.img" sparse="false" start_byte_hex="0x6000" SECTOR_SIZE_IN_BYTES="4096" label="efi"/>
+  <program start_sector="138758" size_in_KB="8388608.0" physical_partition_number="0" partofsingleimage="false" file_sector_offset="0" num_partition_sectors="2097152" readbackverify="false" filename="system-small.img" sparse="false" start_byte_hex="0x21e06000" SECTOR_SIZE_IN_BYTES="4096" label="system"/>
+</data>
+
+=== 6. dpkg status versions in rootfs.tar ===
+linux-image-7.2.0-qcom-next-20260826 7.2.0-qcom-next-20260826-25quecpih1
+quectel-pi-h1-atci 1.0.0+25quecpih1
+quectel-pi-h1-vendor 20+7.2.0-qcom-next-20260826-25quecpih1

@@ -1,0 +1,11 @@
+[Unit]
+Description=Apply Quectel Pi H1 LED boot defaults
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/quectel-led-init.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

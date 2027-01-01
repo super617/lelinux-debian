@@ -1,0 +1,75 @@
+=== key build log lines ===
+[1;32m[+][0m 1/7 kernel deb (7.2.0-qcom-next-20260826-25quecpih1)
+[1;32m[+][0m 3/6 adding board DTBs
+dpkg-buildpackage: info: source package linux-upstream
+  LD [M]  drivers/gpu/drm/msm/msm.ko
+  BTF [M] drivers/gpu/drm/msm/msm.ko
+  INSTALL debian/linux-image-7.2.0-qcom-next-20260826/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/msm/msm.ko
+  STRIP   debian/linux-image-7.2.0-qcom-next-20260826/lib/modules/7.2.0-qcom-next-20260826/kernel/drivers/gpu/drm/msm/msm.ko
+  board DTB qcom/qcs6490-quectel-pi-h1.dtb                1 hit(s)
+  msm.ko vermagic                              7.2.0-qcom-next-20260826 SMP preempt mod_unload aarch64
+  msm.ko dsi_bind symbols                      2
+[1;32m[+][0m artifact: /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/local-repo/quectel-pi-h1-kmod-goodix-ts_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+[1;32m[+][0m artifact: /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/local-repo/quectel-pi-h1-kmod-hdmi-codec-alias_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+[1;32m[+][0m artifact: /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/local-repo/quectel-pi-h1-kmod-wlan_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+[1;32m[+][0m artifact: /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/local-repo/quectel-pi-h1-kmod-yt6801_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+[1;32m[+][0m 3/7 vendor deb (quectel-pi-h1-vendor 20)
+[1;32m[+][0m artifact: /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/local-repo/quectel-pi-h1-vendor_20+7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+[1;32m[+][0m prebuilt artifact: /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/local-repo/camx-camera_1.7.0+1.0.13+7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+[1;32m[+][0m building source package: atcid
+built: /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/source-debs/atcid/quectel-pi-h1-atci_1.0.0+25quecpih1_arm64.deb
+[1;32m[+][0m artifact: /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/local-repo/quectel-pi-h1-atci_1.0.0+25quecpih1_arm64.deb
+[1;32m[+][0m      incremental = reusing /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/rootfs.tar, installing the changed debs
+[1;32m[+][0m incremental rootfs: /home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK/out/quectel-pi-h1/rootfs.tar
+[1;32m[+][0m PE machine = 0xaa64
+[*] sections: .text,.rodata,.data,.sbat,.sdmagic,.reloc,.osrel,.cmdline,.dtb,.uname,.linux,.initrd
+[*] unpacking the rootfs (inside fakeroot, keeps root:root and setuid)
+[*] writing /etc/fstab (debos leaves it UNCONFIGURED)
+[*] unlocking root and debian (password: debian) for serial/adb debugging
+[*] building system.img (8GiB, ext4, mke2fs -d writes the tree in)
+[*] checking file owners inside the image (must be root:root, not 1000)
+[1;32m[+][0m rootfs part done
+[1;32m[+][0m all done
+
+=== post md5 ===
+6eb679f13eab2c0b99b6c07e35c8e96b  out/quectel-pi-h1/local-repo/camx-camera_1.7.0+1.0.13+7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+f8256fab158844dd68c8915bbc124c1d  out/quectel-pi-h1/local-repo/linux-headers-7.2.0-qcom-next-20260826_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+f70269a7331f1f74101a7cd869999167  out/quectel-pi-h1/local-repo/linux-image-7.2.0-qcom-next-20260826_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+c00cf927c32cdab83e4448c3ca7d43ce  out/quectel-pi-h1/local-repo/quectel-pi-h1-atci_1.0.0+25quecpih1_arm64.deb
+38ddcf9f5b9611611869089811f8f099  out/quectel-pi-h1/local-repo/quectel-pi-h1-kmod-goodix-ts_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+c6adb3ebbf923b10d493b2793efbadde  out/quectel-pi-h1/local-repo/quectel-pi-h1-kmod-hdmi-codec-alias_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+3912b54b1409d85f922d628a7223ebd2  out/quectel-pi-h1/local-repo/quectel-pi-h1-kmod-wlan_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+6886745da6c9b19981be5a3570cafa04  out/quectel-pi-h1/local-repo/quectel-pi-h1-kmod-yt6801_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+ccad81488ff2c65088660fe6edac7a6d  out/quectel-pi-h1/local-repo/quectel-pi-h1-vendor_20+7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+00a8ab9db703bf25988ea1eb45e8658a  out/quectel-pi-h1/linux-quectel-pi-h1.efi
+ca6fd2396d2424ee768a6d8eabf99a27  out/quectel-pi-h1/flash/efi.img
+e6c4954f2f6ee9e6b5a18693da548c06  out/quectel-pi-h1/flash/system-small.img
+d00ed04af465f975477045f32879cbeb  out/quectel-pi-h1/rootfs.tar
+
+=== diff pre vs post md5 ===
+2,13c2,13
+< 3604c5155b1b834319d31c9ae2a9316c linux-headers-7.2.0-qcom-next-20260826_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+< 065506111e18c940fd0c746628dd309f linux-image-7.2.0-qcom-next-20260826_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+< 5ebd2242d9bcaf655de76d6653dba555 quectel-pi-h1-atci_1.0.0+25quecpih1_arm64.deb
+< ced5c7c24e629a4ba228712db6f5ac87 quectel-pi-h1-kmod-goodix-ts_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+< 19f0154e5a1929c34d2f6ce749a47599 quectel-pi-h1-kmod-hdmi-codec-alias_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+< 8a513ccc183b571e2e485277ecde4123 quectel-pi-h1-kmod-wlan_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+< 65c3afd64e492421d748927a48c5abf6 quectel-pi-h1-kmod-yt6801_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+< 415070381b055b3f721b794f6f204a6d quectel-pi-h1-vendor_20+7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+< e50bda3e9754bc7f2bcb81282f4dab92 linux-quectel-pi-h1.efi
+< d32f89dea7d3e14e327f09e0ae1c9c30 efi.img
+< 1402076a40466a8c77f22a41c5de81b5 system-small.img
+< c64a734fed938231475f7bdc6f79d5de rootfs.tar
+---
+> f8256fab158844dd68c8915bbc124c1d linux-headers-7.2.0-qcom-next-20260826_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+> f70269a7331f1f74101a7cd869999167 linux-image-7.2.0-qcom-next-20260826_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+> c00cf927c32cdab83e4448c3ca7d43ce quectel-pi-h1-atci_1.0.0+25quecpih1_arm64.deb
+> 38ddcf9f5b9611611869089811f8f099 quectel-pi-h1-kmod-goodix-ts_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+> c6adb3ebbf923b10d493b2793efbadde quectel-pi-h1-kmod-hdmi-codec-alias_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+> 3912b54b1409d85f922d628a7223ebd2 quectel-pi-h1-kmod-wlan_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+> 6886745da6c9b19981be5a3570cafa04 quectel-pi-h1-kmod-yt6801_7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+> ccad81488ff2c65088660fe6edac7a6d quectel-pi-h1-vendor_20+7.2.0-qcom-next-20260826-25quecpih1_arm64.deb
+> 00a8ab9db703bf25988ea1eb45e8658a linux-quectel-pi-h1.efi
+> ca6fd2396d2424ee768a6d8eabf99a27 efi.img
+> e6c4954f2f6ee9e6b5a18693da548c06 system-small.img
+> d00ed04af465f975477045f32879cbeb rootfs.tar

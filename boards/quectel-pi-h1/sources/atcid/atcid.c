@@ -8,6 +8,7 @@
 #include <ctype.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <limits.h>
 #include <signal.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -202,6 +203,90 @@ static int fan_handle(int on, char *resp, size_t sz)
         return RSP_ERROR;
     return RSP_OK;
 }
+
+/* LED sysfs helper: mirror qpi-config (trigger none, brightness 100/0), no shell. */
+static int led_write_attr(const char *path, const char *value)
+{
+    FILE *fp = fopen(path, "w");
+    if (!fp) {
+        int saved = errno;
+        log_msg("led: open %s failed: %s", path, strerror(saved));
+        return -1;
+    }
+    int ok = fprintf(fp, "%s\n", value) > 0;
+    if (fclose(fp) != 0)
+        ok = 0;
+    if (!ok)
+        log_msg("led: write %s failed", path);
+    return ok ? 0 : -1;
+}
+
+static int led_set(const char *color, int on)
+{
+    char dir[96], path[160], maxbuf[32], valbuf[16], rbbuf[32];
+    int value = on ? 100 : 0;
+
+    snprintf(dir, sizeof(dir), "/sys/class/leds/%s", color);
+    snprintf(path, sizeof(path), "%s/max_brightness", dir);
+    if (read_trim(path, maxbuf, sizeof(maxbuf)) != 0) {
+        log_msg("led %s: cannot read %s", color, path);
+        return -1;
+    }
+    errno = 0;
+    char *end = NULL;
+    long parsed = strtol(maxbuf, &end, 10);
+    int ok = (end != maxbuf && errno == 0);
+    while (ok && *end && isspace((unsigned char)*end))
+        end++;
+    if (!ok || *end != '\0' || parsed <= 0 || parsed > INT_MAX) {
+        log_msg("led %s: invalid max_brightness %s", color, maxbuf);
+        return -1;
+    }
+    int max = (int)parsed;
+    if (value > max)
+        value = max;
+
+    snprintf(path, sizeof(path), "%s/trigger", dir);
+    if (led_write_attr(path, "none") < 0)
+        return -1;
+
+    snprintf(valbuf, sizeof(valbuf), "%d", value);
+    snprintf(path, sizeof(path), "%s/brightness", dir);
+    if (led_write_attr(path, valbuf) < 0)
+        return -1;
+    if (read_trim(path, rbbuf, sizeof(rbbuf)) != 0 || atoi(rbbuf) != value) {
+        log_msg("led %s: brightness readback mismatch for %d", color, value);
+        return -1;
+    }
+    log_msg("led %s %s -> %d", color, on ? "on" : "off", value);
+    return 0;
+}
+
+static int led_handle(enum at_op op, const char *color, int on)
+{
+    if (op == OP_TEST)
+        return RSP_OK;
+    if (op != OP_ACTION || on < 0)
+        return RSP_ERROR;
+    return led_set(color, on) == 0 ? RSP_OK : RSP_ERROR;
+}
+
+static const struct led_cmd {
+    const char *cmd;
+    const char *color;
+    int on;
+} g_led_cmds[] = {
+    /* -1: test-only base names; drop entries and on<0 guard to revert. */
+    {"AT+LEDRED", "red", -1},
+    {"AT+LEDGREEN", "green", -1},
+    {"AT+LEDBLUE", "blue", -1},
+    {"AT+LEDREDON", "red", 1},
+    {"AT+LEDREDOFF", "red", 0},
+    {"AT+LEDGREENON", "green", 1},
+    {"AT+LEDGREENOFF", "green", 0},
+    {"AT+LEDBLUEON", "blue", 1},
+    {"AT+LEDBLUEOFF", "blue", 0},
+};
 
 static int qtemp_handle(char *resp, size_t sz)
 {
@@ -860,6 +945,11 @@ static int dispatch(char *line, char *resp, size_t sz, int *echo)
             return RSP_OK;
         }
         return RSP_ERROR;
+    }
+
+    for (size_t i = 0; i < sizeof(g_led_cmds) / sizeof(g_led_cmds[0]); i++) {
+        if (strcmp(cmd, g_led_cmds[i].cmd) == 0)
+            return led_handle(op, g_led_cmds[i].color, g_led_cmds[i].on);
     }
 
     /* Absent backend (no rild/atci-service/audio sockets) -> ERROR promptly. */
