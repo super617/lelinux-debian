@@ -1,0 +1,70 @@
+
+===== 2027-01-01 08:46:14 =====
+
+debian login: 
+debian login: root
+Password: 
+Linux debian 7.2.0-qcom-next-20260826 #26quecpih1 SMP PREEMPT Thu Dec 31 12:31:05 UTC 2026 aarch64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?2004hroot@debian:~# export PS1='HOST# '
+[?2004l[?2004hHOST# { cat /proc/uptime; uname -a; findmnt -no FSTYPE,OPTIONS /; echo CUR=$(snapctl current 2>&1); echo LISTBEGIN; snapctl list 2>&1; echo LISTEND; btrfs subvolume list /; echo SVOL_RC=$?; ls -la /snap-meta /var/lib/snapctl 2>&1; echo OTA_RC=$(command -v ota_run; echo $?) ; command -v snapctl; command -v ota_run || echo NO_OTA_RUN; snapctl -h 2>&1 | head -12; systemctl status quectel-ota-init --no-pager 2>&1 | head -6; systemctl status quectel-pi-h1-snap-boot --no-pager 2>&1 | head -12; journalctl -b -u quectel-pi-h1-snap-boot --no-pager 2>&1 | tail -10; systemctl --failed --no-pager 2>&1 ; }; echo __DONE_76324__ $?
+[?2004l98.60 644.35
+Linux debian 7.2.0-qcom-next-20260826 #26quecpih1 SMP PREEMPT Thu Dec 31 12:31:05 UTC 2026 aarch64 GNU/Linux
+btrfs rw,noatime,ssd,discard=async,space_cache=v2,subvolid=5,subvol=/
+CUR=/
+LISTBEGIN
+mount: (hint) your fstab has been modified, but systemd still uses
+       the old version; use 'systemctl daemon-reload' to reload.
+snapctl: current_vol: <none>
+snapctl: (no subvolumes)
+LISTEND
+SVOL_RC=0
+ls: cannot access '/snap-meta': No such file or directory
+ls: cannot access '/var/lib/snapctl': No such file or directory
+OTA_RC=1
+/usr/sbin/snapctl
+NO_OTA_RUN
+Usage: snapctl <command>
+
+Commands:
+  current                 Show the subvolume of the running root
+  list                    List subvolumes and boot metadata on the top-level
+  init [--force]          Initialize btrfs subvolumes: create @system and @backup
+  backup                  Refresh @backup from current_vol
+  restore                 Rebuild current_vol from @backup and restore UKI
+  rollback <vol>          Switch current_vol to <vol> and restore its UKI
+  delete <vol>            Delete a subvolume (not current/@system/@backup)
+  boot-confirm            Confirm a successful boot or restore from @backup
+  upgrade                 Not implemented in this stage
+Unit quectel-ota-init.service could not be found.
+● quectel-pi-h1-snap-boot.service - Confirm snapctl boot or restore from backup subvolume
+     Loaded: loaded (/etc/systemd/system/quectel-pi-h1-snap-boot.service; enabled; preset: enabled)
+     Active: active (exited) since Mon 2026-04-13 19:38:11 UTC; 8 months 18 days ago
+ Invocation: 00efacbd81994d98853b477e3790790d
+    Process: 812 ExecStart=/usr/sbin/snapctl boot-confirm (code=exited, status=0/SUCCESS)
+   Main PID: 812 (code=exited, status=0/SUCCESS)
+   Mem peak: 1.7M
+        CPU: 25ms
+
+Apr 13 19:38:11 debian systemd[1]: Starting quectel-pi-h1-snap-boot.service - Confirm snapctl boot or restore from backup subvolume...
+Apr 13 19:38:11 debian snapctl[812]: snapctl: root is btrfs top-level; no-op (run 'snapctl init' on demand)
+Apr 13 19:38:11 debian systemd[1]: Finished quectel-pi-h1-snap-boot.service - Confirm snapctl boot or restore from backup subvolume.
+Apr 13 19:38:11 debian systemd[1]: Starting quectel-pi-h1-snap-boot.service - Confirm snapctl boot or restore from backup subvolume...
+Apr 13 19:38:11 debian snapctl[812]: snapctl: root is btrfs top-level; no-op (run 'snapctl init' on demand)
+Apr 13 19:38:11 debian systemd[1]: Finished quectel-pi-h1-snap-boot.service - Confirm snapctl boot or restore from backup subvolume.
+[4m [0m[4m [0m[4mUNIT                  [0m[4m [0m[4mLOAD  [0m[4m [0m[4mACTIVE[0m[4m [0m[4mSUB   [0m[4m [0m[4mDESCRIPTION   [0m
+[0;1;31m●[0m [0;1;31mtee-supplicant.service[0m loaded [0;1;31mfailed[0m [0;1;31mfailed[0m TEE Supplicant
+
+[0;38:5:245mLegend: LOAD   → Reflects whether the unit definition was properly loaded.[0m
+[0;38:5:245m        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.[0m
+[0;38:5:245m        SUB    → The low-level unit activation state, values depend on unit type.[0m
+
+1 loaded units listed.
+__DONE_76324__ 0
+[?2004hHOST# 

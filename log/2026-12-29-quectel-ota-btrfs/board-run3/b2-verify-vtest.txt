@@ -1,0 +1,27 @@
+LOGIN: root-shell
+{ findmnt -no FSTYPE,OPTIONS /; snapctl current; snapctl list; btrfs subvolume list /; ls /snap-meta 2>&1; ls -la /var/lib/snapctl; journalctl -b -u quectel-pi-h1-snap-boot --no-pager 2>&1 | tail -5; systemctl --failed --no-pager 2>&1 | head -5 ; }; echo __DONE_15692__ $?
+btrfs rw,noatime,ssd,discard=async,space_cache=v2,subvolid=259,subvol=/@vtest
+/@vtest
+snapctl: current_vol: @vtest
+@backup (backup)
+@system
+@vtest (current)
+ID 256 gen 48 top level 5 path @system
+ID 258 gen 40 top level 5 path @backup
+ID 259 gen 58 top level 5 path @vtest
+ls: cannot access '/snap-meta': No such file or directory
+total 32768
+drwxr-xr-x 1 root root       52 Jan  1 00:46 .
+drwxr-xr-x 1 root root      688 Jan  1 00:46 ..
+-rwxr-xr-x 1 root root 33547776 Jan  1 00:46 current.efi
+-rw-r--r-- 1 root root       33 Jan  1 00:46 current.efi.md5
+Jan 01 00:47:55 debian systemd[1]: Starting quectel-pi-h1-snap-boot.service - Confirm snapctl boot or restore from backup subvolume...
+Jan 01 00:47:55 debian snapctl[788]: snapctl: boot confirmed for @vtest
+Jan 01 00:47:55 debian systemd[1]: Finished quectel-pi-h1-snap-boot.service - Confirm snapctl boot or restore from backup subvolume.
+  UNIT                   LOAD   ACTIVE SUB    DESCRIPTION
+● tee-supplicant.service loaded failed failed TEE Supplicant
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+__DONE_15692__ 0
+HOST# 

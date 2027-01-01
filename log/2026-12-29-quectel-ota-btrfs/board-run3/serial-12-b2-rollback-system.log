@@ -1,0 +1,17 @@
+
+===== 2027-01-01 08:50:18 =====
+
+[?2004l[?2004hHOST# 
+[?2004l[?2004hHOST# export PS1='HOST# '
+[?2004l[?2004hHOST# { cat /proc/uptime; snapctl rollback @system; echo RC=$?; cat /proc/uptime; snapctl list ; }; echo __DONE_18784__ $?
+[?2004l89.82 632.41
+snapctl: UKI written to /boot/efi/EFI/Linux/linux-qcm6490-idp.efi (md5 e3d6edf8c585e26193a6987259969d6c)
+snapctl: current_vol set to @system (reboot to switch)
+RC=0
+90.41 636.10
+snapctl: current_vol: @system
+@backup (backup)
+@system (current)
+@vtest
+__DONE_18784__ 0
+[?2004hHOST# 

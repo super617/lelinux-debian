@@ -1,38 +1,38 @@
 #!/bin/sh
-# Initramfs btrfs subvolume selector for the quectel-ota boot/rollback loop:
-# reads top-level ota-meta, applies fail thresholds, writes /conf/param.conf.
+# Initramfs btrfs subvolume selector for the snapctl boot/rollback loop:
+# reads top-level snap-meta, applies fail thresholds, writes /conf/param.conf.
 
 : "${SYS_PARTLABEL:=system}"
-: "${OTA_META_DIR:=ota-meta}"
-: "${TOP_MOUNT:=/mnt/ota-top}"
+: "${META_DIR:=snap-meta}"
+: "${TOP_MOUNT:=/mnt/snap-top}"
 : "${INIT_SUBVOL:=@system}"
 : "${BACKUP_SUBVOL:=@backup}"
 : "${BOOT_FAIL_THRESHOLD:=3}"
 
-OTA_CONFIG="${OTA_CONFIG:-/etc/default/quectel-ota}"
-if [ -f "$OTA_CONFIG" ]; then
+SNAPCTL_CONFIG="${SNAPCTL_CONFIG:-/etc/default/snapctl}"
+if [ -f "$SNAPCTL_CONFIG" ]; then
 	# shellcheck disable=SC1090
-	. "$OTA_CONFIG"
+	. "$SNAPCTL_CONFIG"
 fi
 
-DEV="${OTA_SYS_DEV:-/dev/disk/by-partlabel/$SYS_PARTLABEL}"
-TOP="${OTA_TOP:-$TOP_MOUNT}"
-PARAM="${OTA_PARAM_CONF:-/conf/param.conf}"
-WAIT="${OTA_WAIT_SECS:-20}"
-PROC_MOUNTS="${OTA_PROC_MOUNTS:-/proc/mounts}"
+DEV="${SNAPCTL_SYS_DEV:-/dev/disk/by-partlabel/$SYS_PARTLABEL}"
+TOP="${SNAPCTL_TOP:-$TOP_MOUNT}"
+PARAM="${SNAPCTL_PARAM_CONF:-/conf/param.conf}"
+WAIT="${SNAPCTL_WAIT_SECS:-20}"
+PROC_MOUNTS="${SNAPCTL_PROC_MOUNTS:-/proc/mounts}"
 
 TOP_MOUNTED=0
 
 kmsg()
 {
-	if [ "${OTA_KMSG_DISABLE:-0}" = 1 ]; then
-		echo "quectel-ota: $*"
+	if [ "${SNAPCTL_KMSG_DISABLE:-0}" = 1 ]; then
+		echo "snapctl: $*"
 		return 0
 	fi
 	if [ -e /dev/kmsg ]; then
-		echo "quectel-ota: $*" > /dev/kmsg 2>/dev/null || echo "quectel-ota: $*"
+		echo "snapctl: $*" > /dev/kmsg 2>/dev/null || echo "snapctl: $*"
 	else
-		echo "quectel-ota: $*"
+		echo "snapctl: $*"
 	fi
 }
 
@@ -157,7 +157,7 @@ else
 	TOP_MOUNTED=1
 fi
 
-META="$TOP/$OTA_META_DIR"
+META="$TOP/$META_DIR"
 
 VOL=""
 if [ -f "$META/current_vol" ]; then

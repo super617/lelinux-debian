@@ -21,12 +21,12 @@ if [ -n "${version:-}" ] && [ -n "$(find "/lib/modules/${version}" -name 'btrfs.
 	manual_add_modules btrfs
 fi
 
-if [ -f /etc/default/quectel-ota ]; then
-	copy_file config /etc/default/quectel-ota /etc/default/quectel-ota || true
+if [ -f /etc/default/snapctl ]; then
+	copy_file config /etc/default/snapctl /etc/default/snapctl || true
 fi
 
-if [ -f /usr/lib/quectel-ota/ota-initramfs ]; then
-	copy_exec /usr/lib/quectel-ota/ota-initramfs /usr/lib/quectel-ota/ota-initramfs || true
+if [ -f /usr/lib/snapctl/initramfs-selector ]; then
+	copy_exec /usr/lib/snapctl/initramfs-selector /usr/lib/snapctl/initramfs-selector || true
 fi
 
 exit 0

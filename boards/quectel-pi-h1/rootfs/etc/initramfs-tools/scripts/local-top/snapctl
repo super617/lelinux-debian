@@ -1,5 +1,5 @@
 #!/bin/sh
-# initramfs local-top selector: picks the btrfs subvolume root and sets ROOTFLAGS.
+# snapctl initramfs local-top selector: picks the btrfs subvolume root and sets ROOTFLAGS.
 # Runs as a subprocess; results reach stock local via /conf/param.conf.
 
 case "${1:-}" in
@@ -10,6 +10,6 @@ prereqs)
 	;;
 esac
 
-IMPL="${OTA_INITRAMFS_IMPL:-/usr/lib/quectel-ota/ota-initramfs}"
+IMPL="${SNAPCTL_INITRAMFS_IMPL:-/usr/lib/snapctl/initramfs-selector}"
 [ -x "$IMPL" ] && "$IMPL" "$@"
 exit 0

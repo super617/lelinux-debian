@@ -1,0 +1,30 @@
+LOGIN: root-shell
+{ echo ---BACKUP---; snapctl backup; echo RC=$?; echo ---MK-SNAPSHOT---; mkdir -p /mnt/snap-top && mount -t btrfs -o subvolid=5 /dev/disk/by-partlabel/system /mnt/snap-top && ls -la /mnt/snap-top/snap-meta && cat /mnt/snap-top/snap-meta/current_vol && btrfs subvolume snapshot /mnt/snap-top/@system /mnt/snap-top/@vtest && umount /mnt/snap-top; echo RC=$?; echo ---PRE-UPTIME---; cat /proc/uptime; echo ---ROLLBACK-VTEST---; snapctl rollback @vtest; echo RC=$?; echo ---POST-UPTIME---; cat /proc/uptime; echo ---LIST---; snapctl list; echo ---CURRENT---; snapctl current ; }; echo __DONE_12334__ $?
+---BACKUP---
+snapctl: backup refreshed: @backup <- @system
+RC=0
+---MK-SNAPSHOT---
+total 20
+drwxr-xr-x 1 root root  22 Jan  1 00:45 .
+drwxr-xr-x 1 root root 168 Jan  1 00:48 ..
+-rw-r--r-- 1 root root   8 Jan  1 00:46 current_vol
+@system
+Create snapshot of '/mnt/snap-top/@system' in '/mnt/snap-top/@vtest'
+RC=0
+---PRE-UPTIME---
+116.87 840.16
+---ROLLBACK-VTEST---
+snapctl: UKI written to /boot/efi/EFI/Linux/linux-qcm6490-idp.efi (md5 e3d6edf8c585e26193a6987259969d6c)
+snapctl: current_vol set to @vtest (reboot to switch)
+RC=0
+---POST-UPTIME---
+117.50 844.23
+---LIST---
+snapctl: current_vol: @vtest
+@backup (backup)
+@system
+@vtest (current)
+---CURRENT---
+/@system
+__DONE_12334__ 0
+HOST# 
