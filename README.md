@@ -102,11 +102,14 @@ Requirements: `qdl >= 2.1`, `adb`, `fakeroot`, `mke2fs`, `mtools`, `curl`,
 `dpkg-deb`, plus either Docker or the native packages below. About 15 GB free
 disk per build.
 
-No binary artifacts are committed: the arm64 PE stub is downloaded on first use,
-the vendor-signed ESP loader is extracted locally by `tools/get-bootaa64.sh`,
-and `qdl` is built from upstream at a pinned commit by `tools/get-qdl.sh`
-(`qdl` is not packaged by most distros; without this script flashing fails with
-`qdl: command not found`).
+Generated build output is not committed: the arm64 PE stub is downloaded on
+first use, the vendor-signed ESP loader is extracted locally by
+`tools/get-bootaa64.sh`, and `qdl` is built from upstream at a pinned commit by
+`tools/get-qdl.sh` (`qdl` is not packaged by most distros; without this script
+flashing fails with `qdl: command not found`). Known tracked binary exceptions:
+the two ~90 MB `camx-camera` `.deb` files under `boards/quectel-pi-h1/debs/`
+and `ubuntu/debs/` are still in git; they are kept as a known tracked-binary
+exception and are not removed here.
 
 The Qualcomm agent skills (`qcom-*`) are *not* files in this repo either. They
 come from upstream `qcom-linux-skills` (cloned into `third_party/`, gitignored)
@@ -172,6 +175,12 @@ cross toolchain directly. Notes for native mode:
 - On an ARM64 host, drop `gcc-aarch64-linux-gnu` and set
   `CROSS_COMPILE=` — everything builds natively and much faster.
 
+An experimental, unsupported Ubuntu 26.04 flow also exists
+(`build-firmware-ubuntu.sh`, `ubuntu/`). It is a separate second pipeline that
+hardcodes board facts and writes the rootfs directly instead of using the deb
+channel; treat it as legacy/experiment and use `./build-firmware.sh` for
+supported Debian images.
+
 ---
 
 ## Documentation — read these, they carry the hard-won details
@@ -182,8 +191,11 @@ English and follow [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKIL
 
 | Skill | Contents |
 |---|---|
-| [skills/build/SKILL.md](skills/build/SKILL.md) | Six-stage build pipeline and the measured pitfalls (arm64 UKI stub, `fakeroot` ownership, DTB base, `console=` order, …) |
+| [skills/modularity/SKILL.md](skills/modularity/SKILL.md) | Highest-priority engineering discipline: module boundaries, file placement, board-agnostic shared code, decoupling rules |
+| [skills/build/SKILL.md](skills/build/SKILL.md) | Seven-stage build pipeline and the measured pitfalls (arm64 UKI stub, `fakeroot` ownership, DTB base, `console=` order, …) |
 | [skills/kernel-build/SKILL.md](skills/kernel-build/SKILL.md) | Kernel deb: pins derived from `meta-qcom`, config merge order, local patches, `CLONE_ONLY`/`CONFIG_ONLY`, artifacts |
+| [skills/kernel-driver-debug/SKILL.md](skills/kernel-driver-debug/SKILL.md) | Fast driver loop: build only the modules, push the `.ko`, reload and read dmesg |
+| [skills/reliable-swarm-workflow/SKILL.md](skills/reliable-swarm-workflow/SKILL.md) | Multi-agent task split, delegation contracts, independent review, acceptance gates, failed-fix loops, handoff |
 | [skills/known-issues/SKILL.md](skills/known-issues/SKILL.md) | Open defects, unverified paths and the work order before changing anything |
 | [skills/supported-chips/SKILL.md](skills/supported-chips/SKILL.md) | What is actually supported: the SoC/board build target, each fitted peripheral chip with its driver/firmware path and the `log/` evidence, and what is explicitly not supported |
 | [skills/kmod-integrate/SKILL.md](skills/kmod-integrate/SKILL.md) | Adding a third-party driver: vermagic matching, cross-toolchain, API adaptation, autoload, PCIe enablement |
@@ -192,8 +204,11 @@ English and follow [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKIL
 | [skills/add-board/SKILL.md](skills/add-board/SKILL.md) | Adding a board: every `board.env` variable, layout, order of work |
 | [skills/upgrade-qli/SKILL.md](skills/upgrade-qli/SKILL.md) | Moving to a newer LE/QLI release, in dependency order |
 | [skills/flash/SKILL.md](skills/flash/SKILL.md) | EDL entry, `qdl`, what is and is not written, verification, iteration cost, rollback, symptom→cause table |
+| [skills/btrfs-snapctl/SKILL.md](skills/btrfs-snapctl/SKILL.md) | btrfs rootfs snapshots, subvolume switch, rollback, backup/restore, on-demand `snapctl init` |
 | [skills/display/SKILL.md](skills/display/SKILL.md) | Display bring-up: three independent black-screen causes, why out-of-tree DRM modules break |
 | [skills/audio-wcd9370/SKILL.md](skills/audio-wcd9370/SKILL.md) | Audio bring-up: WCD9370 headset/headset mic, AW8010 line out, board UCM, q6apm topology alias, rootfs repack |
+| [skills/atci-factory-debug/SKILL.md](skills/atci-factory-debug/SKILL.md) | AT/ATCI factory debug: AT port, `ATI`/`AT+QMAC`/`AT+QFCT`, factory flag, ACM gadget, fan control |
+| [skills/ramdump-parse/SKILL.md](skills/ramdump-parse/SKILL.md) | Collect and parse crash ramdumps, recover panic dmesg, read SBL1/PMIC reset evidence |
 | [skills/surgical-edits/SKILL.md](skills/surgical-edits/SKILL.md) | How to modify a tracked file: `edit` tool, English-only, ≤2-line comments |
 | [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKILL.md) | How to add a skill here: required path, English-only, frontmatter contract, body structure. **Read before writing another skill.** |
 | [skills/sdk-faq/SKILL.md](skills/sdk-faq/SKILL.md) | FAQ / lessons learned: measured conclusions, abandoned approaches and vendor traps (first entry: CamX to V4L2 zero-copy) |
@@ -203,24 +218,31 @@ English and follow [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKIL
 ## Layout
 
 ```
-build-firmware.sh            one-shot build: kernel -> drivers -> vendor deb -> rootfs -> UKI -> flash
+build-firmware.sh            one-shot build: kernel -> drivers -> vendor deb -> source debs -> repo index -> rootfs -> UKI -> flash
 fetch-upstream.sh            fetch pinned upstream trees + docker images
 versions.env                 upstream pins (META_QCOM_TAG is the kernel pin)
 AGENTS.md                    rules for agents working in this tree
 skills/                      the operational guides (index: skills/README.md)
-boards/<board>/              every board fact: board.env, dts/, kernel/, kmods/, rootfs/, flash/
-debian/recipes/              debos recipes (shared); debian/<board>/hw/ = arm64 PE stub cache
+boards/<board>/              every board fact: board.env, dts/, kernel/, kmods/, sources/,
+                             rootfs/, rootfs-btrfs/, firmware/, debs/, topology/, flash/, docs/
+                             hw/ is the target location for the binary cache (migration pending)
+debian/recipes/              debos recipes (shared); debian/<board>/hw/ = legacy PE stub cache
 le2.1/meta-qcom/             LE/QLI release tag (kernel pin lives here)
-tools/                       the six build stages, image assembly, dockerfiles
+tools/                       the seven build stages, image assembly, helpers, gates, dockerfiles
   lib.sh                       sdk_init / kernel_pins / repo_put / repo_index
   build-kernel-deb.sh          kernel -> linux-image + linux-headers debs
   build-kmods.sh               one deb per boards/<board>/kmods/*.conf
   build-vendor-debs.sh          chip firmware + rootfs + optional prebuilt debs -> local repo
+  build-source-debs.sh         board-owned source packages -> one deb each
+  update-rootfs.sh             incremental local-repo update of rootfs.tar
+  run-debos.sh                 debos container wrapper
   make-uki.sh                  arm64 UKI with the embedded board DTB
   make-flash-image.sh          efi.img + system-small.img + rawprogram0.xml
   get-qdl.sh                   build + install the pinned qdl (EDL flasher)
   qcom-skills.sh               link/update the Qualcomm agent skills (install|update|status)
   bench-ethernet.sh            iperf3 NIC benchmark (checks link speed first)
+  check-skills.sh              skill discovery lint
+  check-all.sh                 read-only repository gate
 out/<board>/                 artifacts: local-repo/, kernel/, rootfs.tar, UKI, flash/
 ```
 
@@ -283,14 +305,22 @@ boards/<board>/
   board.env       every fact the pipeline reads (see skills/add-board §1 for the list)
   README.md       schematic sheet map, GPIO/I2C map, known-good state
   dts/            board device tree (registered in the kernel's qcom Makefile by KERNEL_DTS)
-  kernel/         board.config fragment + patches/
-  kmods/          one .conf per out-of-tree driver
-  rootfs/         files shipped verbatim in the vendor deb (systemd units)
+  kernel/         board.config fragment + patches/ (+ drivers/)
+  kmods/          kmods/<name>.conf + kmods/src/ for out-of-tree drivers
+  sources/        board-owned source packages, built by tools/build-source-debs.sh
+  rootfs/         files shipped verbatim in the vendor deb (systemd units etc.)
+  rootfs-btrfs/   files only for ROOTFS_FS=btrfs (separate $BTRFS_PKG deb)
+  firmware/       chip firmware blobs listed in FIRMWARE_FILES
+  debs/           prebuilt/third-party debs (validated, installed via local repo)
+  topology/       board audio/other topology data
   flash/          rawprogram0.xml (partition sectors) + fstab.extra
-  docs/           schematic PDFs
+  docs/           schematic PDFs and board notes
+  hw/             binary cache target location (migration pending; today debian/<board>/hw/)
 ```
 
-Then `./build-firmware.sh <board>`. The shared scripts contain no board names:
+Then `./build-firmware.sh <board>`. The shared scripts are required to contain
+no board names (see [skills/modularity/SKILL.md](skills/modularity/SKILL.md);
+open debts are tracked in [skills/known-issues/SKILL.md](skills/known-issues/SKILL.md)):
 if adding one needs an edit there, that is a bug in the layout.
 
 The order of work (hardware facts → baseline → board dir → build → flash efi

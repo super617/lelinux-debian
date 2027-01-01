@@ -4,9 +4,9 @@
 set -eu
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SDK="$(cd "$HERE/../../.." && pwd)"
+BOARD_DIR="$(cd "$HERE/.." && pwd)"
 UPSTREAM="${1:-${AUDIOREACH_TOPOLOGY_DIR:-/tmp/artopo}}"
-OUT="$SDK/boards/quectel-pi-h1/rootfs/usr/lib/firmware/qcom/qcm6490/Quectel-Pi-H1-tplg.bin"
+OUT="$BOARD_DIR/rootfs/usr/lib/firmware/qcom/qcm6490/Quectel-Pi-H1-tplg.bin"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 

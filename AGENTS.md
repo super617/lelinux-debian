@@ -13,6 +13,7 @@ also read `skills/known-issues/SKILL.md`: open defects, unverified paths, work o
 
 | Task | Skill |
 |---|---|
+| highest-priority engineering discipline: module boundaries, where a file belongs, board-agnostic shared code, decoupling | `skills/modularity/SKILL.md` |
 | what is left to do, known defects | `skills/known-issues/SKILL.md` |
 | which SoC/board and peripheral chips are actually supported (`支持哪些芯片`) | `skills/supported-chips/SKILL.md` |
 | full build, rootfs, UKI, flash images | `skills/build/SKILL.md` |
@@ -38,6 +39,16 @@ also read `skills/known-issues/SKILL.md`: open defects, unverified paths, work o
 Skills are discovered through `.agents/skills` and `.claude/skills` (both link to
 `skills/`). Agents read the list at session start, so a new skill needs a new
 session. Run `tools/check-skills.sh` after adding or renaming one.
+
+## Highest-priority engineering discipline
+
+[skills/modularity/SKILL.md](skills/modularity/SKILL.md) sets the module
+boundaries, the file-placement table and the decoupling rules. It ranks with
+Iron rule 1 and sits above convenience: a duplicated board fact, a board, SoC
+or hardware constant in shared code, or a second implementation of one policy
+is a blocking defect. Look up where a new file belongs before writing it, keep
+shared code board-agnostic, and record any debt left behind in
+`skills/known-issues/SKILL.md` and `log/<date>-<topic>/README.txt`.
 
 ## Iron rules
 
@@ -77,11 +88,11 @@ UKI, `flash/`). Nothing generated is committed.
 
 ```
 versions.env        upstream pins (META_QCOM_TAG is the kernel pin)
-build-firmware.sh   six-stage orchestrator
+build-firmware.sh   seven-stage orchestrator
 boards/<board>/     board.env, dts/, kernel/ (patches, drivers), kmods/ (src), rootfs/, flash/, docs/
 debian/recipes/     debos recipes (shared); debian/<board>/hw/ = PE stub cache
 le2.1/              meta-qcom only (the kernel pin); gitignored upstream clones
-tools/              the six stages + helpers (lib.sh)
+tools/              the seven stages + helpers (lib.sh)
 skills/             these guides
 log/<date>-<topic>/ evidence: commands, raw output, README.txt
 ```

@@ -17,6 +17,9 @@ description: >-
 
 # surgical-edits: modify files with `edit`, never with a rewrite script
 
+Read [modularity](../modularity/SKILL.md) before deciding where a new file
+goes; this skill only governs how an existing file is edited.
+
 This SDK builds 8 GiB images, flashes them, and runs them on hardware. A defect
 that compiles cleanly still costs a build plus a flash plus a boot to find. So
 the edit method itself is part of the engineering discipline, not a style

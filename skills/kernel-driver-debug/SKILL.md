@@ -65,7 +65,7 @@ echo "KVER=$KVER"; echo "LV=$KERNEL_LOCALVERSION"
 ## 2. The loop, one screen
 
 ```bash
-SDK=/home/igni/Downloads/debian/QCS6490-LE2.1-Debian-SDK
+SDK=<sdk-root>   # path to this SDK checkout
 cd "$SDK" && . tools/lib.sh && sdk_init <board>
 
 # 1. edit the driver IN THE THROWAWAY COPY (edit tool, never sed/python)

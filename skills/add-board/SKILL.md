@@ -14,6 +14,9 @@ description: >-
 
 # add-board: a board is one directory, and nothing else
 
+Read [modularity](../modularity/SKILL.md) first: a board is one directory, and
+no shared file may name it.
+
 Everything board-specific lives under `boards/<board>/`. The shared scripts take
 the board name and contain **no** board names — if adding a board requires
 editing `tools/*.sh` or `build-firmware.sh`, that is a bug in the layout, not a
@@ -27,7 +30,13 @@ boards/<board>/
   kernel/board.config           config fragment merged after prune/qcom/kernel-configs
   kernel/patches/*.patch        real diffs against the upstream tag (git apply)
   kmods/<driver>.conf          out-of-tree driver descriptors (see vendor-packaging)
-  rootfs/                       files shipped verbatim in the vendor deb (systemd units)
+  rootfs/                       files shipped verbatim in the vendor deb (systemd units, modprobe.d)
+  rootfs-btrfs/                 btrfs-only files packed as $BTRFS_PKG (ROOTFS_FS=btrfs)
+  firmware/                     chip firmware blobs listed in FIRMWARE_FILES
+  debs/                         prebuilt third-party debs (PREBUILT_DEBS_DIR)
+  sources/                      board source packages (tools/build-source-debs.sh)
+  topology/                     board audio/topology sources (build-tplg.sh, .m4)
+  hw/                           git-ignored binary cache (bootaa64.efi, PE stub, firehose)
   flash/rawprogram0.xml         partition sectors for qdl
   flash/fstab.extra            extra /etc/fstab lines (root + ESP are generic)
   docs/                        schematic PDFs (large; keep out of the DTS)
@@ -42,23 +51,34 @@ relative to the SDK root.
 | Variable | Example | Used by |
 |---|---|---|
 | `BOARD_NAME` | `Quectel Pi H1` | package descriptions, UKI title, build banner |
-| `SOC` | `qcs6490` | documentation, firehose programmer name |
-| `BOARD_KERNEL_REV` | `5quecpih1` | `KDEBVER = $KVER-$BOARD_KERNEL_REV`; bump **only in the commit that lands** a patch/fragment/DTS change (a stamp detects the edit, see `build` §5b) |
+| `SOC` | `qcs6490` | informational metadata only; shared scripts do not read it |
+| `ROOTFS_FS` | `btrfs` (default from `config.env`) | `ext4` or `btrfs`; may be overridden in `board.env` |
+| `BOARD_KERNEL_REV` | `26quecpih1` | `KDEBVER = $KVER-$BOARD_KERNEL_REV`; bump **only in the commit that lands** a patch/fragment/DTS change (a stamp detects the edit, see `build` §5b) |
 | `KERNEL_PATCH_DIRS` | `boards/quectel-pi-h1/kernel/patches` | `build-kernel-deb.sh`, applied in order |
 | `KERNEL_FILES` | `src:dst-in-tree` lines | driver sources (`boards/<board>/kernel/drivers/`) copied into the kernel tree before patching |
 | `KERNEL_DTS` | `boards/quectel-pi-h1/dts/qcs6490-quectel-pi-h1.dts` | copied to `arch/arm64/boot/dts/qcom/` + registered in its Makefile |
 | `KERNEL_CONFIG_FRAGMENTS` | `boards/quectel-pi-h1/kernel/board.config` | last fragment in the config merge |
 | `DTB` | `qcom/qcs6490-quectel-pi-h1.dtb` | embedded in the UKI (path inside `usr/lib/linux-image-$KVER/`) |
+| `BTRFS_ROOTFS_DIR` | `boards/quectel-pi-h1/rootfs-btrfs` | files packed into the btrfs-only `$BTRFS_PKG` deb |
+| `BTRFS_PKG` | `quectel-pi-h1-snapctl` | btrfs-only deb name |
+| `BTRFS_VER` | `1` | btrfs-only deb version |
 | `VENDOR_PKG` | `quectel-pi-h1-vendor` | vendor deb name |
-| `VENDOR_VER` | `2` | vendor deb version |
+| `VENDOR_VER` | `26` | vendor deb version |
 | `FIRMWARE_FILES` | `…/lt9611uxd-firmware/LT9611UXD.bin` | copied to `/lib/firmware/` |
+| `PREBUILT_DEBS_DIR` | `boards/quectel-pi-h1/debs` | optional prebuilt debs published via `repo_put` |
+| `PREBUILT_DEBS_REQUIRE_KERNEL` | `yes` | require every prebuilt deb to depend on `linux-image-$KVER` |
 | `UKI_NAME` | `linux-quectel-pi-h1.efi` | artifact name in `out/<board>/` |
 | `ESP_UKI_NAME` | `linux-qcm6490-idp.efi` | file name the **board UEFI** loads from the ESP (not necessarily `UKI_NAME`) |
 | `BOOT_TITLE` | `Quectel Pi H1 - Debian 13 (…kernel)` | ESP boot entry title |
 | `CMDLINE` | `root=/dev/disk/by-partlabel/system … console=tty0 console=ttyMSM0,115200n8` | kernel cmdline inside the UKI |
 | `RAWPROGRAM` | `boards/quectel-pi-h1/flash/rawprogram0.xml` | partition layout for `qdl` |
 | `FIREHOSE` | `prog_firehose_Qcm6490_ddr.elf` | programmer the flash command references |
-| `SYSTEM_GIB` | `8` | `system.img` size (grown to the partition on first boot) |
+| `SYSTEM_GIB` | `12` | `system.img` size (grown to the partition on first boot) |
+| `SYSTEM_PARTLABEL` | `system` | root partition label and filesystem label in fstab/images |
+| `EFI_PARTLABEL` | `efi` | ESP partition label in fstab and `mkfs.vfat -n` |
+| `ESP_SIZE_MIB` | `512` | `efi.img` size in MiB |
+| `ESP_FAT_SECTOR_SIZE` | `4096` | FAT sector size, matching the storage logical block size |
+| `STORAGE_TYPE` | `ufs` | `qdl -s <storage>` hint in build/flash output |
 | `FSTAB_EXTRA` | `boards/quectel-pi-h1/flash/fstab.extra` | extra `/etc/fstab` lines |
 
 Derived, never written in `board.env`: `KERNEL_TAG`, `KERNEL_SRCREV`,
@@ -75,11 +95,11 @@ Derived, never written in `board.env`: `KERNEL_TAG`, `KERNEL_SRCREV`,
 | `build-firmware.sh` | orchestrates kernel → drivers → vendor deb → rootfs → UKI → images |
 | `tools/*.sh` | the six stages; all take `<board>` |
 | `debian/recipes/*.yaml` | debos recipes, one set for every board |
-| `debian/<board>/hw/` | boot-stub cache (arm64 `linuxaa64.efi.stub`), per board |
+| `boards/<board>/hw/` | git-ignored board binary cache (`bootaa64.efi`, arm64 `linuxaa64.efi.stub`, firehose programmer) |
 | `skills/`, `AGENTS.md` | documentation |
 
-`debian/<board>/` holds **only** the stub cache; recipes and the UKI builder
-moved to `debian/recipes/` and `tools/`.
+Board binary caches live only under `boards/<board>/hw/`; recipes and the UKI
+builder live in `debian/recipes/` and `tools/`.
 
 ## 3. Order of work
 
@@ -169,7 +189,7 @@ least one hardware bring-up per item.
 
 | Copied thing | Why it is Pi-H1-specific | What to do on a new board |
 |---|---|---|
-| `debian/recipes/rootfs.yaml` writes `/etc/modprobe.d/lt9611-uxd-only.conf` and the GIS session wrapper | shared recipe carrying one board's display logic; it also blacklists a bridge driver | move such files into `boards/<board>/rootfs/` (vendor deb) and leave the shared recipe board-agnostic |
+| a board's `/etc/modprobe.d/lt9611-uxd-only.conf` (now in `boards/<board>/rootfs/`) and the GIS session wrapper | board display logic that would otherwise leak into a shared recipe | keep such files under `boards/<board>/rootfs/` (vendor deb); the shared recipe stays board-agnostic |
 | `boards/quectel-pi-h1/kernel/patches/0002-*` (UXC defers to the panel) | it reads the vendor `lcd_info` symbol, which only exists because the vendor UXD driver defines it | either carry the same vendor tree, or re-implement the arbitration without the symbol: `depends-on = <&panel_ws>` in the DTS plus each bridge deciding from its own I2C answer |
 | Display drivers built into the kernel deb (`CONFIG_DRM_LONTIUM_LT9611*`) | the msm core needs `patches/0001-dsi-bind-*`, which is Image code; a matching bridge module cannot be shipped independently of that kernel | keep drivers with the kernel deb, or ship them as kmods **with** `Depends: linux-image-$KVER (= $KDEBVER)` and accept the same lockstep |
 | `boards/<board>/rootfs/etc/modules-load.d/lt9611.conf` | loads two bridges that only exist on this board | nothing to copy: a board without these chips must not load them |

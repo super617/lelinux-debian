@@ -94,4 +94,4 @@ if command -v qdl >/dev/null; then
     *) warn "qdl resolves to $(command -v qdl); add it to PATH or set QDL_PREFIX" ;;
   esac
 fi
-say "smoke test needs a board in EDL: sudo qdl -s ufs -i out/flash prog_firehose_*_ddr.elf rawprogram0.xml"
+say "smoke test needs a board in EDL: sudo qdl -s <storage> -i out/<board>/flash prog_firehose_*_ddr.elf rawprogram0.xml"

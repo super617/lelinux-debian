@@ -14,6 +14,9 @@ description: >-
 
 # vendor-packaging: vendor resources are debs in the local apt repo
 
+Read [modularity](../modularity/SKILL.md) first: one authoritative producer per
+resource, published only through `repo_put`.
+
 One channel, no exceptions. Anything that is not a plain Debian package coming
 from the Debian or QLI mirrors is built into a `.deb` here, published into
 `out/<board>/local-repo/`, and installed by debos through the recipe's

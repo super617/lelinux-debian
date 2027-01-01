@@ -406,7 +406,7 @@ ls -lh "$OUT/rootfs.tar" "$OUT/$UKI_NAME" "$OUT/flash/efi.img" "$OUT/flash/syste
 echo
 echo "flash (hold USB_BOOT while powering on to enter 9008, lsusb | grep 05c6:9008):"
 echo "  cd $OUT/flash"
-echo "  qdl -s ufs -i . $FIREHOSE rawprogram0.xml"
+echo "  qdl -s $STORAGE_TYPE -i . $FIREHOSE rawprogram0.xml"
 echo
 echo "  first boot: the desktop wizard creates the first account (the image ships none)"
 echo "  serial: before an account exists the serial port only shows boot logs"

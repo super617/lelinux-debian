@@ -33,9 +33,9 @@ say "dtb    = $DTB ($(du -h "$DTB_FILE" | cut -f1))"
 
 # arm64 PE stub: the container is amd64 and ukify defaults to the x64 stub, which
 # produces a UKI that resets the board. Fetched once, then cached under hw/.
-STUB="${STUB:-$SDK/debian/$BOARD/hw/linuxaa64.efi.stub}"
+STUB="${STUB:-$BOARD_DIR/hw/linuxaa64.efi.stub}"
 if [ ! -s "$STUB" ]; then
-  STUB_PKG="${STUB_PKG:-systemd-boot-efi_257.13-1~deb13u1_arm64.deb}"
+  STUB_PKG="${STUB_PKG:-$SYSTEMD_BOOT_EFI_PKG}"
   command -v curl     >/dev/null || die "missing curl (needed to fetch the arm64 stub)"
   command -v dpkg-deb >/dev/null || die "missing dpkg-deb (needed to unpack the arm64 stub)"
   say "fetching arm64 PE stub: $STUB_PKG"

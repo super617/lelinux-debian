@@ -9,13 +9,33 @@ They follow the Agent Skills layout: an agent that discovers `.agents/skills/`
 `SKILL.md` when a task matches. Read `skill-authoring/SKILL.md` before adding or
 renaming one.
 
+## Highest-priority engineering discipline
+
+Read [modularity](modularity/SKILL.md) before adding, moving or wiring
+anything. It ranks with the Debs-only rule (Iron rule 1) and sits above
+convenience and temporary workarounds; violating it is a blocking defect.
+
+- **One source of truth**: every board fact lives only under
+  `boards/<board>/`; `build-firmware.sh`, `tools/*.sh`, `versions.env` and
+  `debian/recipes/*` name no board, SoC, chip or hardware constant and read
+  values from `board.env` or arguments.
+- **A place for every file**: check the placement table in `modularity` before
+  writing one; if no row fits, define the place or variable first and update
+  the docs in the same change.
+- **One policy, one owner**: no duplicated implementation, no duplicated
+  default, no bypassing the deb channel (`repo_put` / `repo_index`).
+- **Adding a board means adding a directory**, never editing shared code.
+- Debt that must stay goes into `skills/known-issues/SKILL.md` and
+  `log/<date>-<topic>/README.txt`; never a silent workaround.
+
 ## Index — find the skill by what you need
 
 | You need to… | Skill |
 |---|---|
+| read first: module boundaries, where a file belongs, board-agnostic shared code, decoupling rules | [modularity](modularity/SKILL.md) |
 | know what is still broken or left to do before changing anything (`已知问题`, `继续改造`) | [known-issues](known-issues/SKILL.md) |
 | know which SoC/board and which peripheral chips are really supported, with evidence (`支持哪些芯片`, "is the QCA1023 supported") | [supported-chips](supported-chips/SKILL.md) |
-| build the whole image (`./build-firmware.sh <board>`), or understand the six stages | [build](build/SKILL.md) |
+| build the whole image (`./build-firmware.sh <board>`), or understand the seven stages | [build](build/SKILL.md) |
 | build or patch the kernel (`编内核`, "my patch is not in `msm.ko`") | [kernel-build](kernel-build/SKILL.md) |
 | iterate on one driver without rebuilding the image (`驱动调试`, `单编 ko`, "为什么我的改动没生效") | [kernel-driver-debug](kernel-driver-debug/SKILL.md) |
 | split multi-file work across agents, write delegation contracts, run independent review/acceptance gates, or handle a failed fix and verified handoff | [reliable-swarm-workflow](reliable-swarm-workflow/SKILL.md) |
@@ -68,6 +88,8 @@ the symlinks; run it before committing any skill change.
 tools/build-kernel-deb.sh <board>   kernel deb (CLONE_ONLY=1 / CONFIG_ONLY=1 to stop early)
 tools/build-kmods.sh <board> [drv…] one deb per boards/<board>/kmods/*.conf
 tools/build-vendor-debs.sh <board>  chip firmware + boards/<board>/rootfs -> vendor deb
+tools/build-source-debs.sh <board>  board sources/<name> -> one deb each
+tools/update-rootfs.sh <board>      incremental local-repo update of rootfs.tar
 tools/make-uki.sh <board>           arm64 UKI with the embedded board DTB
 tools/make-flash-image.sh <board>   rootfs.tar -> efi.img + system-small.img + rawprogram0.xml
 tools/lib.sh                        shared: sdk_init, kernel_pins, repo_put, repo_index

@@ -158,16 +158,16 @@ echo "$rel" > "$OUT/kernel/kernelrelease.txt"
 echo "  kernelrelease: $rel"
 [ "$rel" = "$KVER" ] || { echo "kernelrelease '$rel' != KVER '$KVER'" >&2; exit 1; }
 
-# config-diff.txt: QLI config (left, '-') vs ours (right, '+')
-qli="$SDK/out/flash/rootfs/boot/config-$KVER"
-if [ -f "$qli" ]; then
+# config-diff.txt: optional QLI config baseline (left) vs ours (right)
+qli="${QLI_CONFIG:-}"
+if [ -n "$qli" ] && [ -f "$qli" ]; then
     {
-        echo "# left  (-): QLI config-$KVER, installed on the board before"
+        echo "# left  (-): QLI config-$KVER ($qli)"
         echo "# right (+): ours, defconfig + prune/qcom + kernel-configs + meta-qcom + board"
     } > "$OUT/kernel/config-diff.txt"
     ./scripts/diffconfig "$qli" "$OBJ/.config" >> "$OUT/kernel/config-diff.txt" || true
 else
-    echo "  no $qli, config-diff.txt not written" >&2
+    echo "  no QLI config baseline (set QLI_CONFIG=/path/to/config-$KVER); config-diff.txt not written" >&2
 fi
 SH
 

@@ -25,6 +25,11 @@ FW_SRC="${FW_SRC:-}"
 [ -n "${FIREHOSE:-}" ]     || die "FIREHOSE unset in $BOARD_DIR/board.env"
 [ -n "${ESP_UKI_NAME:-}" ] || die "ESP_UKI_NAME unset in $BOARD_DIR/board.env"
 [ -n "${BOOT_TITLE:-}" ]   || die "BOOT_TITLE unset in $BOARD_DIR/board.env"
+[ -n "${SYSTEM_PARTLABEL:-}" ] || die "SYSTEM_PARTLABEL unset in $BOARD_DIR/board.env"
+[ -n "${EFI_PARTLABEL:-}" ]    || die "EFI_PARTLABEL unset in $BOARD_DIR/board.env"
+[ -n "${ESP_SIZE_MIB:-}" ]     || die "ESP_SIZE_MIB unset in $BOARD_DIR/board.env"
+[ -n "${ESP_FAT_SECTOR_SIZE:-}" ] || die "ESP_FAT_SECTOR_SIZE unset in $BOARD_DIR/board.env"
+[ -n "${STORAGE_TYPE:-}" ]     || die "STORAGE_TYPE unset in $BOARD_DIR/board.env"
 
 FSTAB_EXTRA_FILE=""
 if [ -n "${FSTAB_EXTRA:-}" ]; then
@@ -44,9 +49,11 @@ fi
 mkdir -p "$WORK"
 
 # ---- everything below runs inside one fakeroot session ----
-fakeroot -- bash -s "$ROOTFS_TAR" "$WORK" "$SYSTEM_GIB" "$FSTAB_EXTRA_FILE" "$ROOTFS_FS" <<'FAKE'
+fakeroot -- bash -s "$ROOTFS_TAR" "$WORK" "$SYSTEM_GIB" "$FSTAB_EXTRA_FILE" "$ROOTFS_FS" \
+  "$SYSTEM_PARTLABEL" "$EFI_PARTLABEL" <<'FAKE'
 set -e
 TAR="$1"; WORK="$2"; GIB="$3"; FSTAB_EXTRA_FILE="${4:-}"; ROOTFS_FS="${5:-btrfs}"
+SYSTEM_PARTLABEL="${6:-system}"; EFI_PARTLABEL="${7:-efi}"
 R="$WORK/rootfs"
 
 echo "[*] unpacking the rootfs (inside fakeroot, keeps root:root and setuid)"
@@ -55,20 +62,20 @@ tar --numeric-owner -xpf "$TAR" -C "$R"
 
 echo "[*] writing /etc/fstab (debos leaves it UNCONFIGURED, root fs $ROOTFS_FS)"
 if [ "$ROOTFS_FS" = "btrfs" ]; then
-cat > "$R/etc/fstab" <<'EOF'
+cat > "$R/etc/fstab" <<EOF
 # <file>                                    <dir>     <type>  <options>                                                            <dump> <pass>
-/dev/disk/by-partlabel/system               /         btrfs   rw,noatime                                                           0      0
+/dev/disk/by-partlabel/$SYSTEM_PARTLABEL     /         btrfs   rw,noatime                                                           0      0
 # nofail on the ESP: the board UEFI has already loaded the UKI, and a failed
 # vfat mount here breaks systemd-remount-fs and drops to emergency mode.
-PARTLABEL=efi                               /boot/efi vfat    umask=0077,fmask=0177,dmask=0077,shortname=mixed,nofail,noauto      0      0
+PARTLABEL=$EFI_PARTLABEL                     /boot/efi vfat    umask=0077,fmask=0177,dmask=0077,shortname=mixed,nofail,noauto      0      0
 EOF
 else
-cat > "$R/etc/fstab" <<'EOF'
+cat > "$R/etc/fstab" <<EOF
 # <file>                                    <dir>     <type>  <options>                                                            <dump> <pass>
-/dev/disk/by-partlabel/system               /         ext4    rw,errors=remount-ro                                                 0      1
+/dev/disk/by-partlabel/$SYSTEM_PARTLABEL     /         ext4    rw,errors=remount-ro                                                 0      1
 # nofail on the ESP: the board UEFI has already loaded the UKI, and a failed
 # vfat mount here breaks systemd-remount-fs and drops to emergency mode.
-PARTLABEL=efi                               /boot/efi vfat    umask=0077,fmask=0177,dmask=0077,shortname=mixed,nofail,noauto      0      0
+PARTLABEL=$EFI_PARTLABEL                     /boot/efi vfat    umask=0077,fmask=0177,dmask=0077,shortname=mixed,nofail,noauto      0      0
 EOF
 fi
 
@@ -110,7 +117,7 @@ rm -f "$IMG"
 truncate -s "${GIB}G" "$IMG"
 if [ "$ROOTFS_FS" = "btrfs" ]; then
   # --rootdir can grow past the partition; --shrink minimizes before padding.
-  if ! mkfs.btrfs -f -L system --rootdir "$R" --shrink "$IMG"; then
+  if ! mkfs.btrfs -f -L "$SYSTEM_PARTLABEL" --rootdir "$R" --shrink "$IMG"; then
     echo "[x] mkfs.btrfs failed building $IMG (${GIB}GiB)" >&2
     exit 1
   fi
@@ -123,12 +130,12 @@ if [ "$ROOTFS_FS" = "btrfs" ]; then
   truncate -s "${GIB}G" "$IMG"
   [ "$(blkid -s TYPE -o value "$IMG" 2>/dev/null)" = "btrfs" ] \
     || { echo "[x] $IMG is not a btrfs filesystem" >&2; exit 1; }
-  [ "$(blkid -s LABEL -o value "$IMG" 2>/dev/null)" = "system" ] \
-    || { echo "[x] $IMG label is not system" >&2; exit 1; }
+  [ "$(blkid -s LABEL -o value "$IMG" 2>/dev/null)" = "$SYSTEM_PARTLABEL" ] \
+    || { echo "[x] $IMG label is not $SYSTEM_PARTLABEL" >&2; exit 1; }
   echo "[*] checking btrfs image integrity"
   btrfs check --readonly "$IMG" >/dev/null
 else
-  mke2fs -q -F -t ext4 -b 4096 -L system -d "$R" \
+  mke2fs -q -F -t ext4 -b 4096 -L "$SYSTEM_PARTLABEL" -d "$R" \
          -E lazy_itable_init=1,lazy_journal_init=1 "$IMG"
 
   echo "[*] checking file owners inside the image (must be root:root, not 1000)"
@@ -142,16 +149,16 @@ say "rootfs part done"
 
 # ---- efi.img (no root semantics needed) ----
 EFI_IMG="$WORK/efi.img"
-say "building efi.img (512MiB FAT32 with the DTB-carrying UKI)"
+say "building efi.img (${ESP_SIZE_MIB}MiB FAT32 with the DTB-carrying UKI)"
 rm -f "$EFI_IMG"
-truncate -s 524288K "$EFI_IMG"
-# UFS logical block size is 4096, so FAT sectors must be 4096 bytes too.
-mkfs.vfat -F 32 -S 4096 -n efi "$EFI_IMG" >/dev/null 2>&1
+truncate -s "${ESP_SIZE_MIB}M" "$EFI_IMG"
+# FAT sector size must match the storage logical block size (board.env).
+mkfs.vfat -F 32 -S "$ESP_FAT_SECTOR_SIZE" -n "$EFI_PARTLABEL" "$EFI_IMG" >/dev/null 2>&1
 TMPD=$(mktemp -d)
 mkdir -p "$TMPD/EFI/Linux" "$TMPD/EFI/BOOT" "$TMPD/boot/loader/entries"
 # The board UEFI loads this exact name from the ESP, so it is a board fact.
 cp "$UKI" "$TMPD/EFI/Linux/$ESP_UKI_NAME"
-BOOTAA64="$SDK/debian/$BOARD/hw/bootaa64.efi"
+BOOTAA64="$BOARD_DIR/hw/bootaa64.efi"
 if [ -f "$BOOTAA64" ]; then
   cp "$BOOTAA64" "$TMPD/EFI/BOOT/"
 else
@@ -188,4 +195,4 @@ say "done"
 ls -lh "$WORK/efi.img" "$WORK/system-small.img" "$WORK/rawprogram0.xml"
 echo
 echo "flash (after the board is in 9008):"
-echo "  cd $WORK && sudo qdl -s ufs -i . $FIREHOSE rawprogram0.xml"
+echo "  cd $WORK && sudo qdl -s $STORAGE_TYPE -i . $FIREHOSE rawprogram0.xml"

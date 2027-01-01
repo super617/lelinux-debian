@@ -736,12 +736,6 @@ actions:
       # Xwayland needs a root:root /tmp/.X11-unix or gnome-shell SIGTRAPs on an owner check.
       printf 'd /tmp/.X11-unix 1777 root root -\n' >/usr/lib/tmpfiles.d/x11-unix.conf
 
-      # The in-tree lt9611c claims "lontium,lt9611uxd" too and would take i2c0 0x41.
-      # uxc is not blacklisted: at a silent 0x2b it now fails in its own probe.
-      install -d /etc/modprobe.d
-      printf 'blacklist lontium_lt9611c\n' \
-        >/etc/modprobe.d/lt9611-uxd-only.conf
-
       # accounts-daemon creates the first user with adduser; add the hardware
       # and admin groups there instead of polling for the new account.
       printf '\nEXTRA_GROUPS="adm audio kvm render sudo video fastrpc docker"\nADD_EXTRA_GROUPS=1\n' \

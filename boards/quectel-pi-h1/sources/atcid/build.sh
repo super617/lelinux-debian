@@ -1,16 +1,26 @@
 #!/bin/bash
-# Build boards/<board>/sources/atcid into quectel-pi-h1-atci_<ver>_arm64.deb.
-# Usage: build.sh [outdir]
-# Env: CROSS_COMPILE / CC, PKG_VERSION (default: KDEBVER if set, else 1.0.0+26quecpih1)
+# Build boards/<board>/sources/atcid into <board>-atci_<ver>_arm64.deb in $1.
+# Usage: build.sh [outdir] (writes the deb only; the caller publishes it)
+# Env: CROSS_COMPILE / CC, PKG_VERSION (default: KDEBVER, else 1.0.0+$BOARD_KERNEL_REV)
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SDK="$(cd "$HERE/../../../.." && pwd)"
 BOARD="${BOARD:-$(basename "$(cd "$HERE/../.." && pwd)")}"
+BOARD_DIR="$SDK/boards/$BOARD"
+if [ ! -f "$BOARD_DIR/board.env" ]; then
+    echo "missing $BOARD_DIR/board.env" >&2
+    exit 1
+fi
+# shellcheck disable=SC1091
+. "$BOARD_DIR/board.env"
 OUTDIR="${1:-${REPO:-$SDK/out/$BOARD/local-repo}}"
 CC="${CC:-${CROSS_COMPILE:-aarch64-linux-gnu-}gcc}"
-VERSION="${PKG_VERSION:-${KDEBVER:-1.0.0+26quecpih1}}"
-PKG=quectel-pi-h1-atci
+: "${BOARD_KERNEL_REV:?BOARD_KERNEL_REV unset in board.env}"
+DEFAULT_VERSION="1.0.0+${BOARD_KERNEL_REV}"
+VERSION="${PKG_VERSION:-${KDEBVER:-$DEFAULT_VERSION}}"
+PKG="${BOARD}-atci"
+LIBDIR="/usr/lib/$BOARD"
 
 BUILD="$(mktemp -d)"
 STAGE="$(mktemp -d)"
@@ -77,10 +87,56 @@ ati_vesion=$ATI_VERSION
 EOF
 chmod 644 "$GEN_VERSION"
 
+if ! grep -qF "MEDIA_HELPER \"$LIBDIR/atci_media\"" "$HERE/atcid.c"; then
+    echo "atcid.c MEDIA_HELPER does not match $LIBDIR/atci_media" >&2
+    exit 1
+fi
+
 "$CC" -O2 -Wall -Wextra -std=gnu11 -I"$BUILD" "$HERE/atcid.c" -o "$BUILD/atcid"
 
+# Find an arm64 libwayland-client without relying on the retired flash rootfs tree.
+find_wayland_libdir() {
+    local cand rootfs_tar dest
+    if [ -n "${WAYLAND_CLIENT_LIBDIR:-}" ]; then
+        printf '%s\n' "$WAYLAND_CLIENT_LIBDIR"
+        return 0
+    fi
+    for cand in \
+        "${SYSROOT:+$SYSROOT/usr/lib/aarch64-linux-gnu}" \
+        "${ROOTFS:+$ROOTFS/usr/lib/aarch64-linux-gnu}" \
+        "${OUT:+$OUT/rootfs/usr/lib/aarch64-linux-gnu}" \
+        "$SDK/out/$BOARD/rootfs/usr/lib/aarch64-linux-gnu" \
+        /usr/aarch64-linux-gnu/lib \
+        /usr/lib/aarch64-linux-gnu; do
+        [ -n "$cand" ] || continue
+        if [ -e "$cand/libwayland-client.so.0" ]; then
+            printf '%s\n' "$cand"
+            return 0
+        fi
+    done
+    for rootfs_tar in "${OUT:+$OUT/rootfs.tar}" "$SDK/out/$BOARD/rootfs.tar"; do
+        [ -n "$rootfs_tar" ] || continue
+        [ -f "$rootfs_tar" ] || continue
+        dest="$BUILD/wayland-sysroot"
+        mkdir -p "$dest"
+        if tar -xf "$rootfs_tar" -C "$dest" --wildcards \
+            './usr/lib/aarch64-linux-gnu/libwayland-client.so*' 2>/dev/null; then
+            cand="$dest/usr/lib/aarch64-linux-gnu"
+            if [ -e "$cand/libwayland-client.so.0" ]; then
+                printf '%s\n' "$cand"
+                return 0
+            fi
+        fi
+    done
+    return 1
+}
+
 WAYLAND_XML="${XDG_SHELL_XML:-/usr/share/wayland-protocols/stable/xdg-shell/xdg-shell.xml}"
-WAYLAND_LIBDIR="${WAYLAND_CLIENT_LIBDIR:-$SDK/out/$BOARD/flash/rootfs/usr/lib/aarch64-linux-gnu}"
+if ! WAYLAND_LIBDIR="$(find_wayland_libdir)"; then
+    echo "libwayland-client.so.0 not found in the SDK rootfs or host sysroot" >&2
+    echo "set WAYLAND_CLIENT_LIBDIR to the arm64 sysroot lib directory" >&2
+    exit 1
+fi
 if [ ! -e "$WAYLAND_LIBDIR/libwayland-client.so.0" ]; then
     echo "libwayland-client.so.0 not found in $WAYLAND_LIBDIR" >&2
     echo "set WAYLAND_CLIENT_LIBDIR to the arm64 sysroot lib directory" >&2
@@ -95,14 +151,13 @@ wayland-scanner private-code "$WAYLAND_XML" "$BUILD/xdg-shell-protocol.c"
 
 mkdir -p "$STAGE/DEBIAN" "$STAGE/usr/sbin" \
     "$STAGE/etc" \
-    "$STAGE/usr/lib/quectel-pi-h1" \
+    "$STAGE$LIBDIR" \
     "$STAGE/usr/lib/systemd/system" \
     "$STAGE/etc/systemd/system/adbd.service.d" \
-    "$STAGE/etc/systemd/system/multi-user.target.wants" \
-    "$STAGE/usr/share/doc/$PKG"
+    "$STAGE/etc/systemd/system/multi-user.target.wants"
 
 install -m 755 "$BUILD/atcid" "$STAGE/usr/sbin/atcid"
-install -m 755 "$BUILD/atci_media" "$STAGE/usr/lib/quectel-pi-h1/atci_media"
+install -m 755 "$BUILD/atci_media" "$STAGE$LIBDIR/atci_media"
 install -m 755 "$HERE/scripts/atci_init.sh" "$STAGE/usr/sbin/atci_init.sh"
 install -m 755 "$HERE/scripts/fct_usb_client.sh" "$STAGE/usr/sbin/fct_usb_client.sh"
 install -m 755 "$HERE/scripts/fan_ctrl.sh" "$STAGE/usr/sbin/fan_ctrl.sh"
@@ -118,7 +173,6 @@ install -m 644 "$HERE/scripts/atci-screen-hold.service" "$STAGE/usr/lib/systemd/
 install -m 644 "$HERE/scripts/atci-pre-restore.service" "$STAGE/usr/lib/systemd/system/atci-pre-restore.service"
 install -m 644 "$HERE/adbd.service.d/10-quectel-atci.conf" \
     "$STAGE/etc/systemd/system/adbd.service.d/10-quectel-atci.conf"
-install -m 644 "$HERE/TODO.md" "$STAGE/usr/share/doc/$PKG/TODO.md"
 install -m 644 "$GEN_VERSION" "$STAGE/etc/build_version_wf"
 
 for unit in atci.service fct-usb-client.service fan_ctrl.service atci-screen-hold.service atci-pre-restore.service; do
@@ -130,11 +184,11 @@ cat > "$STAGE/DEBIAN/control" <<EOF
 Package: $PKG
 Version: $VERSION
 Architecture: arm64
-Maintainer: Quectel Pi H1 SDK <devnull@example.invalid>
+Maintainer: ${BOARD_NAME:-$BOARD} SDK <devnull@example.invalid>
 Depends: libc6, libstdc++6, systemd, libwayland-client0
 Section: misc
 Priority: optional
-Description: Quectel Pi H1 AT/atcid, factory flag and fan control
+Description: ${BOARD_NAME:-$BOARD} AT/atcid, factory flag and fan control
  Trimmed Debian-safe AT daemon with USB ACM factory command channel,
  fct_done_flag service gating, adbd gadget wrapper and pwmfan control.
 EOF
@@ -142,6 +196,5 @@ EOF
 chmod -R go-w "$STAGE"
 mkdir -p "$OUTDIR"
 DEB="$OUTDIR/${PKG}_${VERSION}_arm64.deb"
-rm -f "$OUTDIR/${PKG}_"*"_arm64.deb"
 dpkg-deb --build --root-owner-group "$STAGE" "$DEB" >/dev/null
 echo "built: $DEB"

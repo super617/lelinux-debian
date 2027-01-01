@@ -80,8 +80,12 @@ say "building debos container ($DEBOS_IMAGE)"
 docker build -q -f tools/Dockerfile.debos -t "$DEBOS_IMAGE" . >/dev/null
 say "cross-toolchain container ($KMOD_IMAGE)"
 kmod_image
-say "obtaining ESP fallback loader (bootaa64.efi)"
-./tools/get-bootaa64.sh || say "WARNING: bootaa64.efi not obtained - see tools/get-bootaa64.sh for options"
+for d in "$HERE"/boards/*/; do
+  [ -f "$d/board.env" ] || continue
+  b="$(basename "$d")"
+  say "obtaining ESP fallback loader for $b (bootaa64.efi)"
+  ./tools/get-bootaa64.sh "$b" || say "WARNING: bootaa64.efi not obtained for $b - see tools/get-bootaa64.sh for options"
+done
 
 # ---- 5. Agent skills (user-level, not part of this repo) ----
 # The Qualcomm skill catalog is a separate upstream project and the deb-images
@@ -102,13 +106,13 @@ Next:
   ./tools/build-kmods.sh <board> [name..]      # out-of-tree vendor drivers
   ./tools/make-flash-image.sh <board>          # rootfs.tar -> flash images
 
-Then follow skills/flash-SKILL.md to put it on the board.
+Then follow skills/flash/SKILL.md to put it on the board.
 
 Notes:
   * debian/qcom-deb-images and le2.1/ are NOT tracked by this repo
     (too large); this script recreates them at the pinned tag/commit.
   * The boot-chain fallback loader bootaa64.efi is intentionally not shipped;
-    the board's own ESP copy is used (see skills/flash-SKILL.md).
+    the board's own ESP copy is used (see skills/flash/SKILL.md).
   * Qualcomm agent skills were linked into ~/.agents/skills (and ~/.claude,
     ~/.codex, ~/.cursor). They are a separate upstream project, not files in
     this repo: ./tools/qcom-skills.sh update follows upstream, `status` shows
