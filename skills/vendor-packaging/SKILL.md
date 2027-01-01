@@ -4,10 +4,10 @@ description: >-
   The one channel for board resources in this SDK: a .deb in
   out/<board>/local-repo, published with repo_put and installed by the rootfs
   build through the recipe's local apt repository (aptlocalrepo). Covers the
-  three producers (kernel deb, one deb per boards/<board>/kmods/*.conf, vendor
-  deb with FIRMWARE_FILES + boards/<board>/rootfs/) and why copying files into
-  the rootfs, using a debos overlay, or the retired out/kmod directory is
-  forbidden. Use when adding a driver, a chip firmware blob or a systemd unit to
+  producers (kernel deb, one deb per boards/<board>/kmods/*.conf, vendor deb
+  with FIRMWARE_FILES + boards/<board>/rootfs/, separate btrfs-only deb) and
+  why copying files into the rootfs, using a debos overlay, or the retired
+  out/kmod directory is forbidden. Use when adding a driver, a chip firmware blob or a systemd unit to
   the image, or when asked "how does this .ko / .bin get in", "加驱动", "固件怎么
   进镜像".
 ---
@@ -30,18 +30,26 @@ Forbidden, in every case:
   ownership and no `Depends:`; it no longer exists. `make-flash-image.sh` does
   not install modules any more.
 
-## 1. The three producers
+## 1. The producers
 
 | Producer | Script | Package | Contents |
 |---|---|---|---|
 | kernel | `tools/build-kernel-deb.sh <board>` | `linux-image-$KVER`, `linux-headers-$KVER` | `vmlinuz`, **every** module, DTBs, headers (`linux-libc-dev` deliberately not published) |
 | driver | `tools/build-kmods.sh <board> [name…]` | `<board>-kmod-<module>` | one out-of-tree module per `boards/<board>/kmods/<name>.conf` |
-| vendor | `tools/build-vendor-debs.sh <board>` | `$VENDOR_PKG` (`quectel-pi-h1-vendor`) | `FIRMWARE_FILES` → `/lib/firmware/`, plus everything under `boards/<board>/rootfs/`; optional `PREBUILT_DEBS_DIR` debs are published unchanged; `boards/<board>/rootfs-btrfs/` (`BTRFS_ROOTFS_DIR`) only when `ROOTFS_FS=btrfs` |
+| vendor | `tools/build-vendor-debs.sh <board>` | `$VENDOR_PKG` (`quectel-pi-h1-vendor`) | `FIRMWARE_FILES` → `/lib/firmware/`, plus everything under `boards/<board>/rootfs/`; optional `PREBUILT_DEBS_DIR` debs are published unchanged |
+| btrfs-only | `tools/build-vendor-debs.sh <board>` | `$BTRFS_PKG` (`quectel-pi-h1-snapctl`) | `boards/<board>/rootfs-btrfs/` (`BTRFS_ROOTFS_DIR`), built only when `ROOTFS_FS=btrfs` |
 
-`build-firmware.sh <board>` runs all three in that order, then `repo_index`, then
-the rootfs. Running them by hand is fine and is how you iterate; the order
-matters because each later package `Depends:` on the kernel at exactly
+`build-firmware.sh <board>` runs those producers in order, then `repo_index`,
+then the rootfs. Running them by hand is fine and is how you iterate; the
+order matters because each later package `Depends:` on the kernel at exactly
 `$KDEBVER`.
+
+**Keep coupled features in their own `.deb`.** A self-contained feature with
+its own scripts, units and hooks should be a separate package that can be
+installed, upgraded and removed as a unit (conditionally by `ROOTFS_FS` when it
+is filesystem specific), not folded into the vendor deb and not scattered into
+the board `rootfs/` overlay. The btrfs-only `$BTRFS_PKG` below is the reference
+case.
 
 ## 2. Publishing — `repo_put`
 
@@ -123,13 +131,20 @@ boards/quectel-pi-h1/firmware/lt9611uxc_fw.bin
   `dpkg-deb --root-owner-group` makes the result `root/root`; the script also
   normalises modes (`chmod -R go-w`) so the build host's umask cannot leak into
   the image.
-- `boards/<board>/rootfs-btrfs/` (`BTRFS_ROOTFS_DIR` in `board.env`) is packed
-  the same way only when `ROOTFS_FS=btrfs`; an `ext4` vendor deb skips it
-  entirely, so ext4 images carry no `snapctl`, initramfs volume-selector hook,
-  `quectel-pi-h1-snap-boot.service` or `btrfs-progs` (the recipe already gates
-  `btrfs-progs` and the initramfs `btrfs` module line on `rootfsfs=btrfs`).
-  `vendor_hash` in `build-firmware.sh` includes `ROOTFS_FS`, the overlay path and
-  its contents, so switching filesystem or editing the overlay rebuilds the deb.
+- `boards/<board>/rootfs-btrfs/` (`BTRFS_ROOTFS_DIR`) is **not** part of the
+  vendor deb: `build-vendor-debs.sh` packs it into its own package `$BTRFS_PKG`
+  (version `${BTRFS_VER}+${KDEBVER}`) only when `ROOTFS_FS=btrfs`. That package
+  `Depends: linux-image-$KVER (= $KDEBVER), btrfs-progs` and carries
+  `Replaces`/`Breaks: $VENDOR_PKG (<< ${VENDOR_VER}+${KDEBVER})` so an
+  incremental upgrade from an older vendor deb that still owned these paths
+  hands ownership over cleanly. On `ext4` the package is not built, any stale
+  `$REPO/${BTRFS_PKG}_*.deb` is deleted, and `build-firmware.sh` filters
+  `$BTRFS_PKG` out of `KPKGS`, so ext4 images never install it (they also carry
+  no `snapctl`, initramfs volume-selector hook, `quectel-pi-h1-snap-boot.service`
+  or `btrfs-progs`; the recipe gates `btrfs-progs` and the initramfs `btrfs`
+  module line on `rootfsfs=btrfs`). `vendor_hash` in `build-firmware.sh`
+  includes `ROOTFS_FS`, `BTRFS_ROOTFS_DIR` and its contents, `BTRFS_PKG` and
+  `BTRFS_VER`, so switching filesystem or editing the files rebuilds the deb.
 - `Depends: linux-image-$KVER (= $KDEBVER)`, so the vendor deb cannot be
   installed against a different kernel.
 - No kernel modules here any more: in-tree drivers (LT9611UXD, waveshare panel)
@@ -195,5 +210,6 @@ reflash territory, see `rootfs-update §3`.
 | kernel dep | `dpkg-deb -I out/<board>/local-repo/*.deb \| grep Depends` | `linux-image-$KVER` (`= $KDEBVER` for kmod/vendor debs; `>=` or bare allowed for prebuilt debs) |
 | index fresh | `grep -c '^Package:' out/<board>/local-repo/Packages` | equals the number of debs |
 | no stray copies | `git grep -n 'install .*\.ko' -- build-firmware.sh tools/make-flash-image.sh` | no output |
-| in the image | `dpkg -l 'quectel-pi-h1-*'` on the board | vendor + kmod debs `ii` |
+| in the image | `dpkg -l 'quectel-pi-h1-*'` on the board | vendor + kmod debs `ii` (plus `quectel-pi-h1-snapctl` on btrfs only) |
+| btrfs-only deb | `dpkg-deb -c out/<board>/local-repo/quectel-pi-h1-snapctl_*.deb` | the 7 snapctl/snap-boot entries, no firmware dir; absent on ext4 builds |
 | loaded at boot | `lsmod \| grep yt6801`, `depmod -n` | present, no manual `modprobe` |

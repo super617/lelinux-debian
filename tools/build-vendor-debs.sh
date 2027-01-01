@@ -7,7 +7,7 @@
 #
 #   FIRMWARE_FILES (board.env)      -> usr/lib/firmware/   (chip blobs, merged-/usr path)
 #   boards/<board>/rootfs/          -> / verbatim      (systemd units + symlinks)
-#   BTRFS_ROOTFS_DIR (board.env)    -> / verbatim      (btrfs-only overlay when ROOTFS_FS=btrfs)
+#   BTRFS_ROOTFS_DIR (board.env)    -> $BTRFS_PKG deb  (btrfs-only, when ROOTFS_FS=btrfs)
 #
 # Kernel modules are not here any more: in-tree drivers live in the kernel deb
 # (tools/build-kernel-deb.sh) and out-of-tree ones in boards/<board>/kmods/
@@ -22,7 +22,8 @@ sdk_init "$1"
 cd "$SDK"
 
 STAGE="$(mktemp -d)"
-trap 'rm -rf "$STAGE"' EXIT
+STAGE2=""
+trap 'rm -rf "$STAGE" ${STAGE2:+"$STAGE2"}' EXIT
 # mktemp -d is 0700, which would give the package a wrong / mode
 chmod 755 "$STAGE"
 mkdir -p "$STAGE/DEBIAN" "$STAGE/usr/lib/firmware"
@@ -94,15 +95,6 @@ if [ -d "$BOARD_DIR/rootfs" ]; then
     count=$((count + 1))
 fi
 
-# btrfs-only files (snapctl, selector hooks, snap-boot unit) stay out of ext4 images.
-if [ "$ROOTFS_FS" = "btrfs" ] && [ -n "${BTRFS_ROOTFS_DIR:-}" ]; then
-    [ -d "$BTRFS_ROOTFS_DIR" ] || die "BTRFS_ROOTFS_DIR not found: $BTRFS_ROOTFS_DIR"
-    say "packing $BTRFS_ROOTFS_DIR (btrfs overlay)"
-    cp -a "$BTRFS_ROOTFS_DIR/." "$STAGE/"
-    ( cd "$BTRFS_ROOTFS_DIR" && find . -mindepth 1 | sort ) | sed 's|^\./|    + |'
-    count=$((count + 1))
-fi
-
 [ "$count" -gt 0 ] || die "no vendor resources for $BOARD (FIRMWARE_FILES empty and no rootfs/)"
 # The working tree's umask must not leak into the image: 0644 files, 0755 dirs
 chmod -R go-w "$STAGE"
@@ -134,6 +126,50 @@ say "artifact: $DEB"
 dpkg-deb -I "$DEB" | sed 's/^/    /'
 echo
 dpkg-deb -c "$DEB" | sed 's/^/    /'
+
+# ---- btrfs-only package ---------------------------------------------------
+# Own deb, built only on btrfs rootfs; filtered out of KPKGS on ext4 by build-firmware.sh.
+if [ "$ROOTFS_FS" = "btrfs" ] && [ -n "${BTRFS_ROOTFS_DIR:-}" ] && [ -n "${BTRFS_PKG:-}" ]; then
+    [ -d "$BTRFS_ROOTFS_DIR" ] || die "BTRFS_ROOTFS_DIR not found: $BTRFS_ROOTFS_DIR"
+    STAGE2="$(mktemp -d)"
+    chmod 755 "$STAGE2"
+    mkdir -p "$STAGE2/DEBIAN"
+    say "packing $BTRFS_ROOTFS_DIR as $BTRFS_PKG"
+    cp -a "$BTRFS_ROOTFS_DIR/." "$STAGE2/"
+    ( cd "$BTRFS_ROOTFS_DIR" && find . -mindepth 1 | sort ) | sed 's|^\./|    + |'
+    chmod -R go-w "$STAGE2"
+    PKGVER2="${BTRFS_VER}+${KDEBVER}"
+    cat > "$STAGE2/DEBIAN/control" <<EOF
+Package: $BTRFS_PKG
+Version: $PKGVER2
+Architecture: arm64
+Maintainer: $BOARD_NAME SDK <devnull@example.invalid>
+Depends: linux-image-$KVER (= $KDEBVER), btrfs-progs
+Replaces: $VENDOR_PKG (<< ${VENDOR_VER}+${KDEBVER})
+Breaks: $VENDOR_PKG (<< ${VENDOR_VER}+${KDEBVER})
+Section: misc
+Priority: optional
+Description: $BOARD_NAME btrfs rootfs snapshot tools
+ snapctl, its initramfs volume-selector hooks and the snap-boot systemd unit,
+ installed only on btrfs rootfs images.
+EOF
+    mkdir -p "$REPO"
+    DEB2="$REPO/${BTRFS_PKG}_${PKGVER2}_arm64.deb"
+    dpkg-deb --build --root-owner-group "$STAGE2" "$DEB2" >/dev/null
+    repo_put "$DEB2"
+    say "artifact: $DEB2"
+    dpkg-deb -I "$DEB2" | sed 's/^/    /'
+    echo
+    dpkg-deb -c "$DEB2" | sed 's/^/    /'
+fi
+if [ "$ROOTFS_FS" != "btrfs" ] && [ -n "${BTRFS_PKG:-}" ]; then
+    for stale in "$REPO/${BTRFS_PKG}_"*.deb; do
+        [ -e "$stale" ] || continue
+        say "removing stale btrfs deb: $stale"
+        rm -f "$stale"
+    done
+    repo_index
+fi
 
 # ---- prebuilt/third-party debs -------------------------------------------
 if [ -n "${PREBUILT_DEBS_DIR:-}" ]; then

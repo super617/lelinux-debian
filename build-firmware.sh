@@ -112,6 +112,7 @@ vendor_hash() {
     "VENDOR_PKG=$VENDOR_PKG" "VENDOR_VER=$VENDOR_VER" "KDEBVER=$KDEBVER" \
     "PREBUILT_DEBS_DIR=$prebuilt_dir" \
     "BTRFS_ROOTFS_DIR=$btrfs_dir" \
+    "BTRFS_PKG=${BTRFS_PKG:-}" "BTRFS_VER=${BTRFS_VER:-}" \
     "PREBUILT_DEBS_REQUIRE_KERNEL=${PREBUILT_DEBS_REQUIRE_KERNEL:-}" \
     tools/build-vendor-debs.sh
 }
@@ -317,6 +318,10 @@ awk -v p="linux-image-$KVER" -v v="$KDEBVER" '
 # recipe's aptlocalrepo, so hand the whole list to debos as kernelpackages.
 KPKGS="$KVER_PKGS"
 for p in $(repo_packages | tr ',' ' '); do
+  # The btrfs-only package installs only on btrfs rootfs builds.
+  if [ "$ROOTFS_FS" != "btrfs" ] && [ -n "${BTRFS_PKG:-}" ] && [ "$p" = "$BTRFS_PKG" ]; then
+    continue
+  fi
   case ",$KPKGS," in *",$p,"*) ;; *) KPKGS="$KPKGS,$p" ;; esac
 done
 say "     packages = $KPKGS"

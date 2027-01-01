@@ -187,7 +187,7 @@ English and follow [skills/skill-authoring/SKILL.md](skills/skill-authoring/SKIL
 | [skills/known-issues/SKILL.md](skills/known-issues/SKILL.md) | Open defects, unverified paths and the work order before changing anything |
 | [skills/supported-chips/SKILL.md](skills/supported-chips/SKILL.md) | What is actually supported: the SoC/board build target, each fitted peripheral chip with its driver/firmware path and the `log/` evidence, and what is explicitly not supported |
 | [skills/kmod-integrate/SKILL.md](skills/kmod-integrate/SKILL.md) | Adding a third-party driver: vermagic matching, cross-toolchain, API adaptation, autoload, PCIe enablement |
-| [skills/vendor-packaging/SKILL.md](skills/vendor-packaging/SKILL.md) | The single deb channel: three producers, `repo_put`, `aptlocalrepo`, ownership criteria |
+| [skills/vendor-packaging/SKILL.md](skills/vendor-packaging/SKILL.md) | The single deb channel: producers, `repo_put`, `aptlocalrepo`, ownership criteria |
 | [skills/rootfs-update/SKILL.md](skills/rootfs-update/SKILL.md) | Rolling vs pinned userland, what `apt upgrade` on the board may move, `apt-snapshot-toggle` |
 | [skills/add-board/SKILL.md](skills/add-board/SKILL.md) | Adding a board: every `board.env` variable, layout, order of work |
 | [skills/upgrade-qli/SKILL.md](skills/upgrade-qli/SKILL.md) | Moving to a newer LE/QLI release, in dependency order |

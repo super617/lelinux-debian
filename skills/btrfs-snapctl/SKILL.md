@@ -15,12 +15,23 @@ description: >-
 
 How the Debian image boots from a btrfs `system` partition, switches root
 subvolumes on demand, and falls back when a subvolume does not boot. Verified on
-Quectel Pi H1 (QCS6490). Everything runs from the btrfs-only overlay under
-`boards/quectel-pi-h1/rootfs-btrfs/` (`BTRFS_ROOTFS_DIR`), packed into the
-vendor deb only when `ROOTFS_FS=btrfs`: `/usr/sbin/snapctl`, the initramfs
-selector `/usr/lib/snapctl/initramfs-selector`, `/etc/default/snapctl` and
-`quectel-pi-h1-snap-boot.service`. An `ext4` rootfs build contains none of
-these scripts, services, initramfs hooks or `btrfs-progs`.
+Quectel Pi H1 (QCS6490). The files live under
+`boards/quectel-pi-h1/rootfs-btrfs/` (`BTRFS_ROOTFS_DIR`) and ship as the
+independent package `quectel-pi-h1-snapctl` (`$BTRFS_PKG`, version
+`${BTRFS_VER}+${KDEBVER}`): `/usr/sbin/snapctl`, the initramfs selector
+`/usr/lib/snapctl/initramfs-selector`, `/etc/default/snapctl`,
+`quectel-pi-h1-snap-boot.service` and the initramfs hooks. The package is built
+by `tools/build-vendor-debs.sh` only when `ROOTFS_FS=btrfs`, `Depends:
+linux-image-$KVER (= $KDEBVER), btrfs-progs`, and `Replaces`/`Breaks` the older
+vendor deb that used to carry these files. It is installed only on btrfs rootfs
+builds; an `ext4` rootfs build contains none of these scripts, services,
+initramfs hooks or `btrfs-progs`. Removing the package removes snapctl, its
+initramfs hooks and the service (not tested on hardware here):
+
+```bash
+apt-get remove quectel-pi-h1-snapctl
+update-initramfs -u -k all     # drop the removed hook from the initramfs
+```
 
 ---
 
@@ -101,12 +112,15 @@ On a successful boot `snapctl boot-confirm` clears `boot_attempts`,
   create `@vN` subvolumes manually from a top-level mount. Only one backup slot
   (`@backup`) exists.
 - Keep `ESP_UKI_NAME` in `/etc/default/snapctl` in sync with `board.env`.
+- Bump `BTRFS_VER` in `board.env` whenever `rootfs-btrfs/` changes so the
+  rebuilt package replaces the old one in the local repo.
 
 ## 6. Verified on hardware and open limits
 
-Verified on Quectel Pi H1 on 2027-01-01 with the task #27 image (`VENDOR_VER=24`),
-evidence in `log/2026-12-29-quectel-ota-btrfs/25-snapctl-board-verify.md` and
-`board-run3/`:
+Verified on Quectel Pi H1 on 2027-01-01 with the task #27 image (`VENDOR_VER=24`;
+the files were later moved to the separate `quectel-pi-h1-snapctl` package, not
+re-verified on hardware after that split), evidence in
+`log/2026-12-29-quectel-ota-btrfs/25-snapctl-board-verify.md` and `board-run3/`:
 
 - first boot stayed on the top-level, no `snap-meta`, no auto reboot;
 - `snapctl init` created `@system`/`@backup`, rebooted into `@system`,
