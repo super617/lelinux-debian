@@ -36,7 +36,7 @@ Forbidden, in every case:
 |---|---|---|---|
 | kernel | `tools/build-kernel-deb.sh <board>` | `linux-image-$KVER`, `linux-headers-$KVER` | `vmlinuz`, **every** module, DTBs, headers (`linux-libc-dev` deliberately not published) |
 | driver | `tools/build-kmods.sh <board> [name…]` | `<board>-kmod-<module>` | one out-of-tree module per `boards/<board>/kmods/<name>.conf` |
-| vendor | `tools/build-vendor-debs.sh <board>` | `$VENDOR_PKG` (`quectel-pi-h1-vendor`) | `FIRMWARE_FILES` → `/lib/firmware/`, plus everything under `boards/<board>/rootfs/`; optional `PREBUILT_DEBS_DIR` debs are published unchanged |
+| vendor | `tools/build-vendor-debs.sh <board>` | `$VENDOR_PKG` (`quectel-pi-h1-vendor`) | `FIRMWARE_FILES` → `/lib/firmware/`, plus everything under `boards/<board>/rootfs/`; optional `PREBUILT_DEBS_DIR` debs are published unchanged; `boards/<board>/rootfs-btrfs/` (`BTRFS_ROOTFS_DIR`) only when `ROOTFS_FS=btrfs` |
 
 `build-firmware.sh <board>` runs all three in that order, then `repo_index`, then
 the rootfs. Running them by hand is fine and is how you iterate; the order
@@ -123,6 +123,13 @@ boards/quectel-pi-h1/firmware/lt9611uxc_fw.bin
   `dpkg-deb --root-owner-group` makes the result `root/root`; the script also
   normalises modes (`chmod -R go-w`) so the build host's umask cannot leak into
   the image.
+- `boards/<board>/rootfs-btrfs/` (`BTRFS_ROOTFS_DIR` in `board.env`) is packed
+  the same way only when `ROOTFS_FS=btrfs`; an `ext4` vendor deb skips it
+  entirely, so ext4 images carry no `snapctl`, initramfs volume-selector hook,
+  `quectel-pi-h1-snap-boot.service` or `btrfs-progs` (the recipe already gates
+  `btrfs-progs` and the initramfs `btrfs` module line on `rootfsfs=btrfs`).
+  `vendor_hash` in `build-firmware.sh` includes `ROOTFS_FS`, the overlay path and
+  its contents, so switching filesystem or editing the overlay rebuilds the deb.
 - `Depends: linux-image-$KVER (= $KDEBVER)`, so the vendor deb cannot be
   installed against a different kernel.
 - No kernel modules here any more: in-tree drivers (LT9611UXD, waveshare panel)

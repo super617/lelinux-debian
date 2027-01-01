@@ -7,6 +7,7 @@
 #
 #   FIRMWARE_FILES (board.env)      -> usr/lib/firmware/   (chip blobs, merged-/usr path)
 #   boards/<board>/rootfs/          -> / verbatim      (systemd units + symlinks)
+#   BTRFS_ROOTFS_DIR (board.env)    -> / verbatim      (btrfs-only overlay when ROOTFS_FS=btrfs)
 #
 # Kernel modules are not here any more: in-tree drivers live in the kernel deb
 # (tools/build-kernel-deb.sh) and out-of-tree ones in boards/<board>/kmods/
@@ -90,6 +91,15 @@ if [ -d "$BOARD_DIR/rootfs" ]; then
     say "packing $BOARD_DIR/rootfs"
     cp -a "$BOARD_DIR/rootfs/." "$STAGE/"
     ( cd "$BOARD_DIR/rootfs" && find . -mindepth 1 | sort ) | sed 's|^\./|    + |'
+    count=$((count + 1))
+fi
+
+# btrfs-only files (snapctl, selector hooks, snap-boot unit) stay out of ext4 images.
+if [ "$ROOTFS_FS" = "btrfs" ] && [ -n "${BTRFS_ROOTFS_DIR:-}" ]; then
+    [ -d "$BTRFS_ROOTFS_DIR" ] || die "BTRFS_ROOTFS_DIR not found: $BTRFS_ROOTFS_DIR"
+    say "packing $BTRFS_ROOTFS_DIR (btrfs overlay)"
+    cp -a "$BTRFS_ROOTFS_DIR/." "$STAGE/"
+    ( cd "$BTRFS_ROOTFS_DIR" && find . -mindepth 1 | sort ) | sed 's|^\./|    + |'
     count=$((count + 1))
 fi
 

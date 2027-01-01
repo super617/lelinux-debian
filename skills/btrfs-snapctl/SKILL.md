@@ -15,10 +15,12 @@ description: >-
 
 How the Debian image boots from a btrfs `system` partition, switches root
 subvolumes on demand, and falls back when a subvolume does not boot. Verified on
-Quectel Pi H1 (QCS6490). Everything runs from the rootfs files under
-`boards/quectel-pi-h1/rootfs/`: `/usr/sbin/snapctl`, the initramfs selector
-`/usr/lib/snapctl/initramfs-selector`, `/etc/default/snapctl` and
-`quectel-pi-h1-snap-boot.service`.
+Quectel Pi H1 (QCS6490). Everything runs from the btrfs-only overlay under
+`boards/quectel-pi-h1/rootfs-btrfs/` (`BTRFS_ROOTFS_DIR`), packed into the
+vendor deb only when `ROOTFS_FS=btrfs`: `/usr/sbin/snapctl`, the initramfs
+selector `/usr/lib/snapctl/initramfs-selector`, `/etc/default/snapctl` and
+`quectel-pi-h1-snap-boot.service`. An `ext4` rootfs build contains none of
+these scripts, services, initramfs hooks or `btrfs-progs`.
 
 ---
 
