@@ -28,3 +28,6 @@ backup-now/
 # ---- local noise ----
 *.log
 .DS_Store
+
+# ---- evidence logs stay local, never committed ----
+log/

@@ -1,5 +1,0 @@
-xhci=enabled
-usb1=enabled
-hub=enabled
-mouse=enabled
-kbd=enabled

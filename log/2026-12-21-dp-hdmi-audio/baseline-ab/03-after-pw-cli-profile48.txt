@@ -1,1 +1,0 @@
-Error: "enum-params not implemented on object 48 type:PipeWire:Interface:Metadata"

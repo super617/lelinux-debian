@@ -1,3 +1,0 @@
-  list is empty
-  list is empty
-ALC_RC=0

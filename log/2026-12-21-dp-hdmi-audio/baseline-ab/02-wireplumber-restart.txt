@@ -1,2 +1,0 @@
-WP_RESTART_RC=0
-active
