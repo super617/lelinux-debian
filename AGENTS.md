@@ -25,6 +25,7 @@ also read `skills/known-issues/SKILL.md`: open defects, unverified paths, work o
 | add a board | `skills/add-board/SKILL.md` |
 | move to a newer LE/QLI release | `skills/upgrade-qli/SKILL.md` |
 | flash, EDL, recovery | `skills/flash/SKILL.md` |
+| btrfs rootfs snapshots, subvolume switch, rollback, on-demand `snapctl init` | `skills/btrfs-snapctl/SKILL.md` |
 | display / LT9611 / no `/dev/dri` | `skills/display/SKILL.md` |
 | audio / WCD9370 / AW8010 line out / UCM / q6apm topology | `skills/audio-wcd9370/SKILL.md` |
 | AT/ATCI factory debug: no AT port, `ATI`/`AT+QMAC`/`AT+QFCT`, `fct_done_flag`, ACM gadget, `fan_ctrl`/`pwmfan` | `skills/atci-factory-debug/SKILL.md` |
